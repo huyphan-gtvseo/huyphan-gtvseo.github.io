@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot-news" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="robots" content="noai, noimageai">
+<title>Mockup đề xuất</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Màu brand lấy từ ảnh form thật 29/10/2026 */
+    --navy:#222d84; --navy-dark:#262d60; --band-end:#27338c; --ink:#0e0e23; --nav:#182642; --muted:#6c757d; --line:#d0d5e1;
+    --link:#2f4ba0; --bg:#f9f9f9; --white:#fff; --red:#ff0000; --badge-new:#ff2458;
+    --ok:#15803d; --ok-bg:#e8f6ee; --warn:#b45309; --warn-bg:#fff4e5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Barlow,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.45}
+  a{color:var(--link);text-decoration:none}
+  button,select,input{font-family:Barlow,sans-serif}
+
+  /* ---- Thanh review ---- */
+  .review{background:#111827;color:#e5e7eb;padding:10px 16px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+  .review b{color:#fff}
+  .review .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .review button{background:#374151;color:#fff;border:0;border-radius:4px;padding:4px 10px;cursor:pointer;font-size:13px}
+  .review button:hover{background:#4b5563}
+  .review select{background:#374151;color:#fff;border:0;border-radius:4px;padding:4px 6px;font-size:13px}
+
+  /* ---- Header CRV ---- */
+  header{background:var(--white);border-bottom:1px solid #e9ebf0}
+  .hd{display:flex;align-items:center;gap:16px;padding:0 10px;height:54px;overflow:hidden}
+  .hd nav{display:flex;gap:clamp(12px,1.25vw,22px);white-space:nowrap;font-weight:500;font-size:clamp(14px,.95vw,16px);min-width:0;overflow:hidden;padding:12px 0 4px}
+  .hd nav a{color:var(--nav);position:relative} .hd nav a.on{color:var(--link)}
+  .hd nav .new{position:absolute;top:-11px;right:6px;background:var(--badge-new);color:#fff;font-size:10px;font-weight:600;border-radius:3px;padding:0 4px;line-height:14px}
+  .hd .sp{flex:1}
+  .hd .btn{background:var(--navy);color:#fff;border-radius:4px;padding:9px 20px;font-weight:600;white-space:nowrap;font-size:clamp(13px,.9vw,16px);display:inline-flex;gap:10px;align-items:center;flex:none}
+  .hd .btn svg{width:20px;height:20px}
+  @media (max-width:1366px){.hd nav{gap:11px;font-size:13.5px}.hd .btn{padding:8px 12px;font-size:13px;gap:6px}.hd .btn svg{width:16px;height:16px}}
+  @media (max-width:1100px){.hd nav{display:none}}
+
+  .wrap{max-width:1620px;margin:0 auto;padding:28px 16px 60px}
+  .page-title{display:flex;justify-content:space-between;align-items:flex-end;max-width:1590px;margin:0 auto 18px}
+  h1{margin:0;font-size:36px;color:var(--navy-dark);font-weight:700}
+  .card{background:var(--white);border-radius:8px 8px 0 0;max-width:1590px;margin:0 auto}
+  .band{background:linear-gradient(90deg,var(--navy-dark),var(--band-end));color:#fff;font-weight:700;font-size:22px;padding:14px 18px;border-radius:8px 8px 0 0}
+  .form{padding:26px 34px 34px;display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;align-items:start}
+  .full{grid-column:1 / -1}
+  @media (max-width:1000px){.form{grid-template-columns:1fr;padding:38px 16px 20px} h1{font-size:28px}}
+
+  .lbrow{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+  .lb{font-weight:600}
+  .req{color:var(--red)}
+  .info{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#dbe4f5;color:var(--link);font-size:10px;font-weight:700;cursor:help}
+  input.ip,select.ip{width:100%;height:44px;border:1px solid var(--line);border-radius:4px;padding:0 12px;font:inherit;color:var(--ink);background:#fff}
+  input.ip:focus,select.ip:focus{outline:2px solid #b7c3e6;border-color:#8796c9}
+  .muted{color:var(--muted)}
+  .src-note{font-size:13px;color:var(--muted);font-style:italic;margin-top:6px}
+  .flash{animation:flash 1.2s ease}
+  @keyframes flash{0%,60%{box-shadow:0 0 0 3px #fcd34d}100%{box-shadow:none}}
+
+  /* ---- Xem trước Google Jobs (chỉ người duyệt) ---- */
+  .rv-only{margin-top:22px;border:2px dashed #c4b5fd;border-radius:8px;padding:12px 14px;background:#faf8ff}
+  .rv-only .rv-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:#5b21b6;font-weight:600;margin-bottom:10px}
+  .rv-only .rv-h span{background:#ede9fe;border-radius:999px;padding:1px 9px}
+  .gj{border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;background:#fff}
+  .gjc{display:flex;gap:14px;align-items:flex-start}
+  .logo{width:60px;height:60px;border:1px solid #e5e7eb;border-radius:8px;display:grid;place-items:center;font-weight:700;color:var(--navy);flex:none;font-size:15px}
+  .gjt{font-size:18px;color:#202124;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:24px}
+  .gjt.empty{color:#9aa0a6}
+  .gjs{color:#4d5156;font-size:15px;margin-top:2px}
+  .gjm{display:flex;gap:14px;flex-wrap:wrap;color:#4d5156;font-size:14px;margin-top:8px}
+  .gjm .nosal{border:1px dashed #d93025;color:#d93025;border-radius:4px;padding:0 6px}
+  .rv-only .note{font-size:13px;color:#5b21b6;margin-top:10px;line-height:1.5}
+  .rest{border:1px dashed #d6d9df;border-radius:6px;padding:14px;color:var(--muted);text-align:center;font-size:15px}
+  .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .row2 input.ip{width:110px}
+  .radios{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+  .radios label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .salary-nudge{margin-top:8px;font-size:14px;color:var(--warn)}
+
+  /* ---- Link mở gợi ý ---- */
+  .sg-link{margin-left:14px;font-weight:600;font-size:15px;color:var(--link);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+  .sg-link:hover{text-decoration:underline}
+  .sg-link{white-space:nowrap}
+  @media (min-width:1001px) and (max-width:1200px){.sg-link{margin-left:8px;font-size:13.5px}}
+  @media (max-width:1000px){.field .lbrow{flex-wrap:wrap}.sg-link{white-space:normal;margin-left:0}}
+
+  /* ---- Dòng nhắc / cảnh báo dưới ô ---- */
+  .line{margin-top:6px;font-size:14px}
+  .line.warn{color:var(--warn)}
+  .line button{background:none;border:0;padding:0;color:var(--link);font:inherit;font-weight:600;cursor:pointer}
+
+  /* ---- Popup gợi ý ---- */
+  .field{position:relative}
+  .sg{display:none;position:absolute;left:0;top:calc(100% + 8px);width:min(640px,100%);min-width:min(560px,92vw);z-index:40;background:#fff;border:1px solid #d5dbec;border-radius:8px;box-shadow:0 12px 32px rgba(17,24,39,.18);padding:14px 16px 12px}
+  .sg.on{display:block}
+  .sg:before{content:"";position:absolute;top:-7px;left:28px;width:12px;height:12px;background:#fff;border-left:1px solid #d5dbec;border-top:1px solid #d5dbec;transform:rotate(45deg)}
+  .sg-h{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+  .sg-h b{font-size:16px;color:var(--navy-dark)}
+  .sg-h .sub{font-size:14px;color:var(--muted)}
+  .sg-h .x{margin-left:auto;background:none;border:0;font-size:22px;line-height:1;color:var(--muted);cursor:pointer}
+  .prow{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #f1f3f6}
+  .prow input[type=checkbox]{width:17px;height:17px;accent-color:var(--navy);margin:0}
+  .prow .k{font-size:14px;font-weight:600}
+  .prow .k small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+  .pin{width:100%;height:34px;border:1px solid var(--line);border-radius:4px;padding:0 10px;font:inherit;font-size:15px;color:var(--ink)}
+  .pin:focus{outline:2px solid #b7c3e6;border-color:#8796c9}
+  .pval{font-size:15px;font-weight:500;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .pval.miss{color:var(--muted);font-weight:400}
+  .pval button{background:none;border:0;padding:0;color:var(--link);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .prow[hidden],.sg [hidden]{display:none!important}
+  .htwrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .htwrap #htChips{display:contents}
+  .sg .chip{border:1px solid #b9c4e4;background:#fff;color:var(--link);border-radius:999px;padding:3px 12px;font-size:14px;cursor:pointer}
+  .sg .chip:hover{background:#eef2ff}
+  .sg .chip.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+  .sg .chip:disabled{opacity:.4;cursor:not-allowed}
+  .selfbtn{border:1px dashed #b9c4e4;background:#fff;color:var(--muted);border-radius:999px;padding:3px 12px;font-size:14px;cursor:pointer}
+  .selfbtn:hover{color:var(--link);border-color:var(--link)}
+  .htwrap .pin{flex:1;min-width:160px}
+  .pprev{background:#f4f6fb;border-radius:6px;padding:8px 10px;margin-top:8px}
+  .pprev small{display:block;font-size:12px;color:var(--muted)}
+  .pprev .t{font-weight:600}
+  .pwarn{font-size:13px;color:var(--warn);margin-top:4px}
+  .sg-f{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .sg-f .over{color:var(--red);font-weight:600}
+  .sg-f .acts{margin-left:auto;display:flex;gap:8px}
+  .sg-f .cancel{background:#fff;color:var(--navy);border:1px solid var(--navy);border-radius:4px;padding:5px 14px;font-size:14px;font-weight:600;cursor:pointer}
+  .sg-f .done{background:var(--navy);color:#fff;border:0;border-radius:4px;padding:6px 16px;font-size:14px;font-weight:600;cursor:pointer}
+  .sg-f .done:disabled{opacity:.5;cursor:not-allowed}
+  .fill{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;padding:10px 0 4px;border-top:1px solid #f1f3f6}
+  .fill .k{font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .meter{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .segs{display:flex;gap:5px}
+  .segs i{display:block;width:44px;height:9px;border-radius:5px;background:#e5e7eb;transition:background-color .3s ease}
+  .meter .lvl{font-weight:700;font-size:15px;transition:color .3s ease}
+  @media (max-width:600px){.sg{min-width:0;width:100%}.prow,.fill{grid-template-columns:1fr;gap:4px}}
+
+  /* ---- Nhãn review ---- */
+  .tags{display:inline-flex;gap:6px;position:relative;vertical-align:middle}
+  .tag{font-size:11px;font-weight:600;border-radius:999px;padding:1px 9px;border:1px solid;cursor:pointer;background:none;line-height:1.5;white-space:nowrap}
+  .tag.new{background:var(--ok-bg);color:var(--ok);border-color:#9fd8b5}
+  .tag.adj{background:var(--warn-bg);color:var(--warn);border-color:#f3c48a}
+  .pri{font-size:10px;font-weight:700;border-radius:999px;padding:2px 7px;line-height:1.6;background:#fde7d7;color:#c2410c;white-space:nowrap}
+  .pop{display:none;position:absolute;top:24px;left:0;z-index:60;width:min(420px,86vw);background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:12px 14px;font-size:14px;line-height:1.5;font-weight:400;color:var(--ink);text-align:left}
+  .pop.on{display:block}
+  .pop h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  .pop ul{margin:0 0 10px;padding-left:18px}
+  .pop p{margin:0 0 10px}
+  .tagline{margin-bottom:6px}
+  .tag.note{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}
+  /* Hàng nhãn review nằm trên nhãn ô, ngoài luồng bố cục → 2 ô Chức danh / Mã công việc thẳng hàng */
+  .field .lbrow{position:relative;flex-wrap:nowrap}
+  .form{padding-top:38px}
+  .rv-tags{position:absolute;left:0;bottom:calc(100% + 3px);display:flex;gap:8px;white-space:nowrap;z-index:5}
+  .pop{white-space:normal;overflow-wrap:break-word}
+  .pop ol{margin:0 0 8px;padding-left:20px}
+  .pop ol li{margin:3px 0}
+  .pop.wide{width:min(620px,90vw)}
+  @media (max-width:760px){.pop{position:fixed!important;left:4vw!important;right:4vw!important;top:10vh!important;bottom:auto!important;width:auto!important;max-height:80vh;overflow:auto}}
+  .pop .formula{background:#f4f6fb;border-radius:6px;padding:8px 10px;margin:0 0 6px;font-weight:600}
+  .pop .eg{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .pop table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 10px}
+  .pop th,.pop td{border-bottom:1px solid #eef0f3;padding:6px 6px;vertical-align:top;text-align:left}
+  .pop th{font-size:12px;color:var(--muted);font-weight:600;background:#fafbfc}
+  .pop td:first-child{white-space:nowrap;font-weight:600}
+
+  .submit{display:flex;justify-content:flex-end;gap:12px;align-items:center;flex-wrap:wrap}
+  .btn-main{background:var(--navy);color:#fff;border:0;border-radius:4px;padding:12px 28px;font-size:16px;font-weight:600;cursor:pointer}
+  .btn-ghost{background:#fff;color:var(--navy);border:1px solid var(--navy);border-radius:4px;padding:11px 22px;font-size:16px;font-weight:600;cursor:pointer}
+
+  /* ---- Hộp nhắc ---- */
+  .modal-bg{display:none;position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:80;align-items:center;justify-content:center;padding:16px}
+  .modal-bg.on{display:flex}
+  .modal{background:#fff;border-radius:10px;max-width:540px;width:100%;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .modal h3{margin:0 0 6px;font-size:20px;color:var(--navy-dark)}
+  .modal .cur{background:#f3f4f6;border-radius:6px;padding:8px 12px;margin:10px 0;font-weight:600}
+  .modal .opt{display:flex;gap:8px;align-items:center;margin:6px 0;cursor:pointer}
+  .modal .opt input{width:17px;height:17px;accent-color:var(--navy)}
+  .modal .lnk{background:none;border:0;padding:0;color:var(--link);font:inherit;font-weight:600;cursor:pointer}
+  .modal .act{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#14532d;color:#fff;padding:10px 18px;border-radius:6px;display:none;z-index:90}
+  .toast.on{display:block}
+
+  /* ---- Sau khi đăng ---- */
+  .after{max-width:1590px;margin:34px auto 0}
+  .after h2{font-size:22px;color:var(--navy-dark);margin:0 0 4px}
+  .after .sub{color:var(--muted);margin:0 0 14px}
+  .panel{background:#fff;border-radius:8px;padding:16px 18px;border:1px solid #e5e7eb}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #eef0f3;vertical-align:top}
+  th{font-size:13px;color:var(--muted);font-weight:600}
+  .badge{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:2px 8px;margin-bottom:4px}
+  .badge.w{background:var(--warn-bg);color:var(--warn)} .badge.g{background:var(--ok-bg);color:var(--ok)}
+  .qbtn{background:none;border:1px solid var(--link);color:var(--link);border-radius:4px;padding:3px 10px;cursor:pointer;font-size:13px}
+  .tblwrap{overflow-x:auto}
+
+  /* ---- Popup Sửa nhanh (cùng kiểu popup gợi ý trong form) ---- */
+  .panel{position:relative}
+  .htwrap .htc{display:contents}
+  .sg.qe{min-width:0;width:min(640px,calc(100% - 16px));top:0;left:0}
+  .sg.qe:before{left:var(--ax,28px)}
+  .qe-t{padding:4px 0 8px}
+  .qe-t label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+  .qe-t .ip{height:40px}
+  @media (max-width:760px){.sg.qe{position:fixed;left:4vw!important;right:4vw;top:8vh!important;width:auto;max-height:84vh;overflow:auto}.sg.qe:before{display:none}}
+</style>
+</head>
+<body>
+
+<div class="review">
+  <span><b>Mockup đề xuất</b></span>
+  <span>Nhãn: <span class="tag new" style="cursor:default">Thêm mới</span> <span class="tag adj" style="cursor:default">Điều chỉnh</span> <span class="tag note" style="cursor:default">Ghi chú quy tắc</span> · bấm nhãn để xem hướng làm</span>
+  <span class="grp">Điền thử:
+    <button data-demo="plain">Chỉ có chức danh</button>
+    <button data-demo="bad">Tiêu đề lỗi</button>
+    <button data-demo="good">Tiêu đề tốt</button>
+    <button data-demo="clear">Xóa</button>
+  </span>
+</div>
+
+
+<div class="wrap">
+  <div class="page-title"><h1>ĐĂNG TUYỂN DỤNG</h1><a href="#">Hướng dẫn</a></div>
+
+  <div class="card">
+    <div class="band">THÔNG TIN TUYỂN DỤNG</div>
+    <div class="form">
+
+      <!-- Chức danh -->
+      <div class="field">
+        <div class="lbrow">
+          <label class="lb" for="title">Chức danh tuyển dụng<span class="req">*</span></label>
+          <span class="info" title="Chức danh nên mô tả chính xác vị trí cần tuyển, kèm 1–3 thông tin ứng viên quan tâm (khu vực, lương, kinh nghiệm, hình thức, điểm nổi bật).">!</span>
+          <button type="button" class="sg-link" id="sgOpen">✨ Gợi ý đặt tiêu đề tăng tỉ lệ ứng tuyển</button>
+          <div class="rv-tags">
+          <span class="tags">
+            <button class="tag new" data-pop="p-link">Thêm mới</button><span class="pri">High</span>
+            <span class="pop" id="p-link">
+              <h4>Hướng làm</h4>
+              <ul>
+                <li>Giữ nguyên ô Chức danh. Chỉ thêm 1 link ngắn «Gợi ý đặt tiêu đề tăng tỉ lệ ứng tuyển» cạnh nhãn — không làm form dài thêm.</li>
+                <li>Bấm link → mở popup ngay dưới ô (xem nhãn trong popup).</li>
+                <li>Tooltip (i) bổ sung 1 câu: kèm 1–3 thông tin ứng viên quan tâm.</li>
+              </ul>
+              <h4>Lý do</h4>
+              <p>Form đăng tin đã nhiều trường; gợi ý chỉ hiện khi NTD cần. Google Jobs hiển thị nguyên văn tiêu đề NTD nhập — mẫu 374 tin (08/10/2026) có 15% tiêu đề chỉ ≤3 từ.</p>
+            </span>
+          </span>
+          <span class="tags">
+            <button class="tag note" data-pop="p-rule">Thứ tự + quy tắc thuộc tính</button>
+            <span class="pop" id="p-rule">
+              <h4>Thứ tự thuộc tính trong tiêu đề</h4>
+              <ol>
+                <li><b>Chức danh</b></li>
+                <li><b>Khu vực</b> — NTD chỉ nhập tên, hệ thống tự thêm chữ «tại» (vd «tại Tân Bình»)</li>
+                <li><b>Hình thức</b> — chọn nhiều thì ghép « / »</li>
+                <li><b>Lương</b> — lấy từ ô Mức lương</li>
+                <li><b>Điểm nổi bật</b> — quyền lợi riêng của nghề</li>
+                <li><b>Kinh nghiệm</b> — lấy từ ô Kinh nghiệm</li>
+              </ol>
+              <p><b>Lưu ý:</b> thuộc tính nào NTD không chọn thì ẩn, thuộc tính sau đẩy lên.</p>
+            </span>
+          </span>
+          </div>
+        </div>
+        <input id="title" class="ip" autocomplete="off">
+        <div class="line" id="line"></div>
+
+        <!-- Popup gợi ý -->
+        <div class="sg" id="sg" role="dialog" aria-label="Gợi ý đặt tiêu đề tăng tỉ lệ ứng tuyển">
+          <div class="sg-h">
+            <div>
+              <b>Thêm thông tin trong tiêu đề để tăng tỉ lệ ứng tuyển</b>
+              <div class="sub" id="sgSub">Chọn hoặc điền 1–3 thông tin — tiêu đề phía trên cập nhật ngay.</div>
+            </div>
+            <span class="tags" style="margin-top:2px">
+              <button class="tag new" data-pop="p-sg">Thêm mới</button><span class="pri">High</span>
+              <span class="pop" id="p-sg" style="left:auto;right:0">
+                <h4>Hướng làm</h4>
+                <ul>
+                  <li>Popup tối đa 5 dòng theo thứ tự: Hình thức · Điểm nổi bật · Khu vực · Lương · Kinh nghiệm.</li>
+                  <li>Thứ tự ghép vào tiêu đề (cố định, không phụ thuộc thứ tự NTD bấm): <b>Chức danh tại Khu vực – Hình thức, Lương, Điểm nổi bật, Kinh nghiệm</b>.</li>
+                  <li><b>Khu vực</b>: NTD chỉ gõ tên (vd «Tân Bình»), hệ thống tự thêm chữ «tại» → «Nhân viên kinh doanh tại Tân Bình». NTD lỡ gõ «tại Tân Bình» thì tự bỏ chữ «tại» thừa.</li>
+                  <li> Không có ô tick, không khung xem trước, không bộ đếm — <b>ô Chức danh phía trên cập nhật ngay</b> khi NTD chọn/điền.</li>
+                  <li><b>Lương, Kinh nghiệm</b>: lấy từ ô có sẵn bên dưới form, hiện thành nút để NTD bấm chọn. Ô gốc chưa điền → <b>ẩn hẳn dòng đó</b>. NTD sửa ô gốc sau đó → phần lương / kinh nghiệm trong tiêu đề tự cập nhật theo.</li>
+                  <li><b>Hình thức</b>: 3 lựa chọn cố định (Part-time · Remote · Làm online), chọn được nhiều + nút «Tự điền».</li>
+                  <li><b>Khu vực, Điểm nổi bật</b>: ô NTD tự điền, có ví dụ mờ.</li>
+                  <li><b>Xong</b> / × / Esc: giữ thay đổi. <b>Hủy</b>: trả tiêu đề về như lúc mở popup.</li>
+                  <li>Tiêu đề dài hơn 90 ký tự, viết hoa toàn bộ, có nhãn «tuyển gấp» / ★ !!! → 1 dòng nhắc ngay dưới ô Chức danh.</li>
+                  <li>Không cần danh sách gợi ý theo ngành.</li>
+                </ul>
+                <h4>Lý do</h4>
+                <p>Dễ triển khai nhất: không cần khai thác dữ liệu hay duyệt gợi ý theo từng ngành. Ảnh Google Jobs 28/10: tiêu đề có khu vực + kinh nghiệm + thu nhập vẫn hiển thị đủ 2 dòng.</p>
+              </span>
+            </span>
+            <button type="button" class="x" id="sgX" aria-label="Đóng">×</button>
+          </div>
+
+          <div class="prow" data-k="ht">
+            <span class="k">Hình thức</span>
+            <span class="ctl htwrap">
+              <span id="htChips"></span>
+              <button type="button" class="selfbtn" id="htSelf">+ Tự điền</button>
+              <input class="pin" id="htInput" placeholder="Vd: Ca tối, Thời vụ" hidden>
+            </span>
+          </div>
+          <div class="prow" data-k="nb">
+            <span class="k">Điểm nổi bật <small>quyền lợi riêng của nghề</small></span>
+            <span class="ctl"><input class="pin" placeholder="Vd: Không áp KPI, Có xe đưa đón"></span>
+          </div>
+          <div class="prow" data-k="kv">
+            <span class="k">Khu vực</span>
+            <span class="ctl"><input class="pin" placeholder="Vd: Tân Bình, KCN VSIP"></span>
+          </div>
+          <div class="prow" data-k="luong">
+            <span class="k">Lương <small>từ ô Mức lương</small></span>
+            <span class="ctl pval" id="vLuong"></span>
+          </div>
+          <div class="prow" data-k="kn">
+            <span class="k">Kinh nghiệm <small>từ ô Kinh nghiệm</small></span>
+            <span class="ctl pval" id="vKn"></span>
+          </div>
+
+          <div class="fill">
+            <span class="k">Mức độ đủ thông tin
+              <span class="tags">
+                <button class="tag new" data-pop="p-fill">Thêm mới</button>
+                <span class="pop" id="p-fill" style="top:auto;bottom:24px">
+                  <h4>Hướng làm</h4>
+                  <ul>
+                    <li>1 hàng 4 vạch + chữ trạng thái bên phải, màu đổi theo mức.</li>
+                    <li>Theo số thông tin đã thêm vào tiêu đề: 0 → Chưa có thông tin · 1 → Cần bổ sung (cam) · 2 → Tạm được (vàng) · 3 → Khá tốt (xanh nhạt) · từ 4 → Rất tốt (xanh lá).</li>
+                  </ul>
+                  <h4>Lý do</h4>
+                  <p>NTD thấy ngay tin còn thiếu thông tin.</p>
+                </span>
+              </span>
+            </span>
+            <span class="ctl meter" role="progressbar" aria-label="Mức độ đủ thông tin" aria-valuemin="0" aria-valuemax="4">
+              <span class="segs" id="fillSegs"><i></i><i></i><i></i><i></i></span>
+              <span class="lvl" id="fillTxt"></span>
+            </span>
+          </div>
+          <div class="sg-f">
+            <span class="acts"><button type="button" class="cancel" id="sgCancel">Hủy</button><button type="button" class="done" id="sgDone">Xong</button></span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="lbrow"><label class="lb" for="code">Mã công việc</label><span class="info">!</span></div>
+        <input id="code" class="ip">
+
+        <div class="rv-only">
+          <div class="rv-h"><span>Chỉ để người duyệt xem</span> Xem trước tin trên Google Jobs</div>
+          <div class="gj">
+            <div class="gjc">
+              <div class="logo">ABC</div>
+              <div style="min-width:0">
+                <div class="gjt" id="gjTitle"></div>
+                <div class="gjs">Công ty TNHH ABC (ví dụ)</div>
+                <div class="gjs"><span id="gjLoc"></span> • qua CareerViet</div>
+                <div class="gjm"><span>🕒 Vừa xong</span><span id="gjType"></span><span id="gjSal"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="note">Đây chỉ là bản xem trước để người duyệt hình dung tiêu đề hiển thị trên Google Jobs. Form đăng tuyển trên dashboard NTD sẽ <b>không</b> hiện phần này.</div>
+        </div>
+      </div>
+
+      <div class="full rest">… Ngành nghề · Nơi làm việc · Địa chỉ · Mô tả công việc · các ô khác giữ nguyên như form hiện tại …</div>
+
+      <!-- Lương -->
+      <div id="salBox">
+        <div class="tagline"><span class="tags">
+          <button class="tag adj" data-pop="p-sal">Điều chỉnh</button>
+          <span class="pop" id="p-sal">
+            <h4>Hướng làm</h4>
+            <ul>
+              <li>Giữ đủ lựa chọn hiện có. Khi chọn Thỏa thuận / Cạnh tranh: hiện 1 dòng nhắc.</li>
+              <li>Giá trị ô này là nguồn cho dòng Lương trong popup Gợi ý đặt tiêu đề tăng tỉ lệ ứng tuyển. Chưa nhập khoảng lương → popup không hiện dòng Lương.</li>
+              <li>Có khoảng lương → xuất <code>baseSalary</code> dạng số. Không có → bỏ hẳn khối, không ghi chữ «Cạnh tranh» vào schema.</li>
+            </ul>
+            <h4>Lý do</h4>
+            <p>Audit 08/10: 53% tin ghi lương dạng chữ trong schema → mất nhãn lương trên Google Jobs.</p>
+          </span>
+        </span></div>
+        <div class="lbrow"><span class="lb">Mức lương</span></div>
+        <div class="radios">
+          <label><input type="radio" name="sal" value="num"> Nhập khoảng lương</label>
+          <label><input type="radio" name="sal" value="tt"> Thỏa thuận</label>
+          <label><input type="radio" name="sal" value="ct" checked> Cạnh tranh</label>
+        </div>
+        <div class="row2" id="salNum" style="display:none">
+          <input class="ip" id="salMin" inputmode="numeric" placeholder="Từ"> – <input class="ip" id="salMax" inputmode="numeric" placeholder="Đến"> <span class="muted">triệu / tháng</span>
+        </div>
+        <div class="salary-nudge" id="salNudge">Tin có mức lương cụ thể thường được ứng viên chú ý hơn.</div>
+      </div>
+
+      <!-- Kinh nghiệm (ô có sẵn) -->
+      <div id="knBox">
+        <div class="tagline" style="height:20px"></div>
+        <div class="lbrow"><label class="lb" for="kn">Kinh nghiệm</label></div>
+        <select id="kn" class="ip">
+          <option value="">Chọn kinh nghiệm</option>
+          <option>Không yêu cầu</option><option>Chưa có kinh nghiệm</option><option>Dưới 1 năm</option>
+          <option>1 năm</option><option>2 năm</option><option>3–5 năm</option><option>Trên 5 năm</option>
+        </select>
+      </div>
+
+      <div class="full submit">
+        <span class="tags" style="margin-right:auto">
+          <button class="tag new" data-pop="p-modal">Thêm mới: hộp nhắc khi bấm Đăng tin</button><span class="pri">High</span>
+          <span class="pop" id="p-modal" style="top:auto;bottom:26px">
+            <h4>Hướng làm</h4>
+            <ul>
+              <li>Bấm Đăng tin khi tiêu đề mới có chức danh, hoặc chưa có lương cụ thể → hiện hộp nhắc <b>1 lần</b>.</li>
+              <li>Lúc này form đã điền xong nên có sẵn Lương, Kinh nghiệm để tick nhanh; link «Thêm khu vực, điểm nổi bật» mở popup Gợi ý đặt tiêu đề tăng tỉ lệ ứng tuyển.</li>
+              <li>2 nút: <b>Thêm và đăng</b> / Đăng luôn. Không chặn đăng tin.</li>
+            </ul>
+            <h4>Lý do</h4>
+            <p>NTD bỏ qua link gợi ý vẫn được nhắc 1 lần trước khi tin lên.</p>
+          </span>
+        </span>
+        <button class="btn-ghost">Lưu nháp</button>
+        <button class="btn-main" id="post">Đăng tin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sau khi đăng -->
+  <section class="after">
+    <h2>Sau khi đăng: nhắc lại trong trang Quản lý Đăng Tuyển</h2>
+    <p class="sub">Dữ liệu minh họa.</p>
+    <div class="panel">
+      <div class="tagline"><span class="tags">
+        <button class="tag new" data-pop="p-qm">Thêm mới</button>
+        <span class="pop" id="p-qm">
+          <h4>Hướng làm</h4>
+          <ul>
+            <li>Thêm cột «Gợi ý»: nhãn ghi <b>việc nên làm</b> (vd «Nên thêm thông tin ứng viên quan tâm», «Nên viết thường, bỏ mã tin»), không ghi hiện trạng lỗi.</li>
+            <li>Nút <b>Sửa nhanh</b> mở popup giống popup gợi ý trong form (xem nhãn trong popup).</li>
+          </ul>
+          <h4>Lý do</h4>
+          <p>Sửa được cả các tin đã đăng trước khi có tính năng gợi ý.</p>
+        </span>
+      </span></div>
+      <div class="tblwrap">
+      <table>
+        <thead><tr><th>Tiêu đề tin</th><th>Ngày đăng</th><th>Gợi ý</th></tr></thead>
+        <tbody>
+          <!-- data-sal / data-kn / data-kv = dữ liệu có sẵn của chính tin (minh họa) -->
+          <tr data-sal="12-15" data-kn="Không yêu cầu" data-kv="Cầu Giấy">
+            <td class="ttl">Kế toán</td><td>27/10</td>
+            <td><span class="badge"></span><br><button class="qbtn" data-qe>Sửa nhanh</button></td>
+          </tr>
+          <tr data-sal="15-20" data-kn="1 năm" data-kv="Quận 7">
+            <td class="ttl">NHÂN VIÊN KINH DOANH (KD2026001)</td><td>25/10</td>
+            <td><span class="badge"></span><br><button class="qbtn" data-qe>Sửa nhanh</button></td>
+          </tr>
+          <tr>
+            <td class="ttl">Chuyên viên RM tiếng Anh tại Quận 1 – Khách hàng FDI</td><td>22/10</td>
+            <td><span class="badge"></span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <!-- Popup Sửa nhanh -->
+      <div class="sg qe" id="qe" role="dialog" aria-label="Sửa nhanh tiêu đề tin">
+        <div class="sg-h">
+          <div>
+            <b>Sửa nhanh tiêu đề tin</b>
+            <div class="sub">Sửa trực tiếp hoặc chọn thêm thông tin — tiêu đề cập nhật ngay.</div>
+          </div>
+          <span class="tags" style="margin-top:2px">
+            <button class="tag new" data-pop="p-qe">Thêm mới</button>
+            <span class="pop" id="p-qe" style="left:auto;right:0">
+              <h4>Hướng làm</h4>
+              <ul>
+                <li>Cùng popup với form đăng tin, thêm ô <b>Tiêu đề tin</b> ở đầu để NTD sửa trực tiếp.</li>
+                <li>Lương, Kinh nghiệm lấy từ dữ liệu của chính tin; tin không có → ẩn dòng.</li>
+                <li>Tiêu đề có lỗi (viết hoa toàn bộ, mã tin, nhãn) → 1 dòng nhắc + nút «Sửa tự động».</li>
+                <li><b>Lưu</b> → cập nhật tin + cột Gợi ý. Hủy / × / Esc → không lưu.</li>
+              </ul>
+              <h4>Lý do</h4>
+              <p>NTD sửa xong ngay tại danh sách, không phải mở lại form.</p>
+            </span>
+          </span>
+          <button type="button" class="x" id="qeX" aria-label="Đóng">×</button>
+        </div>
+        <div class="qe-t">
+          <label for="qeTitle">Tiêu đề tin</label>
+          <input id="qeTitle" class="ip" autocomplete="off">
+          <div class="line" id="qeLine"></div>
+        </div>
+        <div class="prow" data-k="ht">
+          <span class="k">Hình thức</span>
+          <span class="ctl htwrap">
+            <span class="htc" id="qeHt"></span>
+            <button type="button" class="selfbtn" id="qeHtSelf">+ Tự điền</button>
+            <input class="pin" id="qeHtInput" placeholder="Vd: Ca tối, Thời vụ" hidden>
+          </span>
+        </div>
+        <div class="prow" data-k="nb">
+          <span class="k">Điểm nổi bật <small>quyền lợi riêng của nghề</small></span>
+          <span class="ctl"><input class="pin" placeholder="Vd: Không áp KPI, Có xe đưa đón"></span>
+        </div>
+        <div class="prow" data-k="kv">
+          <span class="k">Khu vực</span>
+          <span class="ctl"><input class="pin" placeholder="Vd: Tân Bình, KCN VSIP"></span>
+        </div>
+        <div class="prow" data-k="luong">
+          <span class="k">Lương <small>từ thông tin tin đăng</small></span>
+          <span class="ctl pval" id="qeLuong"></span>
+        </div>
+        <div class="prow" data-k="kn">
+          <span class="k">Kinh nghiệm <small>từ thông tin tin đăng</small></span>
+          <span class="ctl pval" id="qeKn"></span>
+        </div>
+        <div class="fill">
+          <span class="k">Mức độ đủ thông tin</span>
+          <span class="ctl meter"><span class="segs" id="qeSegs"><i></i><i></i><i></i><i></i></span><span class="lvl" id="qeFillTxt"></span></span>
+        </div>
+        <div class="sg-f">
+          <span class="acts"><button type="button" class="cancel" id="qeCancel">Hủy</button><button type="button" class="done" id="qeSave">Lưu</button></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Hộp nhắc -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h3 id="mTitle">Tin của bạn có thể nổi bật hơn</h3>
+    <div id="mBody"></div>
+    <div class="act">
+      <button class="btn-ghost" id="mSkip">Đăng luôn</button>
+      <button class="btn-main" id="mPost">Thêm và đăng</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Đăng tin thành công (mô phỏng)</div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const title=$('#title'), kn=$('#kn'), sg=$('#sg');
+  const LOC='Hồ Chí Minh';   // nơi làm việc minh họa cho khung xem trước
+  // Thứ tự ghép vào tiêu đề: Chức danh – Khu vực, Hình thức, Lương, Điểm nổi bật, Kinh nghiệm
+  const LIMIT=90, ORDER=['kv','ht','luong','nb','kn'];
+  const KN_TEXT={'Không yêu cầu':'Không yêu cầu kinh nghiệm','Chưa có kinh nghiệm':'Không yêu cầu kinh nghiệm','Dưới 1 năm':'Dưới 1 năm kinh nghiệm',
+    '1 năm':'Từ 1 năm kinh nghiệm','2 năm':'Từ 2 năm kinh nghiệm','3–5 năm':'3–5 năm kinh nghiệm','Trên 5 năm':'Trên 5 năm kinh nghiệm'};
+  const ACR=new Set(['PCB','VSIP','QA','QC','QS','HR','IT','KCN','CNC','B2B','B2C','FDI','RM','KHCN','KHDN','GDV','KD','CEO','CFO','CTO','R&D','BIM','MEP','SAP','ERP','PR','KOL','SEO','UI','UX','AI','KPI']);
+  const RX={code:/\(?\b\d{0,4}[A-Z]{1,4}\d{3,}\b\)?|mã\s*(tin|cv|job)\s*:?\s*\S+/u,
+            promo:/\[[^\]]*\]|tuyển gấp|\bhot\b|\burgent\b|[★☆✔✅🔥⭐]|!{2,}|\*{2,}/iu};
+  const SEP=/\s[–-]\s/;
+
+  const words=s=>s.trim().split(/\s+/).filter(Boolean);
+  const isCaps=s=>{const L=(s.match(/\p{L}/gu)||[]).length,U=(s.match(/\p{Lu}/gu)||[]).length;return words(s).length>=3&&L>0&&U/L>=0.7;};
+  const titleCase=s=>s.split(/(\s+)/).map(w=>{
+    if(!w.trim())return w;
+    const bare=w.replace(/[^\p{L}\p{N}&]/gu,'');
+    if(ACR.has(bare)||/^[A-Z0-9&]{1,3}$/.test(bare)||/\d/.test(bare))return w;
+    return w.toLocaleLowerCase('vi').replace(/\p{L}/u,c=>c.toLocaleUpperCase('vi'));
+  }).join('');
+  const stripNoise=s=>s.replace(new RegExp(RX.code.source,'gu'),' ').replace(new RegExp(RX.promo.source,'giu'),' ').replace(/\s{2,}/g,' ').replace(/^[\s\-–|,:]+|[\s\-–|,:]+$/g,'').trim();
+  const clean=s=>{let t=stripNoise(s); if(isCaps(t))t=titleCase(t); return words(t).length<2?s.trim():t;};
+
+  // Nguồn từ ô có sẵn
+  const salMode=()=>document.querySelector('input[name=sal]:checked').value;
+  const salaryOk=()=>salMode()==='num'&&+$('#salMin').value>0&&+$('#salMax').value>=+$('#salMin').value;
+  const salaryText=()=>{ if(!salaryOk())return''; const a=$('#salMin').value,b=$('#salMax').value; return a===b?'Lương '+a+' triệu':'Lương '+a+'–'+b+' triệu'; };
+  const knText=()=>KN_TEXT[kn.value]||'';
+
+  // Trạng thái popup
+  const HT_PRESET=['Part-time','Remote','Làm online'];
+  const clone=o=>o?JSON.parse(JSON.stringify(o)):null;
+  let base='', st={}, last=null, snap=null;   // last = {title, base, st} của lần ghép gần nhất
+  const blank=()=>({kv:{val:''},luong:{on:false},kn:{on:false},ht:{sel:[],custom:''},nb:{val:''}});
+  // Dùng chung cho popup trong form và popup Sửa nhanh: salT / knT = cụm lương / kinh nghiệm lấy từ dữ liệu có sẵn
+  const valsT=(s,salT,knT)=>({
+    kv:s.kv.val.trim().replace(/^tại\s+/iu,''),   // NTD chỉ gõ tên khu vực, hệ thống tự thêm «tại»
+    ht:[...s.ht.sel, s.ht.custom.trim()].filter(Boolean).join(' / '),
+    luong:s.luong.on?salT:'', nb:s.nb.val.trim(), kn:s.kn.on?knT:''
+  });
+  // Chức danh tại Khu vực – Hình thức, Lương, Điểm nổi bật, Kinh nghiệm
+  const composeT=(b,s,salT,knT)=>{
+    const v=valsT(s,salT,knT), rest=ORDER.filter(k=>k!=='kv').map(k=>v[k]).filter(Boolean);
+    return b+(v.kv?' tại '+v.kv:'')+(rest.length?' – '+rest.join(', '):'');
+  };
+  const countT=(s,salT,knT)=>{ const v=valsT(s,salT,knT); return ORDER.filter(k=>v[k]).length; };
+  function parseT(v,salT,knT){
+    const s=blank(), i=v.search(SEP);
+    let head = i<0 ? v : v.slice(0,i).trim();
+    const m=head.match(/^(.*?)\s+tại\s+(.+)$/iu);
+    if(m){ head=m[1].trim(); s.kv.val=m[2].trim(); }
+    if(i<0) return {base:head, st:s};
+    const extra=[];
+    v.slice(i).replace(SEP,'').split(/,\s*/).filter(Boolean).forEach(p=>{
+      const hs=p.split(/\s*\/\s*/), allHt=hs.every(x=>HT_PRESET.some(h=>h.toLowerCase()===x.toLowerCase()));
+      if(/lương|thu nhập/iu.test(p)&&salT) s.luong.on=true;
+      else if(/kinh nghiệm/iu.test(p)&&knT) s.kn.on=true;
+      else if(allHt) hs.forEach(x=>s.ht.sel.push(HT_PRESET.find(h=>h.toLowerCase()===x.toLowerCase())));
+      else extra.push(p);
+    });
+    s.nb.val=extra.join(', ');
+    return {base:head, st:s};
+  }
+  const composed=()=>composeT(base,st,salaryText(),knText());
+  function parse(v){ const r=parseT(v,salaryText(),knText()); base=r.base; st=r.st; }
+  function fillInputs(){
+    ['kv','nb'].forEach(k=>{ $('#sg .prow[data-k='+k+'] .pin').value=st[k].val; });
+    $('#htInput').value=st.ht.custom; $('#htInput').hidden=!st.ht.custom; $('#htSelf').hidden=!!st.ht.custom;
+  }
+  // Ghi thẳng vào ô Chức danh
+  // Thanh mức độ đủ thông tin: 0–3 thông tin, màu cam → vàng → xanh
+  // Mức độ đủ thông tin: 4 vạch + chữ trạng thái, theo số thông tin đã thêm
+  const FILL=[
+    {txt:'Chưa có thông tin', c:'#9ca3af'},
+    {txt:'Cần bổ sung',       c:'#f59e0b'},
+    {txt:'Tạm được',          c:'#eab308'},
+    {txt:'Khá tốt',           c:'#84cc16'},
+    {txt:'Rất tốt',           c:'#16a34a'}
+  ];
+  function paintFill(segs,txt,count){
+    const n=Math.min(count,4), lv=FILL[n];
+    [...segs.children].forEach((s,i)=>s.style.backgroundColor = i<n ? lv.c : '#e5e7eb');
+    txt.textContent=lv.txt; txt.style.color=lv.c;
+    segs.parentElement.setAttribute('aria-valuenow',n);
+  }
+  const renderFill=()=>paintFill($('#fillSegs'),$('#fillTxt'),countT(st,salaryText(),knText()));
+  function writeTitle(){
+    if(!base) return;
+    title.value=composed(); last={title:title.value, base, st:clone(st)};
+    renderFill(); renderLine(); renderPreview();
+  }
+  // NTD sửa ô Mức lương / Kinh nghiệm sau khi đã ghép → tiêu đề tự cập nhật
+  function resync(){
+    if(!last || title.value!==last.title) return;
+    st=clone(last.st); base=last.base;
+    const nv=composed(); if(nv!==title.value){ title.value=nv; last.title=nv; }
+  }
+
+  function openSg(){
+    const v=title.value.trim();
+    snap={title:title.value, last:clone(last)};
+    if(last && v===last.title){ st=clone(last.st); base=last.base; } else parse(v);
+    fillInputs(); sg.classList.add('on'); refreshSg(); renderLine();
+    if(!base) title.focus();
+  }
+  function closeSg(){ sg.classList.remove('on'); touched=true; update(); }
+  function cancelSg(){ if(snap){ title.value=snap.title; last=snap.last; } closeSg(); }
+
+  function goField(id){ closeSg(); const el=$(id); el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+
+  function refreshSg(){
+    if(!sg.classList.contains('on')) return;
+    if(!base) base=title.value.trim();
+    renderFill();
+    $('#sgSub').textContent = base ? 'Chọn hoặc điền 1–3 thông tin — tiêu đề phía trên cập nhật ngay.' : 'Nhập chức danh vào ô phía trên trước.';
+    // Lương, Kinh nghiệm: lấy từ ô có sẵn — chưa điền thì ẩn dòng
+    const s=salaryText(), t=knText();
+    $('#sg .prow[data-k=luong]').hidden=!s; $('#sg .prow[data-k=kn]').hidden=!t;
+    const srcChip=(box,k,text,go)=>{
+      box.innerHTML='';
+      if(!text) return;
+      const b=document.createElement('button'); b.type='button'; b.className='chip'+(st[k].on?' sel':''); b.textContent=(st[k].on?'✓ ':'')+text;
+      b.onclick=()=>{ st[k].on=!st[k].on; writeTitle(); refreshSg(); };
+      const e=document.createElement('button'); e.type='button'; e.textContent='Sửa ↓'; e.onclick=()=>goField(go);
+      box.append(b,e);
+    };
+    srcChip($('#vLuong'),'luong',s,'#salBox');
+    srcChip($('#vKn'),'kn',t,'#knBox');
+    // Hình thức: 3 lựa chọn cố định
+    const hc=$('#htChips'); hc.innerHTML='';
+    HT_PRESET.forEach(h=>{
+      const b=document.createElement('button'); b.type='button'; b.className='chip';
+      const sel=st.ht.sel.includes(h); if(sel)b.classList.add('sel'); b.textContent=(sel?'✓ ':'')+h;
+      b.onclick=()=>{ st.ht.sel = sel ? st.ht.sel.filter(x=>x!==h) : st.ht.sel.concat(h); writeTitle(); refreshSg(); };
+      hc.appendChild(b);
+    });
+  }
+
+  $('#htSelf').onclick=()=>{ $('#htSelf').hidden=true; const i=$('#htInput'); i.hidden=false; i.focus(); };
+  $('#htInput').addEventListener('input',e=>{ st.ht.custom=e.target.value; writeTitle(); });
+  ['kv','nb'].forEach(k=>$('#sg .prow[data-k='+k+'] .pin').addEventListener('input',e=>{ st[k].val=e.target.value; writeTitle(); }));
+
+  // Dòng nhắc dưới ô
+  // s = cụm ngắn cho nhãn cột Gợi ý · fx = cách sửa tự động
+  function issues(v){
+    const a=[]; if(!v.trim())return a;
+    if(isCaps(v))a.push({t:'Nên viết hoa chữ đầu mỗi từ thay vì viết hoa toàn bộ.',s:'viết thường',fix:'Đổi về chữ thường',fx:titleCase});
+    if(RX.code.test(v))a.push({t:'Nên bỏ mã tin khỏi tiêu đề — đã có ô Mã công việc riêng.',s:'bỏ mã tin',fix:'Bỏ mã tin',fx:x=>x.replace(RX.code,'').replace(/\s{2,}/g,' ').trim()});
+    if(RX.promo.test(v))a.push({t:'Nên bỏ nhãn «tuyển gấp», «hot», ký tự ★ !!! để tiêu đề dễ đọc.',s:'bỏ nhãn',fix:'Bỏ nhãn',fx:x=>x.replace(new RegExp(RX.promo.source,'giu'),' ').replace(/\s{2,}/g,' ').replace(/^[\s\-–|,:]+/,'').trim()});
+    if(v.length>LIMIT)a.push({t:'Nên bớt 1 thông tin — tiêu đề dài hơn 90 ký tự sẽ bị cắt khi hiển thị.',s:'rút gọn tiêu đề'});
+    return a;
+  }
+  const issue=v=>issues(v)[0]||null;
+  const onlyTitleV=s=>{ const v=s.trim(); return !!v && !SEP.test(v) && !/[,(]/.test(v) && !/\stại\s/iu.test(v); };
+  const onlyTitle=()=>onlyTitleV(title.value);
+  let touched=false;
+  function renderLine(){
+    const el=$('#line'), v=title.value, is=issue(v);
+    el.className='line'; el.innerHTML='';
+    if(is){ el.className='line warn'; el.innerHTML='⚠ '+is.t+' '; if(is.fix){const b=document.createElement('button'); b.type='button'; b.textContent=is.fix; b.onclick=()=>{title.value=is.fx(v); update();}; el.appendChild(b);} return; }
+    if(touched && !sg.classList.contains('on') && onlyTitle()){
+      el.className='line muted'; el.innerHTML='Thêm khu vực, lương, kinh nghiệm… để tin nổi bật hơn. ';
+      const b=document.createElement('button'); b.type='button'; b.textContent='Gợi ý đặt tiêu đề tăng tỉ lệ ứng tuyển'; b.onclick=openSg; el.appendChild(b);
+    }
+  }
+
+  // Xem trước Google Jobs (chỉ người duyệt)
+  function renderPreview(){
+    const ct=clean(title.value), gt=$('#gjTitle');
+    gt.textContent=ct||'Tiêu đề tin của bạn'; gt.classList.toggle('empty',!ct);
+    $('#gjLoc').textContent=LOC;
+    $('#gjType').textContent='💼 '+(/part-time|bán thời gian|ca tối/iu.test(title.value)?'Bán thời gian':'Toàn thời gian');
+    const sal=$('#gjSal');
+    if(salaryOk()){ sal.className=''; sal.textContent='💵 '+$('#salMin').value+' Tr ₫–'+$('#salMax').value+' Tr ₫ một tháng'; }
+    else { sal.className='nosal'; sal.textContent='Chưa có nhãn lương'; }
+  }
+
+  function update(){
+    const mode=salMode();
+    $('#salNum').style.display=mode==='num'?'flex':'none';
+    $('#salNudge').style.display=mode==='num'?'none':'block';
+    resync(); refreshSg(); renderLine(); renderPreview();
+    if(modalOpen) renderModal();
+  }
+
+  $('#sgOpen').onclick=e=>{ e.stopPropagation(); sg.classList.contains('on')?closeSg():openSg(); };
+  $('#sgX').onclick=closeSg; $('#sgDone').onclick=closeSg; $('#sgCancel').onclick=cancelSg;
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(sg.classList.contains('on'))closeSg(); closeModal(); } });
+  title.addEventListener('blur',()=>{ touched=true; setTimeout(renderLine,0); });
+  // NTD gõ thẳng vào ô Chức danh → đọc lại tiêu đề
+  title.addEventListener('input',()=>{ last=null; if(sg.classList.contains('on')){ parse(title.value.trim()); fillInputs(); } update(); });
+
+  // Hộp nhắc khi đăng
+  let modalShown=false, modalOpen=false;
+  function renderModal(){
+    const v=title.value, opts=[salaryText(),knText()].filter(Boolean).filter(o=>!v.toLocaleLowerCase('vi').includes(o.toLocaleLowerCase('vi')));
+    let html='<p>Tiêu đề hiện tại:</p><div class="cur">'+(v.trim()||'(chưa nhập)')+'</div>';
+    if(onlyTitle()){
+      html+='<p>Thêm thông tin ứng viên quan tâm:</p>';
+      opts.forEach((o,i)=>{ html+='<label class="opt"><input type="checkbox" data-o="'+i+'" checked> '+o+'</label>'; });
+      html+='<p style="margin-top:8px"><button type="button" class="lnk" id="mMore">+ Thêm khu vực, điểm nổi bật</button></p>';
+    }
+    if(!salaryOk()) html+='<p style="margin-top:14px">💵 Chưa có mức lương cụ thể — tin có mức lương thường được ứng viên chú ý hơn. <button type="button" class="lnk" id="mSal">Nhập lương</button></p>';
+    $('#mBody').innerHTML=html; $('#mBody').dataset.opts=JSON.stringify(opts);
+    const mm=$('#mMore'); if(mm) mm.onclick=()=>{ closeModal(); title.scrollIntoView({behavior:'smooth',block:'center'}); openSg(); };
+    const ms=$('#mSal'); if(ms) ms.onclick=()=>{ closeModal(); document.querySelector('input[name=sal][value=num]').checked=true; update(); goField('#salBox'); $('#salMin').focus(); };
+  }
+  function openModal(){ modalOpen=true; modalShown=true; renderModal(); $('#modalBg').classList.add('on'); }
+  function closeModal(){ modalOpen=false; $('#modalBg').classList.remove('on'); }
+  function showToast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(showToast.h); showToast.h=setTimeout(()=>t.classList.remove('on'),2200); }
+  function posted(){ closeModal(); showToast('Đăng tin thành công (mô phỏng)'); update(); }
+  $('#post').onclick=()=>{ if(!title.value.trim()){title.focus();return;} if((onlyTitle()||!salaryOk())&&!modalShown)openModal(); else posted(); };
+  $('#mPost').onclick=()=>{
+    const opts=JSON.parse($('#mBody').dataset.opts||'[]'), add=[];
+    document.querySelectorAll('#mBody [data-o]').forEach(cb=>{ if(cb.checked) add.push(opts[+cb.dataset.o]); });
+    if(add.length){
+      parse(title.value.trim());
+      if(add.includes(salaryText())) st.luong.on=true;
+      if(add.includes(knText())) st.kn.on=true;
+      writeTitle();
+    }
+    posted();
+  };
+  $('#mSkip').onclick=posted;
+  $('#modalBg').onclick=e=>{ if(e.target.id==='modalBg')closeModal(); };
+
+  // Nhãn review
+  document.querySelectorAll('[data-pop]').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation(); const p=document.getElementById(b.dataset.pop), on=p.classList.contains('on');
+    document.querySelectorAll('.pop.on').forEach(x=>x.classList.remove('on')); if(!on)p.classList.add('on');
+  }));
+  document.addEventListener('click',e=>{ if(!e.target.closest('.pop'))document.querySelectorAll('.pop.on').forEach(x=>x.classList.remove('on')); });
+
+  // Điền thử
+  const setSal=(m,a,b)=>{ document.querySelector('input[name=sal][value='+m+']').checked=true; $('#salMin').value=a||''; $('#salMax').value=b||''; };
+  const DEMO={
+    plain:()=>{ title.value='Nhân viên kinh doanh'; setSal('ct'); kn.value=''; touched=true; },
+    bad:()=>{ title.value='TUYỂN GẤP NHÂN VIÊN KINH DOANH (2026TD451888)!!!'; setSal('ct'); },
+    good:()=>{ setSal('num','15','20'); kn.value='Không yêu cầu'; title.value='Nhân viên kinh doanh tại Tân Bình – Lương 15–20 triệu, Không áp KPI'; },
+    clear:()=>{ title.value=''; setSal('ct'); kn.value=''; touched=false; }
+  };
+  document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{ DEMO[b.dataset.demo](); last=null; snap=null; modalShown=false; sg.classList.remove('on'); update(); });
+
+  // Quản lý Đăng Tuyển — cột Gợi ý
+  function setBadge(tr){
+    const v=tr.querySelector('.ttl').textContent, is=issues(v), bd=tr.querySelector('.badge');
+    if(is.length){ bd.className='badge w'; bd.textContent='Nên '+is.map(i=>i.s).join(', '); }
+    else if(onlyTitleV(v)){ bd.className='badge w'; bd.textContent='Nên thêm thông tin ứng viên quan tâm'; }
+    else { bd.className='badge g'; bd.textContent='Tiêu đề rõ ràng ✓'; }
+  }
+  document.querySelectorAll('.after tbody tr').forEach(setBadge);
+
+  // Sửa nhanh: cùng popup với form, thêm ô Tiêu đề tin; Lương / Kinh nghiệm lấy từ dữ liệu của chính tin
+  const qe=$('#qe'), qeT=$('#qeTitle');
+  let qRow=null, qb='', qs=blank();
+  const qSal=()=>{ const [a,b]=(qRow.dataset.sal||'').split('-'); return !a?'':a===b?'Lương '+a+' triệu':'Lương '+a+'–'+b+' triệu'; };
+  const qKn=()=>KN_TEXT[qRow.dataset.kn]||'';
+  const qPin=k=>qe.querySelector('.prow[data-k='+k+'] .pin');
+  function qParse(){
+    const r=parseT(qeT.value.trim(),qSal(),qKn()); qb=r.base; qs=r.st;
+    qPin('kv').value=qs.kv.val; qPin('nb').value=qs.nb.val;
+    $('#qeHtInput').value=qs.ht.custom; $('#qeHtInput').hidden=!qs.ht.custom; $('#qeHtSelf').hidden=!!qs.ht.custom;
+  }
+  function qWrite(){ if(!qb) return; qeT.value=composeT(qb,qs,qSal(),qKn()); qRender(); }
+  function qLine(){
+    const el=$('#qeLine'), v=qeT.value, is=issues(v);
+    el.className='line'; el.innerHTML=''; if(!is.length) return;
+    el.className='line warn';
+    el.textContent='⚠ '+(is.length>1 ? 'Nên '+is.map(i=>i.s).join(', ')+'.' : is[0].t)+' ';
+    const fx=is.filter(i=>i.fx); if(!fx.length) return;
+    const b=document.createElement('button'); b.type='button'; b.textContent=is.length>1?'Sửa tự động':is[0].fix;
+    b.onclick=()=>{ let x=qeT.value; fx.forEach(i=>x=i.fx(x)); qeT.value=x; qParse(); qRender(); };
+    el.appendChild(b);
+  }
+  function qRender(){
+    const s=qSal(), t=qKn();
+    qe.querySelector('.prow[data-k=luong]').hidden=!s; qe.querySelector('.prow[data-k=kn]').hidden=!t;
+    [['#qeLuong','luong',s],['#qeKn','kn',t]].forEach(([id,k,text])=>{
+      const box=$(id); box.innerHTML=''; if(!text) return;
+      const b=document.createElement('button'); b.type='button'; b.className='chip'+(qs[k].on?' sel':''); b.textContent=(qs[k].on?'✓ ':'')+text;
+      b.onclick=()=>{ qs[k].on=!qs[k].on; qWrite(); };
+      box.appendChild(b);
+    });
+    const hc=$('#qeHt'); hc.innerHTML='';
+    HT_PRESET.forEach(h=>{
+      const sel=qs.ht.sel.includes(h), b=document.createElement('button'); b.type='button'; b.className='chip'+(sel?' sel':''); b.textContent=(sel?'✓ ':'')+h;
+      b.onclick=()=>{ qs.ht.sel = sel ? qs.ht.sel.filter(x=>x!==h) : qs.ht.sel.concat(h); qWrite(); };
+      hc.appendChild(b);
+    });
+    paintFill($('#qeSegs'),$('#qeFillTxt'),countT(qs,s,t));
+    qLine();
+  }
+  function placeQe(btn){
+    const p=btn.closest('.panel').getBoundingClientRect(), r=btn.getBoundingClientRect(), w=qe.offsetWidth;
+    const left=Math.max(8,Math.min(r.left-p.left-16,p.width-w-8));
+    qe.style.left=left+'px'; qe.style.top=(r.bottom-p.top+10)+'px';
+    qe.style.setProperty('--ax',Math.max(12,r.left-p.left-left+r.width/2-6)+'px');
+  }
+  function openQe(btn){
+    qRow=btn.closest('tr'); qeT.value=qRow.querySelector('.ttl').textContent; qParse();
+    qPin('kv').placeholder='Vd: '+(qRow.dataset.kv||'Tân Bình');
+    qe.classList.add('on'); placeQe(btn); qRender();
+  }
+  function closeQe(){ qe.classList.remove('on'); qRow=null; }
+  $('#qeX').onclick=closeQe; $('#qeCancel').onclick=closeQe;
+  $('#qeSave').onclick=()=>{
+    const v=qeT.value.trim(); if(!v){ qeT.focus(); return; }
+    qRow.querySelector('.ttl').textContent=v; setBadge(qRow); closeQe(); showToast('Đã lưu tiêu đề tin (mô phỏng)');
+  };
+  qeT.addEventListener('input',()=>{ qParse(); qRender(); });   // NTD sửa thẳng tiêu đề → đọc lại thuộc tính
+  ['kv','nb'].forEach(k=>qPin(k).addEventListener('input',e=>{ qs[k].val=e.target.value; qWrite(); }));
+  $('#qeHtSelf').onclick=()=>{ $('#qeHtSelf').hidden=true; const i=$('#qeHtInput'); i.hidden=false; i.focus(); };
+  $('#qeHtInput').addEventListener('input',e=>{ qs.ht.custom=e.target.value; qWrite(); });
+  document.querySelectorAll('[data-qe]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const same=qe.classList.contains('on')&&qRow===b.closest('tr'); closeQe(); if(!same) openQe(b); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&qe.classList.contains('on')) closeQe(); });
+  window.addEventListener('resize',()=>{ if(qRow) placeQe(qRow.querySelector('[data-qe]')); });
+
+  [$('#salMin'),$('#salMax')].forEach(el=>el.addEventListener('input',update));
+  kn.addEventListener('change',update);
+  document.querySelectorAll('input[name=sal]').forEach(r=>r.addEventListener('change',update));
+  update();
+})();
+</script>
+</body>
+</html>
