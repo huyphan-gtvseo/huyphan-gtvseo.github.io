@@ -1,0 +1,37 @@
+name: Ensure robots.txt & noindex on all HTML
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.html'
+      - 'robots.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  enforce-noindex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Verify robots.txt and inject noindex, nofollow into any missing HTML
+        run: python3 scripts/ensure_noindex.py
+
+      - name: Commit and push if any file was updated
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "chore: auto-enforce robots.txt and noindex, nofollow on HTML"
+            git push
+          else
+            echo "All HTML files already have noindex, nofollow and robots.txt is intact."
+          fi
