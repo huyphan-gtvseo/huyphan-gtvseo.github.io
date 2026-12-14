@@ -10,418 +10,200 @@
 <meta name="robots" content="noai, noimageai">
 <title>Internal link theme CareerViet</title>
 <style>
-:root{
-  --blue:#276AE6;--teal:#0b7a4b;--purple:#4c3fb5;--red:#c8102e;--amber:#b45f06;
-  --ink:#1b2333;--mut:#5b6577;--line:#e3e7ee;--bg:#ffffff;--soft:#f6f8fb;--card:#ffffff;
-  --blue-s:#e3ecfd;--teal-s:#e2f4ec;--purple-s:#ece9fb;--red-s:#fde7ea;--amber-s:#fdf0e1;--grey-s:#eef1f5;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ink:#e6e9ef;--mut:#a3acbb;--line:#2c3443;--bg:#12161d;--soft:#181d26;--card:#1b212b;
-    --blue-s:#1d2c4a;--teal-s:#16332a;--purple-s:#262245;--red-s:#3d1a20;--amber-s:#3a2a16;--grey-s:#232a35;
-    --blue:#6f9ef5;--teal:#41b98a;--purple:#9a8ff0;--red:#f0687c;--amber:#e3a050;
-  }
-}
-:root[data-theme="dark"]{
-  --ink:#e6e9ef;--mut:#a3acbb;--line:#2c3443;--bg:#12161d;--soft:#181d26;--card:#1b212b;
-  --blue-s:#1d2c4a;--teal-s:#16332a;--purple-s:#262245;--red-s:#3d1a20;--amber-s:#3a2a16;--grey-s:#232a35;
-  --blue:#6f9ef5;--teal:#41b98a;--purple:#9a8ff0;--red:#f0687c;--amber:#e3a050;
-}
+:root{--ink:#1b2333;--mut:#5b6577;--line:#d9dee7;--bg:#fff;--soft:#f5f7fa;--blue:#1f5fd6;--green:#0b7a4b;--red:#c8102e;--pil:#e3ecfd;--clu:#e6f4ec;--no:#f3f4f6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e6e9ef;--mut:#a3acbb;--line:#323a48;--bg:#14181f;--soft:#1b2029;--blue:#7aa6f7;--green:#4cc196;--red:#f0687c;--pil:#1e2d4b;--clu:#173328;--no:#242a33}}
+:root[data-theme="dark"]{--ink:#e6e9ef;--mut:#a3acbb;--line:#323a48;--bg:#14181f;--soft:#1b2029;--blue:#7aa6f7;--green:#4cc196;--red:#f0687c;--pil:#1e2d4b;--clu:#173328;--no:#242a33}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-a{color:var(--blue)}
-code{font:12.5px/1.4 ui-monospace,Consolas,monospace;background:var(--grey-s);padding:1px 6px;border-radius:4px;word-break:break-all}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 80px}
-header h1{font-size:28px;line-height:1.25;margin:0 0 6px}
-.lead{color:var(--mut);margin:0 0 14px;max-width:820px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
-.pill{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--grey-s);color:var(--mut)}
-.pill b{color:var(--ink)}
-nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
-nav.toc a{font-size:13.5px;text-decoration:none;padding:5px 11px;border-radius:8px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-nav.toc a:hover{border-color:var(--blue)}
-h2{font-size:22px;margin:44px 0 6px;scroll-margin-top:64px}
-h2 .n{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:8px;background:var(--blue);color:#fff;font-size:15px;margin-right:10px;vertical-align:2px}
-h3{font-size:16.5px;margin:22px 0 8px}
-.sub{color:var(--mut);margin:0 0 14px}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.scroll svg{display:block;min-width:900px;width:100%;height:auto}
-svg text{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.grid{display:grid;gap:12px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.card h4{margin:0 0 6px;font-size:15px}
-.card p{margin:0;color:var(--mut);font-size:14px}
-.card ul{margin:6px 0 0;padding-left:18px;font-size:14px}
-.card li{margin:2px 0}
-.bl{border-left:4px solid var(--blue)}.tl{border-left:4px solid var(--teal)}.pl{border-left:4px solid var(--purple)}.rl{border-left:4px solid var(--red)}.al{border-left:4px solid var(--amber)}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:var(--soft);font-weight:600}
-.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
-.tw table{min-width:720px}
-.tw th:first-child,.tw td:first-child{position:sticky;left:0;background:var(--card);z-index:1}
-.tw thead th:first-child{background:var(--soft)}
-td.m{font-weight:600;text-align:center}
-td.main{background:var(--blue-s);color:var(--blue)}
-td.yes{background:var(--teal-s);color:var(--teal)}
-td.no{background:var(--red-s);color:var(--red)}
-td small{display:block;font-weight:400;color:var(--mut);font-size:12px;line-height:1.35;margin-top:2px}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:10px 0 0}
-.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.lg-main::before{background:var(--blue)}.lg-yes::before{background:var(--teal)}.lg-no::before{background:var(--red)}
-.slots{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
-.slot{font-size:11.5px;padding:4px 7px;border-radius:6px;color:#fff;white-space:nowrap}
-.s-t{background:var(--blue)}.s-tl{background:#5b8def}.s-l{background:var(--teal)}.s-c{background:var(--amber)}.s-i{background:var(--purple)}
-.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0;font-size:12.5px;font-weight:600;color:#fff}
-.bar div{display:flex;align-items:center;justify-content:center}
-.ex{list-style:none;padding:0;margin:0}
-.ex li{padding:7px 10px;border-radius:8px;margin:5px 0;font-size:14px;background:var(--soft)}
-.ok{color:var(--teal);font-weight:700;margin-right:6px}.ko{color:var(--red);font-weight:700;margin-right:6px}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0}
-.steps li{position:relative;padding:12px 14px 12px 56px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--card)}
-.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;text-align:center;line-height:30px;font-weight:700}
-.who{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
-.w-ai{background:var(--blue-s);color:var(--blue)}.w-seo{background:var(--teal-s);color:var(--teal)}.w-wr{background:var(--amber-s);color:var(--amber)}.w-lead{background:var(--purple-s);color:var(--purple)}
-.steps li b.t{display:block;margin-bottom:2px}
-.steps li span.d{color:var(--mut);font-size:14px}
-.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.phase .card .k{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
-.note{background:var(--amber-s);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:10px 14px;font-size:14px;margin:12px 0}
-.decide li{margin:6px 0}
-.rec{font-size:12px;font-weight:600;color:var(--teal);background:var(--teal-s);padding:1px 7px;border-radius:999px;margin-left:4px}
-footer{margin-top:48px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
-@media (max-width:600px){h1{font-size:23px!important}h2{font-size:19px}.steps li{padding-left:50px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:19px;margin:36px 0 6px;padding-top:12px;border-top:2px solid var(--line)}
+h3{font-size:16px;margin:0}
+p{margin:4px 0 10px}
+.mut{color:var(--mut);font-size:14px}
+code{font:12.5px ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+.toc a{margin-right:12px;font-size:14px;color:var(--blue)}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+td.c{text-align:center;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:4px}
+.P{background:var(--pil);color:var(--blue)}
+.C{background:var(--clu);color:var(--green)}
+b.no,span.no{color:var(--red)}
+/* map */
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin-top:10px}
+.map{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.map .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.map .tot{font-size:13px;color:var(--mut);white-space:nowrap}
+.row{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:start;padding:5px 0;border-top:1px dashed var(--line);font-size:14px}
+.row:first-of-type{border-top:0}
+.num{font-weight:700;text-align:right;white-space:nowrap}
+.num::after{content:" →";color:var(--mut);font-weight:400}
+.row.main .num{color:var(--blue)}
+.row.x{color:var(--mut)}
+.row.x .num{color:var(--red)}
+.row small{display:block;color:var(--mut);font-size:12.5px}
+.layer{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin:6px 0}
+.layer .boxes{display:flex;flex-wrap:wrap;gap:8px}
+.box{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px}
+.box.P{border-color:var(--blue)}.box.C{border-color:var(--green)}
+.arrow{text-align:center;color:var(--mut);font-size:13px;margin:2px 0 2px 120px}
+ol li,ul li{margin:3px 0}
+.note{background:var(--soft);border-left:4px solid var(--blue);padding:8px 12px;font-size:14px;margin:10px 0}
+@media (max-width:600px){.layer{grid-template-columns:1fr}.arrow{margin-left:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<h1>Internal link theme CareerViet</h1>
+<p class="mut">Rule + quy trình gắn link tự động cho SEO text trang Job Listing <code>/viec-lam/</code>. Bản v2 · 14/12/2026. Số link là mặc định cho pilot, rule gốc không đặt trần.</p>
+<p class="toc"><a href="#tang">1. Pillar / cluster</a><a href="#di">2. Link đi</a><a href="#den">3. Link vào</a><a href="#anchor">4. Anchor</a><a href="#cam">5. Cấm</a><a href="#qt">6. Quy trình</a><a href="#chot">7. Cần chốt</a></p>
 
-<header>
-  <h1>Internal link theme CareerViet: rule và quy trình tự động</h1>
-  <p class="lead">Link chèn trong nội dung SEO text của trang Job Listing (<code>/viec-lam/</code>). Trang này gom rule đã chốt thành 1 bản đồ dễ đọc, kèm cách để Claude Code tự gắn link vào Google Doc bài viết và tự ghi lại từng link, không cần lập plan chi tiết từng trang.</p>
-  <div class="pills">
-    <span class="pill"><b>Phiên bản:</b> v1 · 14/12/2026</span>
-    <span class="pill"><b>Nguồn rule:</b> rule internal link CRV 16–22/09 + Vincent 20/11 + Lead 02/12</span>
-    <span class="pill"><b>Trạng thái:</b> số lượng là mặc định chạy pilot, chỉnh sau pilot</span>
-  </div>
-  <nav class="toc" aria-label="Mục lục">
-    <a href="#mindmap">1. Bản đồ rule</a>
-    <a href="#matrix">2. Ai link tới ai</a>
-    <a href="#qty">3. Số lượng</a>
-    <a href="#anchor">4. Anchor</a>
-    <a href="#ban">5. Cấm</a>
-    <a href="#flow">6. Cơ chế tự động</a>
-    <a href="#steps">7. Quy trình</a>
-    <a href="#rollout">8. Triển khai</a>
-  </nav>
-</header>
+<h2 id="tang">1. Cụm nào là pillar, cụm nào là cluster</h2>
+<div class="tw"><table>
+<thead><tr><th>Tầng</th><th>Cụm intent</th><th>Mã cuối URL</th><th>Ví dụ</th><th>Vai trò</th></tr></thead>
+<tbody>
+<tr><td><span class="tag P">PILLAR</span></td><td>Location tỉnh</td><td><code>l{N}</code></td><td><code>bac-ninh-l241</code></td><td>Trang gốc của 1 địa bàn, gom link từ trang con cùng tỉnh</td></tr>
+<tr><td><span class="tag P">PILLAR</span></td><td>Industry (ngành)</td><td><code>c{N}</code></td><td><code>ke-toan-kiem-toan-c2</code></td><td>Trang gốc của 1 ngành, gom link từ nghề trong ngành</td></tr>
+<tr><td><span class="tag C">CLUSTER</span></td><td>Title (nghề, kể cả remote/part-time)</td><td><code>k</code>, <code>ke{N}</code></td><td><code>data-analyst-k</code></td><td>Thuộc pillar Industry</td></tr>
+<tr><td><span class="tag C">CLUSTER</span></td><td>Title × Location</td><td><code>kl{N}</code>, <code>c{N}l{N}</code></td><td><code>it-tai-can-tho-kl71</code></td><td>Thuộc pillar Location tỉnh + Industry</td></tr>
+<tr><td><span class="tag C">CLUSTER</span></td><td>Location quận/huyện</td><td><code>l{N}q{N}</code></td><td><code>huyen-dong-anh-l4q339</code></td><td>Thuộc pillar Location tỉnh</td></tr>
+<tr><td><span class="tag C">CLUSTER</span></td><td>Company</td><td><code>k</code> tên NTD, <code>p...</code></td><td><code>unilever-k</code></td><td>Thuộc pillar Industry (ngành chính) + Location</td></tr>
+</tbody></table></div>
 
-<!-- 1. MINDMAP -->
-<section id="mindmap">
-  <h2><span class="n">1</span>Bản đồ rule trong 1 hình</h2>
-  <p class="sub">4 nhánh: link đi đâu, bao nhiêu, anchor viết thế nào, cái gì cấm. Chi tiết từng nhánh ở các mục bên dưới.</p>
-  <div class="scroll">
-  <svg viewBox="0 0 1100 670" role="img" aria-label="Mindmap rule internal link theme CareerViet">
-    <g fill="none" stroke-width="2.5" stroke-linecap="round">
-      <path d="M470,335 C410,335 420,165 390,165" stroke="var(--blue)"/>
-      <path d="M630,335 C690,335 680,165 710,165" stroke="var(--teal)"/>
-      <path d="M470,335 C410,335 420,505 390,505" stroke="var(--purple)"/>
-      <path d="M630,335 C690,335 680,505 710,505" stroke="var(--red)"/>
-    </g>
-    <g fill="none" stroke-width="1.6" opacity=".75">
-      <g stroke="var(--blue)">
-        <path d="M270,165 C250,165 255,97 235,97"/><path d="M270,165 C250,165 255,131 235,131"/><path d="M270,165 L235,165"/><path d="M270,165 C250,165 255,199 235,199"/><path d="M270,165 C250,165 255,233 235,233"/>
-      </g>
-      <g stroke="var(--purple)">
-        <path d="M270,505 C250,505 255,437 235,437"/><path d="M270,505 C250,505 255,471 235,471"/><path d="M270,505 L235,505"/><path d="M270,505 C250,505 255,539 235,539"/><path d="M270,505 C250,505 255,573 235,573"/>
-      </g>
-      <g stroke="var(--teal)">
-        <path d="M830,165 C850,165 845,97 865,97"/><path d="M830,165 C850,165 845,131 865,131"/><path d="M830,165 L865,165"/><path d="M830,165 C850,165 845,199 865,199"/><path d="M830,165 C850,165 845,233 865,233"/>
-      </g>
-      <g stroke="var(--red)">
-        <path d="M830,505 C850,505 845,437 865,437"/><path d="M830,505 C850,505 845,471 865,471"/><path d="M830,505 L865,505"/><path d="M830,505 C850,505 845,539 865,539"/><path d="M830,505 C850,505 845,573 865,573"/>
-      </g>
-    </g>
-    <!-- center -->
-    <rect x="470" y="295" width="160" height="80" rx="16" fill="var(--blue)"/>
-    <text x="550" y="327" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Internal link</text>
-    <text x="550" y="348" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">theme CRV</text>
-    <!-- branches -->
-    <g font-size="14" font-weight="700" text-anchor="middle">
-      <rect x="270" y="143" width="120" height="44" rx="10" fill="var(--blue-s)" stroke="var(--blue)" stroke-width="2"/>
-      <text x="330" y="170" fill="var(--blue)">1. Link đi đâu</text>
-      <rect x="710" y="143" width="120" height="44" rx="10" fill="var(--teal-s)" stroke="var(--teal)" stroke-width="2"/>
-      <text x="770" y="170" fill="var(--teal)">2. Bao nhiêu</text>
-      <rect x="270" y="483" width="120" height="44" rx="10" fill="var(--purple-s)" stroke="var(--purple)" stroke-width="2"/>
-      <text x="330" y="510" fill="var(--purple)">3. Anchor</text>
-      <rect x="710" y="483" width="120" height="44" rx="10" fill="var(--red-s)" stroke="var(--red)" stroke-width="2"/>
-      <text x="770" y="510" fill="var(--red)">4. Cấm</text>
-    </g>
-    <!-- leaves left -->
-    <g font-size="13" text-anchor="end" fill="var(--ink)">
-      <g>
-        <rect x="15" y="83" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="226" y="102">Title → Title liên quan</text>
-        <rect x="15" y="117" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="226" y="136">Title×Tỉnh → nghề × tỉnh khác</text>
-        <rect x="15" y="151" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="226" y="170">Location → nghề tại chỗ</text>
-        <rect x="15" y="185" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="226" y="204">Company → nghề đang tuyển</text>
-        <rect x="15" y="219" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="226" y="238">Industry → nghề trong ngành</text>
-      </g>
-      <g>
-        <rect x="15" y="423" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="226" y="442">Luôn có việc làm / tuyển dụng</text>
-        <rect x="15" y="457" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="226" y="476">Query GSC → KW target → title</text>
-        <rect x="15" y="491" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="226" y="510">Xoay 50/20/15/15 toàn site</text>
-        <rect x="15" y="525" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="226" y="544">Chỉ gắn chữ có sẵn trong bài</text>
-        <rect x="15" y="559" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="226" y="578">Khớp đủ từ, không khớp nửa</text>
-      </g>
-    </g>
-    <!-- leaves right -->
-    <g font-size="13" text-anchor="start" fill="var(--ink)">
-      <g>
-        <rect x="865" y="83" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="874" y="102">Cụm chính: tối đa 6</text>
-        <rect x="865" y="117" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="874" y="136">Mỗi cụm phụ: 1–2</text>
-        <rect x="865" y="151" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="874" y="170">Industry: đúng 1 (bắt buộc)</text>
-        <rect x="865" y="185" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="874" y="204">Tổng ≤ 12, ≤ 1 link / 80 từ</text>
-        <rect x="865" y="219" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="874" y="238">Đích mới: từ 20 job</text>
-      </g>
-      <g>
-        <rect x="865" y="423" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="874" y="442">URL cấm, mã phụ, có dấu/hoa</text>
-        <rect x="865" y="457" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="874" y="476">Self-link, trùng trong 1 trang</text>
-        <rect x="865" y="491" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="874" y="510">1 anchor trỏ 2 URL</text>
-        <rect x="865" y="525" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="874" y="544">Lệch tỉnh / quận</text>
-        <rect x="865" y="559" width="220" height="28" rx="7" fill="var(--card)" stroke="var(--line)"/><text x="874" y="578">Khác URL Google đang xếp</text>
-      </g>
-    </g>
-    <text x="550" y="640" text-anchor="middle" font-size="12.5" fill="var(--mut)">Cụm chính = cụm có nhiều link nhất trên trang · Số lượng = mặc định pilot, rule gốc không đặt trần</text>
-  </svg>
-  </div>
-</section>
+<div class="layer"><b>Tầng pillar</b><div class="boxes"><span class="box P">Location tỉnh</span><span class="box P">Industry</span></div></div>
+<div class="arrow">↑ mỗi trang cluster có ít nhất 1 link lên pillar của nó · ↓ pillar link xuống cluster con</div>
+<div class="layer"><b>Tầng cluster</b><div class="boxes"><span class="box C">Title</span><span class="box C">Title × Location</span><span class="box C">Quận/huyện</span><span class="box C">Company</span></div></div>
 
-<!-- 2. MATRIX -->
-<section id="matrix">
-  <h2><span class="n">2</span>Ai link tới ai</h2>
-  <p class="sub">Đọc theo hàng: trang nguồn thuộc loại nào thì được link sang cụm nào. Loại trang nhận diện bằng mã cuối URL.</p>
-  <div class="tw">
-  <table>
-    <thead><tr><th>Trang nguồn ↓ · Đích →</th><th>Title <small>(-k-)</small></th><th>Title × Location <small>(kl, cl)</small></th><th>Location <small>(l, lq)</small></th><th>Company <small>(-k- tên NTD, p…)</small></th><th>Industry <small>(c)</small></th></tr></thead>
-    <tbody>
-      <tr><th>Title</th><td class="m main">CHÍNH<small>Title liên quan</small></td><td class="m yes">Có</td><td class="m yes">Có</td><td class="m yes">Có</td><td class="m yes">Có<small>ngành của nghề</small></td></tr>
-      <tr><th>Title × Location</th><td class="m yes">Có</td><td class="m main">CHÍNH<small>tỉnh khác, bài có nhắc tỉnh</small></td><td class="m yes">Có</td><td class="m yes">Có</td><td class="m yes">Có</td></tr>
-      <tr><th>Location</th><td class="m no">CẤM</td><td class="m main">CHÍNH<small>đúng tỉnh/quận đó</small></td><td class="m yes">Có<small>tỉnh lân cận + quận của tỉnh</small></td><td class="m yes">Có<small>có mặt tại địa bàn</small></td><td class="m yes">Có<small>ngành phổ biến ở địa bàn</small></td></tr>
-      <tr><th>Company</th><td class="m main">CHÍNH<small>nghề công ty đang tuyển</small></td><td class="m no">CẤM</td><td class="m yes">Có<small>nơi công ty có mặt</small></td><td class="m no">CẤM</td><td class="m yes">Có<small>1–2 ngành chính</small></td></tr>
-      <tr><th>Industry</th><td class="m main">CHÍNH<small>nghề trong ngành</small></td><td class="m no">CẤM</td><td class="m yes">Có<small>tỉnh đặc thù ngành, không mặc định HCM/HN</small></td><td class="m no">CẤM</td><td class="m yes">Có<small>chỉ ngành cùng bản chất công việc</small></td></tr>
-    </tbody>
-  </table>
-  </div>
-  <div class="legend"><span class="lg-main">Cụm chính: nhiều link nhất trên trang</span><span class="lg-yes">Được đi, số ít</span><span class="lg-no">Tuyệt đối không đi</span></div>
+<h2 id="di">2. Bản đồ link đi: từ mỗi cụm đi đâu, bao nhiêu link</h2>
+<p class="mut">Số = số link trên 1 trang nguồn. <b style="color:var(--blue)">Xanh</b> = cụm chính, luôn nhiều link nhất. <span class="no">✕</span> = cấm đi.</p>
+<div class="maps">
 
-  <h3>Máy biết 2 trang "liên quan" bằng dữ liệu tin tuyển, không đoán</h3>
-  <div class="tw">
-  <table>
-    <thead><tr><th>Quan hệ</th><th>Cách tính</th><th>Nguồn chốt</th></tr></thead>
-    <tbody>
-      <tr><td>Title ↔ Title</td><td>Hai trang có từ 3 tin trùng nhau</td><td>Vincent 20/11 (Title không thuộc danh mục ngành)</td></tr>
-      <tr><td>Title → Industry · Company → Industry</td><td>Ngành chiếm nhiều tin nhất trên trang đó (Company lấy 1–2 ngành đầu)</td><td>Rule 09/2026</td></tr>
-      <tr><td>Industry → Title</td><td>Title có nhiều tin thuộc ngành đó nhất</td><td>Vincent 20/11</td></tr>
-      <tr><td>Location → Industry · Company → Location</td><td>Đếm số tin theo tỉnh và theo ngành</td><td>Vincent 20/11</td></tr>
-      <tr><td>Industry → Industry</td><td>Hai ngành hay được gắn chung trên cùng 1 tin</td><td>Đề xuất v1, kiểm ở pilot</td></tr>
-      <tr><td>Location → Location</td><td>Bảng tỉnh lân cận (dựng 1 lần, Lead duyệt) + quận/huyện có chung mã tỉnh</td><td>Rule 09/2026</td></tr>
-      <tr><td>URL đích của 1 keyword</td><td>URL Google đang xếp: SpySERP top 20, không có thì GSC từ 3 click; không có nữa mới dùng URL Target bộ tổng</td><td>Lead 02/12</td></tr>
-    </tbody>
-  </table>
-  </div>
-</section>
+<div class="map"><div class="hd"><h3><span class="tag P">PILLAR</span> Location tỉnh</h3><span class="tot">Tổng 8–12</span></div>
+<div class="row main"><span class="num">4–6</span><span>Title × Location tại đúng tỉnh đó<small>Không đi xuống Title × Location cấp quận</small></span></div>
+<div class="row"><span class="num">1–2</span><span>Quận/huyện của chính tỉnh đó</span></div>
+<div class="row"><span class="num">1–2</span><span>Tỉnh lân cận<small>Không đi tỉnh xa</small></span></div>
+<div class="row"><span class="num">1–2</span><span>Company có mặt tại tỉnh</span></div>
+<div class="row"><span class="num">1</span><span>Industry phổ biến ở tỉnh<small>Bắt buộc</small></span></div>
+<div class="row x"><span class="num">✕</span><span>Title toàn quốc</span></div>
+</div>
 
-<!-- 3. QTY -->
-<section id="qty">
-  <h2><span class="n">3</span>Số lượng link</h2>
-  <p class="sub">Rule gốc chỉ bắt 2 điều: cụm chính nhiều link nhất và mỗi trang có ít nhất 1 link Industry. Để máy chạy được, v1 đặt mặc định dưới đây, chỉnh lại sau pilot.</p>
-  <div class="grid g2">
-    <div class="card bl">
-      <h4>Ví dụ trang Title (tối đa 12 link)</h4>
-      <div class="slots">
-        <span class="slot s-t">Title</span><span class="slot s-t">Title</span><span class="slot s-t">Title</span><span class="slot s-t">Title</span><span class="slot s-t">Title</span><span class="slot s-t">Title</span>
-        <span class="slot s-tl">Title×Tỉnh</span><span class="slot s-tl">Title×Tỉnh</span>
-        <span class="slot s-l">Location</span><span class="slot s-l">Location</span>
-        <span class="slot s-c">Company</span>
-        <span class="slot s-i">Industry</span>
-      </div>
-      <p>6 cụm chính + mỗi cụm phụ 1–2 + Industry đúng 1.</p>
-    </div>
-    <div class="card tl">
-      <h4>Ví dụ trang Location (không có Title)</h4>
-      <div class="slots">
-        <span class="slot s-tl">Title×Tỉnh</span><span class="slot s-tl">Title×Tỉnh</span><span class="slot s-tl">Title×Tỉnh</span><span class="slot s-tl">Title×Tỉnh</span><span class="slot s-tl">Title×Tỉnh</span><span class="slot s-tl">Title×Tỉnh</span>
-        <span class="slot s-l">Tỉnh lân cận</span><span class="slot s-l">Quận</span>
-        <span class="slot s-c">Company</span><span class="slot s-c">Company</span>
-        <span class="slot s-i">Industry</span>
-      </div>
-      <p>Cụm chính là nghề tại đúng tỉnh đó; không đi xuống quận của tỉnh khác.</p>
-    </div>
-  </div>
-  <div class="grid g3" style="margin-top:12px">
-    <div class="card"><h4>Trên 1 trang</h4><ul><li>Cụm chính: lấy hết trang đủ ngưỡng, tối đa 6</li><li>Mỗi cụm phụ: 1–2</li><li>Industry: đúng 1 (Company 1–2)</li><li>Tổng tối đa 12 và không quá 1 link / 80 từ thân bài</li><li>Tối đa 2 link / câu</li></ul></div>
-    <div class="card"><h4>Link trỏ về 1 trang (inbound)</h4><ul><li>Trang tỉnh, trang ngành: cần ít nhất 20</li><li>Quá 50 link từ cùng 1 cụm: ngừng thêm</li><li>Trang con (Title×Tỉnh, quận, ngành×tỉnh): ít nhất 1, không để mồ côi</li></ul></div>
-    <div class="card"><h4>Trang đích mới cần còn job</h4><ul><li>Từ 20 job: nhận</li><li>10–19 job: chỉ khi volume từ 1.000</li><li>Dưới 10 job: loại</li><li>Link cũ đúng target thì giữ dù ít job</li></ul></div>
-  </div>
-</section>
+<div class="map"><div class="hd"><h3><span class="tag P">PILLAR</span> Industry</h3><span class="tot">Tổng 6–10</span></div>
+<div class="row main"><span class="num">4–6</span><span>Title thuộc ngành</span></div>
+<div class="row"><span class="num">1–2</span><span>Location tỉnh đặc thù của ngành<small>Không mặc định HCM/HN nếu ngành không tập trung ở đó</small></span></div>
+<div class="row"><span class="num">1–2</span><span>Industry cùng bản chất công việc<small>Không có ngành tương tự thật thì bỏ</small></span></div>
+<div class="row x"><span class="num">✕</span><span>Title × Location</span></div>
+<div class="row x"><span class="num">✕</span><span>Company</span></div>
+</div>
 
-<!-- 4. ANCHOR -->
-<section id="anchor">
-  <h2><span class="n">4</span>Anchor dùng thế nào</h2>
-  <div class="grid g2">
-    <div class="card pl">
-      <h4>Lấy anchor theo thứ tự, có cái trên thì không xuống dưới</h4>
-      <ul>
-        <li><b>1.</b> Query GSC của URL đích có "việc làm" / "tuyển dụng", lấy 3–5 query nhiều Impressions nhất</li>
-        <li><b>2.</b> Keyword target trong bộ tổng (1 URL = 1 keyword)</li>
-        <li><b>3.</b> "việc làm" + tên trên title trang đích</li>
-      </ul>
-      <h4 style="margin-top:12px">Xoay anchor khi 1 URL nhận link từ nhiều bài</h4>
-      <div class="bar"><div style="width:50%;background:var(--purple)">Query 1 · 50%</div><div style="width:20%;background:#7368d6">#2 · 20%</div><div style="width:15%;background:#968dea">#3 · 15%</div><div style="width:15%;background:#b4adf2;color:#2a2366">#4 · 15%</div></div>
-      <p>Sổ ghi nhận đếm số lần mỗi anchor đã dùng; bài sau chọn anchor đang thiếu so với tỉ lệ. Chỉ áp cho link mới, không đổi anchor link cũ.</p>
-    </div>
-    <div class="card">
-      <h4>Đúng và sai</h4>
-      <ul class="ex">
-        <li><span class="ok">✔</span>"tuyển dụng kế toán" trỏ trang ngành kế toán</li>
-        <li><span class="ko">✘</span>"kế toán" đứng một mình (thiếu việc làm / tuyển dụng)</li>
-        <li><span class="ko">✘</span>Cụm "việc làm quận 1" khớp vào chữ "việc làm quận 10" (khớp nửa từ)</li>
-        <li><span class="ko">✘</span>"lương" khớp vào "chất lượng" (cụm 1 âm tiết)</li>
-        <li><span class="ko">✘</span>"việc làm Bình Dương" trỏ URL Đồng Nai (lệch tỉnh)</li>
-        <li><span class="ko">✘</span>"việc làm python" làm Title (python là kỹ năng)</li>
-        <li><span class="ko">✘</span>"việc làm" trơn trỏ hub tổng</li>
-      </ul>
-    </div>
-  </div>
-  <div class="note"><b>Máy không sửa câu.</b> Link chỉ gắn vào cụm chữ đã có trong bài: lần xuất hiện đầu, trong đoạn thân dưới H2/H3, không gắn vào heading, rải đều các section. Muốn bài có sẵn đúng cụm anchor thì ghi "cụm cần có" vào brief cho writer ngay từ đầu.</div>
-</section>
+<div class="map"><div class="hd"><h3><span class="tag C">CLUSTER</span> Title</h3><span class="tot">Tổng 8–12</span></div>
+<div class="row main"><span class="num">4–6</span><span>Title liên quan<small>Có từ 3 tin trùng</small></span></div>
+<div class="row"><span class="num">1–2</span><span>Title × Location</span></div>
+<div class="row"><span class="num">1–2</span><span>Location (tỉnh bài có nhắc)</span></div>
+<div class="row"><span class="num">1</span><span>Company</span></div>
+<div class="row"><span class="num">1</span><span>Industry của nghề = link lên pillar<small>Bắt buộc</small></span></div>
+</div>
 
-<!-- 5. BAN -->
-<section id="ban">
-  <h2><span class="n">5</span>Những điều cấm</h2>
-  <div class="grid g3">
-    <div class="card rl"><h4>URL đích</h4><ul><li><code>/tim-viec-lam.html</code>, <code>/nha-tuyen-dung/</code>, <code>/viec-lam-tuong-tu/</code></li><li>URL có dấu hoặc chữ hoa</li><li>Mã phụ t, n, d, g, sort: tự đổi về bản mã chính</li><li>Quá 3 mã trong nhóm k / l / c / e / s</li><li>Không trả 200, không tự canonical, noindex</li></ul></div>
-    <div class="card rl"><h4>Trong 1 trang</h4><ul><li>Link về chính trang đó (self-link)</li><li>1 URL xuất hiện 2 lần</li><li>2 URL cùng khái niệm</li><li>Đi vào cụm đánh CẤM ở ma trận</li></ul></div>
-    <div class="card rl"><h4>Trên toàn site</h4><ul><li>1 anchor trỏ 2 URL khác nhau (tool cũ dính 180 anchor)</li><li>Chọn URL khác URL Google đang xếp cho keyword đó</li></ul></div>
-    <div class="card rl"><h4>Anchor</h4><ul><li>Thiếu "việc làm" / "tuyển dụng"</li><li>"việc làm" / "tuyển dụng" trơn trỏ hub</li><li>Lấy kỹ năng, công cụ làm Title</li></ul></div>
-    <div class="card rl"><h4>Địa bàn</h4><ul><li>Anchor nhắc tỉnh A mà URL thuộc tỉnh B</li><li>Trang quận kéo link lên cấp tỉnh để bù</li><li>Location đi tới tỉnh xa, không liền kề</li></ul></div>
-    <div class="card rl"><h4>Ngoài phạm vi rule theme</h4><ul><li>Trang chủ, vietnamsalary, blog talentcommunity, employers, cv-hay</li><li>Hạ chuẩn để đủ số link</li></ul></div>
-  </div>
-</section>
+<div class="map"><div class="hd"><h3><span class="tag C">CLUSTER</span> Title × Location</h3><span class="tot">Tổng 8–11</span></div>
+<div class="row main"><span class="num">4–6</span><span>Title × Location tỉnh khác<small>Chỉ tỉnh bài có nhắc</small></span></div>
+<div class="row"><span class="num">1–2</span><span>Title (bản toàn quốc)</span></div>
+<div class="row"><span class="num">1</span><span>Location tỉnh của trang = link lên pillar<small>Bắt buộc</small></span></div>
+<div class="row"><span class="num">1</span><span>Company</span></div>
+<div class="row"><span class="num">1</span><span>Industry = link lên pillar<small>Bắt buộc</small></span></div>
+</div>
 
-<!-- 6. FLOW -->
-<section id="flow">
-  <h2><span class="n">6</span>Cơ chế tự động: 3 khối thay cho plan chi tiết</h2>
-  <p class="sub">Không lập Sheet53 trước cho từng trang. Luật + bảng URL đích đóng vai plan; sổ ghi nhận sinh ra sau khi gắn.</p>
-  <div class="scroll">
-  <svg viewBox="0 0 1100 430" role="img" aria-label="Sơ đồ cơ chế tự động gắn và ghi nhận internal link">
-    <defs>
-      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--mut)"/></marker>
-    </defs>
-    <!-- A -->
-    <rect x="20" y="40" width="250" height="190" rx="14" fill="var(--blue-s)" stroke="var(--blue)" stroke-width="2"/>
-    <text x="145" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="var(--blue)">A. Bảng URL đích</text>
-    <text x="145" y="90" text-anchor="middle" font-size="12" fill="var(--mut)">làm mới hằng tháng</text>
-    <g font-size="12.5" fill="var(--ink)">
-      <text x="38" y="118">- Loại trang, tỉnh, ngành</text>
-      <text x="38" y="140">- Keyword target + 3–5 anchor</text>
-      <text x="38" y="162">- Số job, 200 / canonical / index</text>
-      <text x="38" y="184">- URL Google đang xếp</text>
-      <text x="38" y="206">- Quan hệ tính từ tin tuyển</text>
-    </g>
-    <!-- B -->
-    <rect x="320" y="40" width="250" height="190" rx="14" fill="var(--purple-s)" stroke="var(--purple)" stroke-width="2"/>
-    <text x="445" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="var(--purple)">B. Gắn link vào Google Doc</text>
-    <text x="445" y="90" text-anchor="middle" font-size="12" fill="var(--mut)">lệnh: chèn link &lt;Doc&gt;</text>
-    <g font-size="12.5" fill="var(--ink)">
-      <text x="338" y="118">- Đọc Doc, xác định From URL</text>
-      <text x="338" y="140">- Lọc ứng viên theo ma trận</text>
-      <text x="338" y="162">- Tìm chữ khớp trong bài</text>
-      <text x="338" y="184">- Gắn link, không đổi chữ</text>
-      <text x="338" y="206">- Đọc lại Doc kiểm từng link</text>
-    </g>
-    <!-- C -->
-    <rect x="620" y="40" width="250" height="190" rx="14" fill="var(--teal-s)" stroke="var(--teal)" stroke-width="2"/>
-    <text x="745" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="var(--teal)">C. Sổ ghi nhận</text>
-    <text x="745" y="90" text-anchor="middle" font-size="12" fill="var(--mut)">tự ghi, format Sheet53</text>
-    <g font-size="12.5" fill="var(--ink)">
-      <text x="638" y="118">- 1 link = 1 dòng</text>
-      <text x="638" y="140">- Thêm Doc ID, heading, câu</text>
-      <text x="638" y="162">- Đếm inbound + tỉ lệ anchor</text>
-      <text x="638" y="184">- Chặn 1 anchor trỏ 2 URL</text>
-      <text x="638" y="206">- Tra bài khi URL đích đổi</text>
-    </g>
-    <!-- Publish + verify -->
-    <rect x="920" y="40" width="160" height="80" rx="14" fill="var(--amber-s)" stroke="var(--amber)" stroke-width="2"/>
-    <text x="1000" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="var(--amber)">Đăng bài</text>
-    <text x="1000" y="96" text-anchor="middle" font-size="12" fill="var(--mut)">WS06, sop/11</text>
-    <rect x="920" y="150" width="160" height="80" rx="14" fill="var(--amber-s)" stroke="var(--amber)" stroke-width="2"/>
-    <text x="1000" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="var(--amber)">Kiểm trên site</text>
-    <text x="1000" y="204" text-anchor="middle" font-size="12" fill="var(--mut)">crawl khối SEO text</text>
-    <!-- arrows -->
-    <g stroke="var(--mut)" stroke-width="2" fill="none" marker-end="url(#ar)">
-      <path d="M270,135 L318,135"/>
-      <path d="M570,135 L618,135"/>
-      <path d="M870,80 L918,80"/>
-      <path d="M1000,120 L1000,148"/>
-      <path d="M920,200 C895,200 895,200 872,200"/>
-      <path d="M745,230 C745,330 145,330 145,232"/>
-    </g>
-    <text x="896" y="222" text-anchor="middle" font-size="11.5" fill="var(--mut)">Đã gắn</text>
-    <text x="445" y="320" text-anchor="middle" font-size="12.5" fill="var(--mut)">Sổ báo trang thiếu inbound, anchor đang thiếu tỉ lệ, URL chết → ưu tiên cho lượt gắn sau</text>
-    <!-- guards -->
-    <rect x="20" y="360" width="1060" height="54" rx="12" fill="var(--card)" stroke="var(--line)"/>
-    <text x="40" y="384" font-size="13" font-weight="700" fill="var(--ink)">3 lớp kiểm tự động:</text>
-    <text x="40" y="404" font-size="12.5" fill="var(--mut)">trước khi gắn (URL sống, đúng mã, đủ job) · sau khi gắn (đọc lại Doc, không trùng, đúng mật độ, đúng ma trận) · sau khi đăng (link trên site khớp sổ)</text>
-  </svg>
-  </div>
-  <div class="grid g3" style="margin-top:12px">
-    <div class="card bl"><h4>Vì sao không cần plan chi tiết</h4><p>Luật + bảng URL đích quyết định link nào được gắn. Sổ ghi nhận là plan sinh ra sau khi gắn, đọc lại được đầy đủ như Sheet53.</p></div>
-    <div class="card pl"><h4>Vì sao chính xác hơn tool cũ</h4><p>Khớp đủ từ, 1 anchor chỉ 1 URL, mọi URL kiểm sống trước khi gắn, quan hệ tính từ dữ liệu tin. Đây là các lỗi tool Dynamic Link Insertion dính ở đợt rà 02/12.</p></div>
-    <div class="card tl"><h4>Chạy lại không bị trùng</h4><p>Sổ khóa theo cặp From URL + To URL. Chạy lại trên cùng Doc chỉ thêm link còn thiếu.</p></div>
-  </div>
-</section>
+<div class="map"><div class="hd"><h3><span class="tag C">CLUSTER</span> Quận/huyện</h3><span class="tot">Tổng 7–9</span></div>
+<div class="row main"><span class="num">4–6</span><span>Title × Location tại đúng quận đó<small>Thiếu thì ra ít, không kéo lên cấp tỉnh để bù</small></span></div>
+<div class="row"><span class="num">1</span><span>Location tỉnh chứa quận = link lên pillar<small>Bắt buộc</small></span></div>
+<div class="row"><span class="num">1</span><span>Company có mặt tại quận</span></div>
+<div class="row"><span class="num">1</span><span>Industry phổ biến<small>Bắt buộc</small></span></div>
+<div class="row x"><span class="num">✕</span><span>Title toàn quốc</span></div>
+</div>
 
-<!-- 7. STEPS -->
-<section id="steps">
-  <h2><span class="n">7</span>Quy trình từng bước</h2>
-  <ol class="steps">
-    <li><b class="t">Làm mới bảng URL đích <span class="who w-ai">Claude Code</span><span class="who w-lead">Lead duyệt lần đầu</span></b><span class="d">Hằng tháng: crawl tin + ngành, đếm job, kiểm 200 / canonical / index, lấy URL Google đang xếp (SpySERP, GSC), lấy query GSC cho anchor.</span></li>
-    <li><b class="t">Writer viết xong Doc <span class="who w-wr">Writer</span></b><span class="d">Brief có sẵn "cụm cần có" để bài chứa đúng cụm anchor.</span></li>
-    <li><b class="t">Gõ lệnh chèn link <span class="who w-seo">SEO</span></b><span class="d"><code>chèn link &lt;link Doc&gt;</code>, hoặc cả thư mục Doc.</span></li>
-    <li><b class="t">Máy gắn link vào Doc <span class="who w-ai">Claude Code</span></b><span class="d">Đọc Doc → loại trang → ứng viên theo ma trận → tìm chữ khớp → gắn link → đọc lại kiểm. Link có sẵn trong Doc được chấm theo 4 bước lọc của rule.</span></li>
-    <li><b class="t">Máy ghi sổ và báo kết quả <span class="who w-ai">Claude Code</span></b><span class="d">Mỗi link 1 dòng, Đã gắn = "Chưa gắn". Báo: gắn N link, bỏ M link kèm lý do, K chỗ thiếu cần writer viết thêm câu.</span></li>
-    <li><b class="t">Soát <span class="who w-seo">SEO</span><span class="who w-lead">Lead</span></b><span class="d">2 đợt đầu soát tay 100%. Hai đợt 0 lỗi thì Lead chấm ngẫu nhiên 25–30%.</span></li>
-    <li><b class="t">Đăng bài <span class="who w-seo">SEO</span></b><span class="d">Theo quy trình đăng bài WS06.</span></li>
-    <li><b class="t">Kiểm trên site <span class="who w-ai">Claude Code</span></b><span class="d">Crawl khối <code>job-list-seo-footer__content</code>, đối chiếu sổ, đổi sang "Đã gắn" + ngày. Link lệch thì báo.</span></li>
-  </ol>
-</section>
+<div class="map"><div class="hd"><h3><span class="tag C">CLUSTER</span> Company</h3><span class="tot">Tổng 6–10</span></div>
+<div class="row main"><span class="num">4–6</span><span>Title công ty đang tuyển</span></div>
+<div class="row"><span class="num">1–2</span><span>Location nơi công ty có mặt</span></div>
+<div class="row"><span class="num">1–2</span><span>Industry ngành chính = link lên pillar<small>Bắt buộc ít nhất 1</small></span></div>
+<div class="row x"><span class="num">✕</span><span>Title × Location</span></div>
+<div class="row x"><span class="num">✕</span><span>Company khác</span></div>
+</div>
+</div>
+<div class="note">Luật chung mọi trang: tối đa 12 link, không quá 1 link / 80 từ thân bài, tối đa 2 link / câu, mỗi URL đích chỉ 1 lần / trang. Bài thiếu chữ phù hợp thì ra ít link hơn, không hạ chuẩn để đủ số.</div>
 
-<!-- 8. ROLLOUT -->
-<section id="rollout">
-  <h2><span class="n">8</span>Lộ trình triển khai</h2>
-  <div class="phase">
-    <div class="card"><div class="k">Giai đoạn 1</div><h4>Chốt và dựng nền</h4><ul><li>Chốt 5 điểm bên dưới</li><li>Dựng bảng URL đích + bảng tỉnh lân cận</li><li>Share thư mục Doc cho service account</li></ul></div>
-    <div class="card"><div class="k">Giai đoạn 2</div><h4>Pilot 10 Doc</h4><ul><li>Viết script khối B + C</li><li>Chạy 10 Doc, soát tay 100%</li><li>Đo thử: dữ liệu tin có đủ để tính 3 tin trùng không</li></ul></div>
-    <div class="card"><div class="k">Giai đoạn 3</div><h4>Sửa luật theo pilot</h4><ul><li>Chỉnh số lượng, ngưỡng</li><li>Đợt 2, vẫn soát tay 100%</li><li>Ghi luật bản v2</li></ul></div>
-    <div class="card"><div class="k">Giai đoạn 4</div><h4>Chạy hàng loạt</h4><ul><li>Gắn theo từng đợt Doc</li><li>Lead chấm ngẫu nhiên 25–30%</li><li>Rà sổ hằng tháng</li></ul></div>
-  </div>
+<h2 id="den">3. Link vào: mỗi trang cần nhận bao nhiêu link</h2>
+<div class="tw"><table>
+<thead><tr><th>Trang đích</th><th>Tầng</th><th class="c">Tối thiểu</th><th>Trần</th><th>Link đến từ đâu</th></tr></thead>
+<tbody>
+<tr><td>Location tỉnh</td><td><span class="tag P">PILLAR</span></td><td class="c"><b>20</b></td><td>Quá 50 link từ cùng 1 cụm thì ngừng thêm, cân nhắc tách</td><td>Title × Location cùng tỉnh, quận của tỉnh, tỉnh lân cận, Title, Company, Industry</td></tr>
+<tr><td>Industry</td><td><span class="tag P">PILLAR</span></td><td class="c"><b>20</b></td><td>Như trên</td><td>Title trong ngành, Title × Location, Company, Location, ngành cùng bản chất</td></tr>
+<tr><td>Title</td><td><span class="tag C">CLUSTER</span></td><td class="c"><b>1</b></td><td>Không trần</td><td>Industry, Title liên quan, Company, Title × Location</td></tr>
+<tr><td>Title × Location</td><td><span class="tag C">CLUSTER</span></td><td class="c"><b>1</b></td><td>Không trần</td><td>Location tỉnh, quận, Title × Location tỉnh khác, Title</td></tr>
+<tr><td>Quận/huyện</td><td><span class="tag C">CLUSTER</span></td><td class="c"><b>1</b></td><td>Không trần</td><td>Location tỉnh chứa quận</td></tr>
+<tr><td>Company</td><td><span class="tag C">CLUSTER</span></td><td class="c"><b>1</b></td><td>Không trần</td><td>Title, Title × Location, Location</td></tr>
+</tbody></table></div>
+<p class="mut">Sổ ghi nhận đếm link vào cho từng trang. Lượt gắn sau ưu tiên trang chưa đủ tối thiểu. Trang đích mới cần còn job: từ 20 job nhận, 10–19 job chỉ khi volume từ 1.000, dưới 10 loại. Link cũ đang trỏ đúng target thì giữ dù ít job.</p>
 
-  <h3>5 điểm cần chốt trước pilot</h3>
-  <ol class="decide">
-    <li>Link gắn trong Google Doc bài viết; sổ ghi nhận là 1 tab trong sheet Plan Internal link tổng thể. <span class="rec">đề xuất</span></li>
-    <li>Bộ số lượng mặc định ở mục 3.</li>
-    <li>Title ↔ Title tính theo "từ 3 tin trùng" (Vincent 20/11), thay cho "nghề cùng ngành" trong rule tháng 9. <span class="rec">đề xuất</span></li>
-    <li>Bài không có chữ để gắn link bắt buộc (Industry, cụm chính): máy thêm 1 dòng "Xem thêm" cuối section, hay trả writer viết thêm câu.</li>
-    <li>Trang đã gắn link qua Doc thì tắt tool Dynamic Link Insertion trên trang đó, tránh 2 cơ chế gắn trùng. <span class="rec">đề xuất</span></li>
-  </ol>
-  <div class="note"><b>Rủi ro chưa kiểm:</b> tính "3 tin trùng" cần ngành và danh sách tin của từng trang. Chưa thử crawl trang listing có lấy đủ tin cho toàn bộ URL hay phải xin API job của CareerViet. Thử ngay ở pilot.</div>
-</section>
+<h2 id="anchor">4. Anchor</h2>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>Quy tắc</th><th>Cách làm</th><th>Ví dụ đúng</th><th>Ví dụ sai</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Luôn có tiền tố</td><td>Anchor chứa "việc làm" hoặc "tuyển dụng"</td><td>tuyển dụng kế toán</td><td>kế toán</td><td>Trộn cả 2 dạng cho tự nhiên</td></tr>
+<tr><td>2</td><td>Nguồn anchor theo thứ tự</td><td>Query GSC của URL đích (top 3–5 theo Impressions) → keyword target bộ tổng → "việc làm" + tên trên title trang</td><td>Lấy query GSC thật của URL</td><td>Tự đặt cụm không ai tìm</td><td>Có nguồn trên thì không xuống nguồn dưới</td></tr>
+<tr><td>3</td><td>Xoay anchor</td><td>1 URL nhận link từ nhiều bài: chia 50% / 20% / 15% / 15% cho query 1 → 4</td><td>Query 1 nửa số link, còn lại chia 3 query sau</td><td>Mọi bài cùng 1 cụm y hệt</td><td>Chỉ áp link mới, không đổi anchor link cũ</td></tr>
+<tr><td>4</td><td>Chỉ gắn chữ có sẵn</td><td>Máy gắn link vào cụm chữ đã có trong bài, không sửa câu</td><td>Bài có "việc làm Bình Dương" thì gắn</td><td>Viết thêm câu để nhét link</td><td>Muốn có cụm thì ghi vào brief cho writer</td></tr>
+<tr><td>5</td><td>Khớp đủ từ</td><td>So khớp bỏ dấu, có ranh giới từ ở 2 đầu, cụm lõi từ 2 âm tiết</td><td>"việc làm quận 1" khớp đúng "quận 1"</td><td>khớp vào "quận 10"; "lương" khớp "chất lượng"</td><td>Lỗi tool cũ đã dính</td></tr>
+<tr><td>6</td><td>Khớp địa bàn</td><td>Địa danh trong anchor phải đúng mã tỉnh/quận của URL</td><td>"việc làm Bình Dương" → URL Bình Dương</td><td>"việc làm Bình Dương" → URL Đồng Nai</td><td></td></tr>
+<tr><td>7</td><td>Đúng loại trang</td><td>Title phải là chức danh nghề</td><td>việc làm data analyst</td><td>việc làm python</td><td>Kỹ năng, công cụ không làm Title</td></tr>
+<tr><td>8</td><td>Vị trí</td><td>Đoạn thân dưới H2/H3, lần xuất hiện đầu, rải đều các section</td><td>Trong đoạn văn</td><td>Trong heading; 3 link dồn 1 câu</td><td>Tối đa 2 link / câu</td></tr>
+</tbody></table></div>
 
-<footer>Nguồn: rule internal link semantic CRV (chốt 16/09, cập nhật đến 22/09/2026) · Vincent 20/11/2026 (quan hệ Title theo tin trùng) · Lead 02/12/2026 (URL đích theo SERP, filter chính, ít job không phải lỗi). Tài liệu nội bộ GTV, không index.</footer>
+<h2 id="cam">5. Cấm</h2>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>Nhóm</th><th>Điều cấm</th><th>Máy xử lý</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>URL đích</td><td><code>/tim-viec-lam.html</code>, <code>/nha-tuyen-dung/</code>, <code>/viec-lam-tuong-tu/</code></td><td>Loại</td><td><code>tat-ca-viec-lam-vi.html</code> vẫn dùng được</td></tr>
+<tr><td>2</td><td>URL đích</td><td>URL có dấu hoặc chữ hoa</td><td>Đổi về bản không dấu, viết thường, kiểm 200</td><td></td></tr>
+<tr><td>3</td><td>URL đích</td><td>Mã phụ t, n, d, g, sort</td><td>Tự bỏ mã phụ, về bản mã chính (k, c, l, q, e, s)</td><td>Bỏ cả khi bản mã phụ đang index</td></tr>
+<tr><td>4</td><td>URL đích</td><td>Quá 3 mã trong nhóm k / l / c / e / s; không trả 200; không tự canonical; noindex</td><td>Loại</td><td>Kiểm live trước khi gắn</td></tr>
+<tr><td>5</td><td>URL đích</td><td>Chọn URL khác URL Google đang xếp cho keyword đó</td><td>Lấy URL theo SpySERP top 20, không có thì GSC từ 3 click</td><td>Lead chốt 02/12</td></tr>
+<tr><td>6</td><td>Trong 1 trang</td><td>Self-link; 1 URL 2 lần; 2 URL cùng khái niệm</td><td>Giữ 1, bỏ phần thừa</td><td></td></tr>
+<tr><td>7</td><td>Trong 1 trang</td><td>Đi vào cụm có dấu ✕ ở mục 2</td><td>Không lấy ứng viên từ cụm đó</td><td></td></tr>
+<tr><td>8</td><td>Toàn site</td><td>1 anchor trỏ 2 URL khác nhau</td><td>Sổ khoá: anchor đã gán URL nào thì chỉ URL đó</td><td>Tool cũ dính 180 anchor</td></tr>
+<tr><td>9</td><td>Anchor</td><td>Thiếu tiền tố; "việc làm" / "tuyển dụng" trơn trỏ hub</td><td>Loại</td><td></td></tr>
+<tr><td>10</td><td>Địa bàn</td><td>Anchor tỉnh A trỏ URL tỉnh B; trang quận kéo lên tỉnh để bù; Location đi tỉnh xa</td><td>Loại</td><td></td></tr>
+<tr><td>11</td><td>Phạm vi</td><td>Trang chủ, vietnamsalary, blog talentcommunity, employers, cv-hay</td><td>Không chấm, không đề xuất</td><td>Ngoài rule theme</td></tr>
+<tr><td>12</td><td>Số lượng</td><td>Hạ chuẩn, thêm link yếu cho đủ số</td><td>Ra ít link hơn là kết quả đúng</td><td></td></tr>
+</tbody></table></div>
+
+<h2 id="qt">6. Quy trình tự động</h2>
+<p class="mut">Không lập plan chi tiết từng trang. Luật + bảng URL đích quyết định link; sổ ghi nhận sinh ra sau khi gắn.</p>
+<div class="tw"><table>
+<thead><tr><th>Bước</th><th>Ai</th><th>Làm gì</th><th>Ra gì</th></tr></thead>
+<tbody>
+<tr><td>1. Làm mới bảng URL đích (hằng tháng)</td><td>Claude Code</td><td>Crawl tin + ngành, đếm job, kiểm 200 / canonical / index, lấy URL Google đang xếp, lấy query GSC</td><td>Bảng URL đích + quan hệ giữa các trang</td></tr>
+<tr><td>2. Viết bài</td><td>Writer</td><td>Viết Doc theo brief có "cụm cần có"</td><td>Google Doc bài</td></tr>
+<tr><td>3. Gõ lệnh</td><td>SEO</td><td><code>chèn link &lt;link Doc&gt;</code></td><td></td></tr>
+<tr><td>4. Gắn link vào Doc</td><td>Claude Code</td><td>Đọc Doc → loại trang → lấy ứng viên theo mục 2 → tìm chữ khớp → gắn link, không đổi chữ → đọc lại kiểm</td><td>Doc đã có link</td></tr>
+<tr><td>5. Ghi sổ</td><td>Claude Code</td><td>1 link = 1 dòng theo format Sheet53 + Doc ID, heading, câu; Đã gắn = Chưa gắn</td><td>Báo: gắn N, bỏ M (lý do), K chỗ thiếu</td></tr>
+<tr><td>6. Soát</td><td>SEO, Lead</td><td>2 đợt đầu soát tay 100%; 0 lỗi thì Lead chấm ngẫu nhiên 25–30%</td><td></td></tr>
+<tr><td>7. Đăng bài</td><td>SEO</td><td>Theo quy trình đăng bài WS06</td><td></td></tr>
+<tr><td>8. Kiểm trên site</td><td>Claude Code</td><td>Crawl khối <code>job-list-seo-footer__content</code>, đối chiếu sổ</td><td>Đã gắn + ngày; báo link lệch</td></tr>
+</tbody></table></div>
+<p class="mut">Lộ trình: (1) chốt các điểm ở mục 7 + dựng bảng URL đích → (2) pilot 10 Doc, soát tay 100% → (3) sửa luật theo lỗi pilot → (4) chạy hàng loạt.</p>
+
+<h2 id="chot">7. Cần chốt trước pilot</h2>
+<ol>
+<li>Link gắn trong Google Doc bài; sổ ghi nhận là 1 tab trong sheet Plan Internal link tổng thể.</li>
+<li>Bộ số link ở mục 2 và mục 3.</li>
+<li>Title liên quan = có từ 3 tin trùng (Vincent 20/11), thay "nghề cùng ngành" trong rule tháng 9.</li>
+<li>Mỗi trang cluster bắt buộc 1 link lên pillar của nó (theo SOP internal link: mỗi bài ít nhất 1 link tới pillar).</li>
+<li>Bài không có chữ để gắn link bắt buộc: thêm 1 dòng "Xem thêm" cuối section, hay trả writer viết thêm câu.</li>
+<li>Trang gắn link qua Doc thì tắt tool Dynamic Link Insertion trên trang đó, tránh gắn trùng.</li>
+</ol>
+<p class="mut">Rủi ro chưa kiểm: tính "3 tin trùng" cần danh sách tin + ngành của từng trang; chưa thử crawl có đủ hay phải xin API job. Thử ở pilot.</p>
+<p class="mut">Nguồn: rule internal link CRV 16–22/09/2026 · Vincent 20/11 · Lead 02/12. Tài liệu nội bộ GTV, không index.</p>
 </div>
 </body>
 </html>
