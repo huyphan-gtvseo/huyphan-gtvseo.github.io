@@ -62,7 +62,7 @@ ol li,ul li{margin:3px 0}
 <body>
 <div class="wrap">
 <h1>Internal link theme CareerViet</h1>
-<p class="mut">Rule + quy trình gắn link tự động cho SEO text trang Job Listing <code>/viec-lam/</code>. Bản v6 · 14/12/2026. Số link là mặc định cho pilot, rule gốc không đặt trần.</p>
+<p class="mut">Rule + quy trình gắn link tự động cho SEO text trang Job Listing <code>/viec-lam/</code>. Bản v7 · 14/12/2026. Số link là mặc định cho pilot, rule gốc không đặt trần.</p>
 <div class="note"><b>Nguyên tắc gốc: nghĩa anchor = nghĩa URL.</b> Anchor không có địa điểm thì URL không có địa điểm (vd ô "Nhân viên bán hàng" trong bài Việc làm Đồng Nai trỏ <code>nhan-vien-ban-hang-k</code>, không trỏ <code>nhan-vien-ban-hang-tai-dong-nai-kl61</code>). Anchor có địa điểm thì URL theo đúng địa điểm đó. Không tự thêm tỉnh của trang nguồn vào URL. (Chốt 14/12/2026)</div>
 <p class="toc"><a href="#mm">1. Mindmap</a><a href="#tang">2. Tầng</a><a href="#den">3. Link vào</a><a href="#bang">4. Bảng trong bài</a><a href="#anchor">5. Anchor</a><a href="#cam">6. Cấm</a><a href="#qt">7. Quy trình</a><a href="#chot">8. Cần chốt</a></p>
 <h2 id="mm">1. Mindmap: mỗi intent đi đâu, bao nhiêu link</h2>
@@ -89,7 +89,7 @@ ol li,ul li{margin:3px 0}
 <tr><td>4. Gate</td><td>Chỉ mã chính, trả 200, tự canonical, index. Ngưỡng job: từ 20 nhận; 10–19 chỉ khi volume từ 1.000</td></tr>
 <tr><td>5. Theo nghĩa ô</td><td>Ô không có địa điểm (Nhân viên kinh doanh, Kế toán / Kiểm toán) → bản toàn quốc <code>-k</code> / <code>c{N}</code>, kể cả khi bài là trang tỉnh. Ô có địa điểm (Kế toán tại Biên Hòa) → bản theo đúng địa điểm trong ô. URL dưới ngưỡng job → bỏ ô</td></tr>
 <tr><td>6. Anchor</td><td><b>Nguyên chữ trong ô</b>, không thêm "việc làm / tuyển dụng", không sửa chữ. Mỗi ô 1 link</td></tr>
-<tr><td>7. Số lượng</td><td>Tối đa 15 ô / bảng, tính riêng, không vào trần 12 của đoạn văn. Mỗi URL 1 lần / trang: URL đã gắn trong bảng thì đoạn văn không gắn lại</td></tr>
+<tr><td>7. Số lượng</td><td>Bảng nhóm ngành + vị trí: <b>gắn full</b> mọi ô có URL đúng nghĩa và đủ job (chốt 14/12), tính riêng, không vào trần 12 của đoạn văn. Ô không có URL đủ job thì để trống. Mỗi URL 1 lần / trang: URL đã gắn trong bảng thì đoạn văn không gắn lại</td></tr>
 </tbody></table></div>
 <h3>Chọn bản URL theo nghĩa ô (mọi loại trang nguồn)</h3>
 <div class="tw"><table><thead><tr><th>Ô trong bảng</th><th>Ví dụ ô</th><th>URL đích</th></tr></thead><tbody>
@@ -155,12 +155,11 @@ ol li,ul li{margin:3px 0}
 <p class="mut">Lộ trình: (1) chốt các điểm ở mục 8 + dựng bảng URL đích → (2) pilot 10 Doc, soát tay 100% → (3) sửa luật theo lỗi pilot → (4) chạy hàng loạt.</p>
 
 <h2 id="chot">8. Cần chốt trước pilot</h2>
-<p class="mut">Đã chốt 14/12: ô bảng / danh sách trỏ URL theo nghĩa ô (không địa điểm → bản toàn quốc). 2 điểm đầu dưới đây thay đổi rule tháng 9 (CRV chốt), cần CRV duyệt.</p>
+<p class="mut">Đã chốt 14/12: ô bảng / danh sách trỏ URL theo nghĩa ô (không địa điểm → bản toàn quốc); bảng nhóm ngành + vị trí gắn full. 2 điểm đầu dưới đây thay đổi rule tháng 9 (CRV chốt), cần CRV duyệt.</p>
 <ol>
 <li><b>Mở 2 hướng pillar xuống cluster:</b> Ngành → ngành × tỉnh (<code>c{N}l{N}</code>), Ngành → Company.</li>
 <li><b>Thêm Hub và Work mode:</b> Hub đi xuống tỉnh, ngành, work mode; pillar và work mode có 1 link lên Hub.</li>
 <li>Ngoại lệ anchor trần (nguyên chữ ô) cho ô bảng / danh sách.</li>
-<li>Trần riêng 15 ô / bảng, không tính vào trần 12 của đoạn văn.</li>
 <li>Mỗi trang cluster bắt buộc ít nhất 1 link lên pillar của nó (theo SOP internal link).</li>
 <li>Bộ số link ở mindmap mục 1 và bảng mục 3.</li>
 <li>Title liên quan = có từ 3 tin trùng (Vincent 20/11), thay "nghề cùng ngành" trong rule tháng 9.</li>
