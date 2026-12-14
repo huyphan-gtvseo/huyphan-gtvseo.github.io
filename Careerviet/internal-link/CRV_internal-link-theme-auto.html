@@ -62,7 +62,7 @@ ol li,ul li{margin:3px 0}
 <body>
 <div class="wrap">
 <h1>Internal link theme CareerViet</h1>
-<p class="mut">Rule + quy trình gắn link tự động cho SEO text trang Job Listing <code>/viec-lam/</code>. Bản v7 · 14/12/2026. Số link là mặc định cho pilot, rule gốc không đặt trần.</p>
+<p class="mut">Rule + quy trình gắn link tự động cho SEO text trang Job Listing <code>/viec-lam/</code>. Bản v8 · 14/12/2026. Số link là mặc định cho pilot, rule gốc không đặt trần.</p>
 <div class="note"><b>Nguyên tắc gốc: nghĩa anchor = nghĩa URL.</b> Anchor không có địa điểm thì URL không có địa điểm (vd ô "Nhân viên bán hàng" trong bài Việc làm Đồng Nai trỏ <code>nhan-vien-ban-hang-k</code>, không trỏ <code>nhan-vien-ban-hang-tai-dong-nai-kl61</code>). Anchor có địa điểm thì URL theo đúng địa điểm đó. Không tự thêm tỉnh của trang nguồn vào URL. (Chốt 14/12/2026)</div>
 <p class="toc"><a href="#mm">1. Mindmap</a><a href="#tang">2. Tầng</a><a href="#den">3. Link vào</a><a href="#bang">4. Bảng trong bài</a><a href="#anchor">5. Anchor</a><a href="#cam">6. Cấm</a><a href="#qt">7. Quy trình</a><a href="#chot">8. Cần chốt</a></p>
 <h2 id="mm">1. Mindmap: mỗi intent đi đâu, bao nhiêu link</h2>
@@ -110,7 +110,7 @@ ol li,ul li{margin:3px 0}
 <tr><td>1</td><td>Đoạn văn: luôn có tiền tố</td><td>Anchor chứa "việc làm" hoặc "tuyển dụng"</td><td>tuyển dụng kế toán</td><td>kế toán (trong đoạn văn)</td><td>Ô bảng / danh sách: xem dòng 9</td></tr>
 <tr><td>2</td><td>Nguồn anchor theo thứ tự</td><td>Query GSC của URL đích (top 3–5 theo Impressions) → keyword target bộ tổng → "việc làm" + tên trên title trang</td><td>Lấy query GSC thật của URL</td><td>Tự đặt cụm không ai tìm</td><td>Có nguồn trên thì không xuống nguồn dưới</td></tr>
 <tr><td>3</td><td>Xoay anchor</td><td>1 URL nhận link từ nhiều bài: chia 50% / 20% / 15% / 15% cho query 1 → 4</td><td>Query 1 nửa số link, còn lại chia 3 query sau</td><td>Mọi bài cùng 1 cụm y hệt</td><td>Chỉ áp link mới, không đổi anchor link cũ</td></tr>
-<tr><td>4</td><td>Chỉ gắn chữ có sẵn</td><td>Máy gắn link vào cụm chữ đã có trong bài, không sửa câu</td><td>Bài có "việc làm Bình Dương" thì gắn</td><td>Viết thêm câu để nhét link</td><td>Muốn có cụm thì ghi vào brief cho writer</td></tr>
+<tr><td>4</td><td>Ưu tiên chữ có sẵn, thiếu thì thêm ngắn</td><td>Ưu tiên gắn vào cụm chữ đã có. Thiếu anchor cho link bắt buộc: thêm anchor vào câu sẵn có, hoặc thêm <b>1 câu ngắn</b> đúng ngữ cảnh chứa anchor. Không viết thêm đoạn, không làm loãng bài</td><td>Bài Video Editor thêm cuối đoạn: "Ứng viên muốn mở rộng lựa chọn cùng lĩnh vực có thể xem thêm <u>việc làm quảng cáo truyền thông</u>."</td><td>Viết thêm đoạn / mục mới chỉ để chứa link; 1 câu nhồi nhiều link</td><td>Chốt 14/12. Câu thêm ghi sổ "Ngữ cảnh (câu thêm)"</td></tr>
 <tr><td>5</td><td>Khớp đủ từ</td><td>So khớp bỏ dấu, có ranh giới từ ở 2 đầu, cụm lõi từ 2 âm tiết</td><td>"việc làm quận 1" khớp đúng "quận 1"</td><td>khớp vào "quận 10"; "lương" khớp "chất lượng"</td><td>Lỗi tool cũ đã dính</td></tr>
 <tr><td>6</td><td>Khớp địa bàn</td><td>Địa danh trong anchor phải đúng mã tỉnh/quận của URL</td><td>"việc làm Bình Dương" → URL Bình Dương</td><td>"việc làm Bình Dương" → URL Đồng Nai</td><td></td></tr>
 <tr><td>7</td><td>Đúng loại trang</td><td>Title phải là chức danh nghề</td><td>việc làm data analyst</td><td>việc làm python</td><td>Kỹ năng, công cụ không làm Title</td></tr>
@@ -118,6 +118,7 @@ ol li,ul li{margin:3px 0}
 <tr><td>9</td><td>Ô bảng / danh sách</td><td>Anchor = nguyên chữ trong ô, không thêm tiền tố (tiêu đề cột đã mang nghĩa tuyển dụng)</td><td>Ô "Nhân viên kinh doanh" gắn cả ô</td><td>Sửa ô thành "việc làm nhân viên kinh doanh"</td><td>Vẫn ghi sổ, tính là 1 biến thể anchor</td></tr>
 <tr><td>10</td><td>Tên ngành trỏ mã c</td><td>Anchor là Title-ngành (kế toán, IT, bán hàng) trỏ <code>c{N}</code>; Title-nghề trỏ <code>-k</code></td><td>"Kế toán / Kiểm toán" → <code>ke-toan-kiem-toan-c2</code></td><td>"kế toán" → <code>ke-toan-k</code></td><td>Theo SERP, Lead 02/12</td></tr>
 <tr><td>11</td><td>Nghĩa anchor = nghĩa URL</td><td>Anchor không có địa điểm thì URL không có địa điểm; anchor có địa điểm thì URL theo đúng địa điểm đó</td><td>Bài Đồng Nai, ô "Nhân viên bán hàng" → <code>nhan-vien-ban-hang-k</code></td><td>→ <code>nhan-vien-ban-hang-tai-dong-nai-kl61</code> (tự thêm tỉnh của trang)</td><td>Chốt 14/12</td></tr>
+<tr><td>12</td><td>Box "Việc làm liên quan"</td><td>Mỗi mục trong box (Theo khu vực, Theo chức danh, Theo ngành) tối đa <b>3–4 link</b>, chọn URL sát nghĩa trang nhất, đủ job. Thiếu mục ngành thì thêm 1 dòng "Theo ngành" 1 link</td><td>VinCons: "Theo chức danh" 4 link + dòng "Theo ngành: ... việc làm xây dựng"</td><td>1 mục 6 link</td><td>Chốt 14/12. Khác bảng nhóm ngành + vị trí (bảng gắn full)</td></tr>
 </tbody></table></div>
 
 <h2 id="cam">6. Cấm</h2>
@@ -135,7 +136,7 @@ ol li,ul li{margin:3px 0}
 <tr><td>9</td><td>Anchor</td><td>Thiếu tiền tố; anchor chung (việc làm, tuyển dụng, tìm việc làm) trỏ trang không phải Hub</td><td>Loại; anchor chung chỉ trỏ Hub <code>tat-ca-viec-lam</code></td><td>Theo cấu hình Lead 01/12</td></tr>
 <tr><td>10</td><td>Địa bàn</td><td>Anchor tỉnh A trỏ URL tỉnh B; trang quận kéo lên tỉnh để bù; Location đi tỉnh xa</td><td>Loại</td><td></td></tr>
 <tr><td>11</td><td>Phạm vi</td><td>Trang chủ, vietnamsalary, blog talentcommunity, employers, cv-hay</td><td>Không chấm, không đề xuất</td><td>Ngoài rule theme</td></tr>
-<tr><td>12</td><td>Số lượng</td><td>Hạ chuẩn, thêm link yếu cho đủ số</td><td>Ra ít link hơn là kết quả đúng</td><td></td></tr>
+<tr><td>12</td><td>Số lượng</td><td>Hạ chuẩn, thêm link yếu cho đủ số; box "Việc làm liên quan" quá 4 link / mục</td><td>Ra ít link hơn là kết quả đúng</td><td></td></tr>
 </tbody></table></div>
 
 <h2 id="qt">7. Quy trình tự động</h2>
@@ -146,7 +147,7 @@ ol li,ul li{margin:3px 0}
 <tr><td>1. Làm mới bảng URL đích (hằng tháng)</td><td>Claude Code</td><td>Crawl tin + ngành, đếm job, kiểm 200 / canonical / index, lấy URL Google đang xếp, lấy query GSC</td><td>Bảng URL đích + quan hệ giữa các trang</td></tr>
 <tr><td>2. Viết bài</td><td>Writer</td><td>Viết Doc theo brief có "cụm cần có"</td><td>Google Doc bài</td></tr>
 <tr><td>3. Gõ lệnh</td><td>SEO</td><td><code>chèn link &lt;link Doc&gt;</code></td><td></td></tr>
-<tr><td>4. Gắn link vào Doc</td><td>Claude Code</td><td>Đọc Doc → loại trang → lấy ứng viên theo mục 1 → tìm chữ khớp → gắn link, không đổi chữ → đọc lại kiểm</td><td>Doc đã có link</td></tr>
+<tr><td>4. Gắn link vào Doc</td><td>Claude Code</td><td>Đọc Doc → loại trang → lấy ứng viên theo mục 1 → tìm chữ khớp → gắn link → link bắt buộc chưa có chữ thì thêm anchor / 1 câu ngắn (Anchor dòng 4) → đọc lại kiểm</td><td>Doc đã có link</td></tr>
 <tr><td>5. Ghi sổ</td><td>Claude Code</td><td>1 link = 1 dòng theo format Sheet53 + Doc ID, heading, câu; Đã gắn = Chưa gắn</td><td>Báo: gắn N, bỏ M (lý do), K chỗ thiếu</td></tr>
 <tr><td>6. Soát</td><td>SEO, Lead</td><td>2 đợt đầu soát tay 100%; 0 lỗi thì Lead chấm ngẫu nhiên 25–30%</td><td></td></tr>
 <tr><td>7. Đăng bài</td><td>SEO</td><td>Theo quy trình đăng bài WS06</td><td></td></tr>
@@ -155,7 +156,7 @@ ol li,ul li{margin:3px 0}
 <p class="mut">Lộ trình: (1) chốt các điểm ở mục 8 + dựng bảng URL đích → (2) pilot 10 Doc, soát tay 100% → (3) sửa luật theo lỗi pilot → (4) chạy hàng loạt.</p>
 
 <h2 id="chot">8. Cần chốt trước pilot</h2>
-<p class="mut">Đã chốt 14/12: ô bảng / danh sách trỏ URL theo nghĩa ô (không địa điểm → bản toàn quốc); bảng nhóm ngành + vị trí gắn full. 2 điểm đầu dưới đây thay đổi rule tháng 9 (CRV chốt), cần CRV duyệt.</p>
+<p class="mut">Đã chốt 14/12: ô bảng / danh sách trỏ URL theo nghĩa ô (không địa điểm → bản toàn quốc); bảng nhóm ngành + vị trí gắn full; thiếu anchor thì thêm anchor hoặc 1 câu ngắn; box "Việc làm liên quan" tối đa 3–4 link / mục. 2 điểm đầu dưới đây thay đổi rule tháng 9 (CRV chốt), cần CRV duyệt.</p>
 <ol>
 <li><b>Mở 2 hướng pillar xuống cluster:</b> Ngành → ngành × tỉnh (<code>c{N}l{N}</code>), Ngành → Company.</li>
 <li><b>Thêm Hub và Work mode:</b> Hub đi xuống tỉnh, ngành, work mode; pillar và work mode có 1 link lên Hub.</li>
@@ -164,7 +165,6 @@ ol li,ul li{margin:3px 0}
 <li>Bộ số link ở mindmap mục 1 và bảng mục 3.</li>
 <li>Title liên quan = có từ 3 tin trùng (Vincent 20/11), thay "nghề cùng ngành" trong rule tháng 9.</li>
 <li>Link gắn trong Google Doc bài; sổ ghi nhận là 1 tab trong sheet Plan Internal link tổng thể.</li>
-<li>Bài không có chữ để gắn link bắt buộc: thêm 1 dòng "Xem thêm" cuối section, hay trả writer viết thêm câu.</li>
 <li>Trang gắn link qua Doc thì tắt tool Dynamic Link Insertion trên trang đó, tránh gắn trùng.</li>
 </ol>
 <p class="mut">Rủi ro chưa kiểm: tính "3 tin trùng" cần danh sách tin + ngành của từng trang; chưa thử crawl có đủ hay phải xin API job. Thử ở pilot.</p>
