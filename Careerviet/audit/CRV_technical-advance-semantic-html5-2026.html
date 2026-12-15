@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CareerViet: Technical Advance &amp; Semantic HTML5 — 11 hạng mục trọng tâm (15/12/2026)</title>
+<style>
+:root{--blue:#276AE6;--ink:#1b2333;--mut:#5b6577;--line:#e3e7ee;--bg:#f6f8fb;--p0:#c8102e;--p1:#b45f06;--p2:#55607a;--hl:#fff4c2;--ok:#0b7a4b;--newbg:#fff9e6;--newbd:#e0b84c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:16px/1.65 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--blue)}
+code,pre{font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;word-break:break-word}
+pre{background:#101827;color:#e6edf7;padding:14px 16px;border-radius:8px;overflow:auto;margin:10px 0}
+pre code{background:none;padding:0;color:inherit}
+.wrap{display:grid;grid-template-columns:295px minmax(0,1fr);max-width:1280px;margin:0 auto}
+nav#toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:22px 16px 40px 22px;border-right:1px solid var(--line);background:var(--bg);font-size:13.5px;line-height:1.4}
+nav#toc .brand{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+nav#toc .tt{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+nav#toc a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;border-left:3px solid transparent}
+nav#toc a:hover{background:#e9eef7}
+nav#toc a.on{background:#e3ecfd;border-left-color:var(--blue);font-weight:600}
+nav#toc a .tag{font-size:10px;padding:1px 5px;margin-right:6px;vertical-align:1px}
+nav#toc .ctl{display:flex;gap:6px;margin-top:14px}
+button.b{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 9px;cursor:pointer}
+button.b:hover{border-color:var(--blue);color:var(--blue)}
+main{padding:34px 44px 90px;max-width:940px;min-width:0}
+h1{font-size:29px;line-height:1.25;margin:0 0 8px}
+h2{font-size:22px;line-height:1.3;margin:50px 0 10px;padding-top:18px;border-top:2px solid var(--line)}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin:4px 0}
+.meta{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:4px;padding:2px 7px;vertical-align:2px;margin-right:7px}
+.p0{background:var(--p0)}.p1{background:var(--p1)}.p2{background:var(--p2)}
+.newtag{display:inline-block;font-size:11px;font-weight:700;color:#8a4b08;background:var(--newbg);border:1px solid var(--newbd);border-radius:4px;padding:1px 6px;vertical-align:2px;margin-left:6px}
+mark{background:var(--hl);padding:0 3px;border-radius:3px}
+.lead{background:#eef4ff;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+.lead b{color:#123a8c}
+.need{background:#fff7e6;border:1px dashed #d9a300;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14.5px}
+.need::before{content:"Cần bổ sung dữ liệu / Chưa xác minh được";display:block;font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#8a6200;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff}
+.box h4{margin:0 0 4px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.box.fix{border-color:#b9d0fb;background:#f7faff}
+.box.dod{border-color:#bfe3d2;background:#f5fbf8}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.cmp .box{margin:0;font-size:14px}
+.cmp .box.bad{border-color:#f5c2cb;background:#fff8f9}
+.cmp .box.bad h4{color:#9e0b22}
+.cmp .box.good{border-color:#bfe3d2;background:#f5fbf8}
+.cmp .box.good h4{color:#085d38}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.newrow td{background:var(--newbg)}
+.tw{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:8px;margin:10px 0;background:#fff}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;position:relative;padding-left:36px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+";position:absolute;left:12px;top:8px;width:18px;height:18px;line-height:17px;text-align:center;border:1px solid var(--blue);color:var(--blue);border-radius:4px;font-weight:700}
+details[open]>summary::before{content:"–"}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>.in{padding:10px 16px 14px}
+.i{display:inline-block;position:relative;width:17px;height:17px;line-height:16px;text-align:center;border-radius:50%;background:var(--blue);color:#fff;font:italic 700 12px/16px Georgia,serif;cursor:help;margin:0 2px;vertical-align:1px}
+.i .tip{display:none;position:absolute;z-index:20;left:50%;transform:translateX(-50%);top:24px;width:330px;max-width:80vw;background:#101827;color:#f2f5fa;font:400 13.5px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:left;padding:10px 12px;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.i .tip a{color:#9cc2ff}
+.i:hover .tip,.i:focus .tip,.i.open .tip{display:block}
+a.u{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef4ff;border:1px solid #d0e0ff;padding:1px 6px;border-radius:4px;text-decoration:none;word-break:break-all;color:#1648b8}
+a.u:hover{background:#dce8ff;text-decoration:underline}
+.urls{background:#f8fafd;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:8px 0;font-size:13.5px}
+.urls b{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);display:block;margin-bottom:4px}
+.sol{border:1px solid #c9d8f4;border-radius:8px;background:#f9fbff;padding:12px 15px;margin:12px 0}
+.sol-t{font-weight:700;font-size:14.5px;color:#123a8c;margin:0 0 6px}
+.sol p{margin:4px 0 10px;font-size:14.5px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.ba>div{min-width:0;display:flex;flex-direction:column}
+.code-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 11px;border-radius:8px 8px 0 0;font-size:12px;font-weight:700;letter-spacing:.03em;background:#eef2f8;color:var(--ink);border:1px solid var(--line);border-bottom:0}
+.code-hd.bad{background:#fde8ec;color:#9e0b22;border:1px solid #f5c2cb;border-bottom:0}
+.code-hd.good{background:#e3f7ed;color:#085d38;border:1px solid #b5e6cd;border-bottom:0}
+.code-hd+pre{margin:0;border-radius:0 0 8px 8px;flex:1}
+button.cp{font:600 11.5px/1 -apple-system,"Segoe UI",Roboto,sans-serif;background:rgba(255,255,255,.92);color:#1b2333;border:1px solid rgba(0,0,0,.15);border-radius:5px;padding:4px 8px;cursor:pointer}
+button.cp:hover{background:#fff;border-color:var(--blue);color:var(--blue)}
+.dl-r{display:block;background:rgba(220,38,38,.26);color:#fecaca;border-left:3px solid #ef4444;padding:1px 6px;margin:0 -6px;border-radius:2px}
+.dl-g{display:block;background:rgba(16,185,129,.24);color:#a7f3d0;border-left:3px solid #10b981;padding:1px 6px;margin:0 -6px;border-radius:2px}
+.hm{display:flex;flex-wrap:wrap;gap:6px 18px;background:#f6f8fb;border:1px solid #e3e7ee;border-radius:8px;padding:8px 14px;margin:10px 0 14px;font-size:14px}
+.hm b{color:#5b6577;font-weight:600;margin-right:4px}
+.sm{font-size:13px;color:#5b6577;margin:6px 0 0}
+.svgbox{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff;margin:12px 0;overflow-x:auto}
+.svgbox svg{display:block;width:100%;min-width:660px;height:auto}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.pill{display:inline-block;font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.pill.ok{background:#e3f7ed;border-color:#b5e6cd;color:#085d38}
+.pill.warn{background:#fde8ec;border-color:#f5c2cb;color:#9e0b22}
+.pill.info{background:#eef4ff;border-color:#c6d9fc;color:#123a8c}
+table.tk td{vertical-align:top;font-size:14px}
+table.tk td ol{margin:0;padding-left:20px}
+table.tk td li{margin:0 0 6px}
+table.tk td p{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+.kpi .v{font-size:22px;font-weight:700;line-height:1.2;color:var(--ink)}
+.kpi .v.r{color:var(--p0)}.kpi .v.b{color:var(--blue)}.kpi .v.g{color:var(--ok)}
+.kpi .l{font-size:12.5px;color:var(--mut);margin-top:3px}
+.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+@media(max-width:920px){.wrap{display:block;max-width:100vw}nav#toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:22px 18px 70px;width:100%;max-width:100vw}.grid,.ba,.cmp,.kpis{grid-template-columns:1fr}.grid>div,.box,.ba>div,pre,.tw,.svgbox{max-width:100%;min-width:0}}
+@media print{nav#toc,.ctl,.cp{display:none}.wrap{display:block}main{max-width:none;padding:0}details{border:0}details>.in{display:block}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="toc" aria-label="Mục lục">
+  <div class="brand">
+    <svg width="118" height="28" viewBox="0 0 118 28" role="img" aria-label="GTV SEO">
+      <rect x="0" y="2" width="24" height="24" rx="5" fill="#EE305B"/>
+      <text x="12" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="13" fill="#fff">G</text>
+      <text x="32" y="19" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#1b2333">GTV SEO</text>
+    </svg>
+  </div>
+  <div class="tt">Mục lục</div>
+  <div id="tocl"></div>
+  <div class="ctl"><button class="b" id="oa" type="button">Mở tất cả</button><button class="b" id="ca" type="button">Thu gọn</button></div>
+</nav>
+<main>
+<p class="meta">GTV SEO · Tài liệu kỹ thuật gửi Product Owner, Tech Lead, DevOps và Marketing/Tracking của CareerViet · 15/12/2026</p>
+<h1>CareerViet: Technical Advance &amp; Semantic HTML5 — 11 hạng mục trọng tâm</h1>
+<p>Tài liệu mô tả chi tiết đi song song với tab checklist <b>«2.2 Technical Advance - Semantic HTML5 (15/12)»</b> trong file <i>Technical, cấu trúc &amp; giao diện - CareerViet 2026</i> (<a href="https://docs.google.com/spreadsheets/d/1g38qpuWmA4dC-18YEwF1DxXAq54nxo-pfsgXXY6yrNk/edit#gid=472217579" target="_blank" rel="noopener">mở Google Sheet</a>). Toàn bộ 11 hạng mục đã được sàng lọc từ bảng 22 mục cũ dựa trên kết quả đo trực tiếp ngày <b>15/12/2026</b>, loại bỏ các việc đã hoàn thành và các việc tốn công nhưng tác động SEO thấp để đội ngũ tập trung vào các điểm tạo cải thiện rõ ràng nhất.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="v b">11</div><div class="l">Hạng mục giữ lại (3 P0 · 5 P1 · 3 P2)</div></div>
+  <div class="kpi"><div class="v r">2,05 MB</div><div class="l">HTML bản cũ còn sót trên tat-ca-viec-lam (vượt trần 2 MB)</div></div>
+  <div class="kpi"><div class="v r">2 thẻ H1</div><div class="l">Trùng H1 + 249 skeleton trên 3/3 trang JL mẫu</div></div>
+  <div class="kpi"><div class="v g">10 mục</div><div class="l">Đã lược bỏ (2 đã xong · 8 tác động SEO thấp)</div></div>
+</div>
+
+<div class="lead"><b>Ba ý chính.</b>
+<ol>
+  <li><b>Nhóm P0 (hạng mục 1–3)</b> xử lý 3 điểm nghẽn có tác động trực tiếp đến lập chỉ mục, crawl và chỉ số phản hồi tương tác (<code>INP</code>): bản build cũ <b>2,05 MB</b> vẫn xuất hiện ở 3/4 lần đo trên <code>tat-ca-viec-lam-vi.html</code>; trang Job Listing đang in <b>2 thẻ <code>&lt;h1&gt;</code></b> kèm 249 khung chờ tải (skeleton) chen sau H1; container <code>GTM-KTKWM2</code> nặng <b>682 KB</b> còn 12 mã GA4 và 3 mã Universal Analytics đã ngưng hoạt động (đội Marketing tự xử lý trực tiếp trên GTM, không chiếm sprint của Dev ứng dụng).</li>
+  <li><b>Nhóm P1 (hạng mục 4–8)</b> tập trung vào nền tảng máy chủ và cấu trúc trang: bật <code>HTTP/2</code> (kèm <code>Brotli</code>) cho origin <code>careerviet.vn</code> đang chạy <code>HTTP/1.1</code>; chuẩn hóa thứ bậc heading toàn site (gỡ nút <code>&lt;h4&gt;</code> đứng trước <code>&lt;h1&gt;</code>, sửa 12 lần nhảy cấp ở Blog Hub); giảm DOM Job Listing từ <b>3.866–4.206</b> phần tử tĩnh; cắt 11 font preload còn sót ở Homepage/Blog kèm xóa thẻ preload rỗng; bổ sung Schema <code>CollectionPage + ItemList</code>.</li>
+  <li><b>Nhóm P2 (hạng mục 9–11)</b> gộp các chỉnh sửa cùng tệp mã nguồn để tránh chia nhỏ thành nhiều ticket (chuẩn hóa 1 lần component thẻ tin, giảm 47 file CSS trên Job Detail và chỉ tách JS nếu INP chưa đạt sau khi dọn GTM, bọc <code>&lt;nav&gt;</code> Main Menu và kiểm tra nội dung tab Job Detail sẵn trong DOM SSR). <b>10 hạng mục</b> đã hoàn thành hoặc có tác động SEO thấp được lược bỏ khỏi danh sách thực thi (<a href="#luoc-bo">xem mục 13</a>).</li>
+</ol>
+</div>
+
+<details><summary>Cách đọc tài liệu, phạm vi đo trực tiếp (15/12/2026) và liên thông tài liệu 27/11</summary><div class="in">
+<ul>
+  <li><span class="tag p0">P0</span> ảnh hưởng trực tiếp tới khả năng Google đọc đủ nội dung chính, lập chỉ mục hoặc chỉ số Core Web Vitals (<code>INP</code>). <span class="tag p1">P1</span> ảnh hưởng tới hiệu suất crawl, tốc độ tải (<code>LCP</code>), cấu trúc trang hoặc dữ liệu có cấu trúc. <span class="tag p2">P2</span> là các nhóm việc sửa gộp khi mở cùng tệp mã nguồn hoặc cần đo lại trước khi quyết định.</li>
+  <li>Số thứ tự <code>1–11</code>, mức ưu tiên, tên hạng mục, cột «Việc cần làm» và «Nghiệm thu sau khi chỉnh» trùng khớp 1-1 với tab Google Sheet <b>«2.2 Technical Advance - Semantic HTML5 (15/12)»</b>. Hạng mục có nhãn <span class="newtag">BỔ SUNG 15/12</span> là điểm phát hiện mới hoặc trước đó bị bỏ sót khi chuyển từ tab Audit.</li>
+  <li><b>Liên thông với tài liệu kỹ thuật ngày 27/11/2026:</b> Tài liệu này kế thừa kết quả triển khai sau ngày 27/11 (ghi nhận CareerViet đã gỡ xong vector embedding và giảm một phần <code>next-intl</code> messages), giữ nhất quán các hạng mục liên thông (mục 1 ↔ #1, mục 4 ↔ #14, mục 9 ↔ #17 của tài liệu 27/11) và không lặp lại các hạng mục ngoài phạm vi Technical Advance / Semantic HTML5 (như Filter, Redirect, Robots.txt, Sitemap).</li>
+  <li><b>Phương pháp đo ngày 15/12/2026:</b> Tải HTML trực tiếp bằng User-Agent <code>Googlebot Smartphone</code> với <code>Accept-Encoding: gzip</code> và kiểm tra đàm phán giao thức bằng TLS ALPN + header <code>Accept-Encoding: br</code> trên 6 URL mẫu: Homepage (<code>/vi</code>), 3 trang Job Listing (<code>tat-ca-viec-lam-vi.html</code>, <code>c2l8</code>, <code>c31l4</code>), Job Detail (<code>35C90A4C</code>) và Blog Hub (<code>/vi/talentcommunity</code>). Ngoài ra kiểm tra trực tiếp tệp <code>GTM-KTKWM2</code>, các tệp CSS/JS trên <code>assets.careerviet.vn</code> và phản hồi <code>/_next/image</code>.</li>
+  <li><b>Giới hạn:</b> Phép đo chỉ đánh giá HTML máy chủ, phản hồi HTTP và kích thước tệp tĩnh. Chưa có kết quả đo lại chỉ số <code>LCP/INP/CLS</code> thực tế trên Chrome sau khi dọn GTM và chưa lấy được danh sách lỗi đầy đủ từ W3C Validator (cổng tự động trả 403). Xem danh sách cần bổ sung ở <a href="#du-lieu">mục 14</a>.</li>
+</ul>
+</div></details>
+
+<h2 id="tong-quan" data-toc="Bảng 11 hạng mục">Bảng 11 hạng mục theo thứ tự ưu tiên</h2>
+<div class="tw">
+<table>
+  <tr><th>#</th><th>Mức</th><th>Hạng mục</th><th>Nhóm trang chịu ảnh hưởng</th><th>Đội phụ trách</th><th>Trạng thái 15/12</th></tr>
+  <tr><td>1</td><td><span class="tag p0">P0</span></td><td><a href="#h1">HTML Job Listing &gt; 2 MB do lệch build giữa node &amp; RSC payload còn nặng</a></td><td>Job Listing, Job Detail, Homepage</td><td>Dev + DevOps</td><td>Đang sửa - Chưa đạt</td></tr>
+  <tr><td>2</td><td><span class="tag p0">P0</span></td><td><a href="#h2">Trùng lặp 2 thẻ <code>&lt;h1&gt;</code> trên Job Listing &amp; 249 khung skeleton chen sau H1</a></td><td>Job Listing</td><td>Dev</td><td>Đang sửa - Chưa đạt</td></tr>
+  <tr><td>3</td><td><span class="tag p0">P0</span></td><td><a href="#h3">Dọn Tracking Stack trong GTM (<code>GTM-KTKWM2</code>: 682 KB) giảm nghẽn INP</a></td><td>Toàn site</td><td>Marketing + Dev</td><td>Chờ triển khai</td></tr>
+  <tr><td>4</td><td><span class="tag p1">P1</span></td><td><a href="#h4">Bật HTTP/2 (kèm nén Brotli) cho domain chính <code>careerviet.vn</code></a></td><td>Toàn site (origin)</td><td>DevOps</td><td>Chờ triển khai</td></tr>
+  <tr class="newrow"><td>5</td><td><span class="tag p1">P1</span></td><td><a href="#h5">Chuẩn hóa Heading Hierarchy toàn site (header <code>&lt;h4&gt;</code>, Blog Hub, SEO footer)</a><span class="newtag">BỔ SUNG 15/12</span></td><td>Toàn site, Blog Hub, JL SEO footer</td><td>Dev + SEO</td><td>Chờ triển khai</td></tr>
+  <tr class="newrow"><td>6</td><td><span class="tag p1">P1</span></td><td><a href="#h6">Giảm kích thước DOM Job Listing (3.866–4.206 node tĩnh)</a><span class="newtag">BỔ SUNG 15/12</span></td><td>Job Listing</td><td>Dev</td><td>Chờ triển khai</td></tr>
+  <tr><td>7</td><td><span class="tag p1">P1</span></td><td><a href="#h7">Cắt 11 font preload trên Homepage &amp; Blog + xóa thẻ <code>preload href=""</code> rỗng</a></td><td>Homepage, Blog, JL, JD</td><td>Dev</td><td>Đang sửa - Chưa đạt</td></tr>
+  <tr><td>8</td><td><span class="tag p1">P1</span></td><td><a href="#h8">Bổ sung Schema <code>CollectionPage + ItemList</code> cho Job Listing</a></td><td>Job Listing</td><td>Dev</td><td>Chờ triển khai</td></tr>
+  <tr><td>9</td><td><span class="tag p2">P2</span></td><td><a href="#h9">Gộp chuẩn hóa 1 lần component Job Card (<code>&lt;article&gt;</code>, <code>&lt;time datetime&gt;</code>, <code>&lt;h3&gt;/&lt;p&gt;</code>, bỏ <code>id</code> trùng)</a></td><td>Job Listing, Job Detail, Homepage</td><td>Dev</td><td>Đang sửa - Chưa đạt</td></tr>
+  <tr class="newrow"><td>10</td><td><span class="tag p2">P2</span></td><td><a href="#h10">Giảm phân mảnh CSS trên Job Detail (47 file CSS) &amp; đo lại JS bundle sau khi dọn GTM</a><span class="newtag">BỔ SUNG 15/12</span></td><td>Job Detail, Job Listing</td><td>SEO → Dev</td><td>Cần đo lại</td></tr>
+  <tr class="newrow"><td>11</td><td><span class="tag p2">P2</span></td><td><a href="#h11">Bọc <code>&lt;nav&gt;</code> Main Menu / Phân trang &amp; xác minh Tab Job Detail sẵn trong DOM SSR</a><span class="newtag">BỔ SUNG 15/12</span></td><td>Toàn site, Job Detail</td><td>Dev + SEO</td><td>Đang sửa - Chưa đạt</td></tr>
+</table>
+</div>
+
+<details id="lenh-kiem"><summary>Lệnh kiểm chung dùng khi nghiệm thu</summary><div class="in">
+<div class="code-hd"><span>1. Biến User-Agent (Googlebot Smartphone)</span><button class="cp" type="button">Chép mẫu</button></div>
+<pre><code>UA='Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.139 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'</code></pre>
+<div class="code-hd"><span>2. Đo dung lượng HTML giải nén, số thẻ H1 và số khung skeleton (lặp 5 lần)</span><button class="cp" type="button">Chép mẫu</button></div>
+<pre><code>for i in 1 2 3 4 5; do
+  curl -s --compressed -A "$UA" "https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html" -o /tmp/cv.html
+  python3 -c "import re; h=open('/tmp/cv.html',encoding='utf-8',errors='replace').read(); print(f'Run $i: bytes={len(h.encode())} h1={len(re.findall(r\"&lt;h1\\b\",h,re.I))} skeleton={len(re.findall(r\"SearchJobResultLoading\",h))}')"
+done</code></pre>
+<div class="code-hd"><span>3. Kiểm tra giao thức HTTP/2 và nén Brotli trên domain chính</span><button class="cp" type="button">Chép mẫu</button></div>
+<pre><code>curl -sI --http2 -H "Accept-Encoding: br, gzip" https://careerviet.vn/vi | grep -iE "HTTP/|content-encoding|alt-svc|server"</code></pre>
+</div></details>
+
+<h2 id="hien-trang" data-toc="Số đo hiện trạng 15/12">Bức tranh số đo trực tiếp ngày 15/12/2026</h2>
+<p>Hai biểu đồ dưới đây tổng hợp số đo trực tiếp trên 6 URL đại diện để thấy rõ ba điểm chính: bản build cũ vẫn vượt mốc 2 MB trên trang danh sách tổng, kích thước DOM Job Listing gấp gần 3 lần ngưỡng khuyến nghị, và trang Job Detail đang nạp 47 tệp CSS.</p>
+
+<div class="svgbox">
+  <svg viewBox="0 0 860 250" role="img" aria-label="So sánh dung lượng HTML đã giải nén so với ngưỡng 2 MB của Googlebot">
+    <text x="16" y="20" font-size="13.5" font-weight="700" fill="#1b2333">1. Dung lượng HTML đã giải nén (MB) so với ngưỡng đọc 2,0 MB của Googlebot (đo 15/12/2026)</text>
+    <rect x="260" y="34" width="12" height="10" fill="#c8102e" rx="2"/><text x="278" y="43" font-size="11.5" fill="#1b2333">Vượt ngưỡng 2,0 MB</text>
+    <rect x="420" y="34" width="12" height="10" fill="#276AE6" rx="2"/><text x="438" y="43" font-size="11.5" fill="#1b2333">Bản build mới (&lt; 1,5 MB)</text>
+    <rect x="595" y="34" width="12" height="10" fill="#0b7a4b" rx="2"/><text x="613" y="43" font-size="11.5" fill="#1b2333">Dưới 1,0 MB</text>
+    <line x1="260" x2="260" y1="54" y2="222" stroke="#1b2333"/>
+    <line x1="480" x2="480" y1="54" y2="222" stroke="#e3e7ee"/>
+    <line x1="590" x2="590" y1="54" y2="222" stroke="#d9a300" stroke-dasharray="4 3"/>
+    <line x1="700" x2="700" y1="54" y2="222" stroke="#c8102e" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="260" y="239" font-size="11" text-anchor="middle" fill="#5b6577">0 MB</text>
+    <text x="480" y="239" font-size="11" text-anchor="middle" fill="#5b6577">1,0 MB</text>
+    <text x="590" y="239" font-size="11" text-anchor="middle" fill="#8a6200">Mục tiêu 1,5 MB</text>
+    <text x="700" y="239" font-size="11" text-anchor="middle" font-weight="700" fill="#c8102e">Trần 2,0 MB</text>
+
+    <text x="250" y="76" font-size="12" text-anchor="end" fill="#1b2333">tat-ca-viec-lam (3/4 lần đo · build cũ)</text>
+    <rect x="260" y="62" width="451" height="18" fill="#c8102e" rx="3"/>
+    <text x="717" y="76" font-size="11.5" font-weight="700" fill="#c8102e">2,05 MB (919 KB messages)</text>
+
+    <text x="250" y="104" font-size="12" text-anchor="end" fill="#1b2333">JL Kinh doanh Hà Nội (c31l4)</text>
+    <rect x="260" y="90" width="240" height="18" fill="#276AE6" rx="3"/>
+    <text x="506" y="104" font-size="11.5" fill="#1b2333">1,09 MB (RSC 776 KB)</text>
+
+    <text x="250" y="132" font-size="12" text-anchor="end" fill="#1b2333">JL Kế toán TP.HCM (c2l8)</text>
+    <rect x="260" y="118" width="235" height="18" fill="#276AE6" rx="3"/>
+    <text x="501" y="132" font-size="11.5" fill="#1b2333">1,07 MB (RSC 771 KB · giảm từ 2,07 MB)</text>
+
+    <text x="250" y="160" font-size="12" text-anchor="end" fill="#1b2333">Blog Hub (/vi/talentcommunity)</text>
+    <rect x="260" y="146" width="226" height="18" fill="#276AE6" rx="3"/>
+    <text x="492" y="160" font-size="11.5" fill="#1b2333">1,03 MB (RSC 776 KB)</text>
+
+    <text x="250" y="188" font-size="12" text-anchor="end" fill="#1b2333">Homepage (/vi)</text>
+    <rect x="260" y="174" width="190" height="18" fill="#0b7a4b" rx="3"/>
+    <text x="456" y="188" font-size="11.5" fill="#1b2333">0,86 MB (RSC 720 KB)</text>
+
+    <text x="250" y="216" font-size="12" text-anchor="end" fill="#1b2333">Job Detail (35C90A4C)</text>
+    <rect x="260" y="202" width="182" height="18" fill="#0b7a4b" rx="3"/>
+    <text x="448" y="216" font-size="11.5" fill="#1b2333">0,83 MB (giảm từ 1,56 MB · mục tiêu &lt; 0,70 MB)</text>
+  </svg>
+</div>
+
+<div class="svgbox">
+  <svg viewBox="0 0 860 205" role="img" aria-label="Số lượng phần tử DOM tĩnh và số tệp CSS/JS theo nhóm trang">
+    <text x="16" y="20" font-size="13.5" font-weight="700" fill="#1b2333">2. Kích thước DOM tĩnh (phần tử HTML) và số tệp CSS/JS nạp trên từng nhóm trang (15/12/2026)</text>
+    <line x1="220" x2="220" y1="36" y2="178" stroke="#1b2333"/>
+    <line x1="385" x2="385" y1="36" y2="178" stroke="#c8102e" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="385" y="194" font-size="11" text-anchor="middle" font-weight="700" fill="#c8102e">Ngưỡng Lighthouse: 1.500 node</text>
+    <text x="220" y="194" font-size="11" text-anchor="middle" fill="#5b6577">0</text>
+    <text x="550" y="194" font-size="11" text-anchor="middle" fill="#5b6577">3.000</text>
+    <text x="715" y="194" font-size="11" text-anchor="middle" fill="#5b6577">4.500</text>
+
+    <text x="210" y="60" font-size="12" text-anchor="end" fill="#1b2333">Job Listing (tat-ca-viec-lam)</text>
+    <rect x="220" y="46" width="463" height="18" fill="#c8102e" rx="3"/>
+    <text x="690" y="60" font-size="11.5" fill="#1b2333"><b>4.206 node</b> · 24 CSS · 53 JS</text>
+
+    <text x="210" y="92" font-size="12" text-anchor="end" fill="#1b2333">Job Listing (c2l8 / c31l4)</text>
+    <rect x="220" y="78" width="429" height="18" fill="#c9651b" rx="3"/>
+    <text x="656" y="92" font-size="11.5" fill="#1b2333"><b>3.866–3.902 node</b> · 24 CSS · 53 JS</text>
+
+    <text x="210" y="124" font-size="12" text-anchor="end" fill="#1b2333">Blog Hub (/vi/talentcommunity)</text>
+    <rect x="220" y="110" width="268" height="18" fill="#276AE6" rx="3"/>
+    <text x="495" y="124" font-size="11.5" fill="#1b2333"><b>2.434 node</b> · 23 CSS · 44 JS</text>
+
+    <text x="210" y="156" font-size="12" text-anchor="end" fill="#1b2333">Homepage / Job Detail</text>
+    <rect x="220" y="142" width="152" height="18" fill="#0b7a4b" rx="3"/>
+    <text x="379" y="156" font-size="11.5" fill="#1b2333"><b>1.170–1.385 node</b> · <tspan fill="#c8102e" font-weight="700">JD nạp 47 CSS</tspan> · 43–51 JS</text>
+  </svg>
+</div>
+
+<!-- ============ HẠNG MỤC 1 ============ -->
+<h2 id="h1" data-toc="1. HTML > 2 MB & RSC payload" data-p="p0"><span class="tag p0">P0</span>1. HTML Job Listing &gt; 2 MB do lệch build giữa node &amp; RSC payload còn nặng</h2>
+<div class="hm"><span><b>Mức</b> P0</span><span><b>Nhóm trang</b> Job Listing, Job Detail, Homepage</span><span><b>Phụ trách</b> Dev + DevOps</span><span><b>Liên thông</b> Mục #1 tài liệu 27/11</span><span><a href="#task-1">Việc cần làm và nghiệm thu</a></span></div>
+<div class="lead"><b>Tóm tắt:</b> CareerViet đã xử lý xong bước gỡ vector embedding và giảm bảng dịch <code>next-intl</code> từ 919 KB xuống 337 KB ở bản build mới (<code>c2l8</code> giảm từ 2,07 MB xuống 1,07 MB). Tuy nhiên phép đo 15/12 cho thấy hai phần chưa hoàn tất: trang <code>tat-ca-viec-lam-vi.html</code> vẫn trả bản build cũ nặng <b>2,05 MB</b> ở 3/4 lần gọi (vượt trần 2 MB của Googlebot), và bản build mới vẫn nhúng 337 KB <code>messages</code> cùng toàn bộ bài viết công cụ (TNCN, BHXH, Hoàn thuế) vào dữ liệu RSC.</div>
+
+<h3>Hiện trạng đo ngày 15/12/2026</h3>
+<div class="tw">
+<table>
+  <tr><th>URL đo trực tiếp</th><th>Mã webpack trả về</th><th class="n">HTML chưa nén</th><th class="n">Tổng RSC script</th><th class="n">Gói <code>messages</code> lớn nhất</th><th>Tình trạng</th></tr>
+  <tr><td><a class="u" href="https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html" target="_blank" rel="noopener">tat-ca-viec-lam-vi.html</a> (3/4 lần đo)</td><td><code>webpack-755d71ea...js</code></td><td class="n"><mark>2.048.158 B (2,05 MB)</mark></td><td class="n">1.556.288 B</td><td class="n">919.290 B</td><td>Bản build cũ còn lưu ở node/cache — vượt trần 2 MB</td></tr>
+  <tr><td><a class="u" href="https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html" target="_blank" rel="noopener">tat-ca-viec-lam-vi.html</a> (1/4 lần đo)</td><td><code>webpack-c42e9302...js</code></td><td class="n">1.043.769 B (1,04 MB)</td><td class="n">~750 KB</td><td class="n">337.296 B</td><td>Bản build mới</td></tr>
+  <tr><td><a class="u" href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener">ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</a></td><td><code>webpack-c42e9302...js</code></td><td class="n">1.067.891 B (1,07 MB)</td><td class="n">770.773 B</td><td class="n">337.296 B</td><td>Đạt &lt; 2 MB nhưng còn bài viết công cụ trong RSC</td></tr>
+  <tr><td><a class="u" href="https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-tai-ha-noi-c31l4-vi.html" target="_blank" rel="noopener">ban-hang-kinh-doanh-tai-ha-noi-c31l4-vi.html</a></td><td><code>webpack-c42e9302...js</code></td><td class="n">1.092.989 B (1,09 MB)</td><td class="n">776.184 B</td><td class="n">337.296 B</td><td>Đạt &lt; 2 MB nhưng còn bài viết công cụ trong RSC</td></tr>
+  <tr><td><a class="u" href="https://careerviet.vn/vi/tim-viec-lam/hygiene-auditor-kiem-soat-an-toan-thuc-pham-ha-noi.35C90A4C.html" target="_blank" rel="noopener">Job Detail 35C90A4C</a></td><td><code>webpack-c42e9302...js</code></td><td class="n">828.928 B (0,83 MB)</td><td class="n">711.869 B</td><td class="n">~337 KB</td><td>Giảm từ 1,56 MB (04/12), chưa đạt ngưỡng &lt; 700 KB</td></tr>
+</table>
+</div>
+<ul>
+  <li>Trong 5 gói RSC lớn nhất của cả Homepage lẫn Job Listing bản build mới, vẫn xuất hiện nguyên văn các bài viết công cụ: Thuế TNCN (<code>33.983 B</code>), BHXH 1 lần (<code>30.371 B</code>), Hoàn thuế TNCN (<code>23.160 B</code>)... Dù những nội dung này không hiển thị trên trang Job Listing.</li>
+  <li>Tình trạng cùng một URL trả xen kẽ hai mã webpack (<code>755d71ea</code> vs <code>c42e9302</code>) chứng tỏ còn ít nhất một node ứng dụng hoặc lớp cache phía trước chưa được làm mới đồng bộ.</li>
+</ul>
+
+<h3>Tác động</h3>
+<ul>
+  <li>Googlebot chỉ đọc khoảng 2 MB đầu tiên của tài liệu HTML đã giải nén<span class="i" tabindex="0">i<span class="tip">Tài liệu Googlebot xác định giới hạn đọc HTML là 2 MB sau giải nén. Nội dung nằm sau mốc này bị cắt bỏ và không được lập chỉ mục. <a href="https://developers.google.com/search/docs/crawling-indexing/googlebot" target="_blank" rel="noopener">Xem tài liệu Google</a></span></span>. Khi node trả bản 2,05 MB, phần tin cuối danh sách, link phân trang và lệnh <code>$RC</code> mở khối nội dung ẩn bị cắt.</li>
+  <li>Gửi 720–776 KB dữ liệu RSC dư thừa trên mỗi lượt tải làm tăng chi phí crawl của Googlebot (Cost of Retrieval) và kéo dài thời gian xử lý trang trên trình duyệt di động.</li>
+</ul>
+
+<div class="sol">
+  <div class="sol-t">Mẫu sửa 1: Đồng bộ xả cache build mới &amp; lọc dữ liệu công cụ khỏi RootLayout</div>
+  <p>Xả sạch cache lớp proxy/node sau khi xác nhận toàn bộ pod chạy cùng mã build mới, đồng thời chỉ nạp bài viết công cụ tại đúng route <code>/tinh-luong-gross-net</code> hoặc <code>/cong-cu</code> thay vì truyền qua layout dùng chung.</p>
+  <div class="ba">
+    <div><div class="code-hd bad"><span>Hiện tại (lệch build + nhúng bài công cụ toàn site)</span></div><pre><code>// RootLayout gửi chung 337 KB messages + bài viết công cụ
+export default async function RootLayout({ children }) {
+<span class="dl-r">  const messages = await getMessages(); // 337 KB (bản cũ 919 KB)</span><span class="dl-r">  const toolArticles = await getToolGuides(); // ~100-390 KB</span>  return &lt;AppShell messages={messages} tools={toolArticles}&gt;{children}&lt;/AppShell&gt;;
+}</code></pre></div>
+    <div><div class="code-hd good"><span>Cách sửa (lọc theo route + gắn ngưỡng CI)</span><button class="cp" type="button">Chép mẫu</button></div><pre><code>// RootLayout chỉ gửi namespace tối thiểu (&lt; 150 KB)
+export default async function RootLayout({ children }) {
+<span class="dl-g">  const all = await getMessages();</span><span class="dl-g">  const base = pick(all, ['header', 'footer', 'common']);</span>  return &lt;AppShell messages={base}&gt;{children}&lt;/AppShell&gt;;
+}
+<span class="dl-g">// Bài viết công cụ chỉ fetch trong route /cong-cu/*</span>
+<span class="dl-g">// CI check: báo lỗi nếu HTML Job Listing &gt; 1.500.000 byte</span></code></pre></div>
+  </div>
+</div>
+
+<h3 id="task-1">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
+  <tr>
+    <td><ol>
+      <li>Xả sạch cache và đồng bộ bản build mới trên toàn bộ node/pod để 100% URL không còn trả bản 2,05 MB.</li>
+      <li>Tách chuỗi bài viết công cụ (TNCN, BHXH, Hoàn thuế) khỏi dữ liệu gửi xuống Job Listing và Homepage.</li>
+      <li>Thu gọn thêm bảng dịch next-intl theo từng route (mục tiêu &lt;150 KB; Job Detail &lt;700 KB).</li>
+      <li>Gắn kiểm tra tự động trong CI cảnh báo khi HTML Job Listing vượt 1,5 MB.</li>
+    </ol></td>
+    <td><ol>
+      <li>Đo 5 lần liên tiếp bằng curl --compressed (UA Googlebot) trên tat-ca-viec-lam-vi.html và 10 URL JL mẫu: 100% dưới 1,5 MB (cổng cứng &lt;2 MB), 0 lần rơi về build cũ.</li>
+      <li>Job Detail dưới 700 KB.</li>
+      <li>Tin thứ 50, link phân trang và $RC đều nằm trước byte 1.500.000.</li>
+    </ol></td>
+  </tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 2 ============ -->
+<h2 id="h2" data-toc="2. Trùng 2 H1 & skeleton sau H1" data-p="p0"><span class="tag p0">P0</span>2. Trùng lặp 2 thẻ <code>&lt;h1&gt;</code> trên Job Listing &amp; 249 khung chờ tải (skeleton) chen ngay sau H1</h2>
+<div class="hm"><span><b>Mức</b> P0</span><span><b>Nhóm trang</b> Job Listing (<code>/viec-lam/*</code>)</span><span><b>Phụ trách</b> Dev</span><span><a href="#task-2">Việc cần làm và nghiệm thu</a></span></div>
+<div class="lead"><b>Tóm tắt:</b> Trang Job Listing hiện đã có thẻ <code>&lt;h1&gt;</code> động đầy đủ ngành, khu vực và số lượng tin. Tuy nhiên trên 3/3 URL Job Listing đo trực tiếp ngày 15/12, HTML máy chủ in ra <b>2 thẻ <code>&lt;h1&gt;</code> giống hệt nhau</b> trên cùng một trang và chèn ngay <b>249 nút skeleton</b> giữa H1 thứ nhất và danh sách tin thật.</div>
+
+<h3>Hiện trạng đo ngày 15/12/2026</h3>
+<div class="tw">
+<table>
+  <tr><th>URL Job Listing mẫu</th><th class="n">Số thẻ <code>&lt;h1&gt;</code></th><th class="n">Vị trí <code>&lt;h1&gt;</code> 1</th><th class="n">Vị trí <code>&lt;h1&gt;</code> 2</th><th class="n">Số chuỗi skeleton</th></tr>
+  <tr><td><a class="u" href="https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html" target="_blank" rel="noopener">tat-ca-viec-lam-vi.html</a></td><td class="n"><mark>2</mark></td><td class="n">byte 37.360</td><td class="n">byte 790.367</td><td class="n">249</td></tr>
+  <tr><td><a class="u" href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener">ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</a></td><td class="n"><mark>2</mark></td><td class="n">byte 44.315</td><td class="n">byte 800.146</td><td class="n">249</td></tr>
+  <tr><td><a class="u" href="https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-tai-ha-noi-c31l4-vi.html" target="_blank" rel="noopener">ban-hang-kinh-doanh-tai-ha-noi-c31l4-vi.html</a></td><td class="n"><mark>2</mark></td><td class="n">byte 70.235</td><td class="n">byte 826.902</td><td class="n">249</td></tr>
+</table>
+</div>
+<ul>
+  <li><b>Vị trí <code>&lt;h1&gt;</code> thứ nhất:</b> nằm trong khối <code>&lt;div class="job-found SearchJobResultLoading_listHeader__cRmzz"&gt;</code> — ngay sau thẻ đóng <code>&lt;/h1&gt;</code> là hàng loạt thẻ <code>&lt;div class="SearchJobResultLoading_line__..."&gt;</code> và <code>&lt;h4&gt;&lt;div class="Skeleton_skeleton-loading..."&gt;&lt;/div&gt;&lt;/h4&gt;</code>.</li>
+  <li><b>Vị trí <code>&lt;h1&gt;</code> thứ hai:</b> lặp lại nguyên văn bên trong khối streaming ẩn <code>&lt;div hidden id="S:0"&gt;</code> cùng danh sách 50 tin tuyển dụng thật.</li>
+</ul>
+
+<h3>Tác động</h3>
+<ul>
+  <li>HTML máy chủ có hai thẻ <code>&lt;h1&gt;</code> trùng nhau và khối dữ liệu chính bị đẩy xuống cuối tệp trong <code>&lt;div hidden id="S:0"&gt;</code>; nếu xảy ra lỗi cắt tải hoặc trì hoãn hydration, Googlebot nhìn thấy trang gồm tiêu đề kèm khung chờ tải trống.</li>
+  <li>249 nút skeleton chen ngay sau <code>&lt;h1&gt;</code> phá vỡ mạch nội dung mở đầu (~400 ký tự đầu tiên dùng để xác định trọng tâm trang) và góp phần trực tiếp vào lỗi phình DOM ở <a href="#h6">hạng mục 6</a>.</li>
+</ul>
+
+<div class="sol">
+  <div class="sol-t">Mẫu sửa 2: Đặt duy nhất 1 thẻ &lt;h1&gt; ngoài vùng Suspense và bỏ khung skeleton khỏi HTML SSR</div>
+  <p>Tách tiêu đề <code>&lt;h1&gt;</code> ra khỏi thành phần loading fallback và chỉ hiển thị skeleton khi người dùng chuyển bộ lọc phía client (không in sẵn trong HTML SSR khi danh sách 50 tin đã được tải trên máy chủ). Lưu ý: không cần bọc thêm thẻ <code>&lt;strong&gt;</code> bên trong <code>&lt;h1&gt;</code>.</p>
+  <div class="ba">
+    <div><div class="code-hd bad"><span>Hiện tại (2 thẻ H1 + skeleton in sẵn trong HTML)</span></div><pre><code>&lt;Suspense fallback={
+<span class="dl-r">  &lt;div className="SearchJobResultLoading_listHeader"&gt;</span><span class="dl-r">    &lt;h1&gt;{headingText}&lt;/h1&gt;</span><span class="dl-r">    &lt;JobSkeletonList count={12} /&gt;</span>  &lt;/div&gt;
+}&gt;
+  &lt;div className="job-found"&gt;
+<span class="dl-r">    &lt;h1&gt;{headingText}&lt;/h1&gt;</span>    &lt;JobList jobs={initialJobs} /&gt;
+  &lt;/div&gt;
+&lt;/Suspense&gt;</code></pre></div>
+    <div><div class="code-hd good"><span>Cách sửa (1 thẻ H1 duy nhất, danh sách tin nối liền sau H1)</span><button class="cp" type="button">Chép mẫu</button></div><pre><code>// Render 1 thẻ H1 duy nhất ở Server Component
+&lt;div className="job-found"&gt;
+<span class="dl-g">  &lt;h1&gt;{headingText}&lt;/h1&gt;</span>&lt;/div&gt;
+<span class="dl-g">// Render trực tiếp 50 tin SSR; chỉ bật skeleton khi client đổi filter</span>
+&lt;JobListClient initialJobs={initialJobs} /&gt;</code></pre></div>
+  </div>
+</div>
+
+<h3 id="task-2">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
+  <tr>
+    <td><ol>
+      <li>Giữ duy nhất 1 thẻ &lt;h1&gt; đặt ngoài vùng Suspense/streaming (bỏ thẻ &lt;h1&gt; trong SearchJobResultLoading_listHeader).</li>
+      <li>Loại bỏ khung SearchJobResultLoading/skeleton khỏi HTML máy chủ khi dữ liệu 50 tin đã được SSR sẵn.</li>
+      <li>Không bọc thẻ &lt;strong&gt; thừa bên trong &lt;h1&gt;.</li>
+    </ol></td>
+    <td><ol>
+      <li>View-source (UA Googlebot) trên 100% URL JL mẫu có đúng 1 thẻ &lt;h1&gt; duy nhất, xuất hiện trước byte 800.000.</li>
+      <li>0 chuỗi SearchJobResultLoading / Skeleton_skeleton-loading chen giữa H1 và tin tuyển dụng đầu tiên.</li>
+    </ol></td>
+  </tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 3 ============ -->
+<h2 id="h3" data-toc="3. Dọn GTM Tracking (INP)" data-p="p0"><span class="tag p0">P0</span>3. Dọn Tracking Stack trong GTM (<code>GTM-KTKWM2</code>: 682 KB) giảm nghẽn main-thread (INP)</h2>
+<div class="hm"><span><b>Mức</b> P0</span><span><b>Nhóm trang</b> Toàn site</span><span><b>Phụ trách</b> Marketing/Tracking + Dev</span><span><a href="#task-3">Việc cần làm và nghiệm thu</a></span></div>
+<div class="lead"><b>Tóm tắt:</b> Tệp container <code>GTM-KTKWM2</code> nạp trên mọi trang có dung lượng <b>682 KB</b>, chứa <b>12 mã GA4</b>, <b>1 mã Google Ads</b>, <b>3 mã Universal Analytics đã ngưng hoạt động</b> cùng các mã tiếp thị lại (Facebook Pixel, Criteo, RTB). Điểm thuận lợi là đội Marketing/Tracking có thể dọn trực tiếp trên giao diện GTM mà không cần chờ sprint của đội Dev ứng dụng.</div>
+
+<h3>Hiện trạng đo ngày 15/12/2026</h3>
+<div class="urls">
+  <b>Nguồn kiểm tra trực tiếp:</b> <a class="u" href="https://www.googletagmanager.com/gtm.js?id=GTM-KTKWM2" target="_blank" rel="noopener">https://www.googletagmanager.com/gtm.js?id=GTM-KTKWM2</a> (681.619 byte)
+</div>
+<div class="tw">
+<table>
+  <tr><th>Nhóm mã phát hiện trong GTM-KTKWM2</th><th class="n">Số lượng</th><th>Mã cụ thể đo được ngày 15/12/2026</th><th>Hành động khuyến nghị</th></tr>
+  <tr><td>Universal Analytics (đã ngưng hoạt động từ 07/2024) + <code>analytics.js</code></td><td class="n"><mark>3 mã</mark></td><td><code>UA-29093916-1</code> · <code>UA-29093916-8</code> · <code>UA-5707772-1</code></td><td>Gỡ bỏ ngay (0 rủi ro)</td></tr>
+  <tr><td>Google Analytics 4 (<code>G-*</code>)</td><td class="n"><mark>12 mã</mark></td><td><code>G-36EK1ZC3GR</code>, <code>G-5DHSN6BF4M</code>, <code>G-649BTQ328X</code>, <code>G-6W94C972VK</code>, <code>G-6ZG50DXMHR</code>, <code>G-969YXT99VC</code>, <code>G-9WDL9JQ84J</code>, <code>G-BPPHEXV5MW</code>, <code>G-DDKGVNZ9BG</code>, <code>G-H0F7M36D44</code>, <code>G-HENT922PC6</code>, <code>G-NVKW3M996C</code>, <code>G-VDY4EX4H0P</code></td><td>Rà soát với Marketing, chỉ giữ property đang dùng báo cáo chính thức</td></tr>
+  <tr><td>Google Ads</td><td class="n">1 mã</td><td><code>AW-860177919</code></td><td>Giữ nếu đang chạy chiến dịch, kiểm tra trigger</td></tr>
+  <tr><td>Retargeting / bên thứ 3</td><td class="n">3+ mạng</td><td>Facebook Pixel (<code>fbevents</code>), Criteo, RTB (+ Zalo widget xuất hiện trên HTML JL/Blog/JD)</td><td>Chuyển trigger sang sau Window Loaded hoặc sau tương tác đầu tiên</td></tr>
+</table>
+</div>
+
+<h3>Tác động</h3>
+<ul>
+  <li>Thực thi đồng thời hàng chục mã theo dõi trên luồng chính (main-thread) làm chậm thời gian phản hồi khi người dùng bấm lọc tin hoặc bấm nút ứng tuyển trên điện thoại — tác động trực tiếp đến <code>INP</code> (Interaction to Next Paint, một chỉ số trong Core Web Vitals<span class="i" tabindex="0">i<span class="tip">Google thay thế FID bằng INP từ tháng 03/2024. Ngưỡng đạt chuẩn là dưới 200 ms ở phân vị thứ 75 trên thiết bị di động. <a href="https://web.dev/articles/inp" target="_blank" rel="noopener">Xem tài liệu web.dev</a></span></span>).</li>
+  <li>Tồn tại nhiều mã GA4 chạy song song tăng nguy cơ ghi nhận trùng sự kiện hoặc sai lệch số liệu chuyển đổi.</li>
+</ul>
+
+<h3 id="task-3">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
+  <tr>
+    <td><ol>
+      <li>Gỡ ngay 3 mã UA đã ngưng hoạt động và analytics.js trong GTM (không tốn công Dev code app).</li>
+      <li>Rà soát 12 mã GA4 hiện có, giữ đúng các property đang dùng cho báo cáo và tắt mã thừa.</li>
+      <li>Đổi trigger các tag tiếp thị lại (Facebook, Criteo, RTB, Zalo widget) sang chạy sau Window Loaded hoặc sau tương tác đầu tiên.</li>
+      <li>Nếu INP vẫn &gt;200 ms sau bước 1–3, cân nhắc đẩy script bên thứ 3 sang web worker (Partytown).</li>
+    </ol></td>
+    <td><ol>
+      <li>Container GTM-KTKWM2 sau xuất bản có 0 mã UA-* và 0 tham chiếu analytics.js.</li>
+      <li>Chỉ còn đúng danh sách GA4/Ads được Marketing xác nhận.</li>
+      <li>Tag tiếp thị lại không thực thi trước mốc LCP; theo dõi GA4 realtime và PSI Mobile 48h không mất sự kiện Applythanks.</li>
+    </ol></td>
+  </tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 4 ============ -->
+<h2 id="h4" data-toc="4. Bật HTTP/2 & Brotli trên origin" data-p="p1"><span class="tag p1">P1</span>4. Bật HTTP/2 (kèm nén Brotli) cho domain chính <code>careerviet.vn</code></h2>
+<div class="hm"><span><b>Mức</b> P1</span><span><b>Nhóm trang</b> Toàn site (origin <code>careerviet.vn</code>)</span><span><b>Phụ trách</b> DevOps</span><span><b>Liên thông</b> Mục #14 tài liệu 27/11</span><span><a href="#task-4">Việc cần làm và nghiệm thu</a></span></div>
+<div class="lead"><b>Tóm tắt:</b> Bảng checklist cũ ghi nhầm rằng HTML chính đã đạt HTTP/2. Phép đo TLS ALPN ngày 15/12 xác nhận <b>domain chính <code>careerviet.vn</code> đang chạy <code>HTTP/1.1</code> kèm <code>gzip</code></b>, trong khi tên miền tĩnh <code>assets.careerviet.vn</code> đã chạy sẵn <code>HTTP/2</code> kèm <code>Brotli</code>. Đây là cấu hình ở tầng OpenResty/Kong, công triển khai rất nhỏ nhưng có hiệu quả trên toàn site.</div>
+
+<div class="cmp">
+  <div class="box bad"><h4>Domain chính <code>careerviet.vn</code> (OpenResty / Kong)</h4>
+    <p>TLS ALPN ngày 15/12: <b><code>http/1.1</code></b>, không có header <code>Alt-Svc</code>.</p>
+    <p>Phản hồi HTML khi gửi <code>Accept-Encoding: br, gzip</code>: vẫn trả <b><code>content-encoding: gzip</code></b> (Homepage 317 KB, JL c2l8 230 KB trên đường truyền).</p>
+    <p>Toàn bộ ảnh tối ưu qua <code>/_next/image</code> (54–104 ảnh/trang) cũng đi qua chính domain <code>careerviet.vn</code> nên bị giới hạn bởi HTTP/1.1.</p>
+  </div>
+  <div class="box good"><h4>Subdomain tĩnh <code>assets.careerviet.vn</code></h4>
+    <p>TLS ALPN ngày 15/12: đã đạt <b><code>h2</code> (HTTP/2)</b>.</p>
+    <p>Tệp JS/CSS trả <b><code>content-encoding: br</code> (Brotli)</b> kèm <code>cache-control: public, max-age=2592000, immutable</code>.</p>
+    <p>Cần đưa cấu hình lớp origin <code>careerviet.vn</code> lên đồng nhất chuẩn <code>HTTP/2 + Brotli</code>.</p>
+  </div>
+</div>
+
+<h3>Tác động</h3>
+<ul>
+  <li>Googlebot hỗ trợ và ưu tiên crawl qua HTTP/2 để giảm số kết nối TCP đồng thời và tiết kiệm tài nguyên cho máy chủ đích<span class="i" tabindex="0">i<span class="tip">Tài liệu Google Search Central: Googlebot tự động nâng cấp sang HTTP/2 khi máy chủ hỗ trợ, giúp giảm tải máy chủ và tối ưu hiệu suất crawl. <a href="https://developers.google.com/search/blog/2020/09/googlebot-will-soon-speak-http2" target="_blank" rel="noopener">Xem tài liệu Google</a></span></span>.</li>
+  <li>Với người dùng cuối, mỗi trang Job Listing gọi 59–64 ảnh qua <code>https://careerviet.vn/_next/image</code>; chạy HTTP/1.1 khiến trình duyệt phải xếp hàng tối đa 6 kết nối đồng thời, kéo dài thời gian hoàn tất hiển thị trang.</li>
+</ul>
+
+<div class="sol">
+  <div class="sol-t">Mẫu sửa 4: Bật HTTP/2 và Brotli trên OpenResty / Kong (không cần sửa mã Next.js)</div>
+  <div class="ba">
+    <div><div class="code-hd bad"><span>Đang chạy trên careerviet.vn</span></div><pre><code>Server: openresty
+<span class="dl-r">ALPN protocol: http/1.1</span><span class="dl-r">Content-Encoding: gzip</span></code></pre></div>
+    <div><div class="code-hd good"><span>Cấu hình mục tiêu trên OpenResty / Kong</span><button class="cp" type="button">Chép mẫu</button></div><pre><code><span class="dl-g">listen 443 ssl http2;</span><span class="dl-g">brotli on;</span><span class="dl-g">brotli_comp_level 5;</span><span class="dl-g">brotli_types text/html application/json text/plain text/css application/javascript;</span>
+gzip on; # giữ làm fallback cho client cũ</code></pre></div>
+  </div>
+</div>
+
+<h3 id="task-4">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
+  <tr>
+    <td><ol>
+      <li>Bật HTTP/2 (listen 443 ssl http2;) trên OpenResty/Kong cho domain careerviet.vn.</li>
+      <li>Tiện tay bật nén Brotli (brotli on; brotli_types text/html application/json ...) trong cùng tệp cấu hình, giữ gzip làm fallback.</li>
+      <li>Đồng bộ kiểm tra lớp cache bot theo mục #14 tài liệu 27/11.</li>
+    </ol></td>
+    <td><ol>
+      <li>Kiểm tra TLS ALPN / DevTools Network (cột Protocol) cho careerviet.vn và /_next/image trả về h2.</li>
+      <li>Gửi request kèm Accept-Encoding: br nhận header content-encoding: br; trang tải bình thường không lỗi ký tự.</li>
+    </ol></td>
+  </tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 5 ============ -->
+<h2 id="h5" data-toc="5. Heading Hierarchy toàn site" data-p="p1"><span class="tag p1">P1</span>5. Chuẩn hóa Heading Hierarchy toàn site (gỡ <code>&lt;h4&gt;</code> header, Blog Hub, <code>&lt;h1&gt;</code> SEO footer)<span class="newtag">BỔ SUNG 15/12</span></h2>
+<div class="hm"><span><b>Mức</b> P1</span><span><b>Nhóm trang</b> Toàn site (Header), Blog Hub, JL có SEO footer</span><span><b>Phụ trách</b> Dev + SEO</span><span><a href="#task-5">Việc cần làm và nghiệm thu</a></span></div>
+<div class="lead"><b>Tóm tắt:</b> Ba lỗi thứ bậc heading đang xuất hiện ngoài phạm vi thẻ tin tuyển dụng: nút <code>&lt;h4&gt;Dành cho nhà tuyển dụng&lt;/h4&gt;</code> đặt trên thanh điều hướng đầu trang (trước <code>&lt;h1&gt;</code>) ở toàn bộ website; trang Blog Hub nhảy cấp heading 12 lần (<code>H2→H4</code>, <code>H2→H5</code> với 87 thẻ <code>&lt;h5&gt;</code>); và một số URL Job Listing vẫn còn thẻ <code>&lt;h1&gt;</code> thừa trong khối SEO footer.</div>
+
+<h3>Hiện trạng đo ngày 15/12/2026</h3>
+<div class="tw">
+<table>
+  <tr><th>Vị trí / Nhóm trang</th><th>Lỗi đo được trực tiếp</th><th>URL mẫu</th></tr>
+  <tr><td>Header dùng chung toàn site</td><td>Nút <code>&lt;h4&gt;Dành cho nhà tuyển dụng&lt;/h4&gt;</code> nằm trước thẻ <code>&lt;h1&gt;</code> trên Homepage, Job Listing, Job Detail và Blog Hub.</td><td><a class="u" href="https://careerviet.vn/vi" target="_blank" rel="noopener">https://careerviet.vn/vi</a></td></tr>
+  <tr><td>Blog Hub (<code>/vi/talentcommunity</code>)</td><td>12 lần nhảy cấp (<code>H2→H4</code>, <code>H2→H5</code>); có 12 <code>&lt;h2&gt;</code>, 8 <code>&lt;h3&gt;</code>, 17 <code>&lt;h4&gt;</code>, <mark>87 <code>&lt;h5&gt;</code></mark> (nhiều thẻ <code>&lt;h4&gt;/&lt;h5&gt;</code> trống text).</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity</a></td></tr>
+  <tr><td>SEO footer trên một số trang JL</td><td>Phát hiện thẻ <code>&lt;h1&gt;</code> thừa dán nhầm trong dữ liệu SEO footer (mẫu đo ngày 04/12: <i>«Nhu cầu tuyển dụng giảng viên Hà Nội mới nhất 2026»</i>).</td><td><a class="u" href="https://careerviet.vn/viec-lam/giang-vien-tai-ha-noi-kl4-vi.html" target="_blank" rel="noopener">giang-vien-tai-ha-noi-kl4-vi.html</a></td></tr>
+</table>
+</div>
+
+<h3>Tác động</h3>
+<ul>
+  <li>Hệ thống cắt đoạn trích của Google và các bộ máy tìm kiếm dùng cây heading cha làm ngữ cảnh cho từng phần nội dung (ancestor headings). Nhảy cấp tùy tiện hoặc đặt nút điều hướng trong <code>&lt;h4&gt;</code> làm nhiễu cấu trúc phân mục của tài liệu và gây lỗi cho trình đọc màn hình.</li>
+  <li>Việc sửa nút <code>&lt;h4&gt;</code> chỉ nằm tại 1 file Header dùng chung, có thể kết hợp bọc luôn thẻ <code>&lt;nav&gt;</code> ở <a href="#h11">hạng mục 11</a>.</li>
+</ul>
+
+<div class="sol">
+  <div class="sol-t">Mẫu sửa 5: Gỡ &lt;h4&gt; ở nút Header và chuẩn hóa thứ bậc Blog Hub</div>
+  <div class="ba">
+    <div><div class="code-hd bad"><span>Hiện tại (Header &amp; Blog Hub)</span></div><pre><code>&lt;!-- Header dùng chung --&gt;
+<span class="dl-r">&lt;a href="/vi/employers"&gt;&lt;h4&gt;Dành cho nhà tuyển dụng&lt;/h4&gt;&lt;/a&gt;</span>
+&lt;!-- Blog Hub: H2 nhảy thẳng H5 --&gt;
+&lt;h2&gt;Bí quyết tìm việc&lt;/h2&gt;
+<span class="dl-r">&lt;h5&gt;&lt;a href="..."&gt;Trượt phỏng vấn nhiều lần...&lt;/a&gt;&lt;/h5&gt;</span></code></pre></div>
+    <div><div class="code-hd good"><span>Cách sửa (giữ nguyên giao diện qua class CSS)</span><button class="cp" type="button">Chép mẫu</button></div><pre><code>&lt;!-- Header dùng chung --&gt;
+<span class="dl-g">&lt;a href="/vi/employers" class="nav-emp-title"&gt;Dành cho nhà tuyển dụng&lt;/a&gt;</span>
+&lt;!-- Blog Hub: H1 -&gt; H2 (chuyên mục) -&gt; H3 (tiêu đề bài) --&gt;
+&lt;h2&gt;Bí quyết tìm việc&lt;/h2&gt;
+<span class="dl-g">&lt;h3 class="post-title"&gt;&lt;a href="..."&gt;Trượt phỏng vấn nhiều lần...&lt;/a&gt;&lt;/h3&gt;</span></code></pre></div>
+  </div>
+</div>
+
+<h3 id="task-5">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
+  <tr>
+    <td><ol>
+      <li>Đổi &lt;h4&gt;Dành cho nhà tuyển dụng&lt;/h4&gt; ở layout Header chung sang &lt;a&gt; hoặc &lt;span&gt; (giữ nguyên CSS).</li>
+      <li>Chuẩn hóa template Blog Hub theo đúng cấp H1 → H2 (khối/chuyên mục) → H3 (tiêu đề bài viết), bỏ nhảy cấp H2→H4/H5.</li>
+      <li>Đổi toàn bộ thẻ &lt;h1&gt; thừa trong dữ liệu SEO footer sang &lt;h2&gt; và thêm bộ lọc không cho phép lưu &lt;h1&gt; trong nội dung footer.</li>
+    </ol></td>
+    <td><ol>
+      <li>0 thẻ heading xuất hiện trước &lt;h1&gt; trên 4 template chính (Homepage, JL, JD, Blog).</li>
+      <li>0 lỗi nhảy cấp heading trên Blog Hub.</li>
+      <li>0 thẻ &lt;h1&gt; nằm trong khối SEO footer.</li>
+    </ol></td>
+  </tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 6 ============ -->
+<h2 id="h6" data-toc="6. Giảm kích thước DOM JL" data-p="p1"><span class="tag p1">P1</span>6. Giảm kích thước DOM Job Listing (3.866–4.206 node tĩnh)<span class="newtag">BỔ SUNG 15/12</span></h2>
+<div class="hm"><span><b>Mức</b> P1</span><span><b>Nhóm trang</b> Job Listing (<code>/viec-lam/*</code>)</span><span><b>Phụ trách</b> Dev</span><span><a href="#task-6">Việc cần làm và nghiệm thu</a></span></div>
+<div class="lead"><b>Tóm tắt:</b> Phép đo ngày 15/12 ghi nhận HTML tĩnh của trang Job Listing có <b>3.866–4.206 phần tử DOM</b> (chưa tính các node được sinh thêm sau khi React hydrate) — vượt gần 3 lần ngưỡng khuyến nghị <code>&lt; 1.500</code> node của Lighthouse. Hạng mục này đã xuất hiện trong tab Audit gốc nhưng chưa được đưa vào bảng triển khai trước đây.</div>
+
+<h3>Hiện trạng đo ngày 15/12/2026</h3>
+<ul>
+  <li><code>tat-ca-viec-lam-vi.html</code>: <b>4.206</b> phần tử HTML tĩnh · <code>c2l8</code>: <b>3.902</b> · <code>c31l4</code>: <b>3.866</b>.</li>
+  <li>Ba nguồn phình DOM chính trên trang 50 tin: (1) ~249 nút skeleton loading in sẵn trong HTML SSR; (2) mỗi thẻ tin tuyển dụng lồng nhiều tầng <code>&lt;div&gt;/&lt;span&gt;</code> bọc biểu tượng và thuộc tính; (3) các hộp thoại (modal/drawer) bộ lọc và ứng tuyển được mount sẵn vào cây DOM ngay cả khi người dùng chưa mở.</li>
+</ul>
+
+<h3>Tác động</h3>
+<ul>
+  <li>Cây DOM lớn kéo dài thời gian tính toán lại bố cục (style recalculation, reflow, repaint) mỗi khi người dùng tương tác lọc ngành, chọn khu vực hoặc cuộn danh sách trên di động, làm tăng <code>INP</code> và mức tiêu thụ bộ nhớ.</li>
+</ul>
+
+<h3 id="task-6">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
+  <tr>
+    <td><ol>
+      <li>Gỡ hoàn toàn khung skeleton khỏi HTML SSR (đi chung mục 2).</li>
+      <li>Rút gọn các lớp div/span bọc thừa trong component job card (mục tiêu giảm 30–40% số node mỗi thẻ tin).</li>
+      <li>Chỉ mount các hộp thoại/bộ lọc phụ (modal/drawer) khi người dùng mở.</li>
+    </ol></td>
+    <td><ol>
+      <li>Tổng số phần tử DOM tĩnh của trang Job Listing 50 tin giảm từ ~3.900–4.200 xuống ≤ 2.200 node (và tiến tới &lt;1.500–2.000 node).</li>
+      <li>0 node skeleton thừa trong HTML SSR.</li>
+    </ol></td>
+  </tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 7 ============ -->
+<h2 id="h7" data-toc="7. Font preload & preload rỗng" data-p="p1"><span class="tag p1">P1</span>7. Cắt 11 font preload trên Homepage &amp; Blog + xóa thẻ <code>&lt;link rel="preload" href=""&gt;</code> rỗng</h2>
+<div class="hm"><span><b>Mức</b> P1</span><span><b>Nhóm trang</b> Homepage, Blog Hub, Job Listing, Job Detail</span><span><b>Phụ trách</b> Dev</span><span><a href="#task-7">Việc cần làm và nghiệm thu</a></span></div>
+<div class="lead"><b>Tóm tắt:</b> Job Listing và Job Detail đã gỡ xong 11 thẻ font preload, nhưng <b>Homepage (<code>/vi</code>) và Blog Hub (<code>/vi/talentcommunity</code>) vẫn giữ nguyên 11 thẻ <code>&lt;link rel="preload" as="font"&gt;</code></b> nằm trước ảnh LCP. Đồng thời trang Job Listing và Job Detail xuất hiện <b>3–4 thẻ <code>&lt;link rel="preload" as="image" href=""&gt;</code> bị rỗng đường dẫn</b>.</div>
+
+<h3>Hiện trạng đo ngày 15/12/2026</h3>
+<div class="tw">
+<table>
+  <tr><th>Trang mẫu</th><th class="n">Font preload</th><th class="n">Preload ảnh <code>href=""</code> rỗng</th><th>Nhận xét</th></tr>
+  <tr><td>Homepage (<code>/vi</code>)</td><td class="n"><mark>11</mark></td><td class="n">1</td><td>11 file <code>.woff2</code> đứng đầu <code>&lt;head&gt;</code> trước ảnh banner</td></tr>
+  <tr><td>Blog Hub (<code>/vi/talentcommunity</code>)</td><td class="n"><mark>11</mark></td><td class="n">2</td><td>11 file <code>.woff2</code> đứng trước ảnh LCP có <code>fetchpriority="high"</code></td></tr>
+  <tr><td>Job Listing (<code>c2l8</code>, <code>c31l4</code>, <code>jl_all</code>)</td><td class="n">0</td><td class="n"><mark>3</mark></td><td>Đã gỡ font preload; còn 3 thẻ preload ảnh rỗng <code>href=""</code></td></tr>
+  <tr><td>Job Detail (<code>35C90A4C</code>)</td><td class="n">0</td><td class="n"><mark>4</mark></td><td>Đã gỡ font preload; còn 4 thẻ preload ảnh rỗng <code>href=""</code></td></tr>
+</table>
+</div>
+
+<h3>Tác động</h3>
+<ul>
+  <li>Trình duyệt ưu tiên tải đồng thời 11 tệp phông chữ trước khi tải ảnh chính đầu màn hình, ảnh hưởng trực tiếp tới <code>LCP</code> trên Homepage và Blog Hub.</li>
+  <li>Thẻ <code>&lt;link rel="preload" as="image" href=""&gt;</code> là lỗi cú pháp HTML và có thể khiến trình duyệt gửi yêu cầu tải lại chính URL hiện tại.</li>
+</ul>
+
+<div class="sol">
+  <div class="sol-t">Mẫu sửa 7: Chặn render thẻ preload khi URL rỗng và đồng bộ giới hạn font preload</div>
+  <div class="ba">
+    <div><div class="code-hd bad"><span>Hiện tại (in thẻ preload khi URL rỗng)</span></div><pre><code><span class="dl-r">&lt;link rel="preload" as="image" href={bannerUrl || ""} /&gt;</span>
+// Homepage/Blog: nạp preload cả 11 weight woff2</code></pre></div>
+    <div><div class="code-hd good"><span>Cách sửa (kiểm tra điều kiện &amp; giới hạn ≤ 2 font)</span><button class="cp" type="button">Chép mẫu</button></div><pre><code><span class="dl-g">{bannerUrl ? &lt;link rel="preload" as="image" href={bannerUrl} fetchPriority="high" /&gt; : null}</span>
+// next/font: chỉ bật preload: true cho 1-2 weight chính (400, 700)</code></pre></div>
+  </div>
+</div>
+
+<h3 id="task-7">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
+  <tr>
+    <td><ol>
+      <li>Áp dụng cùng cấu hình giới hạn preload tối đa 1–2 font chính (regular + bold) cho Homepage &amp; Blog; đặt ảnh LCP lên trước.</li>
+      <li>Thêm điều kiện kiểm tra URL khác rỗng trước khi render &lt;link rel="preload" as="image"&gt; trên JL và JD.</li>
+      <li>Kiểm tra ảnh đầu màn hình (above-the-fold) không bị gắn loading="lazy".</li>
+    </ol></td>
+    <td><ol>
+      <li>View-source Homepage &amp; Blog Hub có ≤ 2 thẻ &lt;link rel="preload" as="font"&gt;.</li>
+      <li>0 thẻ &lt;link rel="preload" href=""&gt; rỗng trên toàn bộ 4 template chính.</li>
+      <li>Ảnh LCP đầu màn hình không gắn loading="lazy".</li>
+    </ol></td>
+  </tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 8 ============ -->
+<h2 id="h8" data-toc="8. Schema CollectionPage + ItemList" data-p="p1"><span class="tag p1">P1</span>8. Bổ sung Schema <code>CollectionPage + ItemList</code> cho Job Listing</h2>
+<div class="hm"><span><b>Mức</b> P1</span><span><b>Nhóm trang</b> Job Listing (<code>/viec-lam/*</code>)</span><span><b>Phụ trách</b> Dev</span><span><a href="#task-8">Việc cần làm và nghiệm thu</a></span></div>
+<div class="lead"><b>Tóm tắt:</b> Trên 3/3 trang Job Listing đo ngày 15/12, HTML mới chỉ có 2 khối JSON-LD là <code>WebSite</code> và <code>BreadcrumbList</code>. Cần bổ sung <code>CollectionPage</code> kèm <code>mainEntity.ItemList</code> mô tả danh sách tin hiển thị trên trang để hoàn thiện dữ liệu có cấu trúc cấp danh mục.</div>
+
+<h3>Hiện trạng và lưu ý phạm vi tác động</h3>
+<ul>
+  <li><b>Hiện trạng 15/12:</b> Trang <code>c2l8</code>, <code>c31l4</code> và <code>tat-ca-viec-lam-vi.html</code> đều chỉ trả <code>WebSite</code> + <code>BreadcrumbList</code>. Trang Job Detail đã có đầy đủ <code>JobPosting</code>.</li>
+  <li><b>Lưu ý kỹ thuật:</b> Hạng mục này phục vụ chuẩn hóa dữ liệu có cấu trúc (structured data) và khai báo rõ mối quan hệ giữa trang danh mục với các thực thể tin tuyển dụng con; không nên kỳ vọng đây là yếu tố trực tiếp tăng tỷ lệ trích dẫn trên AI Overview/ChatGPT<span class="i" tabindex="0">i<span class="tip">Phân tích nhân quả DiD của Ahrefs trên 1.885 trang (05/2026) cho thấy việc bổ sung JSON-LD không tạo khác biệt có ý nghĩa thống kê lên tỷ lệ trích dẫn AI. Giá trị chính của schema nằm ở structured data, nhận diện thực thể và điều kiện rich result.</span></span>. Nên triển khai sau khi dung lượng HTML đã ổn định dưới 1,5 MB (<a href="#h1">mục 1</a>) để kiểm soát tổng dung lượng trang (khối JSON-LD 50 tin nặng khoảng 6–8 KB).</li>
+</ul>
+
+<div class="sol">
+  <div class="sol-t">Mẫu sửa 8: Khối JSON-LD CollectionPage + ItemList tối giản khớp danh sách SSR</div>
+  <div class="code-hd good"><span>JSON-LD mẫu cho trang Job Listing (chỉ lấy 3 trường gọn: position, name, url)</span><button class="cp" type="button">Chép mẫu</button></div>
+  <pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": ["SearchResultsPage", "CollectionPage"],
+  "name": "Tuyển dụng 791 việc làm Kế toán / Kiểm toán tại Hồ Chí Minh MỚI 12/2026",
+  "url": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html",
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 50,
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Kế toán tổng hợp mạnh thuế", "url": "https://careerviet.vn/vi/tim-viec-lam/ke-toan-tong-hop-manh-thue.35C90A62.html" },
+      { "@type": "ListItem", "position": 2, "name": "Senior Data Analyst", "url": "https://careerviet.vn/vi/tim-viec-lam/senior-data-analyst.35C8F2E7.html" }
+    ]
+  }
+}
+&lt;/script&gt;</code></pre>
+</div>
+
+<h3 id="task-8">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
+  <tr>
+    <td><ol>
+      <li>Bổ sung khối JSON-LD @type ["SearchResultsPage", "CollectionPage"] kèm mainEntity (@type ItemList) liệt kê 20–50 job đang hiển thị trong HTML SSR (position, name, url khớp 100% danh sách trên trang).</li>
+    </ol></td>
+    <td><ol>
+      <li>Rich Results Test / Schema Markup Validator báo 0 lỗi (Error).</li>
+      <li>Danh sách URL trong ItemList khớp hoàn toàn với tin hiển thị trong HTML SSR và không đẩy dung lượng HTML vượt mốc 1,5 MB.</li>
+    </ol></td>
+  </tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 9 ============ -->
+<h2 id="h9" data-toc="9. Gộp chuẩn hóa Job Card" data-p="p2"><span class="tag p2">P2</span>9. Gộp chuẩn hóa 1 lần component Job Card (<code>&lt;article&gt;</code>, <code>&lt;time datetime&gt;</code>, <code>&lt;h3&gt;/&lt;p&gt;</code>, bỏ <code>id</code> trùng)</h2>
+<div class="hm"><span><b>Mức</b> P2</span><span><b>Nhóm trang</b> Job Listing, Job Detail, Homepage</span><span><b>Phụ trách</b> Dev</span><span><b>Liên thông</b> Mục #17 tài liệu 27/11</span><span><a href="#task-9">Việc cần làm và nghiệm thu</a></span></div>
+<div class="lead"><b>Tóm tắt:</b> Thay vì tách thành 4 ticket lẻ gây phân mảnh sprint, hạng mục này gom toàn bộ 4 điều chỉnh HTML ngữ nghĩa nằm trong cùng 1 component thẻ tin tuyển dụng để Dev xử lý trọn gói trong một lần mở mã nguồn (nên làm chung với đợt tinh gọn DOM job card ở <a href="#h6">mục 6</a>).</div>
+
+<h3>Hiện trạng đo ngày 15/12/2026</h3>
+<ul>
+  <li><b>Thứ bậc heading thẻ tin:</b> 50 tiêu đề tin đang dùng <code>&lt;h2&gt;</code> (tạo 55–58 thẻ <code>&lt;h2&gt;</code>/trang, lẫn với 5–8 <code>&lt;h2&gt;</code> nội dung SEO footer) và 50 tên công ty dùng <code>&lt;h3&gt;</code>.</li>
+  <li><b>Thẻ bao <code>&lt;article&gt;</code>:</b> mới áp dụng cho 1–5 tin quảng bá (<code>&lt;article class="campaign-job-card"&gt;</code>); toàn bộ 50 thẻ tin chính vẫn dùng <code>&lt;div&gt;</code>.</li>
+  <li><b>Thuộc tính <code>datetime</code>:</b> Job Listing đã có 98–100 thẻ <code>&lt;time&gt;15-12-2026&lt;/time&gt;</code> nhưng <b>0/100 thẻ</b> có thuộc tính <code>datetime="2026-12-15"</code>; trang Job Detail có 0 thẻ <code>&lt;time&gt;</code>.</li>
+  <li><b>Thuộc tính <code>id</code> trùng:</b> Homepage có <code>id="job_title_tab_35C8AC68"</code> lặp 3 lần và <code>id="job_title_tab_35C9068A"</code> lặp 2 lần (cùng nhóm lỗi <code>id="apply-btn"</code> lặp 50 lần ở mục #17 tài liệu 27/11).</li>
+</ul>
+
+<div class="sol">
+  <div class="sol-t">Mẫu sửa 9: Cấu trúc HTML gọn và chuẩn ngữ nghĩa cho 1 thẻ Job Card</div>
+  <div class="ba">
+    <div><div class="code-hd bad"><span>Hiện tại (div + H2/H3 + &lt;time&gt; thiếu datetime)</span></div><pre><code><span class="dl-r">&lt;div class="job-item"&gt;</span><span class="dl-r">  &lt;h2&gt;&lt;a class="job_link" href="..."&gt;Kế toán tổng hợp&lt;/a&gt;&lt;/h2&gt;</span><span class="dl-r">  &lt;h3&gt;&lt;a class="company-name" href="..."&gt;Công ty ABC&lt;/a&gt;&lt;/h3&gt;</span><span class="dl-r">  &lt;time&gt;15-12-2026&lt;/time&gt;</span>&lt;/div&gt;</code></pre></div>
+    <div><div class="code-hd good"><span>Sau sửa (1 lần chỉnh gọn trong component card)</span><button class="cp" type="button">Chép mẫu</button></div><pre><code><span class="dl-g">&lt;article class="job-item"&gt;</span><span class="dl-g">  &lt;h3 class="job-title"&gt;&lt;a class="job_link" href="..."&gt;Kế toán tổng hợp&lt;/a&gt;&lt;/h3&gt;</span><span class="dl-g">  &lt;p class="company-name"&gt;&lt;a href="..."&gt;Công ty ABC&lt;/a&gt;&lt;/p&gt;</span><span class="dl-g">  &lt;time dateTime="2026-12-15"&gt;15-12-2026&lt;/time&gt;</span><span class="dl-g">&lt;/article&gt;</span></code></pre></div>
+  </div>
+</div>
+
+<h3 id="task-9">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
+  <tr>
+    <td><ol>
+      <li>Mỗi thẻ tin chính bọc bằng &lt;article&gt;, tiêu đề tin dùng &lt;h3&gt; (tên công ty dùng &lt;p&gt;/&lt;span&gt;).</li>
+      <li>100% thẻ &lt;time&gt; trên JL &amp; JD có datetime="YYYY-MM-DD" khớp ngày hiển thị.</li>
+      <li>0 lỗi trùng thuộc tính id trên Homepage và Job Listing.</li>
+    </ol></td>
+    <td><ol>
+      <li>View-source Job Listing: ≥ 50 thẻ &lt;article&gt;; 0 job title dùng &lt;h2&gt;; 0 tên công ty dùng &lt;h3&gt;.</li>
+      <li>100% thẻ &lt;time&gt; trên JL và JD có thuộc tính datetime định dạng ISO-8601.</li>
+      <li>0 giá trị id trùng lặp trên Homepage và Job Listing.</li>
+    </ol></td>
+  </tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 10 ============ -->
+<h2 id="h10" data-toc="10. Phân mảnh CSS & đo lại JS" data-p="p2"><span class="tag p2">P2</span>10. Giảm phân mảnh CSS trên Job Detail (47 file CSS) &amp; đo lại JS bundle sau khi dọn GTM<span class="newtag">BỔ SUNG 15/12</span></h2>
+<div class="hm"><span><b>Mức</b> P2</span><span><b>Nhóm trang</b> Job Detail, Job Listing</span><span><b>Phụ trách</b> SEO → Dev</span><span><a href="#task-10">Việc cần làm và nghiệm thu</a></span></div>
+<div class="lead"><b>Tóm tắt:</b> Chunk JS <code>91771</code> (560 KB) trong bảng audit cũ đã không còn tồn tại ở bản build hiện tại. Tuy nhiên trang Job Detail đang nạp tới <b>47 tệp CSS</b> và 51 tệp JS, còn Job Listing nạp 24 tệp CSS và 53 tệp JS (tổng 2,35 MB chưa nén; tệp lớn nhất <code>34035-...js</code> nặng 292 KB). Cần giảm phân mảnh CSS trên Job Detail và chỉ tách sâu JS sau khi đo lại INP hậu dọn GTM.</div>
+
+<h3>Hiện trạng đo ngày 15/12/2026</h3>
+<ul>
+  <li><b>Job Detail (<code>35C90A4C</code>):</b> <mark>47 tệp CSS</mark> + 51 tệp JS trên một lần tải trang.</li>
+  <li><b>Job Listing (<code>c2l8</code>):</b> 24 tệp CSS + 53 tệp JS (tổng 2.348.289 byte chưa nén; top 3 chunk: <code>34035</code> 292 KB, <code>31255</code> 175 KB, <code>4bd1b696</code> 173 KB).</li>
+  <li><b>Nguyên tắc tiết kiệm công Dev:</b> Phần lớn điểm nghẽn main-thread hiện đến từ <code>GTM-KTKWM2</code> (mục 3). Do đó phần tối ưu JS bundle chỉ mở ticket tách <code>next/dynamic</code> nếu kết quả đo lại PageSpeed Insights / Chrome Coverage sau khi xong mục 3 vẫn cho thấy <code>INP &gt; 200 ms</code>.</li>
+</ul>
+
+<h3 id="task-10">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
+  <tr>
+    <td><ol>
+      <li>Rà cấu hình đóng gói CSS của Next.js để giảm số file CSS trên Job Detail từ 47 xuống ≤ 12 file.</li>
+      <li>Sau khi dọn GTM (mục 3), SEO + Dev chạy lại PSI Mobile &amp; Chrome Coverage: chỉ tách next/dynamic các chunk &gt;200 KB có &gt;70% mã không dùng nếu INP vẫn &gt;200 ms.</li>
+    </ol></td>
+    <td><ol>
+      <li>Số file CSS nạp trên Job Detail giảm từ 47 xuống ≤ 12 file.</li>
+      <li>Có kết quả đo lại PSI Mobile &amp; Chrome Coverage sau khi dọn GTM; nếu INP &gt;200 ms thì không còn chunk &gt;200 KB có tỷ lệ unused &gt;70% ở initial load.</li>
+    </ol></td>
+  </tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 11 ============ -->
+<h2 id="h11" data-toc="11. Landmark nav & Tab SSR" data-p="p2"><span class="tag p2">P2</span>11. Bọc <code>&lt;nav&gt;</code> Main Menu / Phân trang &amp; xác minh Tab trên Job Detail sẵn trong DOM SSR<span class="newtag">BỔ SUNG 15/12</span></h2>
+<div class="hm"><span><b>Mức</b> P2</span><span><b>Nhóm trang</b> Toàn site (Main Menu, Phân trang), Job Detail</span><span><b>Phụ trách</b> Dev + SEO</span><span><a href="#task-11">Việc cần làm và nghiệm thu</a></span></div>
+<div class="lead"><b>Tóm tắt:</b> Homepage, Job Listing và Blog Hub hiện có <b>0 thẻ <code>&lt;nav&gt;</code></b> (chỉ trang Job Detail có 1 thẻ <code>&lt;nav class="job-result-nav"&gt;</code>). Đồng thời cần xác nhận các tab nội dung trên Job Detail (Chi tiết công việc, Tổng quan công ty, Phúc lợi) đã có sẵn văn bản trong HTML máy chủ, không phụ thuộc gọi API khi bấm chuột.</div>
+
+<h3>Hiện trạng và phân định phạm vi</h3>
+<ul>
+  <li><b>Landmark <code>&lt;nav&gt;</code>:</b> Chỉ áp dụng cho Main Menu và khối phân trang (tiện tay chỉnh cùng lúc khi mở file Header ở <a href="#h5">mục 5</a>). Phần giao diện Breadcrumb UI <b>không đưa vào đợt này</b> do phía CareerViet đã xác nhận xếp riêng theo lộ trình Product (đồng nhất với bảng «Các việc để sau» tài liệu 27/11).</li>
+  <li><b>Quy tắc Tab / Accordion cho lập chỉ mục:</b> Nội dung đặt trong tab/accordion có sẵn trong HTML SSR (dù mặc định ẩn bằng CSS <code>display:none</code>) vẫn được Google lập chỉ mục đầy đủ; ngược lại, nội dung chỉ tải qua XHR khi người dùng bấm tab sẽ không được lập chỉ mục.</li>
+</ul>
+
+<h3 id="task-11">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
+  <tr>
+    <td><ol>
+      <li>Đổi thẻ bọc ngoài Main Menu sang &lt;nav aria-label="Điều hướng chính"&gt; và khung phân trang sang &lt;nav aria-label="Phân trang"&gt; (làm gộp khi sửa Header ở mục 5).</li>
+      <li>Kiểm tra các tab trên Job Detail: mọi nội dung mô tả/công ty quan trọng phải có sẵn trong HTML SSR, không dùng JS-fetch-on-click.</li>
+      <li>Không bao gồm Breadcrumb UI (để riêng theo kế hoạch Product của CareerViet).</li>
+    </ol></td>
+    <td><ol>
+      <li>Homepage, JL, JD, Blog có thẻ &lt;nav&gt; bọc Main Menu và phân trang.</li>
+      <li>curl UA Googlebot trên 5 URL Job Detail mẫu chứa đủ văn bản các tab quan trọng (Mô tả, Yêu cầu, Phúc lợi, Tổng quan công ty).</li>
+    </ol></td>
+  </tr>
+</table></div>
+
+<!-- ============ MỤC 12: LỘ TRÌNH PHỐI HỢP ============ -->
+<h2 id="lo-trinh" data-toc="12. Lộ trình gộp theo đội">12. Lộ trình triển khai gộp theo đội phụ trách</h2>
+<p>Để tránh chia nhỏ thành nhiều lần deploy, 11 hạng mục trên được gom thành <b>4 luồng chạy song song</b> theo đúng đội ngũ sở hữu mã nguồn và cấu hình:</p>
+<div class="tw">
+<table>
+  <tr><th>Luồng / Đợt</th><th>Đội phụ trách</th><th>Hạng mục đi cùng nhau</th><th>Lý do gom chung 1 đợt</th></tr>
+  <tr><td><span class="tag p0">Luồng 1</span><br><b>Làm ngay</b></td><td>Marketing / Tracking</td><td><a href="#h3">Mục 3</a> (dọn GTM-KTKWM2)</td><td>Chạy độc lập trên giao diện GTM, không phụ thuộc lịch deploy của đội Dev ứng dụng; cải thiện ngay INP di động.</td></tr>
+  <tr><td><span class="tag p0">Luồng 2</span><br><b>Làm ngay</b></td><td>DevOps</td><td><a href="#h1">Mục 1</a> (xả cache đồng bộ build) + <a href="#h4">Mục 4</a> (HTTP/2 + Brotli)</td><td>Cùng nằm ở lớp OpenResty/Kong và hạ tầng phân phối node; công cấu hình nhỏ, tác động toàn site.</td></tr>
+  <tr><td><span class="tag p0">Luồng 3</span><br><b>Sprint 1</b></td><td>Dev Frontend / Next.js</td><td><a href="#h1">Mục 1</a> (tách bài công cụ &amp; messages) + <a href="#h2">Mục 2</a> (1 H1 &amp; bỏ skeleton) + <a href="#h7">Mục 7</a> (preload)</td><td>Đều nằm trên route Job Listing và RootLayout; xử lý 1 lần để đưa HTML ổn định dưới 1,5 MB và chốt sạch phần H1/LCP.</td></tr>
+  <tr><td><span class="tag p1">Luồng 4</span><br><b>Sprint 2</b></td><td>Dev Frontend + SEO</td><td><b>Batch Header/Blog:</b> <a href="#h5">Mục 5</a> + <a href="#h11">Mục 11</a><br><b>Batch Job Card &amp; Schema:</b> <a href="#h6">Mục 6</a> + <a href="#h8">Mục 8</a> + <a href="#h9">Mục 9</a><br><b>Đo lại:</b> <a href="#h10">Mục 10</a></td><td>Mở đúng 1 lần file Header chung và 1 lần file Job Card để xử lý trọn gói DOM + Semantic HTML + Schema; mục 10 quyết định theo số đo PSI sau Luồng 1.</td></tr>
+</table>
+</div>
+
+<!-- ============ MỤC 13: CÁC HẠNG MỤC ĐÃ LƯỢC BỎ ============ -->
+<h2 id="luoc-bo" data-toc="13. 10 mục đã lược bỏ">13. Danh sách 10 hạng mục đã lược bỏ khỏi checklist triển khai</h2>
+<p>So với bảng 22 hạng mục ban đầu trên tab gốc <code>2.2 Technical Advance - Sematic HTML5</code>, <b>10 hạng mục</b> dưới đây đã được loại bỏ để tập trung nguồn lực kỹ thuật:</p>
+
+<h3>13.1 Đã hoàn thành qua kiểm tra trực tiếp ngày 15/12/2026 (2 mục)</h3>
+<div class="tw">
+<table>
+  <tr><th># cũ</th><th>Hạng mục</th><th>Bằng chứng xác nhận đã xong (15/12/2026)</th></tr>
+  <tr><td>STT 16</td><td>Job Listing render phía client (CSR shell 593 từ)</td><td>Trang Job Listing đã SSR đầy đủ 50 tin trong HTML tĩnh (<code>c2l8</code>: 5.311 từ / 50 link tin; <code>c31l4</code>: 5.323 từ / 54 link tin). Phần lỗi streaming/skeleton còn sót đã tách sang <a href="#h1">mục 1</a> và <a href="#h2">mục 2</a>.</td></tr>
+  <tr><td>STT 12</td><td>Logo/thumbnail nhà tuyển dụng bypass Next Image (JPEG thô)</td><td>0 ảnh <code>.jpg/.jpeg</code> trực tiếp trên cả 6 URL mẫu; toàn bộ logo nhà tuyển dụng đã đi qua <code>/_next/image</code> và trả về định dạng <code>image/webp</code>.</td></tr>
+</table>
+</div>
+
+<h3>13.2 Lược bỏ do công triển khai cao hoặc tác động SEO rất thấp (8 mục)</h3>
+<div class="tw">
+<table>
+  <tr><th># cũ</th><th>Hạng mục lược bỏ</th><th>Lý do không đưa vào backlog kỹ thuật hiện tại</th></tr>
+  <tr><td>STT 3</td><td>Gộp 3 bộ icon font (FontAwesome, Material Design Icons, Material Icons)</td><td>Đòi hỏi rà soát và kiểm thử hiển thị toàn bộ giao diện (rủi ro lỗi biểu tượng cao) trong khi tác động SEO biên. Nên gộp khi đội Frontend có kế hoạch tái cấu trúc Design System.</td></tr>
+  <tr><td>STT 21</td><td>Thay 155–158 thẻ <code>&lt;em&gt;</code> icon sang <code>&lt;span&gt;</code></td><td>Thẻ <code>&lt;em&gt;</code> rỗng không chứa văn bản không phải tín hiệu xếp hạng của Google; nên làm cùng đợt gộp bộ icon khi tái cấu trúc giao diện.</td></tr>
+  <tr><td>STT 7</td><td>Nâng <code>Cache-Control</code> asset tĩnh từ 30 ngày lên 1 năm</td><td><code>assets.careerviet.vn</code> đã có sẵn <code>public, max-age=2592000, immutable</code>; mức 30 ngày đã đủ tốt, tác động SEO gần như bằng 0.</td></tr>
+  <tr><td>STT 11</td><td>Bật định dạng ảnh <code>AVIF</code> thay <code>WebP</code></td><td><code>WebP</code> đã tối ưu tốt; bật <code>AVIF</code> tăng tải CPU nén phía máy chủ Next Image với lợi ích SEO rất nhỏ.</td></tr>
+  <tr><td>STT 9</td><td>Tạo tệp <code>Web App Manifest</code> (<code>manifest.json</code>)</td><td>Không có tác động SEO (chỉ phục vụ tính năng Add to Home Screen trên Android). Chuyển về backlog của đội Product nếu cần đẩy tỷ lệ quay lại trên di động.</td></tr>
+  <tr><td>STT 23</td><td>Bọc <code>&lt;aside&gt;</code> cho sidebar bộ lọc</td><td>Không phải yếu tố xếp hạng; tác động thực tế tới crawl và lưu lượng tìm kiếm bằng 0.</td></tr>
+  <tr><td>STT 24</td><td>Dọn <code>&lt;strong&gt;</code> trong SEO footer</td><td>Không có bằng chứng tăng trọng số SEO hay AI citation; chuyển thành quy ước biên tập cho đội Content (không bọc <code>&lt;strong&gt;</code> trong <code>&lt;h2&gt;/&lt;h3&gt;</code> ở bài mới), không giao việc cho Dev.</td></tr>
+  <tr><td>STT 10</td><td>Dọn toàn bộ cảnh báo W3C Validator</td><td>Không cần đạt 0 cảnh báo tuyệt đối. Ba lỗi cấu trúc thật đo được (trùng <code>id</code>, <code>&lt;div&gt;</code> trong <code>&lt;h4&gt;</code>, <code>preload href=""</code> rỗng) đã được đưa trực tiếp vào <a href="#h2">mục 2</a>, <a href="#h7">mục 7</a> và <a href="#h9">mục 9</a>.</td></tr>
+</table>
+</div>
+<p class="sm"><i>Ghi chú:</i> Hạng mục nén Brotli cho HTML (STT 6 cũ) không tách thành task riêng mà được gộp tiện tay (3 dòng cấu hình) ngay trong <a href="#h4">mục 4</a> khi DevOps mở tệp cấu hình OpenResty bật HTTP/2.</p>
+
+<!-- ============ MỤC 14: DỮ LIỆU CẦN BỔ SUNG ============ -->
+<h2 id="du-lieu" data-toc="14. Dữ liệu cần bổ sung">14. Phần chưa xác minh được &amp; dữ liệu cần bổ sung</h2>
+<div class="need">Ba nhóm dữ liệu dưới đây chưa thể xác minh hoàn toàn bằng phép đo HTML tĩnh ngày 15/12/2026 và cần chạy bổ sung trong quá trình triển khai:</div>
+<div class="tw">
+<table>
+  <tr><th>#</th><th>Dữ liệu cần bổ sung</th><th>Mục đích</th><th>Hạng mục liên quan</th></tr>
+  <tr><td>1</td><td>Số đo Core Web Vitals thực tế (CrUX / PageSpeed Insights Mobile: <code>LCP</code>, <code>INP</code>, <code>CLS</code>) trước và sau khi dọn GTM</td><td>Xác nhận mức cải thiện <code>INP</code> sau Luồng 1 và quyết định có cần mở tách chunk JS ở mục 10 hay không</td><td><a href="#h3">3</a>, <a href="#h10">10</a></td></tr>
+  <tr><td>2</td><td>Kết quả Chrome DevTools Coverage / <code>@next/bundle-analyzer</code> cho build hiện tại (đặc biệt chunk <code>34035</code> 292 KB)</td><td>Định lượng tỷ lệ mã JS không thực thi thay thế số liệu chunk <code>91771</code> đã hết hiệu lực</td><td><a href="#h10">10</a></td></tr>
+  <tr><td>3</td><td>Kiểm tra thủ công 5 URL Job Detail khi chuyển qua lại giữa các tab thông tin và cuộn toàn trang (DevTools Network)</td><td>Xác nhận 100% nội dung tab đã có sẵn trong HTML SSR và ảnh nạp thêm khi cuộn trang vẫn đi qua <code>/_next/image</code></td><td><a href="#h11">11</a>, <a href="#luoc-bo">13.1</a></td></tr>
+</table>
+</div>
+
+<div class="foot">GTV SEO · Tài liệu kỹ thuật Technical Advance &amp; Semantic HTML5 (11 hạng mục trọng tâm), đối chiếu song song với Google Sheet tab «2.2 Technical Advance - Semantic HTML5 (15/12)» (gid=472217579). Số đo trực tiếp thực hiện ngày 15/12/2026 trên 6 URL mẫu của careerviet.vn. Tài liệu lưu hành nội bộ giữa GTV SEO và CareerViet.</div>
+</main>
+</div>
+
+<script>
+(function(){
+  var tocl=document.getElementById('tocl'),hs=[].slice.call(document.querySelectorAll('main h2[data-toc]')),links={};
+  hs.forEach(function(h){
+    var a=document.createElement('a');a.href='#'+h.id;var p=h.getAttribute('data-p');
+    if(p){var s=document.createElement('span');s.className='tag '+p;s.textContent=p.toUpperCase();a.appendChild(s)}
+    a.appendChild(document.createTextNode(h.getAttribute('data-toc')));
+    tocl.appendChild(a);links[h.id]=a;
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          for(var k in links)links[k].classList.remove('on');
+          if(links[e.target.id])links[e.target.id].classList.add('on');
+        }
+      });
+    },{rootMargin:'0px 0px -75% 0px'});
+    hs.forEach(function(h){io.observe(h)});
+  }
+  function all(o){[].forEach.call(document.querySelectorAll('details'),function(d){d.open=o})}
+  document.getElementById('oa').onclick=function(){all(true)};
+  document.getElementById('ca').onclick=function(){all(false)};
+  window.addEventListener('beforeprint',function(){all(true)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){[].forEach.call(document.querySelectorAll('.i.open'),function(x){x.classList.remove('open')})}
+  });
+  [].forEach.call(document.querySelectorAll('.i'),function(x){
+    x.onclick=function(e){
+      if(e.target.tagName==='A')return;
+      e.stopPropagation();
+      var o=x.classList.contains('open');
+      [].forEach.call(document.querySelectorAll('.i.open'),function(y){y.classList.remove('open')});
+      if(!o)x.classList.add('open');
+    };
+  });
+  document.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.i.open'),function(y){y.classList.remove('open')})});
+  [].forEach.call(document.querySelectorAll('button.cp'),function(btn){
+    btn.addEventListener('click',function(){
+      var hd=btn.closest('.code-hd');
+      var pre=hd?hd.nextElementSibling:null;
+      var code=pre?pre.querySelector('code'):null;
+      if(!code)return;
+      var txt=code.innerText!==undefined?code.innerText:code.textContent;
+      var done=function(){
+        var orig=btn.getAttribute('data-orig')||btn.textContent;
+        btn.setAttribute('data-orig',orig);
+        btn.textContent='Đã chép';
+        clearTimeout(btn._t);
+        btn._t=setTimeout(function(){btn.textContent=orig},1500);
+      };
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,function(){});
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');done()}catch(err){}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
