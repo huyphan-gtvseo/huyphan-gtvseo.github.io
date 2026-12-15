@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>CareerViet: Các lỗi kỹ thuật &amp; nâng cấp CMS cần sửa cho khu vực Blog (15/12/2026)</title>
+<title>CareerViet: 21 hạng mục kỹ thuật &amp; nâng cấp CMS cần sửa cho khu vực Blog (15/12/2026)</title>
 <style>
 :root{--blue:#276AE6;--ink:#1b2333;--mut:#5b6577;--line:#e3e7ee;--bg:#f6f8fb;--p0:#c8102e;--p1:#b45f06;--p2:#55607a;--hl:#fff4c2;--ok:#0b7a4b}
 *{box-sizing:border-box}
@@ -30,6 +30,7 @@ main{padding:34px 44px 90px;max-width:940px;min-width:0}
 h1{font-size:30px;line-height:1.25;margin:0 0 8px}
 h2{font-size:22px;line-height:1.3;margin:46px 0 10px;padding-top:18px;border-top:2px solid var(--line)}
 h3{font-size:17px;margin:20px 0 6px}
+h4{font-size:15px;margin:16px 0 6px;color:#123a8c}
 p{margin:8px 0}
 ul,ol{margin:6px 0 10px;padding-left:22px}
 li{margin:4px 0}
@@ -39,13 +40,14 @@ li{margin:4px 0}
 mark{background:var(--hl);padding:0 3px;border-radius:3px}
 .lead{background:#eef4ff;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
 .lead b{color:#123a8c}
+.plain{background:#f8fafd;border-left:4px solid #1e3a5f;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:15px}
+.plain b{color:#1e3a5f}
+.need{background:#fff7e6;border:1px dashed #d9a300;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+.need::before{content:"Vị trí chèn ảnh minh họa";display:block;font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#8a6200;margin-bottom:2px}
 .grp-sep{margin:44px 0 -26px;background:#1e3a5f;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px;border-radius:6px}
 tr.gr-row td{background:#1e3a5f;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.03em;padding:7px 10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff}
 .box h4{margin:0 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
-.box.fix{border-color:#b9d0fb;background:#f7faff}.box.fix h4{color:#123a8c}
-.box.dod{border-color:#bfe3d2;background:#f5fbf8}.box.dod h4{color:#085d38}
 table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
 th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
 th{background:var(--bg);font-weight:600}
@@ -58,13 +60,10 @@ details>summary::before{content:"+";position:absolute;left:12px;top:8px;width:18
 details[open]>summary::before{content:"–"}
 details[open]>summary{border-bottom:1px solid var(--line)}
 details>.in{padding:10px 16px 14px}
-a.u{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef4ff;border:1px solid #d0e0ff;padding:1px 6px;border-radius:4px;text-decoration:none;word-break:break-all;color:#1648b8}
+a.u{font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef4ff;border:1px solid #d0e0ff;padding:1px 6px;border-radius:4px;text-decoration:none;word-break:break-all;color:#1648b8}
 a.u:hover{background:#dce8ff;text-decoration:underline}
 .urls{background:#f8fafd;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:8px 0;font-size:13.5px}
 .urls b{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);display:block;margin-bottom:4px}
-.sol{border:1px solid #c9d8f4;border-radius:8px;background:#f9fbff;padding:12px 15px;margin:12px 0}
-.sol-t{font-weight:700;font-size:14.5px;color:#123a8c;margin:0 0 6px}
-.sol p{margin:4px 0 0;font-size:14.5px}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
 .ba>div{min-width:0;display:flex;flex-direction:column}
 .code-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 11px;border-radius:8px 8px 0 0;font-size:12px;font-weight:700;letter-spacing:.03em;background:#eef2f8;color:#1b2333;border:1px solid var(--line);border-bottom:0}
@@ -75,10 +74,9 @@ button.cp{font:600 11.5px/1 -apple-system,"Segoe UI",Roboto,sans-serif;backgroun
 button.cp:hover{background:#fff;border-color:var(--blue);color:var(--blue)}
 .dl-r{display:block;background:rgba(220,38,38,.26);color:#fecaca;border-left:3px solid #ef4444;padding:1px 6px;margin:0 -6px;border-radius:2px}
 .dl-g{display:block;background:rgba(16,185,129,.24);color:#a7f3d0;border-left:3px solid #10b981;padding:1px 6px;margin:0 -6px;border-radius:2px}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-.cmp .box{margin:0;font-size:14px}
-.cmp .box.bad{border-color:#f5c2cb;background:#fff8f9}.cmp .box.bad h4{color:#9e0b22}
-.cmp .box.good{border-color:#bfe3d2;background:#f5fbf8}.cmp .box.good h4{color:#085d38}
+.pill{display:inline-block;font:600 11.5px/1.35 -apple-system,"Segoe UI",Roboto,sans-serif;padding:2px 7px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);white-space:nowrap}
+.pill.ok{background:#e3f7ed;border-color:#b5e6cd;color:#085d38}
+.pill.warn{background:#fde8ec;border-color:#f5c2cb;color:#9e0b22}
 .svgbox{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff;margin:12px 0;overflow-x:auto}
 .svgbox svg{display:block;width:100%;min-width:680px;height:auto}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
@@ -103,7 +101,7 @@ table.tk td p{margin:0}
 .menu-col li{margin:3px 0;padding-bottom:3px;border-bottom:1px dashed #eef2f8;font-size:12px}
 .menu-col li:last-child{border-bottom:0}
 .foot{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
-@media(max-width:920px){.wrap{display:block;max-width:100vw}nav#toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:22px 18px 70px;width:100%;max-width:100vw}.grid,.ba,.g3,.cmp,.menu-bar{grid-template-columns:1fr}}
+@media(max-width:920px){.wrap{display:block;max-width:100vw}nav#toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:22px 18px 70px;width:100%;max-width:100vw}.ba,.g3,.menu-bar{grid-template-columns:1fr}}
 @media print{nav#toc,.ctl,.cp{display:none}.wrap{display:block}main{max-width:none;padding:0}details{border:0}details>.in{display:block}h2{break-after:avoid}}
 </style>
 </head>
@@ -116,55 +114,48 @@ table.tk td p{margin:0}
   <div class="ctl"><button class="b" id="oa">Mở tất cả</button><button class="b" id="ca">Thu gọn</button></div>
 </nav>
 <main>
-<p class="meta">GTV SEO · Tài liệu gửi Product Owner, Tech Lead và DevOps của CareerViet · 15/12/2026</p>
-<h1>CareerViet: Các lỗi kỹ thuật &amp; nâng cấp CMS cần triển khai cho khu vực Blog (<code>/talentcommunity</code>)</h1>
-<p>Tài liệu mô tả chi tiết <b>17 hạng mục</b> kỹ thuật, nâng cấp hệ thống CMS và tối ưu onsite cho toàn bộ khu vực Blog <code>/vi/talentcommunity</code>. Số thứ tự, mức độ ưu tiên, việc cần làm và tiêu chí nghiệm thu đồng bộ 100% với tab <b>Checklist technical Blog (13/12)</b> trên file Google Sheet Audit Content Blog.</p>
+<p class="meta">GTV SEO · Tài liệu gửi Product Owner, Tech Lead và DevOps của CareerViet · Cập nhật 15/12/2026</p>
+<h1>CareerViet: 21 hạng mục kỹ thuật &amp; nâng cấp CMS cần triển khai cho khu vực Blog (<code>/talentcommunity</code>)</h1>
+<p>Tài liệu tách bạch rõ từng đầu việc theo đúng phạm trù kỹ thuật (không gom chéo việc khác bộ phận), viết cụ thể kèm <b>danh sách đầy đủ 100% URL trùng lặp/lỗi</b> để đội Dev triển khai trực tiếp mà không phải tự đi rà. Đồng bộ 1-1 với tab <b>Checklist technical Blog (13/12)</b>.</p>
 
 <div class="lead">
   <b>Ba ý chính.</b>
   <ol>
     <li><b>Quy mô dọn Blog:</b> Trong <b>~115,9k URL</b> quét được, nhóm lỗi kỹ thuật <code>?_rsc=</code> chiếm <b>92.594 URL (~80%)</b>. Trong <b>23.288 URL</b> đưa vào Audit Content, kế hoạch thu gọn xuống còn <b>2.211 URL (-90,5%)</b>; riêng bài viết rút từ <b>12.584 → 1.167 bài</b> (530 bài SEO giữ lại <b>62% clicks nhóm bài 200 live</b> + 637 bài Brand/Sự kiện).</li>
-    <li><b>7 lỗi P0 cần xử lý trước khi dọn &amp; tái cấu trúc 21 chuyên mục:</b> gỡ hẳn tính năng Tag và chặn index Search nội bộ (8.963 URL rác); chuyển <b>356 bài đang 307</b> (chiếm 65,5% clicks rác) &amp; list xóa sang <code>410</code>, fix <code>/trang-2</code> trả <code>200 OK</code> thành <code>404</code>; sửa 3 lỗi chồng chéo phân trang <code>?page=2+</code>; mở bộ công cụ CMS SEO cốt lõi (<code>Title/Meta/Slug</code> độc lập H1, <code>Auto-301</code> + quản lý <code>410/301</code> bulk, <code>Meta Robots</code> &amp; <code>Custom Canonical</code>); hiển thị Tác giả + Ngày thật trên UI và sửa Schema <code>NewsArticle</code>.</li>
-    <li><b>8 hạng mục P1 và 2 hạng mục P2</b> giải quyết triệt để xung đột <code>hreflang /en/</code>, 14 cặp sub-category trùng URL, giảm request <code>?_rsc=</code> bằng <code>prefetch=&#123;false&#125;</code>, làm sạch Sitemap Blog, mở mô tả trang chuyên mục, chọn tay bài liên quan SSR, <b>auto-noindex Sự kiện sau 14 ngày</b>, gắn khối chuyển đổi <code>Blog → Job Listing</code> và giảm HTML từ <b>1,47 MB → &lt;500 KB</b>. Có <mark>5 quyết định cần CareerViet xác nhận</mark> (<a href="#quyet-dinh">mục 18</a>).</li>
+    <li><b>8 hạng mục P0 cần xử lý ngay:</b> gỡ Tag &amp; chặn Search nội bộ (8.963 URL); chuyển 356 bài <code>307</code> sang <code>410</code> &amp; fix 24 URL placeholder trả <code>200</code>; dọn 3 lỗi phân trang (<code>/1</code> trùng gốc, <code>/999</code> trả <code>200</code>, bỏ hẳn biến thể <code>?page=N</code> bằng <code>410</code>); gộp <b>18 cặp chuyên mục con trùng 2 URL (36 URL)</b>; mở bộ công cụ CMS SEO nền tảng (<code>Title/Meta/Slug</code> độc lập H1, <code>Auto-301</code> + import bulk <code>410/301</code>, <code>Meta Robots</code> &amp; <code>Custom Canonical</code>); hiển thị Tác giả + Ngày thật trên UI &amp; sửa Schema <code>NewsArticle</code>.</li>
+    <li><b>11 hạng mục P1 và 2 hạng mục P2</b> được tách riêng từng đầu việc gọn gàng: tắt <code>hreflang /en/</code>, sạch Sitemap Blog, giảm <code>?_rsc=</code>, mở mô tả 21 chuyên mục, chọn bài liên quan SSR, auto-noindex Sự kiện sau 14 ngày, khối việc làm <code>Blog → Job Listing</code>, sửa typo <code>Xem trang1</code>, bổ sung Schema <code>BreadcrumbList</code>, sửa <b>33 bài lộ biến <code>&#123;update_day&#125;</code></b>, dọn Heading sidebar và kéo HTML xuống &lt;500 KB.</li>
   </ol>
 </div>
 
-<details>
-  <summary>Cách đọc tài liệu và phạm vi dữ liệu đo đạc</summary>
-  <div class="in">
-    <ul>
-      <li><span class="tag p0">P0</span> Lỗi chặn trực tiếp đợt dọn 20k URL, vi phạm chính sách Spam/Freshness của Google hoặc làm mất thứ hạng khi tái cấu trúc chuyên mục — cần deploy trước. <span class="tag p1">P1</span> Lỗi ảnh hưởng crawl budget, tín hiệu phân loại, internal link và chuyển đổi. <span class="tag p2">P2</span> Tối ưu hiệu năng HTML/ảnh và quy trình vận hành bền vững.</li>
-      <li><b>Phạm vi dữ liệu Audit Content:</b> 23.288 URL thuộc <code>/talentcommunity</code> (đã loại 92.594 URL <code>?_rsc=</code>), kết hợp dữ liệu Screaming Frog + GA4 90 ngày + GSC 90 ngày + GSC 12 tháng (25.000 query) + quét HTML live 618 bài SEO giữ lại.</li>
-      <li><b>Phép đo kỹ thuật trực tiếp:</b> đo ngày 13/12 và 15/12/2026 bằng <code>curl --compressed</code> (User-Agent Googlebot) trên các mẫu bài viết chi tiết, trang chuyên mục cha/con, phân trang <code>?page=2</code>, URL sai <code>/trang-2</code> và Sitemap Blog.</li>
-    </ul>
-  </div>
-</details>
-
-<h2 id="tong-quan" data-toc="Bảng 17 hạng mục">Bảng 17 hạng mục theo 4 nhóm &amp; thứ tự ưu tiên</h2>
+<h2 id="tong-quan" data-toc="Bảng 21 hạng mục">Bảng 21 hạng mục theo 4 nhóm &amp; thứ tự ưu tiên</h2>
 <div class="tw">
   <table style="font-size:14px">
     <tr><th class="n">#</th><th>Hạng mục</th><th>Mức</th><th>Nhóm trang chịu ảnh hưởng</th><th class="n">Deadline đề xuất</th></tr>
-    <tr class="gr-row"><td colspan="5">NHÓM A · LỖI TECHNICAL INDEX, CRAWL, REDIRECT &amp; PHÂN TRANG (5 HẠNG MỤC: 3 P0 · 2 P1)</td></tr>
-<tr><td class="n">1</td><td><a href="#h1">Gỡ hoàn toàn tính năng Tag &amp; chặn index Search nội bộ (/search/tag/*, /search/title/*)</a></td><td><span class="tag p0">P0</span></td><td>CMS bài viết (khối Tag), toàn bộ /vi/ và /en/talentcommunity/search/tag/*, /search/title/*</td><td class="n">18/12</td></tr>
-<tr><td class="n">2</td><td><a href="#h2">Bài Blog đã xóa trả 307 về Blog hub (Soft 404, body 1,22 MB) &amp; URL sai/placeholder trả 200 OK</a></td><td><span class="tag p0">P0</span></td><td>356 bài đang 307, 9.512 bài thuộc list Xóa, URL ID không tồn tại (.35FFFFFF.html), URL sai (/trang-2), 22 URL placeholder lỗi</td><td class="n">20/12</td></tr>
-<tr><td class="n">3</td><td><a href="#h3">Lỗi Phân trang Blog (?page=2+): xung đột noindex ↔ canonical ↔ hreflang &amp; Title/Meta bị kẹt Trang 1</a></td><td><span class="tag p0">P0</span></td><td>Toàn bộ 1.023+ URL phân trang chuyên mục Blog (/talentcommunity/.../?page=2, 3...)</td><td class="n">22/12</td></tr>
-<tr><td class="n">4</td><td><a href="#h4">Xung đột hreflang ↔ canonical bản /en/ trùng tiếng Việt &amp; 14 cặp Sub-category trùng 2 URL</a></td><td><span class="tag p1">P1</span></td><td>Nhánh /en/talentcommunity/*, cặp /vi/ ↔ /en/, 14 cặp chuyên mục con Blog trùng URL</td><td class="n">25/12</td></tr>
-<tr><td class="n">5</td><td><a href="#h5">Giảm phát sinh 92,6k URL ?_rsc= (prefetch) &amp; chuẩn hóa Sitemap Blog tự đồng bộ CMS</a></td><td><span class="tag p1">P1</span></td><td>Toàn bộ link nội bộ khu vực Blog (Next.js &lt;Link&gt;) &amp; file Sitemap Blog (/sitemap/taletcommunity.xml)</td><td class="n">26/12</td></tr>
-<tr class="gr-row"><td colspan="5">NHÓM B · NÂNG CẤP HỆ THỐNG CMS SEO — CHỦ ĐỘNG QUẢN TRỊ (6 HẠNG MỤC: 3 P0 · 3 P1)</td></tr>
-<tr><td class="n">6</td><td><a href="#h6">Mở trường nhập SEO Title, Meta Description &amp; URL Slug cho bài viết blog</a></td><td><span class="tag p0">P0</span></td><td>CMS quản trị Bài viết Blog &amp; CMS quản trị Chuyên mục Blog (21 chuyên mục)</td><td class="n">22/12</td></tr>
-<tr><td class="n">7</td><td><a href="#h7">Cơ chế Auto-Redirect 301 khi đổi URL/Chuyên mục &amp; Trình quản lý Xóa 410 / Gộp 301 hàng loạt</a></td><td><span class="tag p0">P0</span></td><td>CMS quản trị Bài viết, Chuyên mục &amp; bảng Redirect Blog</td><td class="n">22/12</td></tr>
-<tr><td class="n">8</td><td><a href="#h8">Mở trường chủ động chỉnh index/noindex &amp; chủ động Canonical trong CMS</a></td><td><span class="tag p0">P0</span></td><td>CMS quản trị Bài viết Blog &amp; CMS quản trị Chuyên mục Blog</td><td class="n">22/12</td></tr>
-<tr><td class="n">9</td><td><a href="#h9">Mở trường nhập nội dung mô tả trang Chuyên mục (Category Hub) &amp; sửa mẫu Title/Meta rác</a></td><td><span class="tag p1">P1</span></td><td>Toàn bộ 21 trang Chuyên mục Cha &amp; Con theo cấu trúc Blog mới</td><td class="n">26/12</td></tr>
-<tr><td class="n">10</td><td><a href="#h10">Mở tính năng chọn Bài viết liên quan thủ công (Custom Related Posts) &amp; render SSR</a></td><td><span class="tag p1">P1</span></td><td>CMS Bài viết Blog &amp; khối &quot;Bài viết liên quan&quot; trên giao diện chi tiết bài viết</td><td class="n">28/12</td></tr>
-<tr><td class="n">11</td><td><a href="#h11">Tự động noindex bài &quot;Sự kiện nghề nghiệp&quot; sau 14 ngày kết thúc event (Auto-expire Event)</a></td><td><span class="tag p1">P1</span></td><td>Chuyên mục Sự kiện nghề nghiệp (hiện 434 bài, chiếm 37% tổng bài giữ lại) &amp; CMS Bài viết</td><td class="n">28/12</td></tr>
-<tr class="gr-row"><td colspan="5">NHÓM C · ONSITE E-E-A-T, SCHEMA &amp; CHUYỂN ĐỔI BLOG → JOB LISTING (4 HẠNG MỤC: 1 P0 · 3 P1)</td></tr>
-<tr><td class="n">12</td><td><a href="#h12">Hiển thị Tác giả (CareerViet/Chuyên gia) + Ngày đăng/Cập nhật thật trên UI &amp; sửa Schema NewsArticle</a></td><td><span class="tag p0">P0</span></td><td>Toàn bộ trang chi tiết bài Blog (/vi/talentcommunity/*.html) &amp; CMS Bài viết</td><td class="n">18/12</td></tr>
-<tr><td class="n">13</td><td><a href="#h13">Bổ sung Schema BreadcrumbList (Bài viết + Chuyên mục) &amp; CollectionPage / ItemList (Chuyên mục)</a></td><td><span class="tag p1">P1</span></td><td>Toàn bộ trang chi tiết bài viết &amp; 21 trang chuyên mục Blog</td><td class="n">25/12</td></tr>
-<tr><td class="n">14</td><td><a href="#h14">Sửa lỗi hiển thị biến thô {update_day} / {update_month} trên 21 bài Mô tả nghề nghiệp</a></td><td><span class="tag p1">P1</span></td><td>21 bài viết thuộc nhóm Mô tả nghề nghiệp có chèn biến động VietnamSalary</td><td class="n">25/12</td></tr>
-<tr><td class="n">15</td><td><a href="#h15">Dọn Heading sai trên Template &amp; gắn khối chuyển đổi Blog → Job Listing theo ngành</a></td><td><span class="tag p1">P1</span></td><td>Template bài viết chi tiết &amp; trang chuyên mục Blog (đặc biệt 262 bài Khám phá nghề nghiệp)</td><td class="n">28/12</td></tr>
-<tr class="gr-row"><td colspan="5">NHÓM D · HIỆU NĂNG RENDER, HTML HYGIENE &amp; VẬN HÀNH BỀN VỮNG (2 HẠNG MỤC: 2 P2)</td></tr>
-<tr><td class="n">16</td><td><a href="#h16">Giảm HTML bài Blog từ 1,47 MB xuống &lt;500 KB, sửa lồng thẻ &lt;html&gt;&lt;body&gt; &amp; tối ưu ảnh WebP/AVIF</a></td><td><span class="tag p2">P2</span></td><td>Toàn bộ template bài viết &amp; chuyên mục Blog (/vi/talentcommunity/*)</td><td class="n">30/12</td></tr>
-<tr><td class="n">17</td><td><a href="#h17">Cảnh báo Pre-publish SEO trong CMS &amp; chuẩn hóa Mục lục (TOC) + Block FAQ/Tóm tắt (GEO)</a></td><td><span class="tag p2">P2</span></td><td>Trình soạn thảo CMS Bài viết Blog &amp; giao diện bài viết chi tiết</td><td class="n">05/01</td></tr>
+    <tr class="gr-row"><td colspan="5">NHÓM A · LỖI TECHNICAL INDEX, CRAWL, REDIRECT &amp; URL (7 HẠNG MỤC: 4 P0 · 3 P1)</td></tr>
+<tr><td class="n">1</td><td><a href="#h1">Gỡ tính năng Tag &amp; chặn index trang Search nội bộ (/search/tag/*, /search/title/*)</a></td><td><span class="tag p0">P0</span></td><td>CMS bài viết (khối Tag), giao diện cuối bài, toàn bộ 8.808 URL Tag &amp; 155 URL Search/Title</td><td class="n">18/12</td></tr>
+<tr><td class="n">2</td><td><a href="#h2">Bài đã xóa trả 307 về trang chủ Blog (Soft 404) &amp; 24 URL placeholder/sai định dạng trả 200 OK</a></td><td><span class="tag p0">P0</span></td><td>356 bài đang 307, 9.512 bài list Xóa, URL ID không tồn tại (.35FFFFFF.html), URL sai (/trang-2), 24 URL placeholder lỗi</td><td class="n">20/12</td></tr>
+<tr><td class="n">3</td><td><a href="#h3">Lỗi Phân trang Blog: trùng Trang 1 (/1), trang vượt tổng (/999) trả 200 &amp; tồn tại thừa biến thể ?page=N</a></td><td><span class="tag p0">P0</span></td><td>Toàn bộ 1.585 URL phân trang dạng /&lt;số-trang&gt; (/1, /2, /3...) và biến thể thừa ?page=N trên Blog</td><td class="n">20/12</td></tr>
+<tr><td class="n">4</td><td><a href="#h4">Trùng lặp 18 cặp Chuyên mục con ở 2 đường dẫn song song (36 URL cùng trả 200 OK)</a></td><td><span class="tag p0">P0</span></td><td>18 cặp chuyên mục con (36 URL) gồm 7 cặp giữ lại và 11 cặp gộp/xóa — xem bảng liệt kê đầy đủ 36 URL trong tài liệu HTML</td><td class="n">22/12</td></tr>
+<tr><td class="n">5</td><td><a href="#h5">Xung đột hreflang tự trỏ sang bản /en/talentcommunity/ trùng nội dung tiếng Việt</a></td><td><span class="tag p1">P1</span></td><td>Toàn bộ bài viết &amp; chuyên mục /vi/talentcommunity/* và 291 URL nhánh /en/talentcommunity/*</td><td class="n">25/12</td></tr>
+<tr><td class="n">6</td><td><a href="#h6">Sitemap Blog sai tên file (taletcommunity.xml), giới hạn 2.000 URL &amp; lẫn 69% URL 307/308</a></td><td><span class="tag p1">P1</span></td><td>File Sitemap Blog (/sitemap/taletcommunity.xml) và Sitemap Index</td><td class="n">26/12</td></tr>
+<tr><td class="n">7</td><td><a href="#h7">Next.js tự prefetch phát sinh 92.594 URL ?_rsc= (chiếm 80% tổng dữ liệu crawl)</a></td><td><span class="tag p1">P1</span></td><td>Các component chứa nhiều thẻ &lt;Link&gt; khu vực Blog (menu ngang, danh sách bài, sidebar, phân trang)</td><td class="n">26/12</td></tr>
+<tr class="gr-row"><td colspan="5">NHÓM B · NÂNG CẤP HỆ THỐNG CMS SEO — CHỦ ĐỘNG QUẢN TRỊ (7 HẠNG MỤC: 3 P0 · 4 P1)</td></tr>
+<tr><td class="n">8</td><td><a href="#h8">Tách độc lập trường SEO Title, Meta Description &amp; URL Slug khỏi H1 trong CMS</a></td><td><span class="tag p0">P0</span></td><td>CMS quản trị Bài viết Blog &amp; CMS quản trị Chuyên mục Blog (21 chuyên mục)</td><td class="n">22/12</td></tr>
+<tr><td class="n">9</td><td><a href="#h9">Cơ chế Auto-Redirect 301 khi đổi URL/Chuyên mục &amp; Trình quản lý Xóa 410 / Gộp 301 hàng loạt</a></td><td><span class="tag p0">P0</span></td><td>CMS quản trị Bài viết, Chuyên mục &amp; module quản lý Redirect Blog</td><td class="n">22/12</td></tr>
+<tr><td class="n">10</td><td><a href="#h10">Mở trường chủ động chỉnh Meta Robots (index/noindex) &amp; Custom Canonical trong CMS</a></td><td><span class="tag p0">P0</span></td><td>CMS quản trị Bài viết Blog &amp; CMS quản trị Chuyên mục Blog</td><td class="n">22/12</td></tr>
+<tr><td class="n">11</td><td><a href="#h11">Mở 2 trường nhập nội dung mô tả trên trang Chuyên mục (Top Intro &amp; Bottom SEO Content)</a></td><td><span class="tag p1">P1</span></td><td>CMS quản trị Chuyên mục &amp; giao diện 21 trang Chuyên mục mới</td><td class="n">26/12</td></tr>
+<tr><td class="n">12</td><td><a href="#h12">Mở tính năng chọn Bài viết liên quan thủ công (Custom Related Posts) &amp; render SSR</a></td><td><span class="tag p1">P1</span></td><td>CMS Bài viết Blog &amp; khối &quot;Bài viết liên quan&quot; trên trang chi tiết bài viết</td><td class="n">28/12</td></tr>
+<tr><td class="n">13</td><td><a href="#h13">Tự động noindex bài &quot;Sự kiện nghề nghiệp&quot; sau 14 ngày kết thúc event (Auto-expire Event)</a></td><td><span class="tag p1">P1</span></td><td>Chuyên mục Sự kiện nghề nghiệp (434 bài, chiếm 37% tổng bài giữ) &amp; CMS Bài viết</td><td class="n">28/12</td></tr>
+<tr><td class="n">14</td><td><a href="#h14">Gắn khối chuyển đổi việc làm theo ngành (Blog → Job Listing) trong CMS bài viết</a></td><td><span class="tag p1">P1</span></td><td>CMS Bài viết Blog &amp; giao diện bài viết (ưu tiên 262 bài Khám phá nghề nghiệp &amp; Cẩm nang ứng tuyển)</td><td class="n">28/12</td></tr>
+<tr class="gr-row"><td colspan="5">NHÓM C · ONSITE E-E-A-T, SCHEMA &amp; HIỂN THỊ TEMPLATE (5 HẠNG MỤC: 1 P0 · 4 P1)</td></tr>
+<tr><td class="n">15</td><td><a href="#h15">Hiển thị Tác giả + Ngày đăng/Cập nhật thật trên UI &amp; sửa 4 lỗi Schema NewsArticle</a></td><td><span class="tag p0">P0</span></td><td>Toàn bộ 1.167 bài viết Blog giữ lại (/vi/talentcommunity/*.html) &amp; DB CMS</td><td class="n">18/12</td></tr>
+<tr><td class="n">16</td><td><a href="#h16">Sửa mẫu cứng Title/Meta rác trên trang Chuyên mục (- Talent community - Trang 1 &amp; lỗi &quot;Xem trang1&quot;)</a></td><td><span class="tag p1">P1</span></td><td>Template sinh &lt;title&gt; và &lt;meta name=&quot;description&quot;&gt; của toàn bộ 21 trang Chuyên mục Blog</td><td class="n">22/12</td></tr>
+<tr><td class="n">17</td><td><a href="#h17">Bổ sung Schema BreadcrumbList (Bài viết + Chuyên mục) &amp; CollectionPage / ItemList (Chuyên mục)</a></td><td><span class="tag p1">P1</span></td><td>Toàn bộ trang chi tiết bài viết và 21 trang chuyên mục Blog</td><td class="n">25/12</td></tr>
+<tr><td class="n">18</td><td><a href="#h18">Sửa lỗi hiển thị biến thô {update_day} / {update_month} trên 33 bài Mô tả nghề nghiệp</a></td><td><span class="tag p1">P1</span></td><td>33 bài viết thuộc nhóm Mô tả nghề nghiệp (đã liệt kê đầy đủ 33 URL tại mục #h18 tài liệu HTML)</td><td class="n">25/12</td></tr>
+<tr><td class="n">19</td><td><a href="#h19">Dọn thẻ H2/H3 dùng sai ngữ nghĩa trên sidebar, widget &amp; footer của template Blog</a></td><td><span class="tag p1">P1</span></td><td>Layout dùng chung của trang chi tiết bài viết &amp; trang chuyên mục Blog</td><td class="n">26/12</td></tr>
+<tr class="gr-row"><td colspan="5">NHÓM D · HIỆU NĂNG RENDER, MEDIA &amp; VẬN HÀNH BỀN VỮNG (2 HẠNG MỤC: 2 P2)</td></tr>
+<tr><td class="n">20</td><td><a href="#h20">Giảm HTML bài Blog từ 1,47 MB xuống &lt;500 KB, sửa lồng thẻ &lt;html&gt;&lt;body&gt; &amp; ảnh WebP/AVIF</a></td><td><span class="tag p2">P2</span></td><td>Toàn bộ template bài viết &amp; chuyên mục Blog + hệ thống ảnh CMS</td><td class="n">30/12</td></tr>
+<tr><td class="n">21</td><td><a href="#h21">Cảnh báo Pre-publish SEO trong CMS &amp; chuẩn hóa Mục lục (TOC) + Block FAQ/Tóm tắt (GEO)</a></td><td><span class="tag p2">P2</span></td><td>Trình soạn thảo CMS Bài viết Blog &amp; giao diện bài viết chi tiết</td><td class="n">05/01</td></tr>
   </table>
 </div>
 
@@ -173,7 +164,7 @@ table.tk td p{margin:0}
   <div class="in">
     <div class="code-hd"><span>1. Biến UA Googlebot Smartphone</span><button class="cp" type="button">Chép mẫu</button></div>
     <pre><code>UA='Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'</code></pre>
-    <div class="code-hd"><span>2. Kiểm tra HTTP status (410 / 404 / 301) &amp; header X-Robots-Tag</span><button class="cp" type="button">Chép mẫu</button></div>
+    <div class="code-hd"><span>2. Kiểm tra mã trạng thái HTTP (410 / 404 / 301) &amp; header X-Robots-Tag</span><button class="cp" type="button">Chép mẫu</button></div>
     <pre><code>curl -sI -A "$UA" "&lt;URL&gt;" | grep -iE "^HTTP/|location:|x-robots-tag:|content-length:"</code></pre>
     <div class="code-hd"><span>3. Tải HTML đã giải nén, kiểm dung lượng, robots, canonical, JSON-LD</span><button class="cp" type="button">Chép mẫu</button></div>
     <pre><code>curl -s --compressed -A "$UA" "&lt;URL&gt;" -o page.html ; wc -c page.html
@@ -183,24 +174,24 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
 
 <h2 id="anh-huong" data-toc="Hiện trạng &amp; ảnh hưởng Blog">Hiện trạng dữ liệu &amp; tác động sau dọn Blog</h2>
 <div class="lead">
-  <b>Bức tranh tổng:</b> <b>73,3% tổng clicks 90 ngày (274.808 / 375.164 clicks)</b> của Blog thực chất đến từ <b>1.146 bài lệch theme</b> (STT, tử vi, điểm chuẩn tuyển sinh, đời sống — chủ yếu nằm ở cụm <b>356 bài bị 307 về trang chủ Blog</b>). Khi dọn sạch và thu gọn 90,5% URL rác, nhóm <b>530 bài SEO giữ lại</b> vẫn bảo toàn <b>62% tổng clicks của nhóm bài viết 200 live (78.277 / 126.230 clicks)</b> làm nền sạch để tăng trưởng.
+  <b>Bức tranh tổng:</b> <b>73,3% tổng clicks 90 ngày (274.808 / 375.164 clicks)</b> của Blog đến từ <b>1.146 bài lệch theme</b> — phần lớn nằm ở <b>356 bài đã ẩn bị 307 về trang chủ Blog</b> (65,5% clicks). Sau khi dọn gọn 90,5% URL rác, <b>530 bài SEO giữ lại</b> vẫn bảo toàn <b>62% tổng clicks của nhóm bài viết 200 live (78.277 / 126.230 clicks)</b>.
 </div>
 
 <div class="g3">
   <div class="kpi red"><div class="k-l">Tổng URL rác / kỹ thuật</div><div class="k-v">92.594 + 20.067</div><div class="k-s">92,6k URL <code>?_rsc=</code> + 20,1k URL Xóa</div></div>
   <div class="kpi blue"><div class="k-l">Thu gọn /talentcommunity</div><div class="k-v">23.288 → 2.211</div><div class="k-s">Giảm 90,5% URL · Bài viết 12.584 → 1.167</div></div>
-  <div class="kpi ok"><div class="k-l">Cấu trúc Menu Blog mới</div><div class="k-v">36 → 21 mục</div><div class="k-s">8 CM Cha · 13 CM Con (không còn mục 3–5 bài)</div></div>
+  <div class="kpi ok"><div class="k-l">Cấu trúc Menu Blog mới</div><div class="k-v">36 → 21 mục</div><div class="k-s">8 CM Cha · 13 CM Con (18 cặp trùng → 0)</div></div>
 </div>
 
 <h3>1. Bảng Trước &amp; Sau xử lý theo Nhóm URL (phạm vi 23.288 URL Audit Content)</h3>
 <div class="tw">
   <table style="font-size:14px">
-    <tr><th>Nhóm URL</th><th class="n">Trước xử lý</th><th class="n">Sau xử lý (Giữ &amp; Tối ưu)</th><th class="n">Gộp / 301</th><th class="n">Canonical</th><th class="n">Xóa (410/404)</th><th class="n">Giảm</th><th>Hạng mục liên quan</th></tr>
-    <tr><td><b>Bài viết - 200</b></td><td class="n">10.912</td><td class="n"><b>1.167</b></td><td class="n">233</td><td class="n">0</td><td class="n">9.512</td><td class="n">-89,3%</td><td><a href="#h2">2</a>, <a href="#h6">6</a>, <a href="#h7">7</a>, <a href="#h12">12</a>, <a href="#h14">14</a>, <a href="#h16">16</a></td></tr>
-    <tr><td><b>Bài viết - 308</b></td><td class="n">1.025</td><td class="n">0</td><td class="n">573</td><td class="n">0</td><td class="n">452</td><td class="n">-100%</td><td><a href="#h2">2</a>, <a href="#h5">5</a>, <a href="#h7">7</a></td></tr>
-    <tr><td><b>Bài viết - 307</b> *(65,5% clicks rác)*</td><td class="n">356</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">356</td><td class="n">-100%</td><td><a href="#h2">2</a>, <a href="#h5">5</a></td></tr>
-    <tr><td><b>Bài viết - /en</b></td><td class="n">291</td><td class="n">0</td><td class="n">0</td><td class="n">167</td><td class="n">124</td><td class="n">-100%</td><td><a href="#h4">4</a>, <a href="#h8">8</a></td></tr>
-    <tr><td><b>Chuyên mục</b></td><td class="n">61</td><td class="n"><b>21</b></td><td class="n">37</td><td class="n">0</td><td class="n">3</td><td class="n">-65,6%</td><td><a href="#h4">4</a>, <a href="#h7">7</a>, <a href="#h9">9</a>, <a href="#h13">13</a></td></tr>
+    <tr><th>Nhóm URL</th><th class="n">Trước xử lý</th><th class="n">Sau xử lý (Giữ &amp; Tối ưu)</th><th class="n">Gộp / 301</th><th class="n">Canonical</th><th class="n">Xóa</th><th class="n">Giảm</th><th>Hạng mục xử lý</th></tr>
+    <tr><td><b>Bài viết - 200</b></td><td class="n">10.912</td><td class="n"><b>1.167</b></td><td class="n">233</td><td class="n">0</td><td class="n">9.512</td><td class="n">-89,3%</td><td><a href="#h2">2</a>, <a href="#h8">8</a>, <a href="#h9">9</a>, <a href="#h15">15</a>, <a href="#h18">18</a>, <a href="#h20">20</a></td></tr>
+    <tr><td><b>Bài viết - 308</b></td><td class="n">1.025</td><td class="n">0</td><td class="n">573</td><td class="n">0</td><td class="n">452</td><td class="n">-100%</td><td><a href="#h2">2</a>, <a href="#h6">6</a>, <a href="#h9">9</a></td></tr>
+    <tr><td><b>Bài viết - 307</b></td><td class="n">356</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">356</td><td class="n">-100%</td><td><a href="#h2">2</a>, <a href="#h6">6</a></td></tr>
+    <tr><td><b>Bài viết - /en</b></td><td class="n">291</td><td class="n">0</td><td class="n">0</td><td class="n">167</td><td class="n">124</td><td class="n">-100%</td><td><a href="#h5">5</a>, <a href="#h10">10</a></td></tr>
+    <tr><td><b>Chuyên mục</b></td><td class="n">61</td><td class="n"><b>21</b></td><td class="n">37</td><td class="n">0</td><td class="n">3</td><td class="n">-65,6%</td><td><a href="#h4">4</a>, <a href="#h11">11</a>, <a href="#h16">16</a>, <a href="#h17">17</a></td></tr>
     <tr><td><b>Phân trang</b></td><td class="n">1.585</td><td class="n"><b>1.023</b></td><td class="n">0</td><td class="n">0</td><td class="n">562</td><td class="n">-35,5%</td><td><a href="#h3">3</a></td></tr>
     <tr><td><b>Tag</b></td><td class="n">8.808</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">8.808</td><td class="n">-100%</td><td><a href="#h1">1</a></td></tr>
     <tr><td><b>Search / Title</b></td><td class="n">155</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">155</td><td class="n">-100%</td><td><a href="#h1">1</a></td></tr>
@@ -208,10 +199,9 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
     <tr><th>TỔNG PHẠM VI AUDIT</th><th class="n">23.288</th><th class="n">2.211</th><th class="n">843</th><th class="n">167</th><th class="n">20.067</th><th class="n">-90,5%</th><th></th></tr>
   </table>
 </div>
-<p class="sm">Ngoài 23.288 URL trên, dữ liệu quét gốc còn <b>92.594 URL <code>?_rsc=...</code></b> (chiếm 80% tổng 115,9k URL crawl) được xử lý ở <a href="#h5">hạng mục 5</a>. Trong 1.167 bài viết giữ lại gồm: <code>Giữ nguyên</code> 1.063 · <code>Giữ - Onpage</code> 74 · <code>Giữ - Revamp</code> 22 · <code>Giữ - Update năm</code> 8.</p>
 
 <div class="svgbox">
-  <svg viewBox="0 0 860 198" role="img" aria-label="Cơ cấu Clicks 90 ngày và phân bổ URL crawl khu vực Blog">
+  <svg viewBox="0 0 860 198" role="img" aria-label="Cơ cấu URL crawl và Clicks 90 ngày khu vực Blog">
     <text x="16" y="22" font-size="13" font-weight="700" fill="#1b2333">A. Phân bổ 115.882 URL quét được khu vực Blog</text>
     <rect x="16" y="34" width="662" height="28" rx="4" fill="#c8102e"/>
     <text x="347" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">?_rsc= (Next.js prefetch): 92.594 URL · 79,9%</text>
@@ -219,15 +209,14 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
     <text x="754" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Xóa/301: 21,1k</text>
     <rect x="830" y="34" width="16" height="28" rx="3" fill="#0b7a4b"/>
     <text x="846" y="76" text-anchor="end" font-size="11.5" font-weight="700" fill="#0b7a4b">Giữ lại: 2.211 URL (1,9% tổng crawl)</text>
-
-    <text x="16" y="106" font-size="13" font-weight="700" fill="#1b2333">B. Cơ cấu 375.164 Clicks (90 ngày) — Vì sao traffic tổng sẽ giảm mạnh nhưng nền SEO sạch hơn</text>
+    <text x="16" y="106" font-size="13" font-weight="700" fill="#1b2333">B. Cơ cấu 375.164 Clicks (90 ngày) — Lý do traffic tổng giảm nhưng nền SEO sạch hơn</text>
     <rect x="16" y="118" width="543" height="28" rx="4" fill="#c8102e"/>
     <text x="287" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">356 bài đã ẩn đang 307 về Blog hub: 245.799 clicks · 65,5%</text>
     <rect x="563" y="118" width="173" height="28" rx="4" fill="#0b7a4b"/>
     <text x="649" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">1.167 bài giữ: 78,3k (20,9%)</text>
     <rect x="740" y="118" width="106" height="28" rx="4" fill="#c9651b"/>
     <text x="793" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Xóa/301: 51k</text>
-    <text x="16" y="168" font-size="12" fill="#5b6577">Lưu ý truyền thông nội bộ: 65,5% clicks tổng 90 ngày là traffic rác đang 307 về hub. Trên nhóm bài viết 200 live (126,2k clicks), 1.167 bài giữ lại bảo toàn 62% traffic lõi.</text>
+    <text x="16" y="168" font-size="12" fill="#5b6577">Lưu ý: 65,5% clicks tổng 90 ngày là traffic rác đang 307 về hub. Riêng nhóm bài viết 200 live (126,2k clicks), 1.167 bài giữ lại bảo toàn 62% traffic lõi.</text>
   </svg>
 </div>
 
@@ -243,577 +232,565 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
   <div class="menu-col"><div class="mh">8. Sự kiện nghề nghiệp</div><div class="mc">434 bài</div><ul><li style="color:#94a3b8;font-style:italic">Auto-noindex +14d</li></ul></div>
 </div>
 
-<div class="grp-sep">NHÓM A · LỖI TECHNICAL INDEX, CRAWL, REDIRECT &amp; PHÂN TRANG (5 HẠNG MỤC: 3 P0 · 2 P1)</div>
+<div class="grp-sep">NHÓM A · LỖI TECHNICAL INDEX, CRAWL, REDIRECT &amp; URL (7 HẠNG MỤC: 4 P0 · 3 P1)</div>
 <!-- ============ HẠNG MỤC 1 ============ -->
-<h2 id="h1" data-toc="1. Gỡ Tag &amp; chặn Search nội bộ" data-p="p0"><span class="tag p0">P0</span>1. Gỡ hoàn toàn tính năng Tag &amp; chặn index Search nội bộ (/search/tag/*, /search/title/*)</h2>
+<h2 id="h1" data-toc="1. Gỡ Tag &amp; chặn Search nội bộ" data-p="p0"><span class="tag p0">P0</span>1. Gỡ tính năng Tag &amp; chặn index trang Search nội bộ (/search/tag/*, /search/title/*)</h2>
 <div class="hm">
   <span><b>Mức</b> P0</span>
   <span><b>Phụ trách</b> CRV (Product + Dev)</span>
   <span><b>Deadline đề xuất</b> 18/12</span>
-  <span><b>Nhóm trang</b> CMS bài viết (khối Tag), toàn bộ /vi/ và /en/talentcommunity/search/tag/*, /search/title/*</span>
+  <span><b>Nhóm trang</b> CMS bài viết (khối Tag), giao diện cuối bài, toàn bộ 8.808 URL Tag &amp; 155 URL Search/Title</span>
   <span><a href="#task-1">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<h3>Hiện trạng đo live (13–15/12/2026)</h3>
+<div class="plain"><b>Vấn đề là gì?</b> Hiện mỗi bài Blog vẫn gắn 3–4 thẻ Tag ở cuối bài dẫn sang trang <code>/search/tag/...</code>, đồng thời ai gõ bất kỳ chuỗi chữ nào sau <code>/search/title/</code> hay <code>/search/tag/</code> đều tạo ra một trang mới trả <code>200 OK</code> cho Google index (chỉ gắn <code>nofollow</code>, <b>thiếu <code>noindex</code></b>).</div>
 <ul>
-  <li>Trên giao diện bài viết live vẫn xuất sẵn <b>3–4 thẻ link <code>/search/tag/...</code></b> ở cuối mỗi bài, liên tục nuôi sống <b>8.808 URL Tag</b> và <b>155 URL Search/Title</b> (tổng <b>8.963 URL rác</b>, chiếm 38,5% phạm vi audit).</li>
-  <li>Các route <code>/search/title/*</code> và <code>/search/tag/*</code> (cả <code>/vi/</code> và <code>/en/</code>) nhận mọi chuỗi bất kỳ trên URL, trả <code>200 OK</code> + self-canonical + in thẳng chuỗi vào <code>&lt;title&gt;</code> và <code>&lt;h1&gt;</code>, trong khi thẻ robots chỉ có <code>nofollow</code> (thiếu <code>noindex</code>) — mở cửa cho lỗi <b>Internal Search Spam Injection</b>.</li>
+  <li><b>Đo thực tế:</b> Đã đẻ ra <b>8.808 URL Tag</b> + <b>155 URL Search/Title</b> = <b>8.963 URL rác</b> (38,5% toàn bộ phạm vi audit). Thử gõ chuỗi bịa <code>/search/title/kiem-tra-ky-thuat-99999</code> → vẫn trả <code>200 OK</code>, in thẳng chuỗi bịa lên <code>&lt;title&gt;</code> và <code>&lt;h1&gt;</code>.</li>
+  <li><b>Tác hại:</b> Tốn lượng crawl khổng lồ và mở lỗ hổng để spammer bơm hàng nghìn trang từ khóa ngoài ngành lên tên miền <code>careerviet.vn</code>.</li>
 </ul>
 <div class="ba">
   <div>
-    <div class="code-hd bad"><span>Hiện tại (lỗi mở index tự do)</span><button class="cp" type="button">Chép mẫu</button></div>
+    <div class="code-hd bad"><span>Hiện tại (lỗi thiếu noindex)</span><button class="cp" type="button">Chép mẫu</button></div>
     <pre><code>HTTP/2 200 OK
 <span class="dl-r">&lt;meta name="robots" content="nofollow"&gt;</span>
 <span class="dl-r">&lt;link rel="canonical" href=".../search/tag/kiem-tra-99999"&gt;</span>
 &lt;!-- Cuối mỗi bài vẫn in 3-4 link /search/tag/ --&gt;</code></pre>
   </div>
   <div>
-    <div class="code-hd good"><span>Đích sau khi sửa</span><button class="cp" type="button">Chép mẫu</button></div>
-    <pre><code><span class="dl-g">/* /search/tag/* cũ (8.808 URL) -&gt; HTTP 410 Gone */</span>
+    <div class="code-hd good"><span>Sau khi sửa</span><button class="cp" type="button">Chép mẫu</button></div>
+    <pre><code><span class="dl-g">/* Toàn bộ /search/tag/* cũ (8.808 URL) -&gt; HTTP 410 Gone */</span>
 <span class="dl-g">/* /search/title/* có kết quả -&gt; noindex, follow */</span>
 &lt;meta name="robots" content="noindex, follow"&gt;
-<span class="dl-g">/* Chuỗi tìm kiếm 0 kết quả -&gt; HTTP 404 Not Found */</span>
-&lt;!-- CMS tắt hẳn ô Tag · UI bỏ cụm Tag cuối bài --&gt;</code></pre>
+<span class="dl-g">/* /search/title/* 0 kết quả -&gt; HTTP 404 Not Found */</span>
+&lt;!-- CMS bỏ hẳn ô Tag · UI bỏ cụm Tag cuối bài --&gt;</code></pre>
   </div>
 </div>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/search/tag/viec-lam" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/search/tag/viec-lam</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/search/title/kiem-tra-ky-thuat-99999" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/search/title/kiem-tra-ky-thuat-99999</a><br><a class="u" href="https://careerviet.vn/en/talentcommunity/search/tag/kiem-tra-ky-thuat-99999" target="_blank" rel="noopener">https://careerviet.vn/en/talentcommunity/search/tag/kiem-tra-ky-thuat-99999</a></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Vi phạm Google Spam Policies — Internal Search Spam] Đã phát sinh ~8.963 URL tag/search indexable (chỉ gắn nofollow, thiếu noindex) và mở cửa cho spammer tạo trang từ khóa ngoài ngành.</p>
+<div class="need"><b>[IMG-01]</b> Chụp màn hình cụm thẻ Tag ở cuối 1 bài viết Blog live (hoặc ô nhập Tag trong CMS) + kết quả tìm <code>site:careerviet.vn/vi/talentcommunity/search/</code> trên Google để minh họa số lượng trang Tag/Search đang bị index.</div>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/search/tag/viec-lam" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/search/tag/viec-lam</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/search/title/kiem-tra-ky-thuat-99999" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/search/title/kiem-tra-ky-thuat-99999</a><br><a class="u" href="https://careerviet.vn/en/talentcommunity/search/tag/kiem-tra-ky-thuat-99999" target="_blank" rel="noopener">https://careerviet.vn/en/talentcommunity/search/tag/kiem-tra-ky-thuat-99999</a></div>
 <h3 id="task-1">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Gỡ trường nhập Tag trong CMS Blog và ngừng cho tạo mới thẻ Tag.</li><li>Gỡ khối hiển thị link Tag cuối bài viết trên giao diện live (hiện mỗi bài vẫn in 3-4 link /search/tag/).</li><li>Đổi &lt;meta name=&quot;robots&quot;&gt; trên toàn bộ /search/title/* và /search/tag/* (cả /vi/ và /en/) từ &quot;nofollow&quot; sang &quot;noindex, follow&quot;; trả HTTP 410 cho toàn bộ /search/tag/* cũ (8.808 URL) và HTTP 404 cho chuỗi tìm kiếm 0 kết quả (không in chuỗi URL vào Title/H1).</li><li>Sau 2-4 tuần khi GSC gỡ sạch index nhóm này mới cân nhắc thêm Disallow trong robots.txt.</li></ol></td><td><ol><li>Trong CMS không còn ô nhập Tag; giao diện bài live không còn link /search/tag/.</li><li>curl --compressed các URL tag/search có kết quả trả &lt;meta name=&quot;robots&quot; content=&quot;noindex, follow&quot;&gt; hoặc HTTP 410.</li><li>URL tìm kiếm bịa (/search/title/kiem-tra-ky-thuat-99999) trả HTTP 404, không sinh trang trắng 200 OK.</li></ol></td></tr>
+  <tr><td><ol><li>Gỡ bỏ hoàn toàn ô nhập Tag trong CMS Blog (không cho tạo thẻ Tag mới).</li><li>Gỡ khối hiển thị link Tag ở cuối bài viết live (hiện mỗi bài vẫn in 3-4 link /search/tag/).</li><li>Trả HTTP 410 Gone cho toàn bộ route /search/tag/* cũ (cả /vi/ và /en/).</li><li>Với /search/title/*: trang có kết quả gắn &lt;meta name=&quot;robots&quot; content=&quot;noindex, follow&quot;&gt; (hiện thiếu noindex); chuỗi tìm kiếm 0 kết quả trả HTTP 404 (không in chuỗi URL vào Title/H1).</li></ol></td><td><ol><li>CMS không còn ô nhập Tag; bài live không còn thẻ &lt;a href=&quot;.../search/tag/...&quot;&gt;.</li><li>curl -I /vi/talentcommunity/search/tag/viec-lam trả HTTP 410.</li><li>curl --compressed /search/title/kiem-tra-ky-thuat-99999 trả HTTP 404; /search/title/luong có meta robots=&quot;noindex, follow&quot;.</li></ol></td></tr>
 </table></div>
 
 <!-- ============ HẠNG MỤC 2 ============ -->
-<h2 id="h2" data-toc="2. Sửa 307 Soft 404 &amp; URL sai trả 200" data-p="p0"><span class="tag p0">P0</span>2. Bài Blog đã xóa trả 307 về Blog hub (Soft 404, body 1,22 MB) &amp; URL sai/placeholder trả 200 OK</h2>
+<h2 id="h2" data-toc="2. Sửa 307 Soft 404 &amp; 24 URL lỗi trả 200" data-p="p0"><span class="tag p0">P0</span>2. Bài đã xóa trả 307 về trang chủ Blog (Soft 404) &amp; 24 URL placeholder/sai định dạng trả 200 OK</h2>
 <div class="hm">
   <span><b>Mức</b> P0</span>
   <span><b>Phụ trách</b> CRV (Dev)</span>
   <span><b>Deadline đề xuất</b> 20/12</span>
-  <span><b>Nhóm trang</b> 356 bài đang 307, 9.512 bài thuộc list Xóa, URL ID không tồn tại (.35FFFFFF.html), URL sai (/trang-2), 22 URL placeholder lỗi</span>
+  <span><b>Nhóm trang</b> 356 bài đang 307, 9.512 bài list Xóa, URL ID không tồn tại (.35FFFFFF.html), URL sai (/trang-2), 24 URL placeholder lỗi</span>
   <span><a href="#task-2">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<h3>Hiện trạng đo live (13–15/12/2026)</h3>
+<div class="plain"><b>Vấn đề là gì?</b> Khi xóa bài Blog cũ, hệ thống không báo "trang đã xóa" (<code>410</code>) mà đẩy tạm (<code>307</code>) người dùng và Googlebot về trang chủ Blog <code>/vi/talentcommunity</code>. Ngược lại, khi gõ sai đường dẫn hoặc dính link placeholder lỗi trong bài viết, máy chủ lại trả <code>200 OK</code> kèm nội dung trang chủ thay vì báo lỗi <code>404</code>.</div>
 <ul>
-  <li><b>356 bài viết đã ẩn/dọn trước đó</b> đang trả <code>307 Temporary Redirect</code> về trang chủ Blog <code>/vi/talentcommunity</code> kèm thân trang nặng <b>1,22 MB</b> — tạo tín hiệu <b>Soft 404</b> và chiếm tới <b>65,5% tổng clicks 90 ngày (245.799 clicks)</b> từ các từ khóa lệch theme.</li>
-  <li>Đo live ngày 15/12 trên đường dẫn không tồn tại <a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong/trang-2" target="_blank" rel="noopener">/ho-so-an-tuong/trang-2</a>: máy chủ trả <b><code>200 OK</code></b> với <code>&lt;title&gt;Tuyển dụng và tìm kiếm việc làm nhanh CareerViet.vn&lt;/title&gt;</code> và canonical về trang chủ thay vì trả <code>404</code>.</li>
-  <li>Các URL placeholder lỗi trong CMS (ví dụ <code>/vi/talentcommunity/[LINK-BAI-PILLAR]</code>) cũng trả <code>200 OK</code> thay vì <code>404</code>.</li>
+  <li><b>Đo thực tế:</b> Có <b>356 bài đã ẩn đang 307 về Blog hub</b> (mỗi lần bot tải tốn <b>1,22 MB</b> body thừa, đang gánh tới <b>65,5% clicks ảo</b> từ từ khóa lệch theme); đường dẫn sai <code>/ho-so-an-tuong/trang-2</code> trả <code>200 OK</code> với tiêu đề trang chủ CareerViet; và <b>24 URL placeholder/HTML lỗi</b> (như <code>[LINK-BAI-PILLAR]</code>) cũng trả <code>200 OK</code>.</li>
+  <li><b>Tác hại:</b> Google coi redirect hàng loạt về trang chủ là <b>Soft 404</b>, liên tục quay lại crawl 356 bài đã xóa và không chịu gỡ chúng khỏi kết quả tìm kiếm.</li>
 </ul>
-<div class="cmp">
-  <div class="box bad"><h4>Sai hiện tại</h4><ul><li>Bài đã xóa → <code>307</code> về <code>/vi/talentcommunity</code> (body 1,22 MB)</li><li>URL sai (<code>/trang-2</code>, <code>[LINK-BAI-PILLAR]</code>) → <code>200 OK</code> nội dung trang chủ</li><li>Googlebot crawl lặp lại vô ích, giữ nguyên index bài rác</li></ul></div>
-  <div class="box good"><h4>Chuẩn sau khi sửa</h4><ul><li>Bài thuộc list Xóa (9.512 bài + 356 bài 307) → <b><code>410 Gone</code></b> (&lt;100 KB)</li><li>ID chưa từng tồn tại / đường dẫn sai → <b><code>404 Not Found</code></b></li><li>URL đổi slug cùng mã bài → <b><code>301</code></b> thân rỗng (1 hop)</li></ul></div>
-</div>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/30-4-la-ngay-gi-nguon-goc-y-nghia-ngay-30-4-va-1-5.35a522e8.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/30-4-la-ngay-gi-nguon-goc-y-nghia-ngay-30-4-va-1-5.35a522e8.html</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong/trang-2" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong/trang-2</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/[LINK-BAI-PILLAR]" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/[LINK-BAI-PILLAR]</a></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Google Soft 404 &amp; Crawl Guidelines] 356 bài ẩn đang 307 về blog hub chiếm 65,5% clicks ảo và khiến Googlebot tải 1,22 MB/lượt; URL sai /trang-2 đang trả 200 OK fallback trang chủ.</p>
+<details><summary>Danh sách đầy đủ 24 URL placeholder / HTML hỏng đang trả 200 OK (bấm mở để Dev copy)</summary><div class="in"><div class="tw"><table style="font-size:13px"><tr><th class="n">#</th><th>URL lỗi cần trả HTTP 404 &amp; gỡ link trong bài CMS</th><th class="n">Status crawl</th></tr><tr><td class="n">1</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-8%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-8%5D</a></td><td class="n">200</td></tr><tr><td class="n">2</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-10%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-10%5D</a></td><td class="n">200</td></tr><tr><td class="n">3</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-2%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-2%5D</a></td><td class="n">200</td></tr><tr><td class="n">4</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-3%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-3%5D</a></td><td class="n">200</td></tr><tr><td class="n">5</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-4%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-4%5D</a></td><td class="n">200</td></tr><tr><td class="n">6</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-5%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-5%5D</a></td><td class="n">200</td></tr><tr><td class="n">7</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-6%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-6%5D</a></td><td class="n">200</td></tr><tr><td class="n">8</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-7%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-7%5D</a></td><td class="n">200</td></tr><tr><td class="n">9</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-9%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-9%5D</a></td><td class="n">200</td></tr><tr><td class="n">10</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-CV-IM-ANG%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-CV-IM-ANG%5D</a></td><td class="n">200</td></tr><tr><td class="n">11</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-LUONG-GROSS%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-LUONG-GROSS%5D</a></td><td class="n">200</td></tr><tr><td class="n">12</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-LUONG-GROSS-NET%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-LUONG-GROSS-NET%5D</a></td><td class="n">200</td></tr><tr><td class="n">13</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-LUONG-THU-VIEC%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-LUONG-THU-VIEC%5D</a></td><td class="n">200</td></tr><tr><td class="n">14</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-PILLAR%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-PILLAR%5D</a></td><td class="n">200</td></tr><tr><td class="n">15</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/&gt;giảng%20viên&lt;/a&gt;%20hay%20&lt;a%20href=" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/&gt;giảng%20viên&lt;/a&gt;%20hay%20&lt;a%20href=</a></td><td class="n">200</td></tr><tr><td class="n">16</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/&gt;nhân%20viên%20kinh%20doanh&lt;/a&gt;%20hay%20&lt;a%20href=" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/&gt;nhân%20viên%20kinh%20doanh&lt;/a&gt;%20hay%20&lt;a%20href=</a></td><td class="n">200</td></tr><tr><td class="n">17</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/&gt;tuyển%20dụng." target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/&gt;tuyển%20dụng.</a></td><td class="n">200</td></tr><tr><td class="n">18</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/&gt;tuyển%20dụng&lt;/a&gt;%20sẽ%20liên%20hệ%20người%20tham%20khảo%20để%20kiểm%20tra%20thông%20tin%20không?\" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/&gt;tuyển%20dụng&lt;/a&gt;%20sẽ%20liên%20hệ%20người%20tham%20khảo%20để%20kiểm%20tra%20thông%20tin%20không?\</a></td><td class="n">200</td></tr><tr><td class="n">19</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/&gt;tìm%20việc%20làm%20thêm%20hoặc%20việc%20làm%20part%20time." target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/&gt;tìm%20việc%20làm%20thêm%20hoặc%20việc%20làm%20part%20time.</a></td><td class="n">200</td></tr><tr><td class="n">20</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/&gt;tìm%20việc%20làm&lt;/a&gt;%20thêm%20hoặc%20việc%20làm%20parttime%20để%20tích%20lũy%20kinh%20nghiệm%20và%20kiến%20thức%20cho%20bản%20thân." target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/&gt;tìm%20việc%20làm&lt;/a&gt;%20thêm%20hoặc%20việc%20làm%20parttime%20để%20tích%20lũy%20kinh%20nghiệm%20và%20kiến%20thức%20cho%20bản%20thân.</a></td><td class="n">200</td></tr><tr><td class="n">21</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/&gt;việc%20làm%20part%20time,%20quản%20trị%20nhân%20lực,%20&lt;a%20href=" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/&gt;việc%20làm%20part%20time,%20quản%20trị%20nhân%20lực,%20&lt;a%20href=</a></td><td class="n">200</td></tr><tr><td class="n">22</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/&gt;việc%20làm%20part%20time&lt;/a&gt;%20hay%20việc%20làm%20fulltime,%20&lt;a%20href=" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/&gt;việc%20làm%20part%20time&lt;/a&gt;%20hay%20việc%20làm%20fulltime,%20&lt;a%20href=</a></td><td class="n">200</td></tr><tr><td class="n">23</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/color=" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/color=</a></td><td class="n">200</td></tr><tr><td class="n">24</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/gia-tri-ban-than-lam-nen-su-khac-biet-cho-chinh-ban.35A51293." target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/gia-tri-ban-than-lam-nen-su-khac-biet-cho-chinh-ban.35A51293.</a></td><td class="n">200</td></tr></table></div></div></details>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/30-4-la-ngay-gi-nguon-goc-y-nghia-ngay-30-4-va-1-5.35a522e8.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/30-4-la-ngay-gi-nguon-goc-y-nghia-ngay-30-4-va-1-5.35a522e8.html</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong/trang-2" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong/trang-2</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-PILLAR%5D" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/%5BLINK-BAI-PILLAR%5D</a></div>
 <h3 id="task-2">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Chuyển toàn bộ bài viết đã xóa/gỡ (gồm 356 bài đang 307 về trang chủ Blog và list Xóa sau audit) sang trả HTTP 410 Gone với trang nhẹ &lt;100 KB.</li><li>Mọi URL không tồn tại trong /talentcommunity/ (ID bịa .35FFFFFF.html, đường dẫn sai kiểu /ho-so-an-tuong/trang-2, placeholder [LINK-BAI-PILLAR]) phải trả đúng HTTP 404 — tuyệt đối không fallback trả 200 OK kèm nội dung trang chủ CareerViet.</li><li>Bỏ hoàn toàn cơ chế 307 Temporary Redirect về /vi/talentcommunity.</li></ol></td><td><ol><li>curl -I bài đã xóa mẫu (35a522e8) trả HTTP 410, body &lt;100 KB.</li><li>curl -I /ho-so-an-tuong/trang-2, .35FFFFFF.html và [LINK-BAI-PILLAR] đều trả HTTP 404 (không còn trả 200 OK với Title trang chủ).</li><li>Không còn bất kỳ redirect 307 nào về trang chủ Blog.</li></ol></td></tr>
+  <tr><td><ol><li>Chuyển toàn bộ bài viết đã xóa (gồm 356 bài đang 307 về trang chủ Blog và list Xóa sau audit) sang trả HTTP 410 Gone với trang nhẹ &lt;100 KB; bỏ hẳn cơ chế 307 về /vi/talentcommunity.</li><li>Mọi URL không tồn tại hoặc sai định dạng trong /talentcommunity/ (ID bịa .35FFFFFF.html, đường dẫn sai /ho-so-an-tuong/trang-2, 24 URL placeholder kiểu /[LINK-BAI-PILLAR]) phải trả đúng HTTP 404 — không fallback trả 200 OK kèm nội dung trang chủ CareerViet.</li><li>Gỡ bỏ các link placeholder bị nhập nhầm trong nội dung bài viết CMS.</li></ol></td><td><ol><li>curl -I bài đã xóa (35a522e8) trả HTTP 410, body &lt;100 KB (không còn 307 kèm body 1,22 MB).</li><li>curl -I /ho-so-an-tuong/trang-2, .35FFFFFF.html và 24 URL placeholder đều trả HTTP 404.</li></ol></td></tr>
 </table></div>
 
 <!-- ============ HẠNG MỤC 3 ============ -->
-<h2 id="h3" data-toc="3. Chuẩn hóa Phân trang Blog (?page=2+)" data-p="p0"><span class="tag p0">P0</span>3. Lỗi Phân trang Blog (?page=2+): xung đột noindex ↔ canonical ↔ hreflang &amp; Title/Meta bị kẹt Trang 1</h2>
+<h2 id="h3" data-toc="3. Sửa Phân trang (/1, /999 &amp; bỏ ?page=N)" data-p="p0"><span class="tag p0">P0</span>3. Lỗi Phân trang Blog: trùng Trang 1 (/1), trang vượt tổng (/999) trả 200 &amp; tồn tại thừa biến thể ?page=N</h2>
+<div class="hm">
+  <span><b>Mức</b> P0</span>
+  <span><b>Phụ trách</b> CRV (Dev)</span>
+  <span><b>Deadline đề xuất</b> 20/12</span>
+  <span><b>Nhóm trang</b> Toàn bộ 1.585 URL phân trang dạng /&lt;số-trang&gt; (/1, /2, /3...) và biến thể thừa ?page=N trên Blog</span>
+  <span><a href="#task-3">Việc cần làm &amp; nghiệm thu</a></span>
+</div>
+
+<div class="plain"><b>Vấn đề là gì?</b> Bản phân trang thật mà Blog đang dùng là dạng <b><code>/&lt;số-trang&gt;</code></b> (ví dụ <code>.../ho-so-an-tuong/2</code>, <code>/3</code> — 1.585/1.585 URL phân trang crawl được đều theo dạng này). Tuy nhiên hệ thống đang bị <b>3 lỗi cụ thể</b>: (1) tồn tại thêm biến thể cũ <code>?page=N</code> không dùng nữa vẫn mở <code>200 OK</code>; (2) sinh thừa trang <code>/1</code> trùng 100% trang gốc; và (3) gõ số trang vượt tổng như <code>/999</code> vẫn mở <code>200 OK</code> cho index.</div>
+<div class="tw">
+  <table style="font-size:13px">
+    <tr><th>Biến thể URL đo live 15/12/2026</th><th>Hiện trạng đang trả</th><th>Đánh giá</th><th>Cách xử lý dứt điểm</th></tr>
+    <tr><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong/2" target="_blank" rel="noopener">.../ho-so-an-tuong/2</a> (và <code>/3</code>)</td><td><code>200 OK</code> · <code>index, follow</code> · self-canonical <code>/2</code> · Title <code>Trang 2</code></td><td><span class="pill ok">Bản chính — Đúng</span></td><td><b>Giữ nguyên</b> làm chuẩn duy nhất (chỉ bỏ hreflang ở <a href="#h5">mục 5</a>).</td></tr>
+    <tr><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong/1" target="_blank" rel="noopener">.../ho-so-an-tuong/1</a></td><td><code>200 OK</code> · <code>index, follow</code> · self-canonical <code>/1</code> · thanh phân trang gắn link thẳng vào <code>/1</code></td><td><span class="pill warn">Trùng 100% Trang 1</span></td><td>Gỡ link <code>/1</code> trên thanh phân trang (trỏ thẳng về URL gốc) + <b><code>301</code></b> <code>/1</code> về URL gốc.</td></tr>
+    <tr><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong/999" target="_blank" rel="noopener">.../ho-so-an-tuong/999</a></td><td><code>200 OK</code> · <code>index, follow</code> · self-canonical <code>/999</code> · Title <code>Trang 999</code></td><td><span class="pill warn">Bẫy crawl vô hạn</span></td><td>Số trang vượt tổng trang thật → trả <b><code>HTTP 404</code></b>.</td></tr>
+    <tr><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong?page=2" target="_blank" rel="noopener">.../ho-so-an-tuong?page=2</a></td><td><code>200 OK</code> · <code>noindex</code> + canonical về trang 1 + Title kẹt <code>Trang 1</code></td><td><span class="pill warn">Biến thể thừa không dùng</span></td><td>Trả thẳng <b><code>HTTP 410 Gone</code></b> cho mọi <code>?page=*</code> trên Blog (dẹp hẳn, không đi vá lỗi cho biến thể này).</td></tr>
+  </table>
+</div>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong/1" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong/1</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong/999" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong/999</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong?page=2" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong?page=2</a></div>
+<h3 id="task-3">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
+  <tr><td><ol><li>Giữ duy nhất phiên bản phân trang chính đang dùng là /&lt;số-trang&gt; (vd /ho-so-an-tuong/2, /3). Mọi biến thể phân trang thừa không dùng nữa (?page=N như ?page=2) trả thẳng HTTP 410 Gone (không cần đi sửa Title/Canonical cho ?page=N).</li><li>Xử lý trùng lặp Trang 1: đổi link nút &quot;Trang 1&quot; trên thanh phân trang trỏ thẳng về URL gốc (bỏ đuôi /1); mọi request vào /&lt;chuyen-muc&gt;/1 tự động 301 về URL gốc /&lt;chuyen-muc&gt;.</li><li>Chặn bẫy crawl vô hạn: khi số trang vượt quá tổng số trang thực tế của chuyên mục (vd /ho-so-an-tuong/999) phải trả HTTP 404 (hiện trả 200 OK + index, follow + self-canonical).</li></ol></td><td><ol><li>curl -I /ho-so-an-tuong?page=2 trả HTTP 410.</li><li>curl -I /ho-so-an-tuong/1 trả HTTP 301 về /ho-so-an-tuong; trên HTML trang 1 không còn thẻ &lt;a href=&quot;.../ho-so-an-tuong/1&quot;&gt;.</li><li>curl -I /ho-so-an-tuong/999 trả HTTP 404.</li><li>Trang /2, /3 thật giữ nguyên 200 OK + index, follow + self-canonical.</li></ol></td></tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 4 ============ -->
+<h2 id="h4" data-toc="4. 18 cặp Chuyên mục con trùng 2 URL" data-p="p0"><span class="tag p0">P0</span>4. Trùng lặp 18 cặp Chuyên mục con ở 2 đường dẫn song song (36 URL cùng trả 200 OK)</h2>
 <div class="hm">
   <span><b>Mức</b> P0</span>
   <span><b>Phụ trách</b> CRV (Dev)</span>
   <span><b>Deadline đề xuất</b> 22/12</span>
-  <span><b>Nhóm trang</b> Toàn bộ 1.023+ URL phân trang chuyên mục Blog (/talentcommunity/.../?page=2, 3...)</span>
-  <span><a href="#task-3">Việc cần làm &amp; nghiệm thu</a></span>
-</div>
-
-<h3>Hiện trạng đo live ngày 15/12/2026 trên <code>?page=2</code></h3>
-<p>Đo trực tiếp URL <a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong?page=2" target="_blank" rel="noopener">.../ho-so-an-tuong?page=2</a> ghi nhận <b>3 lỗi xung đột chồng chéo</b> trên toàn bộ <b>1.023 URL phân trang</b> giữ lại:</p>
-<div class="ba">
-  <div>
-    <div class="code-hd bad"><span>HTML hiện tại trên ?page=2 (3 lỗi xung đột)</span><button class="cp" type="button">Chép mẫu</button></div>
-    <pre><code><span class="dl-r">&lt;title&gt;Hồ sơ ấn tượng - Talent community - Trang 1&lt;/title&gt;</span>
-<span class="dl-r">&lt;meta name="description" content="Xem trang 1 Cập nhật..."&gt;</span>
-<span class="dl-r">&lt;meta name="robots" content="noindex, follow"&gt;</span>
-<span class="dl-r">&lt;link rel="canonical" href=".../ho-so-an-tuong"&gt;</span>
-<span class="dl-r">&lt;link rel="alternate" hreflang="vi-vn" href=".../ho-so-an-tuong?page=2"&gt;</span></code></pre>
-  </div>
-  <div>
-    <div class="code-hd good"><span>HTML chuẩn sau khi sửa (?page=2)</span><button class="cp" type="button">Chép mẫu</button></div>
-    <pre><code><span class="dl-g">&lt;title&gt;Hồ sơ ứng tuyển - Trang 2 | CareerViet&lt;/title&gt;</span>
-<span class="dl-g">&lt;meta name="robots" content="index, follow"&gt;</span>
-<span class="dl-g">&lt;link rel="canonical" href=".../ho-so-an-tuong?page=2"&gt;</span>
-<span class="dl-g">&lt;!-- Bỏ hreflang trên trang 2+; trang vượt tổng (?page=999) trả 404 --&gt;</span></code></pre>
-  </div>
-</div>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong?page=2" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong?page=2</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec?page=2" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec?page=2</a></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Google Pagination &amp; Canonical Guidelines] Đo live 15/12 xác nhận ?page=2 đang bị 3 lỗi chồng chéo (noindex + canonical về trang 1 + hreflang tự trỏ ?page=2 + Title kẹt Trang 1), làm Google bỏ qua tín hiệu phân trang.</p>
-<h3 id="task-3">Việc cần làm và nghiệm thu</h3>
-<div class="tw"><table class="tk">
-  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Chấm dứt xung đột tín hiệu trên ?page=2+: hiện vừa đặt robots=&quot;noindex, follow&quot; vừa đặt canonical về trang 1, nhưng hreflang lại tự trỏ ?page=2.</li><li>Áp 1 rule nhất quán cho toàn bộ phân trang Blog: giữ index, follow + self-canonical (với trang 2+ dùng ?page=n), hoặc nếu dùng noindex, follow thì bắt buộc vẫn self-canonical và gỡ thẻ hreflang trên trang 2+.</li><li>Sửa template Title &amp; Meta Description của trang 2+ hiển thị đúng số trang (&quot;... - Trang 2&quot;, không kẹt chữ &quot;Trang 1&quot; / &quot;Xem trang 1&quot; như bản live hiện tại).</li><li>Trả HTTP 404 cho các số trang vượt quá tổng số trang thực tế (vd ?page=999).</li></ol></td><td><ol><li>curl --compressed /ho-so-an-tuong?page=2: canonical là self-canonical (khớp ?page=2), không xung đột noindex/hreflang.</li><li>Title và Meta trang 2 hiển thị đúng &quot;Trang 2&quot; (không còn &quot;Trang 1&quot;).</li><li>?page=999 trả HTTP 404.</li></ol></td></tr>
-</table></div>
-
-<!-- ============ HẠNG MỤC 4 ============ -->
-<h2 id="h4" data-toc="4. Sửa hreflang /en/ &amp; gộp 14 sub-category" data-p="p1"><span class="tag p1">P1</span>4. Xung đột hreflang ↔ canonical bản /en/ trùng tiếng Việt &amp; 14 cặp Sub-category trùng 2 URL</h2>
-<div class="hm">
-  <span><b>Mức</b> P1</span>
-  <span><b>Phụ trách</b> CRV (Product + Dev)</span>
-  <span><b>Deadline đề xuất</b> 25/12</span>
-  <span><b>Nhóm trang</b> Nhánh /en/talentcommunity/*, cặp /vi/ ↔ /en/, 14 cặp chuyên mục con Blog trùng URL</span>
+  <span><b>Nhóm trang</b> 18 cặp chuyên mục con (36 URL) gồm 7 cặp giữ lại và 11 cặp gộp/xóa — xem bảng liệt kê đầy đủ 36 URL trong tài liệu HTML</span>
   <span><a href="#task-4">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<h3>Hiện trạng đo live (13–15/12/2026)</h3>
-<ul>
-  <li>100% bài viết và chuyên mục <code>/vi/talentcommunity/*</code> tự động xuất <code>hreflang="en-vn"</code> sang đường dẫn <code>/en/talentcommunity/*</code> dù bài chỉ viết tiếng Việt hoặc bản <code>/en/</code> đã bị gỡ/trỏ canonical về <code>/vi/</code> (291 URL <code>/en/</code> trong đó 167 bản canonical và 124 bản xóa).</li>
-  <li>Tồn tại <b>14 cặp chuyên mục con</b> mở song song ở 2 URL đều trả <code>200 OK</code> + self-canonical (ví dụ <code>/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong</code> và <code>/vi/talentcommunity/ho-so-an-tuong</code>), làm chia đôi sức mạnh liên kết trước khi áp cấu trúc 21 chuyên mục mới.</li>
-</ul>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://careerviet.vn/en/talentcommunity/huong-dan-tinh-thue-thu-nhap-ca-nhan.35A51374.html" target="_blank" rel="noopener">https://careerviet.vn/en/talentcommunity/huong-dan-tinh-thue-thu-nhap-ca-nhan.35A51374.html</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/ho-so-an-tuong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/ho-so-an-tuong</a></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Google Internationalization &amp; Canonical] Loại bỏ xung đột canonical ↔ hreflang trên 100% trang Blog và gom sức mạnh 14 chuyên mục con trước khi áp cấu trúc 21 chuyên mục mới.</p>
+<div class="plain"><b>Vấn đề là gì?</b> Toàn bộ <b>18 chuyên mục con</b> của Blog đang chạy song song ở <b>2 đường dẫn cùng lúc</b>: một bản 2 tầng có chuyên mục cha (<code>/bi-quyet-tim-viec/ho-so-an-tuong</code>) và một bản 1 tầng bỏ chuyên mục cha (<code>/ho-so-an-tuong</code>). Đo live ngày 15/12/2026 xác nhận <b>cả 36/36 URL đều trả <code>200 OK</code></b> và đều tự khai mình là bản chính (self-canonical).</div>
+<p><b>Liệt kê đầy đủ 100% 18 cặp (36 URL) để Dev triển khai ngay, không cần tự rà:</b></p>
+<h4>Nhóm 1: 7 cặp chuyên mục con GIỮ LẠI (chuyển 301 bản 1 tầng → bản 2 tầng chuẩn)</h4><div class="tw"><table style="font-size:13px"><tr><th class="n">#</th><th>Chuyên mục</th><th>URL trùng (cần 301 đi)</th><th>URL chuẩn giữ lại</th></tr><tr><td class="n">1</td><td><b>Hồ sơ ấn tượng → Hồ sơ ứng tuyển</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/ho-so-an-tuong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/ho-so-an-tuong</a> <span class="pill warn">200 OK</span></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong</a> <span class="pill ok">Giữ chuẩn</span></td></tr>
+<tr><td class="n">2</td><td><b>Phỏng vấn thành công → Chinh phục phỏng vấn</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/phong-van-thanh-cong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/phong-van-thanh-cong</a> <span class="pill warn">200 OK</span></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/phong-van-thanh-cong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/phong-van-thanh-cong</a> <span class="pill ok">Giữ chuẩn</span></td></tr>
+<tr><td class="n">3</td><td><b>Phát triển bản thân → Kỹ năng công sở</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/phat-trien-ban-than" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/phat-trien-ban-than</a> <span class="pill warn">200 OK</span></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/thang-tien-su-nghiep/phat-trien-ban-than" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/thang-tien-su-nghiep/phat-trien-ban-than</a> <span class="pill ok">Giữ chuẩn</span></td></tr>
+<tr><td class="n">4</td><td><b>Thị trường lao động</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/thi-truong-lao-dong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/thi-truong-lao-dong</a> <span class="pill warn">200 OK</span></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/thi-truong-va-xu-huong/thi-truong-lao-dong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/thi-truong-va-xu-huong/thi-truong-lao-dong</a> <span class="pill ok">Giữ chuẩn</span></td></tr>
+<tr><td class="n">5</td><td><b>Báo cáo - Khảo sát → Báo cáo khảo sát</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/bao-cao-khao-sat" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bao-cao-khao-sat</a> <span class="pill warn">200 OK</span></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/thi-truong-va-xu-huong/bao-cao-khao-sat" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/thi-truong-va-xu-huong/bao-cao-khao-sat</a> <span class="pill ok">Giữ chuẩn</span></td></tr>
+<tr><td class="n">6</td><td><b>Vietsuccess</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/Vietsuccess" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/Vietsuccess</a> <span class="pill warn">200 OK</span></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/goc-doi-tac/Vietsuccess" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/goc-doi-tac/Vietsuccess</a> <span class="pill ok">Giữ chuẩn</span></td></tr>
+<tr><td class="n">7</td><td><b>HR Digest</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/HR-Digest" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/HR-Digest</a> <span class="pill warn">200 OK</span></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/goc-doi-tac/HR-Digest" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/goc-doi-tac/HR-Digest</a> <span class="pill ok">Giữ chuẩn</span></td></tr></table></div><h4>Nhóm 2: 11 cặp chuyên mục con ĐÃ GỘP / XÓA (cả 2 URL cùng cần 301 về đích)</h4><div class="tw"><table style="font-size:13px"><tr><th class="n">#</th><th>Chuyên mục cũ</th><th>2 URL song song đang mở 200 OK</th><th>Đích xử lý</th></tr><tr><td class="n">8</td><td><b>Hồ sơ mẫu</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/ho-so-mau" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/ho-so-mau</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-mau" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-mau</a> <span class="pill warn">Cả 2 đều 200 OK</span></td><td><b>301 về /bi-quyet-tim-viec/ho-so-an-tuong</b></td></tr>
+<tr><td class="n">9</td><td><b>Con đường sự nghiệp</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/con-duong-su-nghiep" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/con-duong-su-nghiep</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/thang-tien-su-nghiep/con-duong-su-nghiep" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/thang-tien-su-nghiep/con-duong-su-nghiep</a> <span class="pill warn">Cả 2 đều 200 OK</span></td><td><b>301 về /thang-tien-su-nghiep</b></td></tr>
+<tr><td class="n">10</td><td><b>Work From Home</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/work-from-home" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/work-from-home</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/thang-tien-su-nghiep/work-from-home" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/thang-tien-su-nghiep/work-from-home</a> <span class="pill warn">Cả 2 đều 200 OK</span></td><td><b>301 về /thang-tien-su-nghiep</b></td></tr>
+<tr><td class="n">11</td><td><b>Dành cho Phụ nữ</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/phu-nu" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/phu-nu</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/thang-tien-su-nghiep/phu-nu" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/thang-tien-su-nghiep/phu-nu</a> <span class="pill warn">Cả 2 đều 200 OK</span></td><td><b>301 về /thang-tien-su-nghiep</b></td></tr>
+<tr><td class="n">12</td><td><b>Đàm phán lương</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/dam-phan-luong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/dam-phan-luong</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/thang-tien-su-nghiep/dam-phan-luong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/thang-tien-su-nghiep/dam-phan-luong</a> <span class="pill warn">Cả 2 đều 200 OK</span></td><td><b>301 về CM mới Lương và thuế (hoặc 410)</b></td></tr>
+<tr><td class="n">13</td><td><b>VNHR</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/VNHR" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/VNHR</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/goc-doi-tac/VNHR" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/goc-doi-tac/VNHR</a> <span class="pill warn">Cả 2 đều 200 OK</span></td><td><b>301 về /goc-doi-tac</b></td></tr>
+<tr><td class="n">14</td><td><b>Social Golden Time</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/Social-Golden-Time" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/Social-Golden-Time</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/goc-doi-tac/Social-Golden-Time" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/goc-doi-tac/Social-Golden-Time</a> <span class="pill warn">Cả 2 đều 200 OK</span></td><td><b>301 về /goc-doi-tac</b></td></tr>
+<tr><td class="n">15</td><td><b>Golden Solution</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/Golden-Solution" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/Golden-Solution</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/goc-doi-tac/Golden-Solution" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/goc-doi-tac/Golden-Solution</a> <span class="pill warn">Cả 2 đều 200 OK</span></td><td><b>301 về /goc-doi-tac</b></td></tr>
+<tr><td class="n">16</td><td><b>Have A Tea Talk</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/have-a-tea-talk" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/have-a-tea-talk</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/goc-doi-tac/have-a-tea-talk" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/goc-doi-tac/have-a-tea-talk</a> <span class="pill warn">Cả 2 đều 200 OK</span></td><td><b>301 về /goc-doi-tac</b></td></tr>
+<tr><td class="n">17</td><td><b>Canva Academy</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/canva" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/canva</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/goc-doi-tac/canva" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/goc-doi-tac/canva</a> <span class="pill warn">Cả 2 đều 200 OK</span></td><td><b>301 về /goc-doi-tac</b></td></tr>
+<tr><td class="n">18</td><td><b>HRA</b></td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/HRA" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/HRA</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/goc-doi-tac/HRA" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/goc-doi-tac/HRA</a> <span class="pill warn">Cả 2 đều 200 OK</span></td><td><b>301 về /goc-doi-tac</b></td></tr></table></div>
+<div class="urls"><b>URL / vị trí kiểm tra</b><span>Danh sách đủ 18 cặp (36 URL) liệt kê chi tiết tại mục #h4 của tài liệu HTML mô tả</span></div>
 <h3 id="task-4">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Với bài viết và chuyên mục chỉ có nội dung tiếng Việt: gỡ thẻ hreflang=&quot;en-vn&quot; khỏi bản /vi/ (khuyến nghị tắt hẳn cơ chế hreflang trên Blog nếu không vận hành bản dịch tiếng Anh độc lập).</li><li>Với các URL /en/ trùng tiếng Việt: gắn Canonical về bản /vi/ (167 bài giữ) hoặc trả 410/301 theo tab &quot;Plan Audit content chi tiết&quot;.</li><li>Hợp nhất 14 cặp chuyên mục con đang chạy song song 2 URL 200 OK (vd /bi-quyet-tim-viec/ho-so-an-tuong và /ho-so-an-tuong): giữ đúng 1 URL chuẩn theo tab &quot;Cấu trúc folder blog&quot;, 301 URL còn lại và đồng bộ menu/breadcrumb.</li></ol></td><td><ol><li>curl --compressed bài /vi/ mẫu: không còn hreflang=&quot;en-vn&quot; trỏ sang URL trùng tiếng Việt.</li><li>14/14 cặp chuyên mục con: URL phụ trả 301 về đúng 1 URL chuẩn, không chuỗi redirect, self-canonical khớp.</li></ol></td></tr>
+  <tr><td><ol><li>Với 7 cặp chuyên mục con GIỮ LẠI (ho-so-an-tuong, phong-van-thanh-cong, phat-trien-ban-than, thi-truong-lao-dong, bao-cao-khao-sat, Vietsuccess, HR-Digest): chuyển hướng 301 toàn bộ bản 1 tầng (thiếu CM cha, vd /vi/talentcommunity/ho-so-an-tuong) về đúng bản 2 tầng chuẩn (/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong).</li><li>Với 11 cặp chuyên mục con ĐÃ GỘP / XÓA (ho-so-mau, con-duong-su-nghiep, work-from-home, phu-nu, dam-phan-luong, VNHR, Social-Golden-Time, Golden-Solution, have-a-tea-talk, canva, HRA): 301 cả 2 đường dẫn (1 tầng &amp; 2 tầng) về đúng chuyên mục đích theo bảng 18 cặp (hoặc trả 410 nếu chốt xóa hẳn).</li><li>Đồng bộ lại toàn bộ link trên Menu, Breadcrumb và Sidebar chỉ trỏ về đúng 1 URL chuẩn duy nhất.</li></ol></td><td><ol><li>Kiểm tra đủ 18/18 cặp (36 URL): không còn bất kỳ chuyên mục con nào mở song song 2 URL 200 OK.</li><li>Toàn bộ URL cũ/bản 1 tầng trả đúng HTTP 301 (1 hop, không chuỗi redirect) về đúng đích đã liệt kê.</li></ol></td></tr>
 </table></div>
 
 <!-- ============ HẠNG MỤC 5 ============ -->
-<h2 id="h5" data-toc="5. Giảm 92,6k ?_rsc= &amp; sạch Sitemap Blog" data-p="p1"><span class="tag p1">P1</span>5. Giảm phát sinh 92,6k URL ?_rsc= (prefetch) &amp; chuẩn hóa Sitemap Blog tự đồng bộ CMS</h2>
+<h2 id="h5" data-toc="5. Tắt hreflang /en/ trùng tiếng Việt" data-p="p1"><span class="tag p1">P1</span>5. Xung đột hreflang tự trỏ sang bản /en/talentcommunity/ trùng nội dung tiếng Việt</h2>
+<div class="hm">
+  <span><b>Mức</b> P1</span>
+  <span><b>Phụ trách</b> CRV (Dev)</span>
+  <span><b>Deadline đề xuất</b> 25/12</span>
+  <span><b>Nhóm trang</b> Toàn bộ bài viết &amp; chuyên mục /vi/talentcommunity/* và 291 URL nhánh /en/talentcommunity/*</span>
+  <span><a href="#task-5">Việc cần làm &amp; nghiệm thu</a></span>
+</div>
+
+<div class="plain"><b>Vấn đề là gì?</b> Mọi bài viết và chuyên mục tiếng Việt (<code>/vi/talentcommunity/...</code>) đều đang tự gắn thẻ <code>hreflang="en-vn"</code> trỏ sang đường dẫn <code>/en/talentcommunity/...</code>, trong khi Blog không có đội dịch bài sang tiếng Anh — bản <code>/en/</code> thực chất là tiếng Việt lặp lại hoặc sẽ bị gỡ/canonical về <code>/vi/</code>.</div>
+<ul>
+  <li><b>Đo thực tế:</b> Có <b>291 URL bài viết <code>/en/</code></b> trong dữ liệu audit (167 bài xử lý bằng Canonical về <code>/vi/</code>, 124 bài trả <code>410</code> do bản <code>/vi/</code> đã xóa). Khi bản <code>/vi/</code> gắn <code>hreflang</code> sang URL bị canonical ngược hoặc đã xóa, Google coi toàn bộ khai báo đa ngôn ngữ khu vực Blog là lỗi và bỏ qua.</li>
+  <li><b>Cách làm đơn giản nhất:</b> Tắt hẳn cơ chế xuất thẻ <code>hreflang</code> trên khu vực Blog <code>/talentcommunity</code> (chỉ giữ trên phần Job Listing song ngữ thật).</li>
+</ul>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/en/talentcommunity/huong-dan-tinh-thue-thu-nhap-ca-nhan.35A51374.html" target="_blank" rel="noopener">https://careerviet.vn/en/talentcommunity/huong-dan-tinh-thue-thu-nhap-ca-nhan.35A51374.html</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong</a></div>
+<h3 id="task-5">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
+  <tr><td><ol><li>Gỡ bỏ thẻ hreflang=&quot;en-vn&quot; (khuyến nghị tắt hẳn cơ chế xuất hreflang trên khu vực Blog) đối với mọi bài viết và chuyên mục không có bản dịch tiếng Anh độc lập.</li><li>Với 291 URL nhánh /en/talentcommunity/* trùng nội dung tiếng Việt: gắn Canonical về bản /vi/ (167 bài giữ) và trả HTTP 410 (124 bài đã xóa bản /vi/) theo đúng tab &quot;Plan Audit content chi tiết&quot;.</li></ol></td><td><ol><li>curl --compressed 5 bài và 3 chuyên mục /vi/ mẫu: không còn hreflang=&quot;en-vn&quot; trỏ sang URL /en/ trùng tiếng Việt.</li><li>Kiểm tra mẫu 10 URL /en/: bài giữ có canonical trỏ đúng bản /vi/, bài xóa trả HTTP 410.</li></ol></td></tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 6 ============ -->
+<h2 id="h6" data-toc="6. Sửa Sitemap Blog (tên file &amp; 69% URL hỏng)" data-p="p1"><span class="tag p1">P1</span>6. Sitemap Blog sai tên file (taletcommunity.xml), giới hạn 2.000 URL &amp; lẫn 69% URL 307/308</h2>
 <div class="hm">
   <span><b>Mức</b> P1</span>
   <span><b>Phụ trách</b> CRV (Dev)</span>
   <span><b>Deadline đề xuất</b> 26/12</span>
-  <span><b>Nhóm trang</b> Toàn bộ link nội bộ khu vực Blog (Next.js &lt;Link&gt;) &amp; file Sitemap Blog (/sitemap/taletcommunity.xml)</span>
-  <span><a href="#task-5">Việc cần làm &amp; nghiệm thu</a></span>
+  <span><b>Nhóm trang</b> File Sitemap Blog (/sitemap/taletcommunity.xml) và Sitemap Index</span>
+  <span><a href="#task-6">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<h3>Hiện trạng đo live</h3>
+<div class="plain"><b>Vấn đề là gì?</b> File Sitemap Blog đang vừa <b>sai chính tả tên file</b> (<code>taletcommunity.xml</code> thiếu chữ <code>n</code>), vừa bị <b>khóa cứng 2.000 URL</b>, vừa nhét đầy link hỏng/redirect vào trong Sitemap.</div>
 <ul>
-  <li><b>92.594 URL <code>?_rsc=...</code></b> chiếm tới <b>~80%</b> tổng dữ liệu crawl (~115,9k URL) do mặc định Next.js <code>&lt;Link&gt;</code> tự động prefetch toàn bộ link vừa xuất hiện trong khung nhìn. Dù đã chặn <code>robots.txt</code>, việc không tắt <code>prefetch</code> vẫn tạo lượng request rác cực lớn cho server và công cụ crawl.</li>
-  <li><b>Sitemap Blog</b> (đang sai chính tả tên file <code>taletcommunity.xml</code>) bị giới hạn cứng 2.000 URL và chứa nhiều URL hỏng: mẫu kiểm tra 150 URL ngày 10/12 có <b>77 URL 307 (51%)</b> và <b>27 URL 308 (18%)</b>; toàn bộ 2.026 URL cùng đóng 1 ngày <code>lastmod</code> giả.</li>
+  <li><b>Đo thực tế:</b> Kiểm tra mẫu 150 URL trong <code>/sitemap/taletcommunity.xml</code> ngày 10/12 có tới <b>77 URL đang 307 (51%)</b> và <b>27 URL đang 308 (18%)</b> — tức gần <b>70% danh sách gửi cho Google là URL hỏng</b>; toàn bộ 2.026 URL cùng đóng chung 1 ngày <code>lastmod</code> giả (2026-12-13).</li>
+  <li><b>Tác hại:</b> Sau khi dọn Blog còn 1.167 bài, nếu Sitemap vẫn chứa link 307/410 và thiếu bài giữ lại, Google sẽ mất nhiều tuần mới cập nhật xong đợt dọn.</li>
 </ul>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://careerviet.vn/sitemap/taletcommunity.xml" target="_blank" rel="noopener">https://careerviet.vn/sitemap/taletcommunity.xml</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity</a></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Crawl Budget &amp; Sitemap Hygiene] 92.594 URL ?_rsc= chiếm 80% tổng dữ liệu crawl; mẫu 150 URL sitemap Blog ngày 10/12 có tới 77 URL 307 và 27 URL 308 cần làm sạch để Google recrawl nhanh bài giữ.</p>
-<h3 id="task-5">Việc cần làm và nghiệm thu</h3>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/sitemap/taletcommunity.xml" target="_blank" rel="noopener">https://careerviet.vn/sitemap/taletcommunity.xml</a><br><a class="u" href="https://careerviet.vn/sitemap/sitemap.xml" target="_blank" rel="noopener">https://careerviet.vn/sitemap/sitemap.xml</a></div>
+<h3 id="task-6">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Thêm thuộc tính prefetch={false} cho thẻ &lt;Link&gt; ở menu, sidebar, danh sách bài viết, phân trang Blog để giảm 80-90% request ?_rsc= phát sinh tự động; đảm bảo mọi request ?_rsc= trả header X-Robots-Tag: noindex (song song với Disallow robots.txt) và rà GSC đảm bảo 0 URL lọt index.</li><li>Sửa Sitemap Blog (đổi đúng chính tả talentcommunity.xml, khai báo trong robots.txt): bỏ giới hạn cứng 2.000 URL, query chỉ xuất URL 200 OK + indexable + self-canonical (loại sạch 307/308/410/noindex/Tag/Search), &lt;lastmod&gt; lấy đúng ngày sửa nội dung thật.</li></ol></td><td><ol><li>Kiểm tra Network/crawl trang chuyên mục: không còn bắn hàng loạt request ?_rsc= khi chưa click; curl -I URL ?_rsc= có X-Robots-Tag: noindex.</li><li>Sitemap talentcommunity.xml trả 200, 100% URL trong sitemap trả 200 indexable (0 URL 307/308/404), khớp số bài giữ sau audit.</li></ol></td></tr>
+  <tr><td><ol><li>Đổi tên file đúng chính tả thành talentcommunity.xml và cập nhật lại trong Sitemap Index + khai báo trong robots.txt.</li><li>Sửa câu query sinh Sitemap Blog: bỏ giới hạn cứng 2.000 URL; chỉ xuất các URL đang live HTTP 200 + index, follow + self-canonical (loại sạch toàn bộ bài 307, 308, 410, noindex, Tag, Search).</li><li>Trường &lt;lastmod&gt; lấy đúng ngày chỉnh sửa nội dung thật từ DB CMS theo chuẩn ISO 8601 (+07:00), không đóng cứng cùng 1 ngày cho mọi URL.</li></ol></td><td><ol><li>Sitemap talentcommunity.xml trả HTTP 200; Sitemap Index trỏ đúng tên mới.</li><li>100% URL trong Sitemap trả 200 OK indexable (0 URL 307/308/404/410), tổng số khớp danh sách bài &amp; chuyên mục giữ lại sau audit.</li><li>Giá trị &lt;lastmod&gt; khác nhau theo ngày sửa thực tế từng bài.</li></ol></td></tr>
 </table></div>
 
-<div class="grp-sep">NHÓM B · NÂNG CẤP HỆ THỐNG CMS SEO — CHỦ ĐỘNG QUẢN TRỊ (6 HẠNG MỤC: 3 P0 · 3 P1)</div>
-<!-- ============ HẠNG MỤC 6 ============ -->
-<h2 id="h6" data-toc="6. Tách SEO Title / Meta / Slug khỏi H1" data-p="p0"><span class="tag p0">P0</span>6. Mở trường nhập SEO Title, Meta Description &amp; URL Slug cho bài viết blog</h2>
+<!-- ============ HẠNG MỤC 7 ============ -->
+<h2 id="h7" data-toc="7. Giảm 92,6k URL ?_rsc= (Next.js prefetch)" data-p="p1"><span class="tag p1">P1</span>7. Next.js tự prefetch phát sinh 92.594 URL ?_rsc= (chiếm 80% tổng dữ liệu crawl)</h2>
+<div class="hm">
+  <span><b>Mức</b> P1</span>
+  <span><b>Phụ trách</b> CRV (Frontend Dev)</span>
+  <span><b>Deadline đề xuất</b> 26/12</span>
+  <span><b>Nhóm trang</b> Các component chứa nhiều thẻ &lt;Link&gt; khu vực Blog (menu ngang, danh sách bài, sidebar, phân trang)</span>
+  <span><a href="#task-7">Việc cần làm &amp; nghiệm thu</a></span>
+</div>
+
+<div class="plain"><b>Vấn đề là gì?</b> Framework Next.js mặc định tự động tải trước (<code>prefetch</code>) mọi thẻ <code>&lt;Link&gt;</code> vừa lọt vào màn hình bằng request <code>?_rsc=...</code>. Một trang chuyên mục có 50 đường link sẽ tự bắn 50 request <code>?_rsc=</code> dù người dùng chưa bấm vào bài nào.</div>
+<ul>
+  <li><b>Đo thực tế:</b> Quét toàn khu vực Blog sinh ra <b>92.594 URL <code>?_rsc=</code></b> (chiếm <b>79,9%</b> tổng 115,9k URL). Dù đã chặn <code>robots.txt</code>, việc để prefetch mặc định vẫn gây tải thừa cho máy chủ và làm phình dữ liệu mỗi lần crawl kỹ thuật.</li>
+  <li><b>Cách sửa gọn:</b> Đặt <code>prefetch=&#123;false&#125;</code> trên thẻ <code>&lt;Link&gt;</code> ở menu, danh sách bài, sidebar, phân trang Blog → giảm ngay 80–90% request <code>?_rsc=</code> mà vẫn giữ nguyên trải nghiệm chuyển trang mượt.</li>
+</ul>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec</a></div>
+<h3 id="task-7">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
+  <tr><td><ol><li>Đặt thuộc tính prefetch={false} trên thẻ &lt;Link&gt; ở menu, danh sách bài viết, sidebar và thanh phân trang Blog để không tự bắn hàng chục request ?_rsc= mỗi khi tải 1 trang.</li><li>Đảm bảo mọi response có tham số ?_rsc= trả kèm HTTP header X-Robots-Tag: noindex (bổ trợ song song với Disallow /*?_rsc= trong robots.txt).</li><li>Kiểm tra trên Search Console đảm bảo 0 URL ?_rsc= bị lọt index cũ.</li></ol></td><td><ol><li>Mở DevTools Network khi tải trang /bi-quyet-tim-viec: không tự động bắn hàng loạt request ?_rsc= khi người dùng chưa click.</li><li>curl -I URL có ?_rsc= trả header X-Robots-Tag: noindex.</li><li>GSC báo 0 URL ?_rsc= được index.</li></ol></td></tr>
+</table></div>
+
+<div class="grp-sep">NHÓM B · NÂNG CẤP HỆ THỐNG CMS SEO — CHỦ ĐỘNG QUẢN TRỊ (7 HẠNG MỤC: 3 P0 · 4 P1)</div>
+<!-- ============ HẠNG MỤC 8 ============ -->
+<h2 id="h8" data-toc="8. Tách Title / Meta / URL Slug khỏi H1 (CMS)" data-p="p0"><span class="tag p0">P0</span>8. Tách độc lập trường SEO Title, Meta Description &amp; URL Slug khỏi H1 trong CMS</h2>
 <div class="hm">
   <span><b>Mức</b> P0</span>
   <span><b>Phụ trách</b> CRV (Product + Dev)</span>
   <span><b>Deadline đề xuất</b> 22/12</span>
   <span><b>Nhóm trang</b> CMS quản trị Bài viết Blog &amp; CMS quản trị Chuyên mục Blog (21 chuyên mục)</span>
-  <span><a href="#task-6">Việc cần làm &amp; nghiệm thu</a></span>
+  <span><a href="#task-8">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<h3>Hiện trạng CMS</h3>
+<div class="plain"><b>Vấn đề là gì?</b> Trong CMS hiện tại, <code>SEO Title</code>, <code>Meta Description</code> và <code>URL Slug</code> đang bị <b>bắt cứng theo <code>H1</code></b>. Hễ biên tập sửa tiêu đề <code>H1</code> trên bài viết thì hệ thống kéo đổi luôn URL hoặc ghi đè Title/Meta đang tối ưu.</div>
 <ul>
-  <li>Hiện hệ thống CMS Blog đang <b>bắt cứng <code>SEO Title</code>, <code>Meta Description</code> và <code>URL Slug</code> theo <code>H1</code></b>. Khi team SEO muốn sửa <code>Title</code> để tăng CTR (thêm năm, lợi ích) hoặc tinh chỉnh <code>H1</code> trên 74 bài <code>Giữ - Onpage</code> và 22 bài <code>Giữ - Revamp</code>, hệ thống kéo đổi luôn URL đang có thứ hạng.</li>
-  <li>Trang chuyên mục cũng chưa có ô tự nhập <code>Title</code> và <code>Meta Description</code> riêng, dẫn tới template tự nối chuỗi thừa.</li>
+  <li><b>Tại sao phải làm ngay (P0):</b> Sau đợt dọn, team SEO cần tối ưu trực tiếp <b>74 bài Onpage</b>, <b>22 bài Revamp</b> và <b>8 bài Update năm</b>. Nếu không tách riêng 3 ô này khỏi <code>H1</code>, mỗi lần cập nhật năm hay tối ưu tiêu đề kéo CTR đều có nguy cơ làm đổi URL và rớt thứ hạng.</li>
 </ul>
-<div class="sol">
-  <div class="sol-t">Quy tắc lưu dữ liệu khuyến nghị trong CMS</div>
-  <p>Khi tạo bài <b>nháp mới</b>, cho phép tự gợi ý <code>URL Slug</code> và <code>SEO Title</code> từ <code>H1</code> (tự chuyển chữ thường, bỏ dấu tiếng Việt). Ngay khi biên tập <b>nhập tay</b> hoặc bài đã chuyển trạng thái <b>Published</b>, mọi thao tác sửa <code>H1</code> tuyệt đối <b>không được ghi đè</b> 3 trường <code>SEO Title</code>, <code>Meta Description</code> và <code>URL Slug</code>.</p>
-</div>
-<div class="urls"><b>URL / vị trí đối chiếu</b><code>CMS Admin -&gt; Quản lý Bài viết / Chuyên mục Blog</code></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Onpage &amp; CTR Optimization] Hiện CMS bắt cứng Title/URL/Meta theo H1 khiến team SEO không thể tối ưu Title kéo CTR hoặc sửa H1 mà không làm vỡ URL đang có thứ hạng.</p>
-<h3 id="task-6">Việc cần làm và nghiệm thu</h3>
+<div class="need"><b>[IMG-02]</b> Chụp màn hình giao diện nhập Tiêu đề / URL / Meta trong trang quản trị CMS bài viết hiện tại để Dev thấy rõ các ô đang bị khóa dính vào H1.</div>
+<div class="urls"><b>URL / vị trí kiểm tra</b><span>CMS Admin -&gt; Quản lý Bài viết / Chuyên mục Blog</span></div>
+<h3 id="task-8">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Mở 3 trường nhập độc lập khỏi H1: SEO Title (kèm bộ đếm 50-60 ký tự), Meta Description (140-160 ký tự) và URL Slug.</li><li>Khi tạo bài mới có thể tự gợi ý từ H1, nhưng khi đã nhập tay hoặc bài đã publish thì sửa H1 tuyệt đối KHÔNG tự ghi đè SEO Title, Meta Description và URL Slug.</li><li>Chuẩn hóa rule sinh URL Slug: tự chuyển chữ thường, bỏ dấu tiếng Việt, không ký tự đặc biệt/in hoa.</li></ol></td><td><ol><li>Test trên staging: sửa H1 của 1 bài đã publish -&gt; kiểm tra HTML: Title, Meta Description và URL Slug giữ nguyên không bị đổi theo H1.</li><li>Test nhập tay Title/Meta khác H1 trên cả Bài viết và Chuyên mục -&gt; HTML xuất đúng giá trị đã nhập.</li></ol></td></tr>
+  <tr><td><ol><li>Mở 3 ô nhập độc lập với H1: SEO Title (bộ đếm 50-60 ký tự), Meta Description (140-160 ký tự) và URL Slug.</li><li>Khi tạo bài nháp mới cho phép tự gợi ý từ H1 (tự chuyển chữ thường, bỏ dấu tiếng Việt, bỏ ký tự đặc biệt); nhưng khi đã nhập tay hoặc bài đã Published thì sửa H1 tuyệt đối KHÔNG được ghi đè 3 trường này.</li><li>Áp dụng đồng bộ cho cả trang Bài viết và trang Chuyên mục.</li></ol></td><td><ol><li>Test trên staging: sửa H1 của 1 bài đã publish -&gt; HTML giữ nguyên SEO Title, Meta Description và URL Slug cũ.</li><li>Test nhập tay Title/Meta khác H1 trên cả Bài viết và Chuyên mục -&gt; HTML xuất đúng giá trị đã nhập.</li></ol></td></tr>
 </table></div>
 
-<!-- ============ HẠNG MỤC 7 ============ -->
-<h2 id="h7" data-toc="7. Auto-Redirect 301 &amp; quản lý 410/301 bulk" data-p="p0"><span class="tag p0">P0</span>7. Cơ chế Auto-Redirect 301 khi đổi URL/Chuyên mục &amp; Trình quản lý Xóa 410 / Gộp 301 hàng loạt</h2>
+<!-- ============ HẠNG MỤC 9 ============ -->
+<h2 id="h9" data-toc="9. Auto-Redirect 301 &amp; quản lý 410/301 bulk" data-p="p0"><span class="tag p0">P0</span>9. Cơ chế Auto-Redirect 301 khi đổi URL/Chuyên mục &amp; Trình quản lý Xóa 410 / Gộp 301 hàng loạt</h2>
 <div class="hm">
   <span><b>Mức</b> P0</span>
   <span><b>Phụ trách</b> CRV (Product + Dev)</span>
   <span><b>Deadline đề xuất</b> 22/12</span>
-  <span><b>Nhóm trang</b> CMS quản trị Bài viết, Chuyên mục &amp; bảng Redirect Blog</span>
-  <span><a href="#task-7">Việc cần làm &amp; nghiệm thu</a></span>
+  <span><b>Nhóm trang</b> CMS quản trị Bài viết, Chuyên mục &amp; module quản lý Redirect Blog</span>
+  <span><a href="#task-9">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<h3>Vì sao bắt buộc có trước đợt tái cấu trúc Blog</h3>
+<div class="plain"><b>Vấn đề là gì?</b> CMS hiện chưa tự động tạo chuyển hướng <code>301</code> khi sửa đường dẫn hoặc chuyển bài sang chuyên mục mới, và chưa có công cụ import file <code>410/301</code> hàng loạt.</div>
 <ul>
-  <li>Đợt dọn Blog lần này cần xử lý đồng loạt <b>20.067 URL Xóa (410)</b>, <b>843 URL Gộp / 301</b> và tái phân bổ <b>1.167 bài giữ lại</b> vào cấu trúc <b>21 chuyên mục mới</b> (8 CM Cha · 13 CM Con).</li>
-  <li>Hiện CMS chưa có cơ chế tự động <code>301</code> khi đổi URL Slug hoặc đổi Chuyên mục, cũng chưa có công cụ import file <code>410/301</code> hàng loạt — khiến mọi thay đổi đều phải nhờ Dev sửa tay và từng dẫn tới dùng nhầm <code>307</code> về trang chủ Blog.</li>
+  <li><b>Tại sao phải làm ngay (P0):</b> Đợt triển khai này cần chuyển <b>1.167 bài giữ lại</b> vào <b>21 chuyên mục mới</b>, gộp <code>301</code> cho <b>843 URL</b> và trả <code>410</code> cho <b>20.067 URL</b>. Nếu không có cơ chế Auto-301 (chống chuỗi A→B→C và chống vòng lặp) + import CSV, mọi lần chuyển chuyên mục đều có rủi ro rớt 404 hàng loạt.</li>
 </ul>
-<div class="cmp">
-  <div class="box fix"><h4>Cơ chế Auto-301 khi sửa bài</h4><ul><li>Đổi URL Slug hoặc đổi Chuyên mục làm đổi path → tự tạo <code>301</code> (1 hop)</li><li>Đổi nhiều lần (<code>A → B → C</code>) → tự phẳng hóa thành <code>A → C</code> và <code>B → C</code></li><li>Chặn lưu nếu phát sinh vòng lặp <code>A → B → A</code></li><li>Tự cập nhật Sitemap sang URL mới</li></ul></div>
-  <div class="box dod"><h4>Quản lý Bulk 410 / 301</h4><ul><li>Import CSV/Excel 2 cột (<code>URL nguồn</code>, <code>Action 410/301</code>, <code>URL đích</code>)</li><li>Cho phép lọc, tìm kiếm, sửa hoặc khôi phục rule ngay trên CMS</li><li>Xuất log kiểm lỗi trước khi bấm áp dụng production</li></ul></div>
-</div>
-<div class="urls"><b>URL / vị trí đối chiếu</b><code>CMS Admin -&gt; Bài viết / Quản lý Redirect Blog</code></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Bảo toàn SEO Equity khi tái cấu trúc 21 chuyên mục] Bắt buộc phải có trước khi chuyển hàng loạt bài viết về cấu trúc chuyên mục mới và xử lý 843 URL Gộp 301 + 20k URL Xóa.</p>
-<h3 id="task-7">Việc cần làm và nghiệm thu</h3>
+<div class="urls"><b>URL / vị trí kiểm tra</b><span>CMS Admin -&gt; Bài viết / Quản lý Redirect Blog</span></div>
+<h3 id="task-9">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Tự động 301 khi đổi URL hoặc đổi Chuyên mục: bất kỳ bài viết đã publish nào bị sửa URL Slug hoặc chuyển sang Chuyên mục Cha/Con mới làm thay đổi đường dẫn -&gt; hệ thống tự sinh rule HTTP 301 từ URL cũ sang URL mới (body rỗng, 1 bước duy nhất).</li><li>Chống chuỗi &amp; vòng lặp: đổi nhiều lần (A-&gt;B-&gt;C) tự gom thẳng A-&gt;C và B-&gt;C; chặn lưu nếu tạo vòng lặp A-&gt;B-&gt;A; tự cập nhật Sitemap sang URL mới.</li><li>Mở trình quản lý Xóa (chọn trả 410 Gone) và Gộp bài (nhập URL đích 301) trong CMS, hỗ trợ import file CSV/Excel hàng loạt để triển khai đợt dọn 20k URL &amp; 843 link 301.</li></ol></td><td><ol><li>Test đổi slug và đổi chuyên mục 1 bài mẫu trên staging: URL cũ tự trả HTTP 301 về URL mới (1 hop), không trả 404/307.</li><li>Test đổi lần 2 (A-&gt;B-&gt;C): URL A trả 301 thẳng về C.</li><li>Test import file CSV 10 URL mẫu (5 bài 410 + 5 bài 301): hệ thống thực thi đúng status code.</li></ol></td></tr>
+  <tr><td><ol><li>Auto-301: bất kỳ bài đã publish nào bị sửa URL Slug hoặc chuyển sang Chuyên mục mới làm đổi đường dẫn -&gt; hệ thống tự tạo rule HTTP 301 từ URL cũ sang URL mới (body rỗng, 1 hop).</li><li>Chống chuỗi &amp; vòng lặp: đổi nhiều lần (A-&gt;B-&gt;C) tự gom thẳng A-&gt;C và B-&gt;C; chặn lưu nếu tạo vòng lặp A-&gt;B-&gt;A; tự cập nhật Sitemap sang URL mới.</li><li>Trình quản lý Bulk 410/301 trong CMS: hỗ trợ import file CSV/Excel (URL nguồn, Action 410 hoặc 301, URL đích) để triển khai đợt dọn 20.067 URL Xóa và 843 URL Gộp 301.</li></ol></td><td><ol><li>Test đổi slug và chuyển chuyên mục 1 bài trên staging: URL cũ tự trả HTTP 301 về URL mới (1 hop).</li><li>Test đổi lần 2 (A-&gt;B-&gt;C): URL A trả 301 thẳng về C.</li><li>Test import CSV 10 URL mẫu (5 bài 410 + 5 bài 301): hệ thống chạy đúng status code.</li></ol></td></tr>
 </table></div>
 
-<!-- ============ HẠNG MỤC 8 ============ -->
-<h2 id="h8" data-toc="8. Trường Meta Robots &amp; Custom Canonical" data-p="p0"><span class="tag p0">P0</span>8. Mở trường chủ động chỉnh index/noindex &amp; chủ động Canonical trong CMS</h2>
+<!-- ============ HẠNG MỤC 10 ============ -->
+<h2 id="h10" data-toc="10. Trường Meta Robots &amp; Custom Canonical (CMS)" data-p="p0"><span class="tag p0">P0</span>10. Mở trường chủ động chỉnh Meta Robots (index/noindex) &amp; Custom Canonical trong CMS</h2>
 <div class="hm">
   <span><b>Mức</b> P0</span>
   <span><b>Phụ trách</b> CRV (Product + Dev)</span>
   <span><b>Deadline đề xuất</b> 22/12</span>
   <span><b>Nhóm trang</b> CMS quản trị Bài viết Blog &amp; CMS quản trị Chuyên mục Blog</span>
-  <span><a href="#task-8">Việc cần làm &amp; nghiệm thu</a></span>
+  <span><a href="#task-10">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<h3>Hiện trạng CMS</h3>
+<div class="plain"><b>Vấn đề là gì?</b> Trong CMS hiện không có ô cho phép người quản trị tự bật <code>noindex, follow</code> hay nhập <code>Canonical URL</code> tùy chỉnh cho từng bài viết và từng trang chuyên mục.</div>
 <ul>
-  <li>CMS chưa có ô chọn <code>Meta Robots</code> (<code>index, follow</code> / <code>noindex, follow</code>) và chưa có ô nhập <code>Custom Canonical</code> cho từng bài viết và chuyên mục.</li>
-  <li>Khi cần xử lý các trang thin content, trang thông báo nội bộ, trang sự kiện hết hạn hoặc bản <code>/en/</code> cần canonical về <code>/vi/</code>, đội SEO không thể chủ động thao tác mà phải tạo ticket cho Dev.</li>
+  <li><b>Tác dụng thực tế:</b> Team SEO có thể tự xử lý ngay các bài mỏng, bài sự kiện ngắn hạn, bài đối tác đăng lại hoặc bản <code>/en/</code> cần canonical về <code>/vi/</code> mà không phải tạo ticket chờ Dev sửa code từng đợt.</li>
 </ul>
-<div class="urls"><b>URL / vị trí đối chiếu</b><code>CMS Admin -&gt; Bài viết / Chuyên mục -&gt; Tab SEO</code></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Index Control] Giúp team SEO chủ động xử lý các trang mỏng, trang sự kiện tạm, trang chuyên mục phụ hoặc bản /en/ mà không phải tạo ticket chờ Dev can thiệp code.</p>
-<h3 id="task-8">Việc cần làm và nghiệm thu</h3>
+<div class="urls"><b>URL / vị trí kiểm tra</b><span>CMS Admin -&gt; Bài viết / Chuyên mục -&gt; Tab SEO</span></div>
+<h3 id="task-10">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Thêm dropdown chọn Meta Robots cho từng bài viết &amp; chuyên mục: &quot;index, follow&quot; (mặc định), &quot;noindex, follow&quot;, &quot;noindex, nofollow&quot;.</li><li>Thêm ô nhập Custom Canonical URL cho từng bài viết &amp; chuyên mục (để trống = tự động self-canonical; có nhập = xuất đúng thẻ &lt;link rel=&quot;canonical&quot;&gt; theo giá trị nhập).</li><li>Khi chọn &quot;noindex&quot; hoặc gắn canonical sang URL khác -&gt; tự động loại URL đó khỏi Sitemap Blog.</li></ol></td><td><ol><li>Test bật &quot;noindex, follow&quot; trên 1 bài mỏng: HTML xuất đúng &lt;meta name=&quot;robots&quot; content=&quot;noindex, follow&quot;&gt; và bài biến mất khỏi Sitemap.</li><li>Test nhập Custom Canonical trên 1 bài /en/ trỏ về /vi/: HTML xuất đúng canonical mục tiêu.</li></ol></td></tr>
+  <tr><td><ol><li>Thêm dropdown chọn Meta Robots cho từng bài viết &amp; chuyên mục: &quot;index, follow&quot; (mặc định), &quot;noindex, follow&quot;, &quot;noindex, nofollow&quot;.</li><li>Thêm ô nhập Custom Canonical URL cho từng bài viết &amp; chuyên mục (để trống = tự động self-canonical; có nhập = xuất đúng thẻ &lt;link rel=&quot;canonical&quot;&gt; theo URL nhập).</li><li>Khi đặt noindex hoặc canonical trỏ sang URL khác -&gt; tự động loại URL đó khỏi Sitemap Blog.</li></ol></td><td><ol><li>Test bật noindex, follow trên 1 bài mẫu: HTML xuất đúng &lt;meta name=&quot;robots&quot; content=&quot;noindex, follow&quot;&gt; và bài tự rút khỏi Sitemap.</li><li>Test nhập Custom Canonical trên 1 bài /en/ trỏ về /vi/: HTML xuất đúng canonical mục tiêu.</li></ol></td></tr>
 </table></div>
 
-<!-- ============ HẠNG MỤC 9 ============ -->
-<h2 id="h9" data-toc="9. Mô tả Chuyên mục &amp; bỏ chữ rác Trang 1" data-p="p1"><span class="tag p1">P1</span>9. Mở trường nhập nội dung mô tả trang Chuyên mục (Category Hub) &amp; sửa mẫu Title/Meta rác</h2>
+<!-- ============ HẠNG MỤC 11 ============ -->
+<h2 id="h11" data-toc="11. Mở trường nội dung mô tả Chuyên mục (CMS)" data-p="p1"><span class="tag p1">P1</span>11. Mở 2 trường nhập nội dung mô tả trên trang Chuyên mục (Top Intro &amp; Bottom SEO Content)</h2>
 <div class="hm">
   <span><b>Mức</b> P1</span>
   <span><b>Phụ trách</b> CRV (Product + Dev)</span>
   <span><b>Deadline đề xuất</b> 26/12</span>
-  <span><b>Nhóm trang</b> Toàn bộ 21 trang Chuyên mục Cha &amp; Con theo cấu trúc Blog mới</span>
-  <span><a href="#task-9">Việc cần làm &amp; nghiệm thu</a></span>
-</div>
-
-<h3>Hiện trạng đo live ngày 15/12/2026 trên trang Chuyên mục</h3>
-<ul>
-  <li>Trang chuyên mục (ví dụ <a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec" target="_blank" rel="noopener">/bi-quyet-tim-viec</a> và <a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong" target="_blank" rel="noopener">/ho-so-an-tuong</a>) hiện hoàn toàn <b>trắng nội dung giới thiệu</b> dưới H1 và cuối trang.</li>
-  <li><code>&lt;title&gt;</code> tự nối chuỗi thừa <code>- Talent community - Trang 1</code> ngay ở trang 1; <code>meta description</code> in cứng bị lỗi thiếu dấu cách: <code>Xem trang1 Cập nhật các lời khuyên giá trị...</code>.</li>
-</ul>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://gtvseo.com/seo/" target="_blank" rel="noopener">https://gtvseo.com/seo/</a><br><a class="u" href="https://prnt.sc/0Bqb0QNuF7TL" target="_blank" rel="noopener">https://prnt.sc/0Bqb0QNuF7TL</a></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Category Hub Authority] Trang chuyên mục hiện trắng nội dung mô tả và dính mẫu chữ rác &quot;Xem trang1&quot;, khó xếp hạng nhóm từ khóa tổng và yếu tín hiệu ngữ nghĩa của cụm chủ đề.</p>
-<h3 id="task-9">Việc cần làm và nghiệm thu</h3>
-<div class="tw"><table class="tk">
-  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Mở 2 trường rich-text trên mỗi trang chuyên mục: (a) Mô tả ngắn đầu trang (hiển thị ngay dưới H1, ~2-3 dòng) và (b) Nội dung SEO chân trang (hiển thị dưới danh sách bài viết, hỗ trợ H2/H3/link nội bộ) — chỉ hiển thị ở Trang 1 (ẩn ở ?page=2+ để tránh trùng lặp nội dung).</li><li>Xóa chuỗi cứng &quot;- Talent community - Trang 1&quot; khỏi Title trang 1 chuyên mục và sửa lỗi thiếu dấu cách &quot;Xem trang1&quot; trong Meta Description.</li><li>Cho phép ẩn/hiện chuyên mục trên thanh Menu ngang độc lập với trạng thái index.</li></ol></td><td><ol><li>Kiểm tra live /bi-quyet-tim-viec và /ho-so-an-tuong: hiển thị đúng đoạn mô tả dưới H1 và nội dung chân trang ở trang 1; không lặp lại ở ?page=2.</li><li>Title trang 1 sạch (không dính &quot;- Trang 1&quot;), Meta hết lỗi &quot;Xem trang1&quot;.</li></ol></td></tr>
-</table></div>
-
-<!-- ============ HẠNG MỤC 10 ============ -->
-<h2 id="h10" data-toc="10. Chọn Bài viết liên quan thủ công (SSR)" data-p="p1"><span class="tag p1">P1</span>10. Mở tính năng chọn Bài viết liên quan thủ công (Custom Related Posts) &amp; render SSR</h2>
-<div class="hm">
-  <span><b>Mức</b> P1</span>
-  <span><b>Phụ trách</b> CRV (Product + Dev)</span>
-  <span><b>Deadline đề xuất</b> 28/12</span>
-  <span><b>Nhóm trang</b> CMS Bài viết Blog &amp; khối &quot;Bài viết liên quan&quot; trên giao diện chi tiết bài viết</span>
-  <span><a href="#task-10">Việc cần làm &amp; nghiệm thu</a></span>
-</div>
-
-<h3>Hiện trạng</h3>
-<ul>
-  <li>Khối <b>Bài viết liên quan</b> hiện chỉ tự động kéo bài cùng chuyên mục, không cho biên tập chủ động điều hướng internal link sang đúng bài Pillar hoặc bài cùng cụm chủ đề.</li>
-  <li>HTML máy chủ đang xuất <b>72–144 khung Skeleton loading</b> thay vì thẻ <code>&lt;a href&gt;</code> thật, làm Googlebot không đọc được liên kết bài liên quan ở lượt crawl HTML đầu tiên.</li>
-</ul>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html</a></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Internal Linking &amp; Topical Authority] Hiện bài liên quan chỉ lấy tự động cùng chuyên mục nên dễ kéo link sang bài yếu/khác intent; chọn tay giúp bơm sức mạnh đúng về bài Pillar và bài kiếm tiền.</p>
-<h3 id="task-10">Việc cần làm và nghiệm thu</h3>
-<div class="tw"><table class="tk">
-  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Thêm ô tìm kiếm và chọn tay 3-6 &quot;Bài viết liên quan&quot; (Custom Related Posts) trong CMS của từng bài viết (có kéo thả thứ tự). Nếu biên tập không chọn tay thì mới fallback tự động lấy bài mới nhất cùng chuyên mục.</li><li>Render sẵn danh sách bài liên quan thành thẻ &lt;a href&gt; thật trong HTML SSR (thay cho khung Skeleton loading bằng JS hiện tại) để Googlebot đọc được ngay luồng internal link.</li></ol></td><td><ol><li>Chọn tay 4 bài liên quan trên 1 bài mẫu: giao diện hiển thị đúng 4 bài đã chọn theo thứ tự.</li><li>curl --compressed bài mẫu: link 4 bài liên quan nằm sẵn trong thẻ &lt;a href&gt; ở HTML trả về (không bị ẩn trong skeleton CSR).</li></ol></td></tr>
-</table></div>
-
-<!-- ============ HẠNG MỤC 11 ============ -->
-<h2 id="h11" data-toc="11. Auto-noindex Sự kiện sau 14 ngày" data-p="p1"><span class="tag p1">P1</span>11. Tự động noindex bài &quot;Sự kiện nghề nghiệp&quot; sau 14 ngày kết thúc event (Auto-expire Event)</h2>
-<div class="hm">
-  <span><b>Mức</b> P1</span>
-  <span><b>Phụ trách</b> CRV (Product + Dev)</span>
-  <span><b>Deadline đề xuất</b> 28/12</span>
-  <span><b>Nhóm trang</b> Chuyên mục Sự kiện nghề nghiệp (hiện 434 bài, chiếm 37% tổng bài giữ lại) &amp; CMS Bài viết</span>
+  <span><b>Nhóm trang</b> CMS quản trị Chuyên mục &amp; giao diện 21 trang Chuyên mục mới</span>
   <span><a href="#task-11">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<h3>Hiện trạng & cơ sở đề xuất (góp ý Đỗ Anh Việt)</h3>
+<div class="plain"><b>Vấn đề là gì?</b> Toàn bộ các trang Chuyên mục (Category Hub như <i>Cẩm nang ứng tuyển</i>, <i>Hồ sơ ứng tuyển</i>, <i>Wiki Career</i>) hiện chỉ hiển thị mỗi tiêu đề H1 rồi nhảy thẳng vào danh sách bài — <b>không có chỗ nhập đoạn mô tả giới thiệu</b> trong CMS.</div>
 <ul>
-  <li>Chuyên mục <b>Sự kiện nghề nghiệp</b> hiện có <b>434 bài</b> (chiếm tới <b>37,2%</b> tổng số 1.167 bài Blog giữ lại sau dọn), nhưng chỉ tạo 329 clicks/90d vì đa phần bài sự kiện/workshop hết nhu cầu tìm kiếm ngay sau ngày tổ chức.</li>
-  <li>Thay vì xóa 404 (làm hỏng link truyền thông trên mạng xã hội/báo chí), thiết lập quy tắc tự động chuyển <code>noindex, follow</code> sau <b>14 ngày kể từ <code>event_end_date</code></b> (giữ HTTP 200 OK cho người đọc, tự rút khỏi Sitemap) và chừa cờ <i>Giữ index vĩnh viễn</i> cho các sự kiện thương hiệu trọng điểm.</li>
+  <li><b>Yêu cầu rõ ràng:</b> Mở 2 khung soạn thảo rich-text cho mỗi chuyên mục (1 đoạn giới thiệu ngắn 2–3 dòng ngay dưới H1 + 1 khối nội dung SEO chuyên sâu ở cuối trang), và <b>chỉ hiển thị ở Trang 1</b> (ẩn ở trang <code>/2</code>, <code>/3</code> để không lặp nội dung).</li>
 </ul>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/su-kien-nghe-nghiep" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/su-kien-nghe-nghiep</a></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Index Bloat &amp; Crawl Hygiene — góp ý Đỗ Anh Việt] Bài sự kiện hết giá trị tìm kiếm sau khi event kết thúc nhưng đang chiếm 37% tổng lượng bài Blog giữ lại; cơ chế auto-noindex sau 14 ngày giúp ngăn phình index về lâu dài.</p>
+<div class="need"><b>[IMG-03]</b> Chụp màn hình đầu trang 1 chuyên mục live (ví dụ <code>/vi/talentcommunity/bi-quyet-tim-viec</code>) khoanh vùng trống ngay dưới H1 nơi cần bổ sung khối text giới thiệu.</div>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong</a></div>
 <h3 id="task-11">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Thêm trường &quot;Ngày kết thúc sự kiện&quot; (event_end_date) và tùy chọn &quot;Auto-noindex sau 14 ngày&quot; trong CMS (mặc định bật với chuyên mục Sự kiện nghề nghiệp; có nút &quot;Giữ index vĩnh viễn&quot; cho bài sự kiện/giải thưởng thương hiệu lớn).</li><li>Thiết lập rule/cronjob tự động: sau event_end_date + 14 ngày, hệ thống tự chuyển &lt;meta name=&quot;robots&quot;&gt; thành &quot;noindex, follow&quot; và loại URL khỏi Sitemap Blog (trang vẫn giữ HTTP 200 OK để người dùng vào từ link cũ/MXH vẫn đọc được).</li><li>Rà và áp batch noindex, follow cho nhóm bài sự kiện cũ đã qua thời điểm diễn ra (ngoại trừ các bài Brand/Giải thưởng trọng điểm).</li></ol></td><td><ol><li>Trong CMS bài thuộc Sự kiện nghề nghiệp có đủ trường event_end_date, cờ Auto-noindex sau 14 ngày và cờ Giữ index vĩnh viễn.</li><li>Test 1 bài sự kiện có event_end_date quá 14 ngày: HTML tự xuất &lt;meta name=&quot;robots&quot; content=&quot;noindex, follow&quot;&gt;, URL biến mất khỏi Sitemap talentcommunity.xml, truy cập trực tiếp vẫn trả 200 OK.</li><li>Test bật cờ Giữ index vĩnh viễn: bài giữ nguyên index, follow.</li></ol></td></tr>
+  <tr><td><ol><li>Thêm 2 khung nhập rich-text trong CMS quản trị chuyên mục: (a) Mô tả ngắn đầu trang (hiển thị ngay dưới H1, 2-3 dòng) và (b) Nội dung SEO chân trang (hiển thị dưới danh sách bài, hỗ trợ H2/H3/link nội bộ).</li><li>Chỉ hiển thị 2 khối nội dung này ở Trang 1 chuyên mục (ẩn ở trang /2, /3... để tránh trùng lặp nội dung trên các trang phân trang).</li><li>Cho phép bật/tắt hiển thị chuyên mục trên Menu ngang độc lập với trạng thái index.</li></ol></td><td><ol><li>Nhập thử text Top Intro &amp; Bottom Content cho /bi-quyet-tim-viec: trang 1 hiển thị đủ 2 khối rõ ràng; trang /2 không lặp lại 2 khối này.</li><li>HTML trang 1 xuất đầy đủ văn bản SSR (Googlebot đọc được không cần chạy JS).</li></ol></td></tr>
 </table></div>
 
-<div class="grp-sep">NHÓM C · ONSITE E-E-A-T, SCHEMA &amp; CHUYỂN ĐỔI BLOG → JOB LISTING (4 HẠNG MỤC: 1 P0 · 3 P1)</div>
 <!-- ============ HẠNG MỤC 12 ============ -->
-<h2 id="h12" data-toc="12. UI Tác giả/Ngày thật &amp; Schema Article" data-p="p0"><span class="tag p0">P0</span>12. Hiển thị Tác giả (CareerViet/Chuyên gia) + Ngày đăng/Cập nhật thật trên UI &amp; sửa Schema NewsArticle</h2>
+<h2 id="h12" data-toc="12. Chọn Bài viết liên quan thủ công (SSR)" data-p="p1"><span class="tag p1">P1</span>12. Mở tính năng chọn Bài viết liên quan thủ công (Custom Related Posts) &amp; render SSR</h2>
+<div class="hm">
+  <span><b>Mức</b> P1</span>
+  <span><b>Phụ trách</b> CRV (Product + Dev)</span>
+  <span><b>Deadline đề xuất</b> 28/12</span>
+  <span><b>Nhóm trang</b> CMS Bài viết Blog &amp; khối &quot;Bài viết liên quan&quot; trên trang chi tiết bài viết</span>
+  <span><a href="#task-12">Việc cần làm &amp; nghiệm thu</a></span>
+</div>
+
+<div class="plain"><b>Vấn đề là gì?</b> Khối <i>Bài viết liên quan</i> hiện chỉ lấy tự động theo cùng chuyên mục (không cho chọn tay) và đang tải bằng JavaScript (trong HTML máy chủ là 72–144 khung Skeleton trống nên Googlebot không thấy link ở lượt crawl đầu).</div>
+<ul>
+  <li><b>Yêu cầu rõ ràng:</b> Cho biên tập chọn tay 3–6 bài liên quan trong CMS (nếu để trống mới lấy tự động) và render sẵn thẻ <code>&lt;a href&gt;</code> trong HTML máy chủ trả về.</li>
+</ul>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html</a></div>
+<h3 id="task-12">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
+  <tr><td><ol><li>Thêm ô tìm kiếm và chọn tay 3-6 &quot;Bài viết liên quan&quot; trong CMS từng bài viết (có sắp xếp thứ tự). Nếu biên tập không chọn thì fallback tự lấy bài mới nhất cùng chuyên mục.</li><li>Render sẵn danh sách bài liên quan thành thẻ &lt;a href&gt; thật trong HTML SSR (thay cho 72-144 khung Skeleton loading bằng JS hiện tại).</li></ol></td><td><ol><li>Chọn tay 4 bài liên quan trên 1 bài mẫu: giao diện hiển thị đúng 4 bài đã chọn theo thứ tự.</li><li>curl --compressed bài mẫu: link 4 bài liên quan nằm sẵn trong thẻ &lt;a href&gt; ở HTML máy chủ trả về.</li></ol></td></tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 13 ============ -->
+<h2 id="h13" data-toc="13. Auto-noindex Sự kiện sau 14 ngày (CMS)" data-p="p1"><span class="tag p1">P1</span>13. Tự động noindex bài &quot;Sự kiện nghề nghiệp&quot; sau 14 ngày kết thúc event (Auto-expire Event)</h2>
+<div class="hm">
+  <span><b>Mức</b> P1</span>
+  <span><b>Phụ trách</b> CRV (Product + Dev)</span>
+  <span><b>Deadline đề xuất</b> 28/12</span>
+  <span><b>Nhóm trang</b> Chuyên mục Sự kiện nghề nghiệp (434 bài, chiếm 37% tổng bài giữ) &amp; CMS Bài viết</span>
+  <span><a href="#task-13">Việc cần làm &amp; nghiệm thu</a></span>
+</div>
+
+<div class="plain"><b>Vấn đề là gì?</b> Chuyên mục <b>Sự kiện nghề nghiệp</b> hiện có tới <b>434 bài</b> (chiếm 37,2% tổng số bài Blog giữ lại) nhưng phần lớn là thông báo sự kiện/workshop hết giá trị tìm kiếm ngay sau ngày tổ chức.</div>
+<ul>
+  <li><b>Hướng xử lý bền vững (theo góp ý anh Đỗ Anh Việt):</b> Thay vì xóa 404 làm chết link truyền thông đã chia sẻ trên mạng xã hội, CMS thêm trường <code>Ngày kết thúc sự kiện</code> + công tắc <b>Auto-noindex sau 14 ngày</b> (tự gắn <code>noindex, follow</code> và rút khỏi Sitemap nhưng vẫn giữ trang mở <code>200 OK</code>), kèm nút ngoại lệ <i>Giữ index vĩnh viễn</i> cho sự kiện thương hiệu lớn.</li>
+</ul>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/su-kien-nghe-nghiep" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/su-kien-nghe-nghiep</a></div>
+<h3 id="task-13">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
+  <tr><td><ol><li>Thêm trường &quot;Ngày kết thúc sự kiện&quot; (event_end_date) và công tắc &quot;Auto-noindex sau 14 ngày&quot; trong CMS (mặc định bật với chuyên mục Sự kiện nghề nghiệp; có nút &quot;Giữ index vĩnh viễn&quot; cho sự kiện/giải thưởng thương hiệu lớn).</li><li>Cronjob tự động: sau event_end_date + 14 ngày, chuyển &lt;meta name=&quot;robots&quot;&gt; thành &quot;noindex, follow&quot; và rút URL khỏi Sitemap Blog (vẫn giữ trang mở HTTP 200 OK để người dùng từ MXH/link cũ đọc được).</li><li>Chạy batch noindex, follow cho nhóm bài sự kiện cũ đã qua thời điểm diễn ra (trừ danh sách ngoại lệ thương hiệu).</li></ol></td><td><ol><li>CMS bài Sự kiện có đủ trường event_end_date, công tắc Auto-noindex 14 ngày và cờ Giữ index vĩnh viễn.</li><li>Test bài mẫu có event_end_date cách hôm nay 15 ngày: HTML tự xuất noindex, follow, rút khỏi Sitemap, vẫn mở 200 OK.</li><li>Test bật cờ Giữ index vĩnh viễn: bài giữ nguyên index, follow.</li></ol></td></tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 14 ============ -->
+<h2 id="h14" data-toc="14. Khối việc làm theo ngành (Blog → Job)" data-p="p1"><span class="tag p1">P1</span>14. Gắn khối chuyển đổi việc làm theo ngành (Blog → Job Listing) trong CMS bài viết</h2>
+<div class="hm">
+  <span><b>Mức</b> P1</span>
+  <span><b>Phụ trách</b> CRV (Product + Dev)</span>
+  <span><b>Deadline đề xuất</b> 28/12</span>
+  <span><b>Nhóm trang</b> CMS Bài viết Blog &amp; giao diện bài viết (ưu tiên 262 bài Khám phá nghề nghiệp &amp; Cẩm nang ứng tuyển)</span>
+  <span><a href="#task-14">Việc cần làm &amp; nghiệm thu</a></span>
+</div>
+
+<div class="plain"><b>Vấn đề là gì?</b> Nhóm <b>262 bài Khám phá nghề nghiệp</b> kéo tới 38% tổng clicks SEO của toàn Blog (30.130 clicks/90d), nhưng người đọc xong không có khối tin tuyển dụng đúng ngành đó để bấm sang nộp CV ngay.</div>
+<ul>
+  <li><b>Yêu cầu rõ ràng:</b> Trong CMS bài viết thêm 1 ô chọn <i>Ngành nghề / Job Listing liên quan</i> → ngoài giao diện tự hiển thị khối <b>"Việc làm [Ngành] đang tuyển"</b> (3–5 tin mới nhất + nút <i>Xem tất cả</i> trỏ thẻ <code>&lt;a href&gt;</code> thẳng về trang Job Listing ngành tương ứng).</li>
+</ul>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec</a></div>
+<h3 id="task-14">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
+  <tr><td><ol><li>Thêm trường chọn &quot;Ngành nghề / Job Listing liên quan&quot; trong CMS bài viết.</li><li>Hiển thị khối &quot;Việc làm [Tên ngành] đang tuyển&quot; (3-5 tin tuyển dụng còn hạn mới nhất + nút Xem tất cả trỏ &lt;a href&gt; thẳng sang trang Job Listing ngành tương ứng) ngay trong/cuối bài viết.</li><li>Nếu ngành chọn tạm hết tin thì tự động ẩn khối hoặc fallback về trang tìm việc tổng (không hiện khối trống).</li></ol></td><td><ol><li>Chọn ngành &quot;Marketing&quot; cho 1 bài mẫu Khám phá nghề nghiệp: giao diện hiển thị đúng 3-5 job Marketing đang mở và nút Xem tất cả trỏ đúng URL Job Listing Marketing.</li><li>Link sang Job Listing là thẻ &lt;a href&gt; chuẩn HTML (crawlable).</li></ol></td></tr>
+</table></div>
+
+<div class="grp-sep">NHÓM C · ONSITE E-E-A-T, SCHEMA &amp; HIỂN THỊ TEMPLATE (5 HẠNG MỤC: 1 P0 · 4 P1)</div>
+<!-- ============ HẠNG MỤC 15 ============ -->
+<h2 id="h15" data-toc="15. UI Tác giả/Ngày thật &amp; sửa Schema Article" data-p="p0"><span class="tag p0">P0</span>15. Hiển thị Tác giả + Ngày đăng/Cập nhật thật trên UI &amp; sửa 4 lỗi Schema NewsArticle</h2>
 <div class="hm">
   <span><b>Mức</b> P0</span>
   <span><b>Phụ trách</b> CRV (Product + Dev)</span>
   <span><b>Deadline đề xuất</b> 18/12</span>
-  <span><b>Nhóm trang</b> Toàn bộ trang chi tiết bài Blog (/vi/talentcommunity/*.html) &amp; CMS Bài viết</span>
-  <span><a href="#task-12">Việc cần làm &amp; nghiệm thu</a></span>
+  <span><b>Nhóm trang</b> Toàn bộ 1.167 bài viết Blog giữ lại (/vi/talentcommunity/*.html) &amp; DB CMS</span>
+  <span><a href="#task-15">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<h3>Hiện trạng đo live ngày 15/12/2026 trên bài viết mẫu</h3>
+<div class="plain"><b>Vấn đề là gì?</b> Trên giao diện bài viết live, ngay dưới tiêu đề H1 <b>chỉ hiện mỗi "Lượt xem"</b> (trống hoàn toàn tên tác giả và ngày đăng/cập nhật). Trong khi đó ở mã ẩn JSON-LD, 100% bài cũ từ năm 2006–2022 đều bị ghi tác giả là <b><code>"Admin"</code></b> và tự động đổi ngày cập nhật thành <b>ngày hôm nay (<code>2026-12-15</code>)</b>.</div>
 <ul>
-  <li><b>Trên giao diện (UI):</b> ngay dưới <code>&lt;h1&gt;</code> chỉ hiển thị duy nhất dòng <code>Lượt xem: 145,117</code> — <b>hoàn toàn trống Tên Tác giả, Ngày đăng và Ngày cập nhật</b>.</li>
-  <li><b>Trong JSON-LD (4 lỗi nghiêm trọng):</b> đo trực tiếp trên bài <code>35A4F63B</code> (đăng 2006) và <code>35A51FCA</code> (đăng 2022) đều thấy <code>@type: "NewsArticle"</code>, <code>author.name: "Admin"</code>, <code>image: 400x700</code> (nhỏ hơn ngưỡng 1200px của Discover) và <b><code>dateModified</code> tự động nhảy thành ngày hôm nay (<code>2026-12-15</code>)</b> dù bài không chỉnh sửa.</li>
+  <li><b>Lý do phải sửa chung 1 lần deploy:</b> Chính sách Google yêu cầu ngày hiển thị cho người đọc (<code>&lt;time&gt;</code> trên UI) và <code>dateModified</code> trong JSON-LD phải đọc cùng 1 mốc thời gian thật trong DB; sửa 1 bên mà bỏ bên kia vẫn bị đánh lỗi.</li>
 </ul>
 <div class="ba">
   <div>
-    <div class="code-hd bad"><span>JSON-LD hiện tại (đo live 15/12/2026)</span><button class="cp" type="button">Chép mẫu</button></div>
-    <pre><code>{
+    <div class="code-hd bad"><span>Đo live 15/12/2026 trên bài năm 2006 (35A4F63B)</span><button class="cp" type="button">Chép mẫu</button></div>
+    <pre><code>&lt;!-- UI dưới H1: chỉ hiện "Lượt xem: 145,117" --&gt;
+{
   <span class="dl-r">"@type": "NewsArticle",</span>
   <span class="dl-r">"author": {"@type": "Person", "name": "Admin"},</span>
   "datePublished": "2006-08-03",
   <span class="dl-r">"dateModified": "2026-12-15",</span>
-  <span class="dl-r">"image": {"width": 400, "height": 700},</span>
-  "publisher": {"logo": ".../themes/careerbuilder/img/logo.png"}
+  <span class="dl-r">"image": {"width": 400, "height": 700}</span>
 }</code></pre>
   </div>
   <div>
-    <div class="code-hd good"><span>JSON-LD &amp; UI đích sau khi sửa</span><button class="cp" type="button">Chép mẫu</button></div>
-    <pre><code>{
-  <span class="dl-g">"@context": "https://schema.org",</span>
+    <div class="code-hd good"><span>Chuẩn sau khi sửa (UI &amp; JSON-LD khớp DB thật)</span><button class="cp" type="button">Chép mẫu</button></div>
+    <pre><code>&lt;!-- UI dưới H1: Tác giả CareerViet · Đăng &lt;time&gt; · Cập nhật &lt;time&gt; --&gt;
+{
   <span class="dl-g">"@type": "BlogPosting",</span>
-  <span class="dl-g">"author": {"@type": "Organization", "name": "CareerViet", "url": "https://careerviet.vn/vi/talentcommunity"},</span>
+  <span class="dl-g">"author": {"@type": "Organization", "name": "CareerViet", "url": "..."},</span>
   "datePublished": "2006-08-03T09:00:00+07:00",
   <span class="dl-g">"dateModified": "2026-08-10T14:30:00+07:00",</span>
   <span class="dl-g">"image": {"url": "...", "width": 1200, "height": 675}</span>
-}
-&lt;!-- UI dưới H1: Tác giả CareerViet · Đăng &lt;time&gt; · Cập nhật &lt;time&gt; --&gt;</code></pre>
+}</code></pre>
   </div>
 </div>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/infographic-6-khoan-tro-cap-bhxh-tang-tu-01-7-2019.35A515EC.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/infographic-6-khoan-tro-cap-bhxh-tang-tu-01-7-2019.35A515EC.html</a></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Google E-E-A-T &amp; Byline Date Policy] Đo live 15/12 xác nhận UI hoàn toàn trống Tác giả &amp; Ngày tháng (chỉ có Lượt xem), còn JSON-LD giả mạo dateModified = hôm nay và author = &quot;Admin&quot; trên 100% bài cũ.</p>
-<h3 id="task-12">Việc cần làm và nghiệm thu</h3>
-<div class="tw"><table class="tk">
-  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Giao diện (UI): hiển thị rõ Tác giả (CareerViet hoặc tên Chuyên gia kèm link trang hồ sơ Author), Ngày đăng và Ngày cập nhật bằng thẻ &lt;time datetime=&quot;...&quot;&gt; ngay dưới H1 (hiện chỉ hiện mỗi &quot;Lượt xem&quot;); bổ sung Author Box ngắn cuối bài.</li><li>CMS: thêm trường chọn Tác giả (không cứng &quot;Admin&quot;) và nút tick &quot;Cập nhật nội dung lớn&quot; mới cập nhật dateModified (không tự đổi theo ngày render/cache).</li><li>JSON-LD: đổi @type từ NewsArticle sang BlogPosting/Article; bỏ cứng author=&quot;Admin&quot; (dùng Organization CareerViet hoặc Person có url); dateModified bám đúng DB CMS chuẩn ISO 8601 +07:00; bỏ hardcode image 400x700 (xuất kích thước thật &gt;=1200px); dời sameAs vào publisher và đổi logo sang path CareerViet mới.</li></ol></td><td><ol><li>Kiểm tra live 5 bài các năm 2006, 2019, 2023, 2026: dưới H1 hiện đủ Tác giả + Ngày đăng + Ngày cập nhật khớp 100% JSON-LD; dateModified không còn tự nhảy theo ngày hôm nay.</li><li>Rich Results Test báo 0 lỗi BlogPosting/Article; author không còn &quot;Admin&quot;; image đúng kích thước thật &gt;=1200px.</li></ol></td></tr>
-</table></div>
-
-<!-- ============ HẠNG MỤC 13 ============ -->
-<h2 id="h13" data-toc="13. Schema BreadcrumbList &amp; ItemList" data-p="p1"><span class="tag p1">P1</span>13. Bổ sung Schema BreadcrumbList (Bài viết + Chuyên mục) &amp; CollectionPage / ItemList (Chuyên mục)</h2>
-<div class="hm">
-  <span><b>Mức</b> P1</span>
-  <span><b>Phụ trách</b> CRV (Dev)</span>
-  <span><b>Deadline đề xuất</b> 25/12</span>
-  <span><b>Nhóm trang</b> Toàn bộ trang chi tiết bài viết &amp; 21 trang chuyên mục Blog</span>
-  <span><a href="#task-13">Việc cần làm &amp; nghiệm thu</a></span>
-</div>
-
-<h3>Hiện trạng đo live ngày 15/12/2026</h3>
-<ul>
-  <li>Đo live mảng JSON-LD trên bài chi tiết chỉ có <code>['WebSite', 'NewsArticle']</code>; trên trang chuyên mục chỉ có duy nhất <code>['WebSite']</code>.</li>
-  <li><b>Thiếu hoàn toàn <code>BreadcrumbList</code></b> trên cả bài viết lẫn chuyên mục (dù giao diện đã có breadcrumb), và <b>thiếu <code>CollectionPage / ItemList</code></b> trên 21 trang chuyên mục Blog mới.</li>
-</ul>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html</a></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Structured Data &amp; AI Retrievability] Đo live 15/12 xác nhận cả bài viết lẫn chuyên mục đều thiếu hoàn toàn BreadcrumbList schema và trang chuyên mục chỉ có mỗi WebSite schema.</p>
-<h3 id="task-13">Việc cần làm và nghiệm thu</h3>
-<div class="tw"><table class="tk">
-  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Bổ sung JSON-LD BreadcrumbList cho cả trang bài viết và trang chuyên mục, khớp 100% đường dẫn breadcrumb hiển thị (Trang chủ &gt; Cẩm nang &gt; CM Cha &gt; CM Con &gt; Bài viết) theo cấu trúc 21 chuyên mục mới.</li><li>Bổ sung JSON-LD CollectionPage + ItemList cho các trang chuyên mục Blog (hiện chỉ có mỗi WebSite schema).</li></ol></td><td><ol><li>Rich Results Test trên 3 bài viết &amp; 3 trang chuyên mục mẫu: nhận diện đầy đủ BreadcrumbList (0 lỗi) và CollectionPage/ItemList.</li><li>Thứ bậc URL trong BreadcrumbList khớp chính xác cấu trúc 21 chuyên mục mới.</li></ol></td></tr>
-</table></div>
-
-<!-- ============ HẠNG MỤC 14 ============ -->
-<h2 id="h14" data-toc="14. Sửa biến thô {update_day}/{update_month}" data-p="p1"><span class="tag p1">P1</span>14. Sửa lỗi hiển thị biến thô {update_day} / {update_month} trên 21 bài Mô tả nghề nghiệp</h2>
-<div class="hm">
-  <span><b>Mức</b> P1</span>
-  <span><b>Phụ trách</b> CRV (Dev)</span>
-  <span><b>Deadline đề xuất</b> 25/12</span>
-  <span><b>Nhóm trang</b> 21 bài viết thuộc nhóm Mô tả nghề nghiệp có chèn biến động VietnamSalary</span>
-  <span><a href="#task-14">Việc cần làm &amp; nghiệm thu</a></span>
-</div>
-
-<h3>Hiện trạng phát hiện khi quét 618 bài SEO live</h3>
-<ul>
-  <li><b>21 bài thuộc nhóm Mô tả nghề nghiệp</b> (trích dẫn nguồn lương VietnamSalary) đang hiển thị nguyên chuỗi mã chưa render <code>{update_day}</code> và <code>{update_month}</code> ngay trong nội dung bài live.</li>
-  <li>Cần sửa parser hiển thị đúng ngày/tháng cập nhật dữ liệu lương thực tế và rà sạch toàn bộ 1.167 bài giữ lại để không còn ký tự biến <code>{...}</code> lộ ra giao diện.</li>
-</ul>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/</a> (21 bài Mô tả nghề nghiệp ghi nguồn VietnamSalary)</div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Content Quality &amp; Trust] Lộ mã biến thô ngay trên trang live làm giảm mạnh độ tin cậy người đọc và tín hiệu chất lượng nội dung đối với Google/AI.</p>
-<h3 id="task-14">Việc cần làm và nghiệm thu</h3>
-<div class="tw"><table class="tk">
-  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Rà và sửa template/parser bài viết để render đúng giá trị ngày/tháng thực tế cho 2 biến {update_day} và {update_month} (hoặc thay bằng text ngày cập nhật dữ liệu lương thực tế từ DB).</li><li>Quét toàn bộ DB bài viết đang giữ lại (1.167 bài) đảm bảo không còn chuỗi ngoặc nhọn &quot;{...}&quot; chưa được thay thế lộ ra giao diện người dùng.</li></ol></td><td><ol><li>Kiểm tra live toàn bộ 21 bài mẫu: không còn xuất hiện chuỗi thô &quot;{update_day}&quot; hoặc &quot;{update_month}&quot; trong HTML.</li><li>Quét regex &quot;\{[a-z_]+\}&quot; trên toàn bộ bài giữ lại trả về 0 kết quả lỗi.</li></ol></td></tr>
-</table></div>
-
-<!-- ============ HẠNG MỤC 15 ============ -->
-<h2 id="h15" data-toc="15. Dọn Heading &amp; Box chuyển đổi Job" data-p="p1"><span class="tag p1">P1</span>15. Dọn Heading sai trên Template &amp; gắn khối chuyển đổi Blog → Job Listing theo ngành</h2>
-<div class="hm">
-  <span><b>Mức</b> P1</span>
-  <span><b>Phụ trách</b> CRV (Product + Dev)</span>
-  <span><b>Deadline đề xuất</b> 28/12</span>
-  <span><b>Nhóm trang</b> Template bài viết chi tiết &amp; trang chuyên mục Blog (đặc biệt 262 bài Khám phá nghề nghiệp)</span>
-  <span><a href="#task-15">Việc cần làm &amp; nghiệm thu</a></span>
-</div>
-
-<h3>Hiện trạng đo live ngày 15/12/2026</h3>
-<ul>
-  <li>Đo live bài <code>35A4F63B</code> ghi nhận <code>H2 = 12</code>, <b><code>H3 = 47</code></b>; trang chuyên mục <code>/bi-quyet-tim-viec</code> có <code>H2 = 15</code>, <code>H3 = 19</code> do tiêu đề widget/sidebar/danh sách bài phụ cũng dùng thẻ Heading.</li>
-  <li><b>262 bài Khám phá nghề nghiệp</b> (chiếm 38% tổng clicks SEO giữ lại) chưa có khối gợi ý việc làm theo đúng ngành nghề gắn động từ Job Listing ngay trong thân bài/cuối bài để chuyển đổi người đọc thành ứng viên nộp CV.</li>
-</ul>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec</a></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Semantic HTML &amp; Conversion] Chuyển hóa trực tiếp lượng traffic lớn từ 262 bài Khám phá nghề nghiệp và nhóm tìm việc thành ứng viên ứng tuyển trên Job Listing.</p>
+<div class="need"><b>[IMG-04]</b> Chụp màn hình phần đầu 1 bài Blog live (dưới H1 chỉ có dòng <code>Lượt xem</code>, thiếu Tác giả &amp; Ngày đăng/cập nhật) + ảnh chụp Rich Results Test đang báo <code>author: Admin</code> &amp; <code>dateModified</code> nhảy hôm nay.</div>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/infographic-6-khoan-tro-cap-bhxh-tang-tu-01-7-2019.35A515EC.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/infographic-6-khoan-tro-cap-bhxh-tang-tu-01-7-2019.35A515EC.html</a></div>
 <h3 id="task-15">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Chuẩn hóa Heading trên toàn bộ layout Blog: đảm bảo mỗi trang chỉ có 1 H1; bỏ thẻ H2/H3 khỏi tiêu đề widget sidebar, box đăng ký, bài liên quan và footer (chỉ dùng H2/H3 cho dàn ý nội dung chính).</li><li>Bổ sung trường chọn &quot;Ngành nghề / Job Listing liên quan&quot; trong CMS bài viết để tự hiển thị khối &quot;Việc làm [Ngành] đang tuyển&quot; (3-5 job mới nhất + nút Xem tất cả dẫn về trang Job Listing tương ứng) ngay trong/cuối bài viết.</li></ol></td><td><ol><li>Kiểm tra DOM bài viết &amp; chuyên mục: toàn bộ H2/H3 chỉ nằm trong vùng nội dung chính, không lọt ra sidebar/footer.</li><li>Trên các bài Khám phá nghề nghiệp &amp; Cẩm nang ứng tuyển: hiển thị đúng khối việc làm liên quan kèm link &lt;a href&gt; dẫn thẳng sang trang Job Listing ngành tương ứng.</li></ol></td></tr>
+  <tr><td><ol><li>Giao diện (UI): hiển thị rõ Tác giả (CareerViet hoặc tên Chuyên gia kèm link trang hồ sơ Author), Ngày đăng và Ngày cập nhật bằng thẻ &lt;time datetime=&quot;...&quot;&gt; ngay dưới H1 (hiện chỉ có mỗi &quot;Lượt xem&quot;); thêm Author Box ngắn cuối bài.</li><li>CMS: thêm trường chọn Tác giả (bỏ cứng &quot;Admin&quot;) và nút tick &quot;Cập nhật nội dung lớn&quot; mới cập nhật dateModified trong DB (không tự nhảy theo ngày render/cache).</li><li>JSON-LD: đổi @type từ NewsArticle sang BlogPosting/Article; bỏ author=&quot;Admin&quot; (dùng Organization CareerViet hoặc Person có url); dateModified đọc đúng DB chuẩn ISO 8601 +07:00 khớp 100% UI; bỏ hardcode image 400x700 (xuất kích thước thật &gt;=1200px); đổi logo sang path CareerViet mới.</li></ol></td><td><ol><li>Kiểm tra live 5 bài các năm 2006, 2019, 2023, 2026: dưới H1 hiện đủ Tác giả + Ngày đăng + Ngày cập nhật khớp 100% JSON-LD; dateModified không còn tự nhảy thành ngày hôm nay.</li><li>Rich Results Test báo 0 lỗi BlogPosting/Article; author không còn &quot;Admin&quot;; image đúng kích thước thật &gt;=1200px.</li></ol></td></tr>
 </table></div>
 
-<div class="grp-sep">NHÓM D · HIỆU NĂNG RENDER, HTML HYGIENE &amp; VẬN HÀNH BỀN VỮNG (2 HẠNG MỤC: 2 P2)</div>
 <!-- ============ HẠNG MỤC 16 ============ -->
-<h2 id="h16" data-toc="16. Giảm HTML &lt;500 KB &amp; ảnh WebP/AVIF" data-p="p2"><span class="tag p2">P2</span>16. Giảm HTML bài Blog từ 1,47 MB xuống &lt;500 KB, sửa lồng thẻ &lt;html&gt;&lt;body&gt; &amp; tối ưu ảnh WebP/AVIF</h2>
+<h2 id="h16" data-toc="16. Sửa mẫu Title/Meta rác trang Chuyên mục" data-p="p1"><span class="tag p1">P1</span>16. Sửa mẫu cứng Title/Meta rác trên trang Chuyên mục (- Talent community - Trang 1 &amp; lỗi &quot;Xem trang1&quot;)</h2>
+<div class="hm">
+  <span><b>Mức</b> P1</span>
+  <span><b>Phụ trách</b> CRV (Frontend Dev)</span>
+  <span><b>Deadline đề xuất</b> 22/12</span>
+  <span><b>Nhóm trang</b> Template sinh &lt;title&gt; và &lt;meta name=&quot;description&quot;&gt; của toàn bộ 21 trang Chuyên mục Blog</span>
+  <span><a href="#task-16">Việc cần làm &amp; nghiệm thu</a></span>
+</div>
+
+<div class="plain"><b>Vấn đề là gì?</b> Template sinh tự động <code>&lt;title&gt;</code> và <code>&lt;meta name="description"&gt;</code> cho trang chuyên mục đang bị <b>cứng chữ thừa</b> và <b>lỗi chính tả dính chữ</b> ngay trên trang 1.</div>
+<div class="ba">
+  <div>
+    <div class="code-hd bad"><span>Đo live 15/12/2026 trên /bi-quyet-tim-viec</span><button class="cp" type="button">Chép mẫu</button></div>
+    <pre><code><span class="dl-r">&lt;title&gt;Bí quyết tìm việc - Talent community - Trang 1&lt;/title&gt;</span>
+<span class="dl-r">&lt;meta name="description" content="Xem trang1 Cập nhật các lời khuyên..."&gt;</span></code></pre>
+  </div>
+  <div>
+    <div class="code-hd good"><span>Chuẩn sau khi sửa (15 phút deploy)</span><button class="cp" type="button">Chép mẫu</button></div>
+    <pre><code><span class="dl-g">&lt;title&gt;Cẩm nang ứng tuyển | CareerViet&lt;/title&gt;</span>
+<span class="dl-g">&lt;meta name="description" content="Cập nhật cẩm nang ứng tuyển, viết CV, phỏng vấn..."&gt;</span>
+&lt;!-- Chỉ thêm "- Trang 2" từ trang /2 trở đi; ưu tiên giá trị nhập tay từ CMS --&gt;</code></pre>
+  </div>
+</div>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/2" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/2</a></div>
+<h3 id="task-16">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
+  <tr><td><ol><li>Bỏ chuỗi cứng &quot;- Talent community - Trang 1&quot; khỏi thẻ &lt;title&gt; trang 1 chuyên mục (chỉ thêm &quot;- Trang {n}&quot; từ trang /2 trở đi).</li><li>Sửa lỗi thiếu dấu cách &quot;Xem trang1&quot;, &quot;Xem trang2&quot; trong template Meta Description mặc định của chuyên mục (khi chưa nhập Meta Description tay trong CMS).</li><li>Ưu tiên hiển thị giá trị SEO Title / Meta Description nhập tay từ CMS (hạng mục #8) nếu có.</li></ol></td><td><ol><li>curl --compressed /bi-quyet-tim-viec và /ho-so-an-tuong (trang 1): Title không còn dính &quot;- Talent community - Trang 1&quot;; Meta không còn dính &quot;Xem trang1&quot;.</li><li>Trang /2 hiển thị sạch &quot;... - Trang 2&quot; và không còn dính &quot;Xem trang2&quot;.</li></ol></td></tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 17 ============ -->
+<h2 id="h17" data-toc="17. Schema BreadcrumbList &amp; CollectionPage" data-p="p1"><span class="tag p1">P1</span>17. Bổ sung Schema BreadcrumbList (Bài viết + Chuyên mục) &amp; CollectionPage / ItemList (Chuyên mục)</h2>
+<div class="hm">
+  <span><b>Mức</b> P1</span>
+  <span><b>Phụ trách</b> CRV (Dev)</span>
+  <span><b>Deadline đề xuất</b> 25/12</span>
+  <span><b>Nhóm trang</b> Toàn bộ trang chi tiết bài viết và 21 trang chuyên mục Blog</span>
+  <span><a href="#task-17">Việc cần làm &amp; nghiệm thu</a></span>
+</div>
+
+<div class="plain"><b>Vấn đề là gì?</b> Giao diện Blog có thanh breadcrumb nhưng trong mã JSON-LD <b>chưa khai báo Schema <code>BreadcrumbList</code></b> (trên cả bài viết lẫn chuyên mục), và 21 trang chuyên mục chỉ có mỗi <code>WebSite</code> schema (thiếu <code>CollectionPage / ItemList</code>).</div>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/ho-so-an-tuong</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html</a></div>
+<h3 id="task-17">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
+  <tr><td><ol><li>Bổ sung JSON-LD BreadcrumbList cho cả trang bài viết và trang chuyên mục, khớp 100% thứ bậc 21 chuyên mục mới (Trang chủ &gt; Cẩm nang &gt; CM Cha &gt; CM Con &gt; Bài viết).</li><li>Bổ sung JSON-LD CollectionPage + ItemList cho các trang chuyên mục Blog (hiện chỉ có mỗi WebSite schema).</li></ol></td><td><ol><li>Rich Results Test trên 3 bài viết &amp; 3 trang chuyên mục mẫu: nhận đủ BreadcrumbList (0 lỗi) và CollectionPage/ItemList.</li><li>URL trong BreadcrumbList khớp chính xác cấu trúc chuyên mục mới.</li></ol></td></tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 18 ============ -->
+<h2 id="h18" data-toc="18. Sửa biến thô {update_day}/{update_month} (33 bài)" data-p="p1"><span class="tag p1">P1</span>18. Sửa lỗi hiển thị biến thô {update_day} / {update_month} trên 33 bài Mô tả nghề nghiệp</h2>
+<div class="hm">
+  <span><b>Mức</b> P1</span>
+  <span><b>Phụ trách</b> CRV (Dev)</span>
+  <span><b>Deadline đề xuất</b> 25/12</span>
+  <span><b>Nhóm trang</b> 33 bài viết thuộc nhóm Mô tả nghề nghiệp (đã liệt kê đầy đủ 33 URL tại mục #h18 tài liệu HTML)</span>
+  <span><a href="#task-18">Việc cần làm &amp; nghiệm thu</a></span>
+</div>
+
+<div class="plain"><b>Vấn đề là gì?</b> Khi quét HTML live toàn bộ bài viết SEO giữ lại, phát hiện đúng <b>33 bài Mô tả nghề nghiệp</b> đang bị lộ nguyên chuỗi mã biến chưa render <code>{update_day}</code> và <code>{update_month}</code> ngay trong đoạn chú thích nguồn lương VietnamSalary trên giao diện người đọc.</div>
+<details><summary>Danh sách đầy đủ 33 bài đang lộ mã thô {update_day} / {update_month} (bấm mở để Dev kiểm &amp; sửa)</summary><div class="in"><div class="tw"><table style="font-size:13px"><tr><th class="n">#</th><th>URL bài viết live</th><th>Tiêu đề bài viết</th></tr><tr><td class="n">1</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/hse-staff-la-gi-tim-hieu-cong-viec-cua-hse-staff-trong-doanh-nghiep.35A51EE1.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/hse-staff-la-gi-tim-hieu-cong-viec-cua-hse-staff-trong-doanh-nghiep.35A51EE1.html</a></td><td>HSE là gì? Công việc và mức lương của nhân viên HSE ra sao?</td></tr><tr><td class="n">2</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-f-b-la-gi-nhung-dieu-can-biet-va-xu-huong-nganh-f-b.35A52083.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-f-b-la-gi-nhung-dieu-can-biet-va-xu-huong-nganh-f-b.35A52083.html</a></td><td>F&amp;B là gì? Tất tần tật về việc làm và mức lương cần biết</td></tr><tr><td class="n">3</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/ky-su-co-khi-la-gi-nhung-dieu-can-biet-khi-theo-nghe.35A51E2D.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/ky-su-co-khi-la-gi-nhung-dieu-can-biet-khi-theo-nghe.35A51E2D.html</a></td><td>Kỹ sư cơ khí là gì? Công việc, kỹ năng và mức lương thực tế</td></tr><tr><td class="n">4</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/quan-tri-nhan-luc-la-gi-tong-quan-nganh-quan-tri-nhan-luc-chi-tiet-nhat.35A52098.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/quan-tri-nhan-luc-la-gi-tong-quan-nganh-quan-tri-nhan-luc-chi-tiet-nhat.35A52098.html</a></td><td>Ngành quản trị nhân lực là gì? Học, làm gì và mức lương ra sao?</td></tr><tr><td class="n">5</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/it-helpdesk-nhiem-vu-ky-nang-va-yeu-cau-tuyen-dung.35A51E80.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/it-helpdesk-nhiem-vu-ky-nang-va-yeu-cau-tuyen-dung.35A51E80.html</a></td><td>IT Helpdesk là gì? Công việc, mức lương theo cấp bậc và kỹ năng</td></tr><tr><td class="n">6</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/pa-la-gi-day-co-phai-la-nghe-trien-vong-voi-gioi-tre-hien-nay.35A52129.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/pa-la-gi-day-co-phai-la-nghe-trien-vong-voi-gioi-tre-hien-nay.35A52129.html</a></td><td>PA là gì? Công việc, yêu cầu và mức lương của trợ lý cá nhân</td></tr><tr><td class="n">7</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/cong-viec-cua-video-editor-day-du-va-chi-tiet-nhat.35A51E9B.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/cong-viec-cua-video-editor-day-du-va-chi-tiet-nhat.35A51E9B.html</a></td><td>Editor là gì? Công việc, mức lương và lộ trình nghề biên tập</td></tr><tr><td class="n">8</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/giam-sat-kinh-doanh-va-vai-tro-quan-trong-doi-voi-doanh-nghiep.35A51E31.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/giam-sat-kinh-doanh-va-vai-tro-quan-trong-doi-voi-doanh-nghiep.35A51E31.html</a></td><td>Sales Supervisor là gì? Công việc và mức lương giám sát kinh doanh</td></tr><tr><td class="n">9</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/kiem-toan-vien-lam-cong-viec-gi-vai-tro-cua-kiem-toan-vien.35A51FD0.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/kiem-toan-vien-lam-cong-viec-gi-vai-tro-cua-kiem-toan-vien.35A51FD0.html</a></td><td>Kiểm toán viên là ai? Công việc, mức lương và kỹ năng cần có</td></tr><tr><td class="n">10</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nhan-vien-telesales-co-phai-chi-goi-dien-cho-khach-hang.35A51E02.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nhan-vien-telesales-co-phai-chi-goi-dien-cho-khach-hang.35A51E02.html</a></td><td>Telesale là gì? Công việc, mức lương và lộ trình sự nghiệp</td></tr><tr><td class="n">11</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/kham-pha-cong-viec-cua-giam-doc-chi-nhanh-tu-a-den-z.35A51EA1.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/kham-pha-cong-viec-cua-giam-doc-chi-nhanh-tu-a-den-z.35A51EA1.html</a></td><td>Giám đốc chi nhánh là ai? Công việc, mức lương như thế nào?</td></tr><tr><td class="n">12</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/brand-manager-lam-cong-viec-gi-kham-pha-chi-tiet-tu-a-z.35A51E99.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/brand-manager-lam-cong-viec-gi-kham-pha-chi-tiet-tu-a-z.35A51E99.html</a></td><td>Brand Manager là gì? Công việc, kỹ năng và mức lương</td></tr><tr><td class="n">13</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nghe-dau-bep-va-cam-nang-nghe-nghiep-huu-ich-moi-nhat-2023.35A51F9F.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nghe-dau-bep-va-cam-nang-nghe-nghiep-huu-ich-moi-nhat-2023.35A51F9F.html</a></td><td>Nghề đầu bếp là gì? Công việc, mức lương và lộ trình</td></tr><tr><td class="n">14</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/ke-toan-ban-hang-tim-hieu-cac-van-de-lien-quan-tu-a-den-z.35A51E2C.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/ke-toan-ban-hang-tim-hieu-cac-van-de-lien-quan-tu-a-den-z.35A51E2C.html</a></td><td>Kế toán bán hàng là gì? Mô tả công việc, mức lương, lộ trình</td></tr><tr><td class="n">15</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/ky-su-la-gi-tong-hop-viec-lam-ky-su-hot-nhat-2023.35A52027.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/ky-su-la-gi-tong-hop-viec-lam-ky-su-hot-nhat-2023.35A52027.html</a></td><td>Kỹ sư là gì? Công việc, mức lương và kỹ năng cần có</td></tr><tr><td class="n">16</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nghe-admin-la-lam-gi-he-lo-mo-ta-cong-viec-muc-luong-hap-dan.35A51F10.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nghe-admin-la-lam-gi-he-lo-mo-ta-cong-viec-muc-luong-hap-dan.35A51F10.html</a></td><td>Nghề Admin là làm gì? Công việc, kỹ năng và mức lương</td></tr><tr><td class="n">17</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nhan-vien-digital-marketing-lam-gi-mo-ta-cong-viec-chi-tiet.35A51DFF.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nhan-vien-digital-marketing-lam-gi-mo-ta-cong-viec-chi-tiet.35A51DFF.html</a></td><td>Digital Marketing là gì? Cơ hội nghề nghiệp và mức lương</td></tr><tr><td class="n">18</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nhan-vien-sales-la-gi-chi-tiet-cong-viec-muc-luong-nhan-vien-sales.35A51FA6.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nhan-vien-sales-la-gi-chi-tiet-cong-viec-muc-luong-nhan-vien-sales.35A51FA6.html</a></td><td>Nhân viên Sales là gì? Công việc, mức lương và lộ trình 2027</td></tr><tr><td class="n">19</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-tiep-vien-hang-khong-dieu-kien-tuyen-dung-va-muc-luong.35A52528.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-tiep-vien-hang-khong-dieu-kien-tuyen-dung-va-muc-luong.35A52528.html</a></td><td>Lương tiếp viên hàng không bao nhiêu? Bảng lương tham khảo</td></tr><tr><td class="n">20</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-logistics-va-quan-ly-chuoi-cung-ung-la-gi-co-hoi-viec-lam.35A52337.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-logistics-va-quan-ly-chuoi-cung-ung-la-gi-co-hoi-viec-lam.35A52337.html</a></td><td>Ngành Logistics và Quản lý chuỗi cung ứng là gì? Việc làm và mức lương</td></tr><tr><td class="n">21</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/executive-la-gi-tong-hop-cac-vi-tri-executive-thuong-gap-nhat-hien-nay.35A520EF.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/executive-la-gi-tong-hop-cac-vi-tri-executive-thuong-gap-nhat-hien-nay.35A520EF.html</a></td><td>Executive là gì? 8 vị trí phổ biến, kỹ năng và mức lương</td></tr><tr><td class="n">22</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/founder-la-gi-co-founder-la-gi-lam-the-nao-de-tro-thanh-mot-founder.35A52124.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/founder-la-gi-co-founder-la-gi-lam-the-nao-de-tro-thanh-mot-founder.35A52124.html</a></td><td>Founder là gì? Khác co-founder, CEO và owner ở điểm nào?</td></tr><tr><td class="n">23</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/vj-la-gi-nhung-ky-nang-can-co-va-bi-quyet-thanh-cong-voi-nghe.35A5209F.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/vj-la-gi-nhung-ky-nang-can-co-va-bi-quyet-thanh-cong-voi-nghe.35A5209F.html</a></td><td>VJ là gì? Công việc, kỹ năng và mức lương của nghề VJ</td></tr><tr><td class="n">24</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/tu-a-den-z-ve-cam-nang-nghe-nghiep-cua-nhan-vien-kcs.35A52030.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/tu-a-den-z-ve-cam-nang-nghe-nghiep-cua-nhan-vien-kcs.35A52030.html</a></td><td>KCS là gì? Công việc, mức lương và lộ trình mới nhất 2027</td></tr><tr><td class="n">25</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/affiliate-marketing-la-gi-cach-thuc-hoat-dong-va-cach-lam-cho-nguoi-moi.35A52158.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/affiliate-marketing-la-gi-cach-thuc-hoat-dong-va-cach-lam-cho-nguoi-moi.35A52158.html</a></td><td>Affiliate Marketing là gì? Công việc, cách làm và mức lương</td></tr><tr><td class="n">26</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-an-toan-thong-tin-la-gi-co-hoi-phat-trien-va-mo-ta-cong-viec-chi-tiet-nhat.35A52513.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-an-toan-thong-tin-la-gi-co-hoi-phat-trien-va-mo-ta-cong-viec-chi-tiet-nhat.35A52513.html</a></td><td>Ngành an toàn thông tin là gì? Mức lương và cơ hội việc làm</td></tr><tr><td class="n">27</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/tim-hieu-ve-nganh-dien-tu-vien-thong-la-gi-ra-truong-lam-gi.35A5239D.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/tim-hieu-ve-nganh-dien-tu-vien-thong-la-gi-ra-truong-lam-gi.35A5239D.html</a></td><td>Điện tử viễn thông là gì? Học gì, lương và việc làm</td></tr><tr><td class="n">28</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-he-thong-thong-tin-quan-ly-la-gi-tim-hieu-tu-a-z-chi-tiet.35A52363.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-he-thong-thong-tin-quan-ly-la-gi-tim-hieu-tu-a-z-chi-tiet.35A52363.html</a></td><td>Ngành hệ thống thông tin quản lý là gì? Học gì, mức lương và cơ hội việc làm</td></tr><tr><td class="n">29</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-bao-chi-la-gi-co-hoi-thang-tien-va-muc-luong-nganh-bao-chi.35A5234D.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-bao-chi-la-gi-co-hoi-thang-tien-va-muc-luong-nganh-bao-chi.35A5234D.html</a></td><td>Ngành báo chí là gì? Cơ hội và mức lương ngành báo chí</td></tr><tr><td class="n">30</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-truyen-thong-la-gi-xu-huong-viec-lam-va-cac-truong-dao-tao.35A5232F.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-truyen-thong-la-gi-xu-huong-viec-lam-va-cac-truong-dao-tao.35A5232F.html</a></td><td>Truyền thông là gì? Học gì, làm việc gì và mức lương ra sao?</td></tr><tr><td class="n">31</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-tam-ly-hoc-la-gi-tim-hieu-cong-viec-cua-nganh-tam-ly-hoc-o-viet-nam.35A52332.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-tam-ly-hoc-la-gi-tim-hieu-cong-viec-cua-nganh-tam-ly-hoc-o-viet-nam.35A52332.html</a></td><td>Ngành tâm lý học là gì? Ra trường làm gì và mức lương ra sao?</td></tr><tr><td class="n">32</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-quan-he-cong-chung-la-gi-co-nen-hoc-quan-he-cong-chung.35A52373.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/nganh-quan-he-cong-chung-la-gi-co-nen-hoc-quan-he-cong-chung.35A52373.html</a></td><td>Quan hệ công chúng là gì? Học gì, làm việc gì, lương bao nhiêu?</td></tr><tr><td class="n">33</td><td><a class="u" href="https://careerviet.vn/vi/talentcommunity/wiki-career/hach-toan-la-gi-dac-diem-va-phan-loai-hach-toan-pho-bien.35A52933.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/wiki-career/hach-toan-la-gi-dac-diem-va-phan-loai-hach-toan-pho-bien.35A52933.html</a></td><td>Hạch toán là gì? Đặc điểm, phân loại và mức lương nghề hạch toán</td></tr></table></div></div></details>
+<div class="need"><b>[IMG-05]</b> Chụp màn hình 1 bài mẫu trong 33 bài trên (ví dụ bài <i>HSE là gì?</i> hoặc <i>Kỹ sư cơ khí là gì?</i>) đang lộ trực tiếp chữ <code>{update_day}</code> / <code>{update_month}</code> ngoài giao diện.</div>
+<div class="urls"><b>URL / vị trí kiểm tra</b><span>Danh sách đủ 33 URL liệt kê chi tiết tại mục #h18 của tài liệu HTML mô tả</span></div>
+<h3 id="task-18">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
+  <tr><td><ol><li>Sửa template/parser bài viết để render đúng giá trị ngày/tháng cập nhật dữ liệu lương VietnamSalary thay cho 2 chuỗi thô {update_day} và {update_month}.</li><li>Quét toàn bộ 1.167 bài giữ lại bằng regex &quot;\{[a-z_]+\}&quot; để chắc chắn không còn bài nào lộ mã biến thô ra giao diện.</li></ol></td><td><ol><li>Kiểm tra live đủ 33/33 URL trong danh sách: không còn chuỗi &quot;{update_day}&quot; hay &quot;{update_month}&quot; trên giao diện.</li><li>Quét toàn bộ 1.167 bài giữ lại trả 0 lỗi ngoặc nhọn chưa render.</li></ol></td></tr>
+</table></div>
+
+<!-- ============ HẠNG MỤC 19 ============ -->
+<h2 id="h19" data-toc="19. Dọn thẻ H2/H3 sai trên sidebar &amp; footer" data-p="p1"><span class="tag p1">P1</span>19. Dọn thẻ H2/H3 dùng sai ngữ nghĩa trên sidebar, widget &amp; footer của template Blog</h2>
+<div class="hm">
+  <span><b>Mức</b> P1</span>
+  <span><b>Phụ trách</b> CRV (Frontend Dev)</span>
+  <span><b>Deadline đề xuất</b> 26/12</span>
+  <span><b>Nhóm trang</b> Layout dùng chung của trang chi tiết bài viết &amp; trang chuyên mục Blog</span>
+  <span><a href="#task-19">Việc cần làm &amp; nghiệm thu</a></span>
+</div>
+
+<div class="plain"><b>Vấn đề là gì?</b> Giao diện Blog đang dùng thẻ <code>&lt;h2&gt;</code> và <code>&lt;h3&gt;</code> cho cả tiêu đề widget sidebar, hộp đăng ký nhận tin, danh sách bài phụ và footer thay vì chỉ dùng cho dàn ý bài viết chính.</div>
+<ul>
+  <li><b>Đo thực tế 15/12/2026:</b> Bài mẫu <code>35A4F63B</code> bị phình lên tới <b>12 thẻ H2 và 47 thẻ H3</b>; trang chuyên mục <code>/bi-quyet-tim-viec</code> có <b>15 thẻ H2 và 19 thẻ H3</b>. Đổi toàn bộ heading ngoài thân bài sang <code>&lt;div&gt;/&lt;p&gt;/&lt;span&gt;</code> giữ nguyên CSS hiển thị.</li>
+</ul>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec</a></div>
+<h3 id="task-19">Việc cần làm và nghiệm thu</h3>
+<div class="tw"><table class="tk">
+  <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
+  <tr><td><ol><li>Đảm bảo mỗi trang Blog có đúng 1 thẻ H1 là tiêu đề chính.</li><li>Đổi toàn bộ thẻ H2/H3 đang đặt trên tiêu đề widget sidebar, hộp đăng ký nhận thông báo, tiêu đề bài liên quan và footer sang thẻ &lt;div&gt;/&lt;p&gt;/&lt;span&gt; (giữ nguyên CSS hiển thị).</li><li>Chỉ dùng H2/H3 cho cấu trúc mục lục trong thân nội dung chính của bài viết.</li></ol></td><td><ol><li>Kiểm tra DOM bài mẫu 35A4F63B (hiện 12 H2, 47 H3) và trang chuyên mục /bi-quyet-tim-viec (hiện 15 H2, 19 H3): 100% thẻ H2/H3 chỉ nằm trong vùng nội dung chính.</li><li>Giao diện hiển thị không bị lệch cỡ chữ hay bố cục.</li></ol></td></tr>
+</table></div>
+
+<div class="grp-sep">NHÓM D · HIỆU NĂNG RENDER, MEDIA &amp; VẬN HÀNH BỀN VỮNG (2 HẠNG MỤC: 2 P2)</div>
+<!-- ============ HẠNG MỤC 20 ============ -->
+<h2 id="h20" data-toc="20. Giảm HTML &lt;500 KB, thẻ lồng &amp; ảnh WebP" data-p="p2"><span class="tag p2">P2</span>20. Giảm HTML bài Blog từ 1,47 MB xuống &lt;500 KB, sửa lồng thẻ &lt;html&gt;&lt;body&gt; &amp; ảnh WebP/AVIF</h2>
 <div class="hm">
   <span><b>Mức</b> P2</span>
   <span><b>Phụ trách</b> CRV (Dev)</span>
   <span><b>Deadline đề xuất</b> 30/12</span>
-  <span><b>Nhóm trang</b> Toàn bộ template bài viết &amp; chuyên mục Blog (/vi/talentcommunity/*)</span>
-  <span><a href="#task-16">Việc cần làm &amp; nghiệm thu</a></span>
+  <span><b>Nhóm trang</b> Toàn bộ template bài viết &amp; chuyên mục Blog + hệ thống ảnh CMS</span>
+  <span><a href="#task-20">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<h3>Hiện trạng đo live ngày 15/12/2026</h3>
-<ul>
-  <li>Dung lượng HTML chưa nén của bài viết Blog đạt <b>1,41–1,47 MB</b> (trang chuyên mục <b>1,37 MB</b>), trong đó ~92% là payload <code>self.__next_f.push</code> — tiệm cận ngưỡng cắt <b>2 MB</b> của Googlebot (dễ cắt mất <code>&lt;script id="ld-schema"&gt;</code> ở cuối trang).</li>
-  <li>Một số bài viết cũ (ví dụ <code>35A51374</code>) bị lồng nguyên cặp thẻ <code>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;</code> bên trong <code>&lt;div id="article_detail"&gt;</code>.</li>
-  <li><b>0/29 ảnh</b> trên bài mẫu và <b>0/23 ảnh</b> trên trang chuyên mục sử dụng định dạng <b>WebP/AVIF</b> (100% vẫn dùng JPG/PNG gốc).</li>
-</ul>
+<div class="plain"><b>Vấn đề là gì?</b> Mỗi trang bài viết Blog hiện nặng <b>1,41–1,47 MB HTML thuần</b> (do nhúng thừa payload Next.js), một số bài cũ lồng thêm cặp thẻ <code>&lt;html&gt;&lt;body&gt;</code> bên trong thân bài, và <b>100% ảnh bài Blog chưa chuyển sang WebP/AVIF</b>.</div>
 <div class="svgbox">
-  <svg viewBox="0 0 840 168" role="img" aria-label="Dung lượng HTML trang Blog so với ngưỡng cắt 2 MB của Googlebot">
+  <svg viewBox="0 0 840 164" role="img" aria-label="Dung lượng HTML Blog so với ngưỡng cắt 2 MB của Googlebot">
     <text x="16" y="22" font-size="13" font-weight="700" fill="#1b2333">Dung lượng HTML chưa nén đo live 15/12/2026 (so với ngưỡng 2 MB của Googlebot &amp; mục tiêu &lt;500 KB)</text>
-    <text x="200" y="58" text-anchor="end" font-size="12.5" fill="#1b2333">Bài Blog mẫu (35A4F63B)</text>
-    <rect x="210" y="44" width="382" height="20" rx="3" fill="#c9651b"/>
-    <text x="600" y="58" font-size="12" font-weight="700" fill="#c9651b">1,47 MB (tiệm cận mốc 2 MB)</text>
-
-    <text x="200" y="92" text-anchor="end" font-size="12.5" fill="#1b2333">Trang Chuyên mục (/bi-quyet-tim-viec)</text>
-    <rect x="210" y="78" width="356" height="20" rx="3" fill="#c9651b"/>
-    <text x="574" y="92" font-size="12" font-weight="700" fill="#c9651b">1,37 MB</text>
-
-    <text x="200" y="126" text-anchor="end" font-size="12.5" fill="#1b2333">Mục tiêu sau khi cắt messages={null}</text>
-    <rect x="210" y="112" width="130" height="20" rx="3" fill="#0b7a4b"/>
-    <text x="348" y="126" font-size="12" font-weight="700" fill="#0b7a4b">&lt; 500 KB (an toàn tuyệt đối)</text>
-
-    <line x1="730" y1="34" x2="730" y2="142" stroke="#c8102e" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="730" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c8102e">2,0 MB (Ngưỡng cắt Googlebot)</text>
-    <line x1="340" y1="34" x2="340" y2="142" stroke="#0b7a4b" stroke-width="1.5" stroke-dasharray="4 3"/>
-    <text x="340" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b7a4b">500 KB (Mục tiêu)</text>
+    <text x="210" y="56" text-anchor="end" font-size="12.5" fill="#1b2333">Bài Blog mẫu (35A4F63B)</text>
+    <rect x="220" y="42" width="375" height="20" rx="3" fill="#c9651b"/>
+    <text x="603" y="56" font-size="12" font-weight="700" fill="#c9651b">1,47 MB (0/29 ảnh WebP)</text>
+    <text x="210" y="90" text-anchor="end" font-size="12.5" fill="#1b2333">Trang Chuyên mục</text>
+    <rect x="220" y="76" width="350" height="20" rx="3" fill="#c9651b"/>
+    <text x="578" y="90" font-size="12" font-weight="700" fill="#c9651b">1,37 MB (0/23 ảnh WebP)</text>
+    <text x="210" y="124" text-anchor="end" font-size="12.5" fill="#1b2333">Mục tiêu sau khi cắt</text>
+    <rect x="220" y="110" width="128" height="20" rx="3" fill="#0b7a4b"/>
+    <text x="356" y="124" font-size="12" font-weight="700" fill="#0b7a4b">&lt; 500 KB · 100% WebP/AVIF</text>
+    <line x1="730" y1="34" x2="730" y2="140" stroke="#c8102e" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="730" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c8102e">2,0 MB (Ngưỡng cắt Googlebot)</text>
+    <line x1="348" y1="34" x2="348" y2="140" stroke="#0b7a4b" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="348" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0b7a4b">500 KB</text>
   </svg>
 </div>
-<div class="urls"><b>URL / vị trí đối chiếu</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/huong-dan-tinh-thue-thu-nhap-ca-nhan.35A51374.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/huong-dan-tinh-thue-thu-nhap-ca-nhan.35A51374.html</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html</a></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Googlebot 2 MB Limit &amp; Core Web Vitals] Đo live 15/12: HTML bài viết nặng 1,47 MB và 0/29 ảnh là WebP/AVIF — cần xử lý chung đợt tối ưu RootLayout để đảm bảo Googlebot không cắt mất Schema cuối trang.</p>
-<h3 id="task-16">Việc cần làm và nghiệm thu</h3>
+<div class="urls"><b>URL / vị trí kiểm tra</b><a class="u" href="https://careerviet.vn/vi/talentcommunity/huong-dan-tinh-thue-thu-nhap-ca-nhan.35A51374.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/huong-dan-tinh-thue-thu-nhap-ca-nhan.35A51374.html</a><br><a class="u" href="https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/cach-deal-luong-hieu-qua-nhat-voi-nha-tuyen-dung.35A4F63B.html</a></div>
+<h3 id="task-20">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Áp dụng đồng bộ RootLayout đặt messages={null} cho khu vực Blog để kéo dung lượng HTML chưa nén từ 1,37-1,58 MB (92% là payload self.__next_f.push) xuống &lt;500 KB, tránh chạm ngưỡng cắt 2 MB của Googlebot.</li><li>Làm sạch parser xuất nội dung trong &lt;div id=&quot;article_detail&quot;&gt; để không sinh cặp thẻ lồng &lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt; bên trong &lt;body&gt; chính.</li><li>Bật tự động chuyển đổi ảnh upload CMS sang WebP/AVIF (hiện 0% ảnh Blog dùng WebP/AVIF), thêm width/height chống CLS và loading=&quot;lazy&quot; cho ảnh dưới màn hình đầu.</li></ol></td><td><ol><li>curl --compressed 5 bài mẫu: dung lượng HTML chưa nén &lt;500 KB; &lt;script id=&quot;ld-schema&quot;&gt; nằm trọn trước mốc 500 KB; chỉ có duy nhất 1 thẻ &lt;html&gt; và 1 thẻ &lt;body&gt;.</li><li>Ảnh trên bài viết trả định dạng WebP/AVIF, có đủ thuộc tính width/height và lazy-load cho ảnh dưới fold.</li></ol></td></tr>
+  <tr><td><ol><li>Áp dụng RootLayout messages={null} cho khu vực Blog (chung đợt tối ưu với Job Listing) để kéo HTML chưa nén từ 1,37-1,47 MB (92% là self.__next_f.push) xuống &lt;500 KB, cách xa ngưỡng cắt 2 MB của Googlebot.</li><li>Làm sạch parser xuất nội dung trong &lt;div id=&quot;article_detail&quot;&gt; để không sinh cặp thẻ lồng &lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt; bên trong &lt;body&gt; chính.</li><li>Bật tự động chuyển đổi ảnh upload CMS sang WebP/AVIF (hiện 0/29 ảnh dùng WebP/AVIF), thêm width/height chống CLS và loading=&quot;lazy&quot; cho ảnh dưới màn hình đầu.</li></ol></td><td><ol><li>curl --compressed 5 bài mẫu: dung lượng HTML chưa nén &lt;500 KB; JSON-LD nằm trọn trước 500 KB; chỉ có duy nhất 1 thẻ &lt;html&gt; và 1 thẻ &lt;body&gt;.</li><li>Ảnh trên bài viết trả định dạng WebP/AVIF, có đủ width/height và lazy-load.</li></ol></td></tr>
 </table></div>
 
-<!-- ============ HẠNG MỤC 17 ============ -->
-<h2 id="h17" data-toc="17. Pre-publish SEO &amp; TOC/FAQ (GEO)" data-p="p2"><span class="tag p2">P2</span>17. Cảnh báo Pre-publish SEO trong CMS &amp; chuẩn hóa Mục lục (TOC) + Block FAQ/Tóm tắt (GEO)</h2>
+<!-- ============ HẠNG MỤC 21 ============ -->
+<h2 id="h21" data-toc="21. Pre-publish SEO &amp; TOC/FAQ (GEO)" data-p="p2"><span class="tag p2">P2</span>21. Cảnh báo Pre-publish SEO trong CMS &amp; chuẩn hóa Mục lục (TOC) + Block FAQ/Tóm tắt (GEO)</h2>
 <div class="hm">
   <span><b>Mức</b> P2</span>
   <span><b>Phụ trách</b> CRV (Product + Dev)</span>
   <span><b>Deadline đề xuất</b> 05/01</span>
   <span><b>Nhóm trang</b> Trình soạn thảo CMS Bài viết Blog &amp; giao diện bài viết chi tiết</span>
-  <span><a href="#task-17">Việc cần làm &amp; nghiệm thu</a></span>
+  <span><a href="#task-21">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<h3>Mục tiêu vận hành bền vững</h3>
-<ul>
-  <li>Sau khi dọn gọn Blog từ 12.584 xuống 1.167 bài, cần khóa ngay quy trình xuất bản trong CMS (nhắc mềm thiếu Meta/Alt/nhiều H1) để không lặp lại tình trạng thiếu dữ liệu SEO ở các bài viết mới.</li>
-  <li>Chuẩn hóa khối Mục lục (<i>Xem nhanh nội dung</i>) xuất sẵn neo <code>#id</code> trong HTML SSR và thêm block <b>Tóm tắt nhanh (Key Takeaways)</b> + <b>FAQ</b> nhằm tối ưu trích dẫn trên Google AI Overviews và ChatGPT.</li>
-</ul>
-<div class="urls"><b>URL / vị trí đối chiếu</b><code>CMS Admin -&gt; Trình soạn thảo bài viết Blog</code></div>
-<p class="sm"><b>Cơ sở ưu tiên:</b> [Editorial Governance &amp; AI Search/GEO] Ngăn phát sinh lỗi onpage mới sau đợt dọn và tăng tỷ lệ trích dẫn của CareerViet trên Google AI Overviews / ChatGPT.</p>
-<h3 id="task-17">Việc cần làm và nghiệm thu</h3>
+<div class="plain"><b>Vấn đề là gì?</b> Sau khi hoàn tất đợt dọn gọn 90% Blog, cần gắn bộ nhắc lỗi SEO ngay trong trình soạn thảo CMS (thiếu Meta/Alt/nhiều H1) và chuẩn hóa khối Mục lục + Tóm tắt nhanh/FAQ để đội content xuất bản bài mới đúng chuẩn ngay từ đầu.</div>
+<div class="need"><b>[IMG-06]</b> (Tùy chọn) Chụp ảnh màn hình thanh Menu ngang Blog live hiện tại vs bảng Menu mới 1→8 trên tab <i>Cấu trúc folder blog</i> để PO/Design dễ đối chiếu khi chốt sprint UI.</div>
+<div class="urls"><b>URL / vị trí kiểm tra</b><span>CMS Admin -&gt; Trình soạn thảo bài viết Blog</span></div>
+<h3 id="task-21">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Thêm thanh cảnh báo mềm trước khi bấm Publish trong CMS: nhắc khi thiếu SEO Title, Meta Description, Alt ảnh, có &gt;1 thẻ H1 hoặc link ngoài chưa cấu hình rel (nofollow/sponsored).</li><li>Đảm bảo khối Mục lục (&quot;Xem nhanh nội dung&quot;) xuất sẵn link neo &lt;a href=&quot;#...&quot;&gt; trong HTML SSR (không cần JS mới mở) và bổ sung block chuẩn &quot;Tóm tắt nhanh (Key Takeaways)&quot; + &quot;Câu hỏi thường gặp (FAQ)&quot; trong trình soạn thảo CMS.</li></ol></td><td><ol><li>Test tạo bài nháp thiếu Alt/Meta: CMS hiện cảnh báo rõ trước khi xuất bản.</li><li>curl --compressed bài có Mục lục &amp; FAQ: thẻ neo #id và nội dung FAQ hiển thị đầy đủ trong HTML SSR.</li></ol></td></tr>
+  <tr><td><ol><li>Thêm thanh nhắc mềm trước khi bấm Publish trong CMS: cảnh báo khi thiếu SEO Title, Meta Description, Alt ảnh, có &gt;1 thẻ H1 hoặc link ngoài chưa cấu hình rel (nofollow/sponsored).</li><li>Đảm bảo khối Mục lục (&quot;Xem nhanh nội dung&quot;) xuất sẵn link neo &lt;a href=&quot;#...&quot;&gt; trong HTML SSR và bổ sung block &quot;Tóm tắt nhanh (Key Takeaways)&quot; + &quot;FAQ&quot; chuẩn trong trình soạn thảo CMS.</li></ol></td><td><ol><li>Test tạo bài nháp thiếu Alt/Meta: CMS hiện cảnh báo trước khi xuất bản.</li><li>curl --compressed bài mẫu: link neo #id Mục lục và khối FAQ nằm sẵn trong HTML SSR.</li></ol></td></tr>
 </table></div>
 
 
-<h2 id="quyet-dinh" data-toc="18. Quyết định cần xác nhận">18. Quyết định đã chốt và quyết định cần CareerViet xác nhận</h2>
+<h2 id="quyet-dinh" data-toc="22. Quyết định cần xác nhận">22. Quyết định cần CareerViet xác nhận trước khi triển khai</h2>
 <div class="tw">
   <table style="font-size:14px">
-    <tr><th>#</th><th>Nội dung</th><th>Quy tắc đề xuất</th><th>Lý do</th><th style="min-width:130px">Trạng thái</th></tr>
-    <tr>
-      <td>1</td>
-      <td><b>URL Slug của 21 chuyên mục mới</b></td>
-      <td>Giữ nguyên 14 URL live có sẵn (chỉ đổi nhãn hiển thị) và tạo mới 7 URL; hoặc rút ngắn sang cấu trúc 1 tầng theo Note của Đỗ Anh Việt (<code>/cam-nang</code>, <code>/cv</code>, <code>/phong-van</code>, gộp <code>Chiến lược tìm việc</code> về <code>/cam-nang</code>) kèm <code>301</code> đầy đủ.</td>
-      <td>Cần chốt thống nhất 1 bảng URL cuối trước khi Dev triển khai <a href="#h4">hạng mục 4</a> và <a href="#h7">hạng mục 7</a> để tránh đổi URL 2 lần.</td>
-      <td><span class="tag p0">Chờ xác nhận</span><br>PO chốt PA URL</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td><b>Chính sách Phân trang Blog (<code>?page=2+</code>)</b></td>
-      <td>Đặt <code>index, follow</code> + <b>self-canonical</b> (<code>?page=2</code>), bỏ <code>hreflang</code> trên trang 2+, sửa Title thành <code>Trang &#123;n&#125;</code>; trang vượt tổng trả <code>404</code>.</td>
-      <td>Tránh xung đột <code>noindex</code> ↔ <code>canonical về trang 1</code> đang xảy ra trên bản live và giúp Google đi sâu crawl hết bài trong chuyên mục.</td>
-      <td><span class="tag p0">Chờ xác nhận</span><br>GTV đề xuất</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td><b>Auto-noindex Sự kiện sau 14 ngày</b></td>
-      <td>Mặc định bật <code>noindex, follow</code> sau <code>event_end_date + 14 ngày</code> cho chuyên mục <i>Sự kiện nghề nghiệp</i> (giữ 200 OK), chừa nút <i>Giữ index vĩnh viễn</i> cho sự kiện Brand lớn.</td>
-      <td>434 bài sự kiện đang chiếm 37% tổng bài giữ lại nhưng hết nhu cầu search ngay sau event (theo góp ý Đỗ Anh Việt).</td>
-      <td><span class="tag p1">Chờ xác nhận</span><br>Chốt list ngoại lệ</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td><b>Tắt hẳn <code>hreflang</code> trên Blog</b></td>
-      <td>Gỡ toàn bộ thẻ <code>hreflang="en-vn"</code> trên <code>/vi/talentcommunity/*</code>; bản <code>/en/</code> trùng tiếng Việt xử lý bằng Canonical về <code>/vi/</code> (167 bài) hoặc trả 410 (124 bài).</td>
-      <td>Blog không vận hành đội biên dịch tiếng Anh độc lập; giữ <code>hreflang</code> một chiều gây xung đột tín hiệu toàn khu vực Blog.</td>
-      <td>GTV đề xuất chốt</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td><b>Lọc bài <code>Xóa</code> có backlink mạnh để <code>301</code></b></td>
-      <td>Trước khi chạy batch trả <code>410</code> cho 9.512 bài <code>Xóa</code>, lọc riêng nhóm bài có referring domains chất lượng (theo góp ý Trần Phong) để chuyển sang <code>301</code> về bài/chuyên mục sát chủ đề.</td>
-      <td>Bảo toàn sức mạnh backlink lịch sử của các bài Blog cũ từng nhận nhiều liên kết báo chí/đối tác.</td>
-      <td><span class="tag p1">Đang rà soát</span><br>GTV lọc list Ahrefs</td>
-    </tr>
+    <tr><th>#</th><th>Nội dung</th><th>Quy tắc đề xuất</th><th>Lý do</th><th style="min-width:125px">Trạng thái</th></tr>
+    <tr><td>1</td><td><b>URL Slug của 21 chuyên mục mới</b></td><td>Chốt giữa phương án giữ 14 URL live hiện có hay rút ngắn 1 tầng theo Note của Đỗ Anh Việt (<code>/cam-nang</code>, <code>/cv</code>, <code>/phong-van</code>, gộp <i>Chiến lược tìm việc</i> về <code>/cam-nang</code>) kèm <code>301</code>.</td><td>Cần chốt 1 bảng URL duy nhất trước khi chạy <a href="#h4">hạng mục 4</a> (gộp 18 cặp trùng) và <a href="#h9">hạng mục 9</a>.</td><td><span class="tag p0">Chờ xác nhận</span></td></tr>
+    <tr><td>2</td><td><b>Auto-noindex Sự kiện sau 14 ngày</b></td><td>Mặc định bật <code>noindex, follow</code> sau <code>event_end_date + 14 ngày</code> (giữ 200 OK), chừa nút giữ index vĩnh viễn cho sự kiện Brand lớn.</td><td>434 bài sự kiện chiếm 37% lượng bài giữ nhưng hết nhu cầu tìm kiếm sau event.</td><td><span class="tag p1">Chờ xác nhận</span></td></tr>
+    <tr><td>3</td><td><b>Tắt hẳn <code>hreflang</code> khu vực Blog</b></td><td>Gỡ thẻ <code>hreflang="en-vn"</code> trên toàn bộ <code>/vi/talentcommunity/*</code>; 291 URL <code>/en/</code> xử lý Canonical (167) hoặc 410 (124).</td><td>Blog không có đội dịch tiếng Anh độc lập.</td><td>GTV đề xuất chốt</td></tr>
+    <tr><td>4</td><td><b>Lọc bài <code>Xóa</code> có backlink mạnh để <code>301</code></b></td><td>Trước khi trả <code>410</code> hàng loạt cho 9.512 bài Xóa, lọc nhóm bài có backlink chất lượng (góp ý Trần Phong) để chuyển <code>301</code> về bài/chuyên mục sát chủ đề.</td><td>Tránh mất sức mạnh backlink báo chí/đối tác của các bài cũ.</td><td><span class="tag p1">Đang rà soát</span></td></tr>
   </table>
 </div>
 
-<h2 id="lo-trinh" data-toc="19. Thứ tự xử lý &amp; phối hợp">19. Thứ tự triển khai &amp; cách phối hợp</h2>
+<h2 id="lo-trinh" data-toc="23. Thứ tự xử lý &amp; phối hợp">23. Thứ tự triển khai &amp; cách phối hợp</h2>
 <div class="tw">
   <table style="font-size:14px">
     <tr><th>Đợt / Mức</th><th>Hạng mục</th><th>Mục tiêu &amp; ràng buộc thứ tự</th></tr>
-    <tr>
-      <td><span class="tag p0">P0</span><br><b>Đợt 1 (18–22/12)</b></td>
-      <td><a href="#h1">1</a>, <a href="#h2">2</a>, <a href="#h3">3</a>, <a href="#h6">6</a>, <a href="#h7">7</a>, <a href="#h8">8</a>, <a href="#h12">12</a></td>
-      <td>Chặn ngay rủi ro Spam Tag/Search và lỗi giả mạo <code>dateModified</code>; đồng thời hoàn thiện bộ công cụ CMS (<code>Title/Slug</code> độc lập H1, <code>Auto-301</code>, bulk <code>410/301</code>, <code>Meta Robots/Canonical</code>) làm điều kiện tiên quyết để chạy đợt dọn 20k URL và chuyển đổi sang 21 chuyên mục mới.</td>
-    </tr>
-    <tr>
-      <td><span class="tag p1">P1</span><br><b>Đợt 2 (25–28/12)</b></td>
-      <td><a href="#h4">4</a>, <a href="#h5">5</a>, <a href="#h9">9</a>, <a href="#h10">10</a>, <a href="#h11">11</a>, <a href="#h13">13</a>, <a href="#h14">14</a>, <a href="#h15">15</a></td>
-      <td>Dọn sạch <code>hreflang /en/</code>, hợp nhất 14 sub-category, giảm request <code>?_rsc=</code>, làm sạch Sitemap Blog, mở mô tả 21 chuyên mục, chọn tay bài liên quan SSR, bật auto-noindex Sự kiện sau 14 ngày, sửa biến <code>&#123;update_day&#125;</code> và gắn khối chuyển đổi <code>Blog → Job Listing</code>.</td>
-    </tr>
-    <tr>
-      <td><span class="tag p2">P2</span><br><b>Đợt 3 (30/12–05/01)</b></td>
-      <td><a href="#h16">16</a>, <a href="#h17">17</a></td>
-      <td>Giảm HTML bài Blog xuống &lt;500 KB (làm chung đợt cắt <code>messages=&#123;null&#125;</code> với Job Listing), bỏ thẻ lồng <code>&lt;html&gt;&lt;body&gt;</code>, bật WebP/AVIF, và thêm cảnh báo Pre-publish SEO + TOC/FAQ chuẩn GEO.</td>
-    </tr>
+    <tr><td><span class="tag p0">P0</span><br><b>Đợt 1 (18–22/12)</b></td><td><a href="#h1">1</a>, <a href="#h2">2</a>, <a href="#h3">3</a>, <a href="#h4">4</a>, <a href="#h8">8</a>, <a href="#h9">9</a>, <a href="#h10">10</a>, <a href="#h15">15</a></td><td>Chặn lỗ hổng Tag/Search, dọn lỗi <code>307</code>/phân trang/18 cặp CM con trùng, sửa UI Tác giả + <code>dateModified</code> giả, và hoàn thiện 3 tính năng CMS cốt lõi để bắt đầu dọn 20k URL &amp; chuyển về 21 chuyên mục mới.</td></tr>
+    <tr><td><span class="tag p1">P1</span><br><b>Đợt 2 (22–28/12)</b></td><td><a href="#h5">5</a>, <a href="#h6">6</a>, <a href="#h7">7</a>, <a href="#h11">11</a>, <a href="#h12">12</a>, <a href="#h13">13</a>, <a href="#h14">14</a>, <a href="#h16">16</a>, <a href="#h17">17</a>, <a href="#h18">18</a>, <a href="#h19">19</a></td><td>Sửa typo Title/Meta chuyên mục, tắt <code>hreflang /en/</code>, sạch Sitemap, giảm <code>?_rsc=</code>, sửa 33 bài lộ <code>&#123;update_day&#125;</code>, dọn Heading sidebar, mở mô tả chuyên mục, chọn bài liên quan SSR, auto-noindex sự kiện và gắn khối việc làm.</td></tr>
+    <tr><td><span class="tag p2">P2</span><br><b>Đợt 3 (30/12–05/01)</b></td><td><a href="#h20">20</a>, <a href="#h21">21</a></td><td>Kéo HTML bài Blog xuống &lt;500 KB, sửa thẻ lồng <code>&lt;html&gt;&lt;body&gt;</code>, bật ảnh WebP/AVIF và bổ sung Pre-publish SEO + TOC/FAQ.</td></tr>
   </table>
 </div>
 
-<h3>Quy trình phối hợp CareerViet ↔ GTV</h3>
-<ol>
-  <li>Product Owner xác nhận các quyết định tại <a href="#quyet-dinh">mục 18</a> (đặc biệt phương án URL 21 chuyên mục mới và quy tắc phân trang).</li>
-  <li>Tech Lead gán <b>Người nhận</b> và <b>Deadline (Est)</b> trên tab <b>Checklist technical Blog (13/12)</b> trong Google Sheet Audit Content Blog.</li>
-  <li>Đội Dev tự kiểm theo cột <b>Nghiệm thu sau khi chỉnh</b> trên staging, deploy production, điền <i>Ngày deploy</i>, <i>Link ticket/PR</i> và đổi trạng thái sang <code>Đã deploy – chờ GTV kiểm</code>.</li>
-  <li>GTV kiểm trực tiếp bằng <code>curl</code> + Rich Results Test + crawl lại, cập nhật kết quả <code>Đạt</code> hoặc <code>Không đạt – làm lại</code> và theo dõi biến động GSC sau 14 ngày / 28 ngày.</li>
-</ol>
-
-<h2 id="du-lieu" data-toc="20. Thông tin cần CRV xác nhận">20. Thông tin kỹ thuật cần CareerViet xác nhận bổ sung</h2>
-<div class="tw">
-  <table style="font-size:14px">
-    <tr><th>#</th><th>Thông tin cần làm rõ</th><th>Phục vụ hạng mục</th></tr>
-    <tr><td>1</td><td>Trường lưu thời gian cập nhật nội dung thật trong DB CMS Blog (phân biệt giữa ngày biên tập sửa bài thật và ngày job cron/cache chạy lại)</td><td><a href="#h5">5</a>, <a href="#h12">12</a></td></tr>
-    <tr><td>2</td><td>Cơ chế routing mã bài <code>.35XXXXXX.html</code> khi chuyển bài giữa các chuyên mục (URL có tự đổi path thư mục hay giữ cố định theo ID)</td><td><a href="#h7">7</a></td></tr>
-    <tr><td>3</td><td>Danh sách các bài sự kiện / giải thưởng thương hiệu trọng điểm (ví dụ <i>Nhà tuyển dụng yêu thích</i>) cần giữ index vĩnh viễn</td><td><a href="#h11">11</a></td></tr>
-    <tr><td>4</td><td>Xác nhận 22 bài <b>Góc đối tác (Vietsuccess)</b> có bắt buộc giữ theo thỏa thuận hợp tác không</td><td>Kế hoạch dọn Blog</td></tr>
-  </table>
-</div>
-
-<div class="foot">GTV SEO - SEO &amp; GEO Agency · Tài liệu kỹ thuật &amp; nâng cấp CMS Blog CareerViet (15/12/2026) · Đồng bộ 1-1 với tab «Checklist technical Blog (13/12)», «Plan Audit content chi tiết» và «Cấu trúc folder blog» trên Google Sheet Audit Content Blog. Số đo trực tiếp lấy ngày 13/12 và 15/12/2026; số liệu GA4/GSC 90 ngày và GSC 12 tháng. Tài liệu lưu hành nội bộ giữa GTV SEO và CareerViet.</div>
+<div class="foot">GTV SEO - SEO &amp; GEO Agency · Tài liệu kỹ thuật &amp; nâng cấp CMS Blog CareerViet (bản v2 — 15/12/2026) · Đồng bộ 1-1 với tab «Checklist technical Blog (13/12)», «Plan Audit content chi tiết» và «Cấu trúc folder blog». Số đo live ngày 13/12 và 15/12/2026. Tài liệu lưu hành nội bộ giữa GTV SEO và CareerViet.</div>
 </main>
 </div>
 <script>
