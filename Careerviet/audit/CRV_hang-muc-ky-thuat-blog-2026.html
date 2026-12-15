@@ -19,10 +19,16 @@ pre code{background:none;padding:0;color:inherit}
 nav#toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:20px 14px 40px 20px;border-right:1px solid var(--line);background:var(--bg);font-size:13px;line-height:1.4}
 nav#toc img{width:90px;display:block;margin-bottom:12px}
 nav#toc .tt{font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:12px 0 6px}
-.toc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0 10px}
+.toc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0 6px}
 .toc-tabs button{font:600 11.5px/1.25 -apple-system,"Segoe UI",Roboto,sans-serif;padding:6px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;text-align:center}
 .toc-tabs button:hover{border-color:var(--blue);color:var(--blue)}
 .toc-tabs button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.toc-prio{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 0 10px}
+.toc-prio button{font:700 11px/1.25 -apple-system,"Segoe UI",Roboto,sans-serif;padding:5px 4px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;text-align:center}
+.toc-prio button:hover{border-color:var(--blue);color:var(--blue)}
+.toc-prio button.active{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+.toc-prio button[data-pf="p0"].active{background:var(--p0);border-color:var(--p0);color:#fff}
+.toc-prio button[data-pf="p1"].active{background:var(--p1);border-color:var(--p1);color:#fff}
 .toc-g{font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#1e3a5f;background:#e9eef7;padding:4px 8px;border-radius:5px;margin:10px 0 4px}
 nav#toc a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;border-left:3px solid transparent}
 nav#toc a:hover{background:#e9eef7}
@@ -135,6 +141,11 @@ table.tk td p{margin:0}
     <button type="button" data-tab="cms">Tối ưu CMS (6)</button>
     <button type="button" data-tab="ui">UI hiển thị (4)</button>
   </div>
+  <div class="toc-prio" role="group" aria-label="Lọc mục lục theo mức ưu tiên">
+    <button type="button" class="active" data-pf="all">Mọi mức</button>
+    <button type="button" data-pf="p0">P0 (9)</button>
+    <button type="button" data-pf="p1">P1 (11)</button>
+  </div>
   <div id="tocl"></div>
   <div class="ctl"><button class="b" id="oa">Mở tất cả</button><button class="b" id="ca">Thu gọn</button></div>
 </nav>
@@ -194,13 +205,13 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
   </div>
 </details>
 
-<h2 id="anh-huong" data-toc="Hạng mục Audit tổng thể Blog &amp; Gỡ phạt" data-sec="overview"><span class="tag p0">Cần CRV duyệt</span>Hạng mục Audit tổng thể Blog &amp; Gỡ phạt</h2>
+<h2 id="anh-huong" data-toc="Hạng mục Audit tổng thể Blog &amp; Gỡ phạt" data-p="p0" data-sec="overview"><span class="tag p0">P0 · Cần CRV duyệt</span>Hạng mục Audit tổng thể Blog &amp; Gỡ phạt</h2>
 
 <div class="approve">
-  <b>Đề xuất cần CareerViet duyệt triển khai trước khi chạy hàng loạt:</b>
+  <b>Đề xuất cần CareerViet duyệt triển khai theo thứ tự ưu tiên trước khi chạy hàng loạt:</b>
   <ol>
-    <li><b>Đổi cấu trúc chuyên mục, gỡ bỏ cấu trúc cũ &amp; dọn gọn:</b> thu gọn từ <b>35 chuyên mục hiện tại</b> xuống <b>21 chuyên mục mới (8 CM Cha · 13 CM Con)</b> theo đúng thứ tự Menu ngang 1 → 8 và xử lý dứt điểm <b>18 cặp chuyên mục con trùng 2 URL</b> (chi tiết kỹ thuật tại <a href="#h4">hạng mục 4</a>).</li>
-    <li><b>Thực thi dọn Content theo Action cụ thể:</b> áp Action lên toàn bộ <b>23.288 URL</b> (<code>20.067</code> Xóa 410 · <code>843</code> Gộp 301 · <code>167</code> Canonical · <code>2.211</code> Giữ &amp; Tối ưu), rút bài viết từ <b>12.584 → 1.167 bài</b> để gỡ tín hiệu pha loãng chủ đề toàn tên miền.</li>
+    <li><span class="tag p0">P0</span><b>Đổi cấu trúc chuyên mục, gỡ bỏ cấu trúc cũ &amp; dọn gọn:</b> thu gọn từ <b>35 chuyên mục hiện tại</b> xuống <b>21 chuyên mục mới (8 CM Cha · 13 CM Con)</b> theo đúng thứ tự Menu ngang 1 → 8 và xử lý dứt điểm <b>18 cặp chuyên mục con trùng 2 URL</b> (chi tiết kỹ thuật tại <a href="#h4">hạng mục 4</a>).</li>
+    <li><span class="tag p0">P0</span><b>Thực thi dọn Content theo Action cụ thể:</b> áp Action lên toàn bộ <b>23.288 URL</b> (<b>P0:</b> <code>20.067</code> Xóa 410 · <code>843</code> Gộp 301 · <code>167</code> Canonical · <code>2.107</code> Giữ nguyên; <b>P1:</b> <code>104</code> bài Onpage/Revamp/Update năm), rút bài viết từ <b>12.584 → 1.167 bài</b> để gỡ tín hiệu pha loãng chủ đề toàn tên miền.</li>
   </ol>
 </div>
 
@@ -234,7 +245,7 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
   </svg>
 </div>
 
-<h3>1. Đổi cấu trúc chuyên mục, gỡ bỏ cấu trúc cũ &amp; dọn gọn (35 CM cũ → 21 CM mới)</h3>
+<h3><span class="tag p0">P0</span>1. Đổi cấu trúc chuyên mục, gỡ bỏ cấu trúc cũ &amp; dọn gọn (35 CM cũ → 21 CM mới)</h3>
 <p class="sm">Đối chiếu trực tiếp Menu Blog hiện tại trên website (tô đỏ gạch ngang các mục bị Xóa/Gộp) với cấu trúc Menu Blog mới sau khi dọn. Chi tiết bảng URL &amp; 18 cặp chuyên mục con trùng xem tại <a href="#h4">hạng mục 4</a> và tab <a href="https://docs.google.com/spreadsheets/d/1v0OcSg_19A-hhB97qSe5UCuvBBwxjYLma9JGyRFwfcE/edit?gid=371865065#gid=371865065" target="_blank" rel="noopener">Cấu trúc folder blog</a>.</p>
 
 <h4>1a. Cấu trúc Menu Blog cũ (8 CM Cha · 17 CM Con — hiện tại trên website · tổng 12.584 bài)</h4>
@@ -261,21 +272,21 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
   <div class="menu-col"><div class="mh">8. Sự kiện nghề nghiệp</div><div class="mc">434 bài</div><ul><li style="color:#94a3b8;font-style:italic">Auto-noindex +14d</li></ul></div>
 </div>
 
-<h3>2. Thực thi dọn Content theo Action cụ thể (Trước &amp; Sau xử lý — Cần CRV duyệt)</h3>
+<h3><span class="tag p0">P0</span>2. Thực thi dọn Content theo Action cụ thể (Trước &amp; Sau xử lý — Cần CRV duyệt)</h3>
 <p class="sm">Danh sách đầy đủ từng URL &amp; đích 301 nằm tại <a href="https://docs.google.com/spreadsheets/d/1v0OcSg_19A-hhB97qSe5UCuvBBwxjYLma9JGyRFwfcE/edit?gid=351395377#gid=351395377" target="_blank" rel="noopener">Plan Audit content chi tiết (gid=351395377)</a> và tổng hợp tại <a href="https://docs.google.com/spreadsheets/d/1v0OcSg_19A-hhB97qSe5UCuvBBwxjYLma9JGyRFwfcE/edit?gid=1717736136#gid=1717736136" target="_blank" rel="noopener">Tổng quan Action &amp; Số lượng (gid=1717736136)</a>.</p>
 
-<h4>2a. Phân bổ theo từng Action cụ thể (Trước: 23.288 URL / 12.584 bài → Sau: 2.211 URL / 1.167 bài)</h4>
+<h4>2a. Phân bổ theo từng Action cụ thể &amp; thứ tự ưu tiên (Trước: 23.288 URL / 12.584 bài → Sau: 2.211 URL / 1.167 bài)</h4>
 <div class="tw">
   <table style="font-size:13.5px">
-    <tr><th>Action xử lý</th><th class="n">Tổng 23.288 URL</th><th class="n">Riêng 12.584 Bài viết</th><th class="n">Sau xử lý</th><th>Nội dung thực thi kỹ thuật</th></tr>
-    <tr><td><span class="pill ok">Giữ nguyên</span></td><td class="n">2.107</td><td class="n">1.063</td><td class="n"><b>2.107</b></td><td>Giữ nguyên <code>200 OK</code>, <code>index, follow</code> (1.063 bài đạt chuẩn + Brand/Sự kiện, 21 chuyên mục mới, 1.023 trang phân trang hợp lệ).</td></tr>
-    <tr><td><span class="pill blu">Giữ - Onpage</span></td><td class="n">74</td><td class="n">74</td><td class="n"><b>74</b></td><td>Giữ bài, chuyển vào đúng chuyên mục mới; team SEO tối ưu lại Title/Meta/Heading/Internal Link sau khi mở CMS (<a href="#h10">mục 10</a>).</td></tr>
-    <tr><td><span class="pill amb">Giữ - Revamp</span></td><td class="n">22</td><td class="n">22</td><td class="n"><b>22</b></td><td>Giữ URL, viết lại/nâng cấp sâu nội dung (bài có từ khóa lõi nhưng mỏng hoặc cấu trúc cũ).</td></tr>
-    <tr><td><span class="pill amb">Giữ - Update năm</span></td><td class="n">8</td><td class="n">8</td><td class="n"><b>8</b></td><td>Cập nhật dữ liệu mới nhất (lịch nghỉ lễ, thuế TNCN, luật lao động năm hiện hành) mà không đổi URL.</td></tr>
-    <tr><td><span class="pill blu">Gộp / 301</span></td><td class="n">843</td><td class="n">806</td><td class="n">0</td><td>Trả <code>HTTP 301</code> (1 hop) về đúng URL tại cột <i>URL gộp / Đích 301</i> (233 bài 200 cannibal + 573 bài 308 đích giữ + 37 chuyên mục cũ/trùng).</td></tr>
-    <tr><td><span class="pill">Canonical</span></td><td class="n">167</td><td class="n">167</td><td class="n">0</td><td>167 bài nhánh <code>https://careerviet.vn/en/talentcommunity/*</code> gắn thẻ <code>rel="canonical"</code> trỏ về đúng bản <code>https://careerviet.vn/vi/talentcommunity/*</code> tương ứng.</td></tr>
-    <tr><td><span class="pill warn">Xóa (HTTP 410)</span></td><td class="n">20.067</td><td class="n">10.444</td><td class="n">0</td><td>Trả <code>HTTP 410 Gone</code> (body &lt;100 KB), bỏ hẳn 307 về trang chủ Blog. Lọc riêng nhóm bài xóa có backlink mạnh (góp ý Trần Phong) để <code>301</code> về bài/chuyên mục sát chủ đề trước khi chạy batch <code>410</code>.</td></tr>
-    <tr><th>TỔNG CỘNG</th><th class="n">23.288</th><th class="n">12.584</th><th class="n">2.211 (-90,5%)</th><th>Còn lại <b>1.167 bài viết</b> (530 bài SEO + 637 bài Brand/Sự kiện), <b>21 chuyên mục</b> &amp; <b>1.023 trang phân trang</b>.</th></tr>
+    <tr><th>Ưu tiên</th><th>Action xử lý</th><th class="n">Tổng 23.288 URL</th><th class="n">Riêng 12.584 Bài viết</th><th class="n">Sau xử lý</th><th>Nội dung thực thi kỹ thuật</th></tr>
+    <tr><td><span class="tag p0">P0</span></td><td><span class="pill warn">Xóa (HTTP 410)</span></td><td class="n">20.067</td><td class="n">10.444</td><td class="n">0</td><td>Trả <code>HTTP 410 Gone</code> (body &lt;100 KB), bỏ hẳn 307 về trang chủ Blog. Lọc riêng nhóm bài xóa có backlink mạnh (góp ý Trần Phong) để <code>301</code> về bài/chuyên mục sát chủ đề trước khi chạy batch <code>410</code>.</td></tr>
+    <tr><td><span class="tag p0">P0</span></td><td><span class="pill blu">Gộp / 301</span></td><td class="n">843</td><td class="n">806</td><td class="n">0</td><td>Trả <code>HTTP 301</code> (1 hop) về đúng URL tại cột <i>URL gộp / Đích 301</i> (233 bài 200 cannibal + 573 bài 308 đích giữ + 37 chuyên mục cũ/trùng).</td></tr>
+    <tr><td><span class="tag p0">P0</span></td><td><span class="pill">Canonical</span></td><td class="n">167</td><td class="n">167</td><td class="n">0</td><td>167 bài nhánh <code>https://careerviet.vn/en/talentcommunity/*</code> gắn thẻ <code>rel="canonical"</code> trỏ về đúng bản <code>https://careerviet.vn/vi/talentcommunity/*</code> tương ứng.</td></tr>
+    <tr><td><span class="tag p0">P0</span></td><td><span class="pill ok">Giữ nguyên</span></td><td class="n">2.107</td><td class="n">1.063</td><td class="n"><b>2.107</b></td><td>Giữ nguyên <code>200 OK</code>, <code>index, follow</code> và chuyển vào đúng 21 chuyên mục mới (1.063 bài đạt chuẩn + Brand/Sự kiện, 21 chuyên mục mới, 1.023 trang phân trang hợp lệ).</td></tr>
+    <tr><td><span class="tag p1">P1</span></td><td><span class="pill blu">Giữ - Onpage</span></td><td class="n">74</td><td class="n">74</td><td class="n"><b>74</b></td><td>Giữ bài, chuyển vào đúng chuyên mục mới; team SEO tối ưu lại Title/Meta/Heading/Internal Link sau khi mở CMS (<a href="#h10">mục 10</a>).</td></tr>
+    <tr><td><span class="tag p1">P1</span></td><td><span class="pill amb">Giữ - Revamp</span></td><td class="n">22</td><td class="n">22</td><td class="n"><b>22</b></td><td>Giữ URL, viết lại/nâng cấp sâu nội dung (bài có từ khóa lõi nhưng mỏng hoặc cấu trúc cũ).</td></tr>
+    <tr><td><span class="tag p1">P1</span></td><td><span class="pill amb">Giữ - Update năm</span></td><td class="n">8</td><td class="n">8</td><td class="n"><b>8</b></td><td>Cập nhật dữ liệu mới nhất (lịch nghỉ lễ, thuế TNCN, luật lao động năm hiện hành) mà không đổi URL.</td></tr>
+    <tr><th colspan="2">TỔNG CỘNG</th><th class="n">23.288</th><th class="n">12.584</th><th class="n">2.211 (-90,5%)</th><th>Còn lại <b>1.167 bài viết</b> (530 bài SEO + 637 bài Brand/Sự kiện), <b>21 chuyên mục</b> &amp; <b>1.023 trang phân trang</b>.</th></tr>
   </table>
 </div>
 
@@ -879,28 +890,46 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
       tocl.appendChild(g);
     }
     var a=document.createElement('a');a.href='#'+h.id;a.setAttribute('data-sec',sec);
-    var p=h.getAttribute('data-p');
-    if(p){var s=document.createElement('span');s.className='tag '+p;s.textContent=p.toUpperCase();a.appendChild(s)}
+    var p=h.getAttribute('data-p')||'';
+    if(p){a.setAttribute('data-p',p);var s=document.createElement('span');s.className='tag '+p;s.textContent=p.toUpperCase();a.appendChild(s)}
     a.appendChild(document.createTextNode(h.getAttribute('data-toc')));
     tocl.appendChild(a);links[h.id]=a;
   });
 
+  var curTab='all',curPrio='all';
   var tabBtns=[].slice.call(document.querySelectorAll('.toc-tabs button'));
-  function applyTocTab(tab){
-    tabBtns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')===tab)});
-    [].forEach.call(tocl.children,function(el){
-      var s=el.getAttribute('data-sec');
-      el.style.display=(tab==='all'||s===tab)?'':'none';
+  var prioBtns=[].slice.call(document.querySelectorAll('.toc-prio button'));
+  function applyTocFilters(){
+    tabBtns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')===curTab)});
+    prioBtns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-pf')===curPrio)});
+    var visCount={};
+    [].forEach.call(tocl.querySelectorAll('a'),function(a){
+      var s=a.getAttribute('data-sec'),p=a.getAttribute('data-p')||'';
+      var okSec=(curTab==='all'||s===curTab);
+      var okPrio=(curPrio==='all'||p===curPrio);
+      var show=okSec&&okPrio;
+      a.style.display=show?'':'none';
+      if(show)visCount[s]=(visCount[s]||0)+1;
+    });
+    [].forEach.call(tocl.querySelectorAll('.toc-g'),function(g){
+      var s=g.getAttribute('data-sec');
+      g.style.display=visCount[s]?'':'none';
     });
   }
   tabBtns.forEach(function(btn){
     btn.addEventListener('click',function(){
-      var tab=btn.getAttribute('data-tab');
-      applyTocTab(tab);
-      if(tab!=='all'){
-        var target=document.getElementById('grp-'+tab);
+      curTab=btn.getAttribute('data-tab');
+      applyTocFilters();
+      if(curTab!=='all'){
+        var target=document.getElementById('grp-'+curTab);
         if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
       }
+    });
+  });
+  prioBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      curPrio=btn.getAttribute('data-pf');
+      applyTocFilters();
     });
   });
 
