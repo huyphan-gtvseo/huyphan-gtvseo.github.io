@@ -9,14 +9,15 @@
 :root{--blue:#276AE6;--ink:#1b2333;--mut:#5b6577;--line:#e3e7ee;--bg:#f6f8fb;--p0:#c8102e;--p1:#b45f06;--p2:#55607a;--hl:#fff4c2;--ok:#0b7a4b;--okbg:#e3f7ed;--badbg:#fde8ec;--warnbg:#fff9e6}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;font:15.5px/1.65 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+body{margin:0;font:15px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
 a{color:var(--blue)}
-code,pre{font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-code{background:#eef2f8;padding:1px 5px;border-radius:4px;word-break:break-word}
+code,pre{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;white-space:nowrap}
+code.wrap{white-space:normal;word-break:break-word}
 pre{background:#101827;color:#e6edf7;padding:14px 16px;border-radius:8px;overflow:auto;margin:10px 0}
-pre code{background:none;padding:0;color:inherit}
-.wrap{display:grid;grid-template-columns:285px minmax(0,1fr);max-width:1300px;margin:0 auto}
-nav#toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:22px 16px 40px 22px;border-right:1px solid var(--line);background:var(--bg);font-size:13.5px;line-height:1.4}
+pre code{background:none;padding:0;color:inherit;white-space:pre}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1420px;margin:0 auto}
+nav#toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:22px 14px 40px 20px;border-right:1px solid var(--line);background:var(--bg);font-size:13.5px;line-height:1.4}
 nav#toc .brand{display:flex;align-items:center;gap:8px;margin-bottom:14px}
 nav#toc .tt{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
 nav#toc a{display:block;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;border-left:3px solid transparent;margin:2px 0}
@@ -26,14 +27,14 @@ nav#toc a .tag{font-size:10px;padding:1px 5px;margin-right:6px;vertical-align:1p
 nav#toc .ctl{display:flex;gap:6px;margin-top:14px}
 button.b{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 9px;cursor:pointer}
 button.b:hover{border-color:var(--blue);color:var(--blue)}
-main{padding:34px 44px 90px;max-width:980px;min-width:0}
-h1{font-size:28px;line-height:1.25;margin:0 0 8px}
-h2{font-size:22px;line-height:1.3;margin:48px 0 10px;padding-top:18px;border-top:2px solid var(--line)}
-h3{font-size:17px;margin:22px 0 8px;color:#123a8c}
+main{padding:32px 38px 90px;max-width:1120px;min-width:0}
+h1{font-size:27px;line-height:1.25;margin:0 0 8px}
+h2{font-size:21px;line-height:1.3;margin:44px 0 10px;padding-top:16px;border-top:2px solid var(--line)}
+h3{font-size:16.5px;margin:20px 0 8px;color:#123a8c}
 p{margin:8px 0}
 ul,ol{margin:6px 0 10px;padding-left:22px}
 li{margin:4px 0}
-.meta{color:var(--mut);font-size:14px}
+.meta{color:var(--mut);font-size:13.5px}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;border-radius:4px;padding:2px 7px;vertical-align:2px;margin-right:7px}
 .p0{background:var(--p0)}.p1{background:var(--p1)}.p2{background:var(--p2)}.okt{background:var(--ok)}.bt{background:var(--blue)}
 .st{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap}
@@ -41,10 +42,9 @@ li{margin:4px 0}
 .st.bad{background:var(--badbg);color:#9e0b22}
 .st.warn{background:var(--warnbg);color:#8a4b08;border:1px solid #ecd07c}
 .st.mut{background:#eef2f8;color:#475569}
+.pg{display:inline-block;font-size:12px;font-weight:600;color:#123a8c;background:#eef4ff;border:1px solid #d0e0ff;border-radius:4px;padding:2px 7px;margin:1px 3px 2px 0;white-space:nowrap}
 mark{background:var(--hl);padding:0 3px;border-radius:3px}
-.lead{background:#eef4ff;border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
-.lead b{color:#123a8c}
-.hm{display:flex;flex-wrap:wrap;gap:6px 18px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0 14px;font-size:14px}
+.hm{display:flex;flex-wrap:wrap;gap:6px 18px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0 14px;font-size:13.5px}
 .hm b{color:var(--mut);font-weight:600;margin-right:4px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
 .kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
@@ -52,19 +52,31 @@ mark{background:var(--hl);padding:0 3px;border-radius:3px}
 .kpi .v.r{color:var(--p0)}.kpi .v.b{color:var(--blue)}.kpi .v.g{color:var(--ok)}
 .kpi .l{font-size:12.5px;color:var(--mut);margin-top:3px}
 .tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:var(--bg);font-weight:600;font-size:13.5px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600;font-size:13px}
 td.n,th.n{text-align:right;white-space:nowrap}
-table.diff th:nth-child(1){width:17%}
-table.diff th:nth-child(2){width:27%}
-table.diff th:nth-child(3){width:31%}
-table.diff th:nth-child(4){width:25%}
+table.matrix th:first-child,table.matrix td:first-child{white-space:nowrap;min-width:170px}
+table.diff th:nth-child(1){width:15%;min-width:150px}
+table.diff th:nth-child(2){width:13%;min-width:125px}
+table.diff th:nth-child(3){width:29%;min-width:250px}
+table.diff th:nth-child(4){width:24%;min-width:210px}
+table.diff th:nth-child(5){width:19%;min-width:170px}
 table.diff td:nth-child(1){font-weight:600;background:#fafbfd}
-table.diff td:nth-child(3){background:#f6fbf8}
-table.tk td{vertical-align:top;font-size:14px}
+table.diff td:nth-child(4){background:#f6fbf8}
+table.gtm th:nth-child(1){width:22%}
+table.gtm th:nth-child(2){width:26%}
+table.gtm th:nth-child(3){width:26%}
+table.gtm th:nth-child(4){width:26%}
+table.gtm td:nth-child(1){font-weight:600;background:#fafbfd}
+table.gtm td:nth-child(3){background:#f6fbf8}
+table.tk td{vertical-align:top;font-size:13.5px}
 table.tk ol{margin:0;padding-left:20px}
 table.tk li{margin:0 0 5px}
+.shot-box{margin-top:8px}
+.shot{display:block;width:100%;max-width:300px;height:auto;border:1px solid #cbd5e1;border-radius:6px;cursor:zoom-in;box-shadow:0 1px 4px rgba(0,0,0,.08);transition:transform .12s,box-shadow .12s}
+.shot:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(39,106,230,.2);border-color:var(--blue)}
+.shot-cap{font-size:11.5px;color:var(--mut);margin-top:3px}
 details{border:1px solid var(--line);border-radius:8px;margin:10px 0;background:#fff}
 details>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;position:relative;padding-left:36px}
 details>summary::-webkit-details-marker{display:none}
@@ -84,14 +96,15 @@ button.cp{font:600 11.5px/1 -apple-system,"Segoe UI",Roboto,sans-serif;backgroun
 button.cp:hover{background:#fff;border-color:var(--blue);color:var(--blue)}
 .dl-r{display:block;background:rgba(220,38,38,.26);color:#fecaca;border-left:3px solid #ef4444;padding:1px 6px;margin:0 -6px;border-radius:2px}
 .dl-g{display:block;background:rgba(16,185,129,.24);color:#a7f3d0;border-left:3px solid #10b981;padding:1px 6px;margin:0 -6px;border-radius:2px}
-a.u{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef4ff;border:1px solid #d0e0ff;padding:1px 6px;border-radius:4px;text-decoration:none;word-break:break-all;color:#1648b8}
+a.u{font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef4ff;border:1px solid #d0e0ff;padding:1px 6px;border-radius:4px;text-decoration:none;word-break:break-all;color:#1648b8}
 a.u:hover{background:#dce8ff;text-decoration:underline}
-.urls{background:#f8fafd;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:8px 0;font-size:13.5px}
-.urls b{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);display:block;margin-bottom:4px}
+#lb{position:fixed;inset:0;background:rgba(10,14,22,.92);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:100;cursor:zoom-out;padding:24px}
+#lb img{max-width:96vw;max-height:86vh;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.5);background:#fff}
+#lb .lb-cap{color:#e2e8f0;font-size:13.5px;margin-top:10px;text-align:center;max-width:900px}
 .sm{font-size:13px;color:var(--mut);margin:6px 0 0}
-.foot{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
-@media(max-width:920px){.wrap{display:block;max-width:100vw}nav#toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:22px 16px 70px;width:100%;max-width:100vw}.ba,.kpis{grid-template-columns:1fr}.ba>div,pre,.tw{max-width:100%;min-width:0}}
-@media print{nav#toc,.ctl,.cp{display:none}.wrap{display:block}main{max-width:none;padding:0}details{border:0}details>.in{display:block}h2{break-after:avoid}}
+.foot{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+@media(max-width:960px){.wrap{display:block;max-width:100vw}nav#toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:20px 14px 70px;width:100%;max-width:100vw}.ba,.kpis{grid-template-columns:1fr}.ba>div,pre,.tw{max-width:100%;min-width:0}}
+@media print{nav#toc,#lb,.ctl,.cp{display:none}.wrap{display:block}main{max-width:none;padding:0}details{border:0}details>.in{display:block}h2{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -112,24 +125,16 @@ a.u:hover{background:#dce8ff;text-decoration:underline}
 <main>
 <p class="meta">GTV SEO · Tài liệu kỹ thuật gửi Dev Frontend, Product và Marketing/Tracking của CareerViet · Cập nhật 15/12/2026</p>
 <h1>CareerViet: Quy chuẩn Semantic HTML5 theo nhóm trang &amp; Rà soát GTM</h1>
-<p>Tài liệu tập trung vào <b>quy chuẩn thẻ Semantic HTML5 trên từng DNA nội dung</b> (từ phần làm chung toàn site tới phần làm riêng cho <b>Job Listing</b> và <b>Blog</b>) kèm <b>bảng rà soát chi tiết từng mã trong GTM-KTKWM2</b>. Đối chiếu song song với Google Sheet tab <b>«2.2 Technical Advance - Semantic HTML5 (15/12)»</b> (<a href="https://docs.google.com/spreadsheets/d/1g38qpuWmA4dC-18YEwF1DxXAq54nxo-pfsgXXY6yrNk/edit#gid=472217579" target="_blank" rel="noopener">mở Google Sheet</a>).</p>
+<p>Tài liệu quy chuẩn <b>14 thẻ Semantic HTML5 theo từng nhóm trang</b> (Chung toàn site · Job Listing · Blog) kèm ảnh chụp trực tiếp trên <code>careerviet.vn</code> ngày <b>15/12/2026</b> (bấm vào từng ảnh để phóng to) và bảng rà soát <code>GTM-KTKWM2</code>. Đối chiếu song song với Google Sheet tab <b>«2.2 Technical Advance - Semantic HTML5 (15/12)»</b> (<a href="https://docs.google.com/spreadsheets/d/1g38qpuWmA4dC-18YEwF1DxXAq54nxo-pfsgXXY6yrNk/edit#gid=472217579" target="_blank" rel="noopener">mở Google Sheet</a>).</p>
 
 <div class="kpis">
-  <div class="kpi"><div class="v b">14 thẻ</div><div class="l">Bộ chuẩn Semantic HTML5 (+ &lt;time datetime&gt;)</div></div>
-  <div class="kpi"><div class="v b">3 phạm vi</div><div class="l">Chung toàn site · Job Listing · Blog (Hub/Cat/Detail)</div></div>
+  <div class="kpi"><div class="v b">14 thẻ</div><div class="l">Bộ chuẩn Semantic HTML5 (+ <code>&lt;time datetime&gt;</code>)</div></div>
+  <div class="kpi"><div class="v b">3 nhóm trang</div><div class="l">Chung toàn site · Job Listing · Blog (Hub/Cat/Detail)</div></div>
   <div class="kpi"><div class="v r">3 mã UA</div><div class="l">Chắc chắn gỡ ngay trong GTM-KTKWM2 (0 rủi ro)</div></div>
   <div class="kpi"><div class="v g">5 + 7 mã</div><div class="l">GA4 cần Marketing rà chốt Giữ / Gỡ theo tag_id</div></div>
 </div>
 
-<div class="lead"><b>Phạm vi &amp; nguyên tắc tinh gọn của bản này.</b>
-<ol>
-  <li><b>Chỉ tập trung phần chưa gửi và có giá trị rõ:</b> Các hạng mục thuộc luồng khác đã được tách sạch khỏi tài liệu này — gồm <code>HTTP/2</code> (hạ tầng đang tạm chạy HTTP/1, sẽ bật lại sau), <code>HTML &gt; 2 MB</code> (đã gửi ở mục #1 ngày 27/11), <code>Schema CollectionPage/ItemList</code> (thuộc luồng Entity), <code>DOM/skeleton/SVG</code> trùng mục #17 ngày 27/11, và các mục tác động SEO thấp (<a href="#luoc-bo">xem bảng giải trình mục 6</a>).</li>
-  <li><b>Gom chung trước, chia riêng sau:</b> Mọi thẻ nằm ở layout dùng chung (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code> Main Menu/Phân trang, <code>&lt;footer&gt;</code>, nút <code>&lt;h4&gt;</code> header, thẻ <code>preload</code>) gom chỉnh đúng 1 lần ở khung layout để tự động áp cho cả Job Listing lẫn Blog. Phần đặc thù theo từng DNA nội dung chia riêng cho <b>Job Listing</b> và <b>Blog</b>.</li>
-  <li><b>Trình bày theo 3 cột hành động:</b> <code>Hiện trạng</code> → <code>Chỉnh thành</code> → <code>Lý do</code> để Dev và đội Marketing đối chiếu nhanh, không mất thời gian lọc văn bản dài.</li>
-</ol>
-</div>
-
-<details><summary>Phạm vi URL đo trực tiếp ngày 15/12/2026 &amp; lệnh tự kiểm</summary><div class="in">
+<details><summary>URL đo trực tiếp ngày 15/12/2026 &amp; lệnh tự kiểm</summary><div class="in">
 <ul>
   <li><b>Job Listing:</b> <a class="u" href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener">ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</a> · <a class="u" href="https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html" target="_blank" rel="noopener">tat-ca-viec-lam-vi.html</a> · <a class="u" href="https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-tai-ha-noi-c31l4-vi.html" target="_blank" rel="noopener">ban-hang-kinh-doanh-tai-ha-noi-c31l4-vi.html</a></li>
   <li><b>Blog (Hub · Chuyên mục · Bài viết chi tiết):</b> <a class="u" href="https://careerviet.vn/vi/talentcommunity" target="_blank" rel="noopener">/vi/talentcommunity</a> · <a class="u" href="https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec" target="_blank" rel="noopener">/vi/talentcommunity/bi-quyet-tim-viec</a> · <a class="u" href="https://careerviet.vn/vi/talentcommunity/truot-phong-van-nhieu-lan-7-nguyen-nhan-va-cach-khac-phuc.35A5374E.html" target="_blank" rel="noopener">truot-phong-van-nhieu-lan...35A5374E.html</a></li>
@@ -142,66 +147,75 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
 
 <!-- ============ MỤC 1: MA TRẬN 14 THẺ HTML5 ============ -->
 <h2 id="ma-tran" data-toc="1. Ma trận 14 thẻ HTML5">1. Ma trận chuẩn 14 thẻ HTML5 theo DNA nội dung</h2>
-<p>Bảng tổng quan kiểm tra trực tiếp cả 14 thẻ Semantic HTML5 (cộng thêm <code>&lt;time datetime&gt;</code>) trên 3 phạm vi ngày <b>15/12/2026</b> — phân biệt rõ thẻ nào đã đạt, thẻ nào cần sửa chung và thẻ nào cần sửa riêng theo nhóm trang.</p>
+<p>Tổng quan trạng thái 14 thẻ HTML5 (+ <code>&lt;time datetime&gt;</code>) đo trực tiếp ngày <b>15/12/2026</b> trên toàn bộ nhóm trang.</p>
 <div class="tw">
-<table>
-  <tr><th>Thẻ HTML5</th><th>Vai trò theo DNA nội dung</th><th>Layout chung</th><th>Job Listing (<code>c2l8</code>)</th><th>Blog Hub / Chuyên mục</th><th>Blog Bài chi tiết</th><th>Phạm vi chỉnh</th></tr>
-  <tr><td><code>&lt;header&gt;</code></td><td>Đầu trang (logo, tìm kiếm, thanh công cụ) hoặc đầu <code>&lt;article&gt;</code></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st warn">Thiếu header bài</span></td><td>Riêng Blog Detail</td></tr>
-  <tr><td><code>&lt;footer&gt;</code></td><td>Chân trang toàn site hoặc chân <code>&lt;article&gt;</code> (tác giả, nguồn)</td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td>Giữ nguyên</td></tr>
-  <tr><td><code>&lt;nav&gt;</code></td><td>Main Menu, Sub-menu Blog, Phân trang, Breadcrumb</td><td><span class="st bad">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td><b>Chung</b> + Blog</td></tr>
-  <tr><td><code>&lt;main&gt;</code></td><td>Khối nội dung chính duy nhất của trang (1/trang)</td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td>Giữ nguyên</td></tr>
-  <tr><td><code>&lt;h1&gt;–&lt;h6&gt;</code></td><td>Cây phân cấp chủ đề (1 H1, không nhảy cấp, không đặt trước H1)</td><td><span class="st bad">H4 trước H1</span></td><td><span class="st bad">2 H1 · 58 H2</span></td><td><span class="st bad">12 nhảy cấp (87 H5)</span></td><td><span class="st warn">3 H4 trước H1 · H2→H5</span></td><td><b>Chung</b> + JL + Blog</td></tr>
-  <tr><td><code>&lt;article&gt;</code></td><td>Đơn vị tự đứng: 1 Job Card, 1 thẻ bài Blog, trọn 1 bài Blog chi tiết</td><td><span class="st mut">Không áp</span></td><td><span class="st bad">Chỉ 1/50 tin</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td>JL + Blog</td></tr>
-  <tr><td><code>&lt;aside&gt;</code></td><td>Khối phụ trợ: bộ lọc bên lề, bài liên quan, widget tính lương</td><td><span class="st mut">Không áp</span></td><td><span class="st warn">0 (tùy chọn)</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td>Blog (+ JL tùy chọn)</td></tr>
-  <tr><td><code>&lt;section&gt;</code></td><td>Nhóm nội dung theo chủ đề (có heading đại diện)</td><td><span class="st ok">Có</span></td><td><span class="st warn">Lặp 2 result-list</span></td><td><span class="st ok">Có (6–12)</span></td><td><span class="st warn">Breadcrumb dùng section</span></td><td>JL + Blog</td></tr>
-  <tr><td><code>&lt;ol&gt; / &lt;ul&gt; / &lt;li&gt;</code></td><td><code>&lt;ol&gt;</code> cho bước có thứ tự; <code>&lt;ul&gt;</code> cho danh sách không thứ tự</td><td><span class="st ok">ul/li tốt</span></td><td><span class="st warn">ol=0 ở quy trình</span></td><td><span class="st ok">ul/li tốt</span></td><td><span class="st ok">ol=1, ul=25</span></td><td>Quy chuẩn Content/JL</td></tr>
-  <tr><td><code>&lt;picture&gt;</code></td><td>Ảnh đa tỷ lệ khung hình Mobile/Desktop (banner, ảnh bài viết)</td><td><span class="st mut">Next Image</span></td><td><span class="st mut">Next Image</span></td><td><span class="st mut">Next Image</span></td><td><span class="st ok">Có (2)</span></td><td>Chuẩn hóa Blog Detail</td></tr>
-  <tr><td><code>&lt;figure&gt; / &lt;figcaption&gt;</code></td><td>Ảnh minh họa nội dung kèm chú thích (không áp cho icon/logo)</td><td><span class="st mut">Không áp</span></td><td><span class="st mut">Chỉ áp SEO footer</span></td><td><span class="st mut">Không áp</span></td><td><span class="st ok">Có (2/2 ảnh bài)</span></td><td>Chuẩn hóa CMS Blog/JL</td></tr>
-  <tr><td><code>&lt;blockquote&gt;</code></td><td>Đoạn định nghĩa cốt lõi, câu trả lời chính hoặc trích dẫn nguồn luật</td><td><span class="st mut">Không áp</span></td><td><span class="st ok">Có (1)</span></td><td><span class="st mut">Không áp</span></td><td><span class="st warn">0 (nên quy chuẩn)</span></td><td>Quy chuẩn Content</td></tr>
-  <tr><td><code>&lt;table&gt;</code></td><td>Bảng dữ liệu (mức lương, so sánh) bắt buộc có <code>&lt;thead&gt;</code> và <code>&lt;th&gt;</code></td><td><span class="st mut">Không áp</span></td><td><span class="st warn">1 bảng thiếu thead</span></td><td><span class="st mut">Không áp</span></td><td><span class="st ok">Có thead + th</span></td><td>JL SEO footer</td></tr>
-  <tr><td><code>&lt;p&gt;</code></td><td>Đoạn văn xuôi, tên công ty, tóm tắt bài viết (không dùng div/heading)</td><td><span class="st ok">Có</span></td><td><span class="st warn">Tên Cty dùng H3</span></td><td><span class="st ok">Có</span></td><td><span class="st ok">Có (70)</span></td><td>Job Card</td></tr>
-  <tr><td><code>&lt;time datetime&gt;</code></td><td>Ngày đăng, ngày cập nhật, hạn nộp hồ sơ chuẩn ISO-8601</td><td><span class="st mut">Không áp</span></td><td><span class="st bad">100 time, 0 datetime</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td>JL + Blog</td></tr>
+<table class="matrix">
+  <tr><th>Thẻ HTML5</th><th>Vai trò theo DNA nội dung</th><th>Layout chung</th><th>Job Listing (<code>c2l8</code>)</th><th>Blog Hub / Chuyên mục</th><th>Blog Bài chi tiết</th><th>Nhóm trang áp dụng</th></tr>
+  <tr><td><code>&lt;header&gt;</code></td><td>Đầu trang (logo, menu) hoặc đầu <code>&lt;article&gt;</code></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st warn">Thiếu header bài</span></td><td><span class="pg">Blog Detail</span></td></tr>
+  <tr><td><code>&lt;footer&gt;</code></td><td>Chân trang toàn site hoặc chân <code>&lt;article&gt;</code></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="pg">Giữ nguyên</span></td></tr>
+  <tr><td><code>&lt;nav&gt;</code></td><td>Main Menu, Sub-menu Blog, Phân trang, Breadcrumb</td><td><span class="st bad">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="pg">Toàn site</span><span class="pg">Blog</span></td></tr>
+  <tr><td><code>&lt;main&gt;</code></td><td>Khối nội dung chính duy nhất (1/trang)</td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="st ok">Đạt (1)</span></td><td><span class="pg">Giữ nguyên</span></td></tr>
+  <tr><td><code>&lt;h1&gt;–&lt;h6&gt;</code></td><td>Cây phân cấp chủ đề (1 H1, không nhảy cấp)</td><td><span class="st bad">H4 trước H1</span></td><td><span class="st bad">2 H1 · 58 H2</span></td><td><span class="st bad">12 nhảy cấp (87 H5)</span></td><td><span class="st warn">3 H4 trước H1 · H2→H5</span></td><td><span class="pg">Toàn site</span><span class="pg">Job Listing</span><span class="pg">Blog</span></td></tr>
+  <tr><td><code>&lt;article&gt;</code></td><td>Đơn vị tự đứng: Job Card, Post Card, bài chi tiết</td><td><span class="st mut">Không áp</span></td><td><span class="st bad">Chỉ 1/50 tin</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="pg">Job Listing</span><span class="pg">Blog</span></td></tr>
+  <tr><td><code>&lt;aside&gt;</code></td><td>Khối phụ: bộ lọc, bài liên quan, widget tính lương</td><td><span class="st mut">Không áp</span></td><td><span class="st warn">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="pg">Blog</span><span class="pg">Job Listing</span></td></tr>
+  <tr><td><code>&lt;section&gt;</code></td><td>Nhóm nội dung theo chủ đề (có heading đại diện)</td><td><span class="st ok">Có</span></td><td><span class="st warn">Lặp 2 result-list</span></td><td><span class="st ok">Có (6–12)</span></td><td><span class="st warn">Breadcrumb dùng section</span></td><td><span class="pg">Job Listing</span><span class="pg">Blog Detail</span></td></tr>
+  <tr><td><code>&lt;ol&gt;</code> / <code>&lt;ul&gt;</code> / <code>&lt;li&gt;</code></td><td><code>&lt;ol&gt;</code> cho bước có thứ tự; <code>&lt;ul&gt;</code> cho liệt kê</td><td><span class="st ok">ul/li tốt</span></td><td><span class="st warn">ol=0 ở quy trình</span></td><td><span class="st ok">ul/li tốt</span></td><td><span class="st ok">ol=1, ul=25</span></td><td><span class="pg">JL SEO Footer</span><span class="pg">Blog Detail</span></td></tr>
+  <tr><td><code>&lt;picture&gt;</code></td><td>Ảnh đa tỷ lệ Mobile/Desktop (banner, ảnh bài viết)</td><td><span class="st mut">Next Image</span></td><td><span class="st mut">Next Image</span></td><td><span class="st mut">Next Image</span></td><td><span class="st ok">Có (2)</span></td><td><span class="pg">Blog Detail</span></td></tr>
+  <tr><td><code>&lt;figure&gt;</code> / <code>&lt;figcaption&gt;</code></td><td>Ảnh minh họa nội dung kèm chú thích</td><td><span class="st mut">Không áp</span></td><td><span class="st mut">Chỉ SEO footer</span></td><td><span class="st mut">Không áp</span></td><td><span class="st ok">Có (2/2 ảnh bài)</span></td><td><span class="pg">Blog Detail</span><span class="pg">JL SEO Footer</span></td></tr>
+  <tr><td><code>&lt;blockquote&gt;</code></td><td>Định nghĩa cốt lõi, câu trả lời chính, trích luật</td><td><span class="st mut">Không áp</span></td><td><span class="st ok">Có (1)</span></td><td><span class="st mut">Không áp</span></td><td><span class="st warn">0 (quy chuẩn)</span></td><td><span class="pg">Blog Detail</span><span class="pg">JL SEO Footer</span></td></tr>
+  <tr><td><code>&lt;table&gt;</code></td><td>Bảng dữ liệu (mức lương, so sánh) có <code>&lt;thead&gt;</code>/<code>&lt;th&gt;</code></td><td><span class="st mut">Không áp</span></td><td><span class="st warn">1 bảng thiếu thead</span></td><td><span class="st mut">Không áp</span></td><td><span class="st ok">Có thead + th</span></td><td><span class="pg">JL SEO Footer</span></td></tr>
+  <tr><td><code>&lt;p&gt;</code></td><td>Đoạn văn xuôi, tên công ty, tóm tắt bài viết</td><td><span class="st ok">Có</span></td><td><span class="st warn">Tên Cty dùng H3</span></td><td><span class="st ok">Có</span></td><td><span class="st ok">Có (70)</span></td><td><span class="pg">Job Card</span></td></tr>
+  <tr><td><code>&lt;time datetime&gt;</code></td><td>Ngày đăng, cập nhật, hạn nộp chuẩn ISO-8601</td><td><span class="st mut">Không áp</span></td><td><span class="st bad">100 time, 0 datetime</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="st bad">Thiếu (0)</span></td><td><span class="pg">Job Listing</span><span class="pg">Blog</span></td></tr>
 </table>
 </div>
-<p class="sm"><i>Lưu ý về <code>&lt;picture&gt;</code>:</i> Do CareerViet sử dụng <code>next/image</code> (đã tự sinh <code>srcset</code> + định dạng <code>WebP</code>), thẻ <code>&lt;picture&gt;</code> chỉ cần dùng khi cần đổi tỷ lệ ảnh giữa Mobile và Desktop (như banner hero hoặc ảnh minh họa biên tập trong Blog Detail), không cần bọc cho logo nhà tuyển dụng hay icon nhỏ.</p>
+<p class="sm"><i>Ghi chú về <code>&lt;picture&gt;</code>:</i> Do CareerViet dùng <code>next/image</code> (đã sinh <code>srcset</code> + WebP), <code>&lt;picture&gt;</code> chỉ dùng khi đổi tỷ lệ ảnh Mobile/Desktop (banner hero, ảnh minh họa Blog Detail), không cần bọc cho logo nhà tuyển dụng hay icon.</p>
 
 <!-- ============ MỤC 2: PHẦN LÀM CHUNG TOÀN SITE ============ -->
 <h2 id="chung" data-toc="2. Điểm làm CHUNG toàn site" data-p="p0"><span class="tag p0">CHUNG</span>2. Phần làm chung toàn site (sửa 1 lần ở Layout khung)</h2>
-<div class="hm"><span><b>Phạm vi</b> Layout dùng chung (áp đồng loạt cho Homepage, Job Listing, Job Detail, Blog)</span><span><b>Phụ trách</b> Dev Frontend</span><span><a href="#task-chung">Nghiệm thu mục 2</a></span></div>
-<p>Gom toàn bộ các thẻ nằm trong thành phần Header, Main Menu, Phân trang và <code>&lt;head&gt;</code> dùng chung để chỉnh đúng 1 lần thay vì lặp lại theo từng nhóm trang.</p>
+<div class="hm"><span><b>Phụ trách</b> Dev Frontend</span><span><a href="#task-chung">Nghiệm thu mục 2</a></span></div>
+<p>Gom các thẻ nằm ở Header, Main Menu, Phân trang và <code>&lt;head&gt;</code> dùng chung để chỉnh đúng 1 lần cho toàn bộ website.</p>
 
 <div class="tw">
 <table class="diff">
-  <tr><th>Vùng / Thẻ HTML5</th><th>Hiện trạng (đo 15/12/2026)</th><th>Chỉnh thành</th><th>Lý do</th></tr>
+  <tr><th>Vùng / Thẻ HTML5</th><th>Nhóm trang áp dụng</th><th>Hiện trạng (đo 15/12/2026)</th><th>Chỉnh thành</th><th>Lý do</th></tr>
   <tr>
-    <td><b>Header · Nút điều hướng</b><br><code>&lt;h4&gt;</code> → <code>&lt;a&gt;/&lt;span&gt;</code></td>
-    <td>Nút <code>&lt;h4&gt;Dành cho nhà tuyển dụng&lt;/h4&gt;</code> nằm ở thanh header, xuất hiện <b>trước thẻ <code>&lt;h1&gt;</code></b> trên toàn bộ website (Homepage, JL, JD, Blog).</td>
+    <td><b>Header · Nút điều hướng</b><br><code>&lt;h4&gt;</code> → <code>&lt;a&gt;</code> / <code>&lt;span&gt;</code></td>
+    <td><span class="pg">Toàn site</span><br><span class="sm">Homepage · JL · JD · Blog</span></td>
+    <td>Nút <code>&lt;h4&gt;Dành cho nhà tuyển dụng&lt;/h4&gt;</code> nằm trên thanh header, xuất hiện <b>trước thẻ <code>&lt;h1&gt;</code></b> trên toàn bộ website.
+      <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_header-h4-and-menu-no-nav_desktop_v2.png" alt="Header Homepage: Main Menu 0 nav và nút h4 Dành cho nhà tuyển dụng trước h1"><div class="shot-cap">Ảnh chụp live 15/12: Main Menu không bọc &lt;nav&gt; và nút &lt;h4&gt; đứng trước &lt;h1&gt; (bấm để phóng to).</div></div>
+    </td>
     <td>Đổi <code>&lt;h4&gt;</code> sang <code>&lt;span class="nav-emp-title"&gt;</code> hoặc <code>&lt;a&gt;</code>, giữ nguyên kiểu chữ bằng CSS.</td>
-    <td>Loại bỏ lỗi heading cấp 4 đứng trước <code>&lt;h1&gt;</code> trên 100% các trang; giữ đúng thứ tự phân cấp bắt đầu từ <code>&lt;h1&gt;</code>.</td>
+    <td>Loại bỏ lỗi heading cấp 4 đứng trước <code>&lt;h1&gt;</code> trên 100% các trang; giữ cây phân cấp bắt đầu từ <code>&lt;h1&gt;</code>.</td>
   </tr>
   <tr>
     <td><b>Header · Main Menu</b><br><code>&lt;div&gt;</code> → <code>&lt;nav&gt;</code></td>
-    <td>Toàn site (Homepage, JL, Blog) có <b>0 thẻ <code>&lt;nav&gt;</code></b> cho thanh điều hướng chính (dựng bằng <code>&lt;div&gt;/&lt;ul&gt;</code>).</td>
-    <td>Bọc khối Main Menu bằng <code>&lt;nav aria-label="Điều hướng chính"&gt;</code> bên trong <code>&lt;header&gt;</code>.</td>
-    <td>Tách bạch rõ ranh giới vùng điều hướng lặp lại (boilerplate) khỏi nội dung chính trong <code>&lt;main&gt;</code>; chuẩn accessibility.</td>
+    <td><span class="pg">Toàn site</span><br><span class="sm">Homepage · JL · JD · Blog</span></td>
+    <td>Toàn site có <b>0 thẻ <code>&lt;nav&gt;</code></b> cho thanh điều hướng chính (đang bọc bằng <code>&lt;div&gt;</code> / <code>&lt;ul&gt;</code> — xem ảnh trên).</td>
+    <td>Bọc Main Menu bằng <code class="wrap">&lt;nav aria-label="Điều hướng chính"&gt;</code> bên trong <code>&lt;header&gt;</code>.</td>
+    <td>Tách bạch rõ vùng điều hướng lặp lại (boilerplate) khỏi nội dung chính trong <code>&lt;main&gt;</code>; chuẩn accessibility.</td>
   </tr>
   <tr>
     <td><b>Component Phân trang</b><br><code>&lt;div&gt;</code> → <code>&lt;nav&gt;</code></td>
-    <td>Khung phân trang dùng chung (Job Listing và Chuyên mục Blog) bọc bằng <code>&lt;div&gt;</code>, chưa có landmark <code>&lt;nav&gt;</code>.</td>
-    <td>Bọc component phân trang bằng <code>&lt;nav aria-label="Phân trang"&gt;&lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;</code>.</td>
+    <td><span class="pg">Job Listing</span><span class="pg">Blog Chuyên mục</span></td>
+    <td>Khung phân trang dùng chung bọc bằng <code>&lt;div&gt;</code> / <code>&lt;ul&gt;</code>, có <b>0 thẻ <code>&lt;nav&gt;</code></b>.
+      <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_jl-pagination_desktop_v2.png" alt="Phân trang Job Listing đang dùng div/ul không có thẻ nav"><div class="shot-cap">Ảnh chụp live 15/12: Khối phân trang Job Listing không bọc &lt;nav&gt;.</div></div>
+    </td>
+    <td>Bọc component phân trang bằng <code class="wrap">&lt;nav aria-label="Phân trang"&gt;&lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;</code>.</td>
     <td>Giúp trình thu thập và trình đọc màn hình nhận diện đúng khối điều hướng chuyển trang ở cả JL lẫn Blog.</td>
   </tr>
   <tr>
     <td><b>Khung trang chuẩn</b><br><code>&lt;header&gt;</code> · <code>&lt;main&gt;</code> · <code>&lt;footer&gt;</code></td>
+    <td><span class="pg">Toàn site</span></td>
     <td>Đã có đúng 1 <code>&lt;header&gt;</code>, 1 <code>&lt;main&gt;</code>, 1 <code>&lt;footer&gt;</code> trên toàn bộ 6 URL mẫu.</td>
     <td><b>Giữ nguyên</b>, đảm bảo không lồng thêm thẻ <code>&lt;main&gt;</code> thứ 2 khi tạo template mới.</td>
     <td>Đã đạt quy chuẩn landmark chính của HTML5.</td>
   </tr>
   <tr>
     <td><b><code>&lt;head&gt;</code> dùng chung</b><br>Font preload &amp; preload rỗng</td>
-    <td>Homepage và Blog Hub vẫn còn <b>11 thẻ <code>&lt;link rel="preload" as="font"&gt;</code></b> trước ảnh LCP (JL/JD đã gỡ). JL và JD phát sinh 3–4 thẻ <code>&lt;link rel="preload" as="image" href=""&gt;</code> rỗng.</td>
+    <td><span class="pg">Homepage</span><span class="pg">Blog</span><span class="pg">Job Listing</span><span class="pg">Job Detail</span></td>
+    <td>Homepage và Blog Hub còn <b>11 thẻ <code>&lt;link rel="preload" as="font"&gt;</code></b> trước ảnh LCP (JL/JD đã gỡ). JL và JD phát sinh 3–4 thẻ <code class="wrap">&lt;link rel="preload" as="image" href=""&gt;</code> rỗng.</td>
     <td>Đồng bộ giới hạn ≤ 2 font preload chính (regular + bold) sang Homepage &amp; Blog; thêm điều kiện không in <code>&lt;link rel="preload"&gt;</code> khi URL rỗng.</td>
-    <td>Tránh tranh băng thông với ảnh đầu màn hình (LCP) và bỏ lỗi cú pháp HTML khiến trình duyệt gửi request thừa khi <code>href=""</code>.</td>
+    <td>Tránh tranh băng thông với ảnh đầu màn hình (LCP) và bỏ lỗi cú pháp khiến trình duyệt gửi request thừa khi <code>href=""</code>.</td>
   </tr>
 </table>
 </div>
@@ -221,8 +235,8 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
   <tr><th style="width:52%">Việc cần làm</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
   <tr>
     <td><ol>
-      <li>Đổi <code>&lt;h4&gt;Dành cho nhà tuyển dụng&lt;/h4&gt;</code> ở Header chung sang <code>&lt;span&gt;/&lt;a&gt;</code>.</li>
-      <li>Bọc Main Menu bằng <code>&lt;nav aria-label="Điều hướng chính"&gt;</code> và phân trang bằng <code>&lt;nav aria-label="Phân trang"&gt;</code>.</li>
+      <li>Đổi <code>&lt;h4&gt;Dành cho nhà tuyển dụng&lt;/h4&gt;</code> ở Header chung sang <code>&lt;span&gt;</code> / <code>&lt;a&gt;</code>.</li>
+      <li>Bọc Main Menu bằng <code class="wrap">&lt;nav aria-label="Điều hướng chính"&gt;</code> và phân trang bằng <code class="wrap">&lt;nav aria-label="Phân trang"&gt;</code>.</li>
       <li>Đồng bộ cắt 11 font preload trên Homepage/Blog xuống ≤ 2; bỏ in thẻ <code>&lt;link rel="preload" href=""&gt;</code> rỗng.</li>
     </ol></td>
     <td><ol>
@@ -235,53 +249,59 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
 
 <!-- ============ MỤC 3: NHÓM TRANG JOB LISTING ============ -->
 <h2 id="job-listing" data-toc="3. Nhóm trang Job Listing" data-p="p0"><span class="tag p0">JL</span>3. Nhóm trang Job Listing (<code>/viec-lam/*</code>)</h2>
-<div class="hm"><span><b>Phạm vi</b> Mọi trang danh sách việc làm (ngành, tỉnh, ngành × tỉnh, từ khóa, công ty)</span><span><b>Phụ trách</b> Dev Frontend + SEO Content</span><span><a href="#task-jl">Nghiệm thu mục 3</a></span></div>
-<p>Cấu trúc DNA nội dung chuẩn của một trang Job Listing gồm 5 vùng nối tiếp trong <code>&lt;main&gt;</code>: <b>(1) Khung đầu trang 1 <code>&lt;h1&gt;</code></b> → <b>(2) Khối danh sách 50 thẻ Job Card (<code>&lt;section&gt;</code> → <code>&lt;article&gt;</code>)</b> → <b>(3) Phân trang (<code>&lt;nav&gt;</code>)</b> → <b>(4) Cột lọc/banner phụ (<code>&lt;aside&gt;</code>)</b> → <b>(5) Khối nội dung SEO Footer (<code>&lt;section&gt;</code>)</b>.</p>
+<div class="hm"><span><b>Phụ trách</b> Dev Frontend + SEO Content</span><span><a href="#task-jl">Nghiệm thu mục 3</a></span></div>
+<p>Cấu trúc DNA chuẩn trong <code>&lt;main&gt;</code> của trang Job Listing: <b>(1) 1 <code>&lt;h1&gt;</code> duy nhất</b> → <b>(2) <code>&lt;section&gt;</code> danh sách 50 <code>&lt;article&gt;</code> Job Card</b> → <b>(3) <code>&lt;nav&gt;</code> phân trang</b> → <b>(4) <code>&lt;aside&gt;</code> cột phụ</b> → <b>(5) <code>&lt;section&gt;</code> SEO Footer</b>.</p>
 
 <div class="tw">
 <table class="diff">
-  <tr><th>Vùng DNA / Thẻ HTML5</th><th>Hiện trạng (đo 15/12/2026)</th><th>Chỉnh thành</th><th>Lý do</th></tr>
+  <tr><th>Vùng DNA / Thẻ HTML5</th><th>Nhóm trang áp dụng</th><th>Hiện trạng (đo 15/12/2026)</th><th>Chỉnh thành</th><th>Lý do</th></tr>
   <tr>
     <td><b>Đầu trang · Tiêu đề chính</b><br><code>&lt;h1&gt;</code> + Skeleton</td>
-    <td>3/3 trang JL mẫu có <b>2 thẻ <code>&lt;h1&gt;</code> giống hệt nhau</b> trong HTML (1 ở khung loading <code>SearchJobResultLoading_listHeader</code> byte 37–70 KB; 1 trong <code>&lt;div hidden id="S:0"&gt;</code> byte 790–827 KB). Ngay sau H1 thứ nhất là 249 nút skeleton.</td>
-    <td>Giữ duy nhất <b>1 thẻ <code>&lt;h1&gt;</code></b> đặt ngoài Suspense; bỏ thẻ <code>&lt;h1&gt;</code> và khung skeleton khỏi HTML SSR khi 50 tin đã được render sẵn.</td>
-    <td>Đạt chuẩn 1 <code>&lt;h1&gt;</code> duy nhất/trang; giữ mạch 400 ký tự đầu sau H1 liền mạch tới danh sách tin thật (không bị khung chờ tải chen ngang).</td>
+    <td><span class="pg">Job Listing</span><br><span class="sm">Mọi trang /viec-lam/*</span></td>
+    <td>3/3 trang JL mẫu có <b>2 thẻ <code>&lt;h1&gt;</code> giống hệt nhau</b> trong HTML (1 ở khung loading <code>SearchJobResultLoading_listHeader</code> byte 37–70 KB; 1 trong <code>&lt;div hidden id="S:0"&gt;</code> byte 790–827 KB) + 249 nút skeleton chen ngay sau H1.
+      <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_jl-h1-and-jobcard-h2-h3-div_desktop_v2.png" alt="Job Listing c2l8: H1 trùng 2 thẻ, Job Card dùng div, Job title dùng h2, cột phụ 0 aside"><div class="shot-cap">Ảnh chụp live 15/12 (c2l8): H1, Job Card &lt;div&gt;, tiêu đề &lt;h2&gt; và cột phụ 0 &lt;aside&gt;.</div></div>
+    </td>
+    <td>Giữ duy nhất <b>1 thẻ <code>&lt;h1&gt;</code></b> đặt ngoài Suspense; bỏ thẻ <code>&lt;h1&gt;</code> và khung skeleton khỏi HTML SSR khi 50 tin đã render sẵn.</td>
+    <td>Đạt chuẩn 1 <code>&lt;h1&gt;</code> duy nhất/trang; giữ mạch 400 ký tự đầu sau H1 liền mạch tới danh sách tin thật.</td>
   </tr>
   <tr>
-    <td><b>Khối danh sách tin</b><br><code>&lt;section&gt;</code></td>
-    <td>Trang <code>c2l8</code> đang lồng lặp <b>2 thẻ <code>&lt;section class="search-result-list"&gt;</code></b> và chưa có heading cấp 2 cho khối danh sách.</td>
-    <td>Dùng <b>1 <code>&lt;section class="search-result-list"&gt;</code></b> duy nhất, mở đầu bằng <code>&lt;h2 class="sr-only"&gt;Danh sách việc làm...&lt;/h2&gt;</code> (hoặc tiêu đề hiển thị) trước 50 thẻ tin.</td>
-    <td>Giữ mạch phân cấp hợp lệ <code>H1 → H2 (khối danh sách) → H3 (từng job card)</code>, không nhảy cấp từ H1 xuống H3.</td>
+    <td><b>Khối danh sách tin</b><br><code>&lt;section&gt;</code> + <code>&lt;h2&gt;</code></td>
+    <td><span class="pg">Job Listing</span></td>
+    <td>Trang <code>c2l8</code> đang lồng lặp <b>2 thẻ <code>&lt;section class="search-result-list"&gt;</code></b> và chưa có heading cấp 2 bọc khối danh sách.</td>
+    <td>Dùng <b>1 <code>&lt;section class="search-result-list"&gt;</code></b> duy nhất, mở đầu bằng <code class="wrap">&lt;h2 class="sr-only"&gt;Danh sách việc làm...&lt;/h2&gt;</code> trước 50 thẻ tin.</td>
+    <td>Giữ mạch phân cấp hợp lệ <code>H1 → H2 (khối danh sách) → H3 (từng job card)</code>, không nhảy cấp H1→H3.</td>
   </tr>
   <tr>
     <td><b>50 thẻ Job Card · Khung bao</b><br><code>&lt;div&gt;</code> → <code>&lt;article&gt;</code></td>
-    <td>Chỉ 1–5 tin quảng bá dùng <code>&lt;article class="campaign-job-card"&gt;</code>; toàn bộ <b>50 thẻ tin chính dùng <code>&lt;div&gt;</code></b> và lồng nhiều <code>&lt;div&gt;</code> bọc thừa (góp phần đẩy DOM tĩnh lên 3.866–4.206 node).</td>
-    <td>Đổi thẻ bao ngoài mỗi tin chính sang <code>&lt;article class="job-item"&gt;</code>; tiện tay bỏ bớt 2–3 lớp <code>&lt;div&gt;</code> bọc thừa trong cùng component và xóa <code>id</code> trùng lặp.</td>
-    <td>Mỗi tin tuyển dụng là một đơn vị nội dung tự đứng (self-contained); giảm số node thừa giúp nhẹ DOM và tăng tốc độ thao tác lọc trên di động.</td>
+    <td><span class="pg">Job Listing</span><span class="pg">Homepage</span></td>
+    <td>Chỉ 1–5 tin quảng bá dùng <code>&lt;article&gt;</code>; toàn bộ <b>50 thẻ tin chính dùng <code>&lt;div&gt;</code></b> lồng nhiều lớp thừa (DOM tĩnh 3.866–4.206 node); Homepage còn <code>id</code> trùng (<code>job_title_tab_35C8AC68</code> ×3).</td>
+    <td>Đổi thẻ bao ngoài mỗi tin chính sang <code>&lt;article class="job-item"&gt;</code>; bỏ bớt 2–3 lớp <code>&lt;div&gt;</code> bọc thừa trong cùng component và xóa <code>id</code> trùng lặp.</td>
+    <td>Mỗi tin tuyển dụng là một đơn vị nội dung tự đứng; giảm node thừa giúp nhẹ DOM và mượt thao tác lọc trên di động.</td>
   </tr>
   <tr>
-    <td><b>Job Card · Tiêu đề &amp; Công ty</b><br><code>&lt;h2&gt;/&lt;h3&gt;</code> → <code>&lt;h3&gt;/&lt;p&gt;</code></td>
-    <td>50 tiêu đề tin đang dùng <code>&lt;h2&gt;</code> (tạo <b>55–58 thẻ <code>&lt;h2&gt;</code>/trang</b>, lẫn với H2 SEO footer); 50 tên công ty dùng <code>&lt;h3&gt;</code>; tin tương tự dùng <code>&lt;h4&gt;</code>.</td>
-    <td>Tiêu đề job đổi thành <code>&lt;h3 class="job-title"&gt;&lt;a&gt;...&lt;/a&gt;&lt;/h3&gt;</code>; tên công ty đổi thành <code>&lt;p class="company-name"&gt;&lt;a&gt;...&lt;/a&gt;&lt;/p&gt;</code>; giữ nguyên cỡ chữ bằng CSS.</td>
-    <td>Trả thẻ <code>&lt;h2&gt;</code> về đúng vai trò chủ đề lớn của trang (còn ~6–10 H2 thay vì 58 H2), khớp đúng quy chuẩn đã chốt ở tab <i>Điều chỉnh Heading, Metadata JL</i>.</td>
-  </tr>
-  <tr>
-    <td><b>Job Card · Lương, địa điểm &amp; ngày</b><br><code>&lt;ul&gt;/&lt;li&gt;</code> · <code>&lt;time datetime&gt;</code></td>
-    <td>Đã có <code>&lt;ul&gt;/&lt;li&gt;</code> và 98–100 thẻ <code>&lt;time&gt;15-12-2026&lt;/time&gt;</code>, nhưng <b>0/100 thẻ có thuộc tính <code>datetime</code></b>.</td>
-    <td>Giữ <code>&lt;ul&gt;&lt;li&gt;</code> cho cụm lương/địa điểm; bổ sung <code>datetime="YYYY-MM-DD"</code> cho 100% thẻ <code>&lt;time&gt;</code> (vd: <code>&lt;time datetime="2026-12-15"&gt;15-12-2026&lt;/time&gt;</code>).</td>
-    <td>Cung cấp mốc thời gian chuẩn ISO-8601 máy đọc được, đồng bộ ngày đăng/hết hạn với dữ liệu Job Detail.</td>
+    <td><b>Job Card · Tiêu đề, Công ty &amp; Ngày</b><br><code>&lt;h3&gt;</code> · <code>&lt;p&gt;</code> · <code>&lt;ul&gt;</code>/<code>&lt;li&gt;</code> · <code>&lt;time datetime&gt;</code></td>
+    <td><span class="pg">Job Listing</span><span class="pg">Job Detail</span></td>
+    <td>50 tiêu đề tin dùng <code>&lt;h2&gt;</code> (<b>55–58 <code>&lt;h2&gt;</code>/trang</b>); 50 tên công ty dùng <code>&lt;h3&gt;</code>; 98–100 thẻ <code>&lt;time&gt;15-12-2026&lt;/time&gt;</code> thiếu <code>datetime</code> (Job Detail có 0 <code>&lt;time&gt;</code>).
+      <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_jl-h1-and-jobcard-h2-h3-div_desktop.png" alt="Cận cảnh thẻ Job Card: H2 job title, H3 tên công ty, thẻ time thiếu datetime"><div class="shot-cap">Ảnh chụp cận cảnh Job Card: &lt;h2&gt; tiêu đề, &lt;h3&gt; công ty và &lt;time&gt; thiếu datetime.</div></div>
+    </td>
+    <td>Tiêu đề job → <code>&lt;h3 class="job-title"&gt;</code>; tên công ty → <code>&lt;p class="company-name"&gt;</code>; giữ <code>&lt;ul&gt;</code>/<code>&lt;li&gt;</code> cho lương/địa điểm; thêm <code>datetime="YYYY-MM-DD"</code> cho 100% thẻ <code>&lt;time&gt;</code> trên JL &amp; JD.</td>
+    <td>Trả <code>&lt;h2&gt;</code> về đúng vai trò chủ đề lớn (~6–10 H2/trang), khớp quy chuẩn tab <i>Điều chỉnh Heading JL</i>; chuẩn hóa ngày ISO-8601 máy đọc được.</td>
   </tr>
   <tr>
     <td><b>Sidebar bộ lọc &amp; banner phụ</b><br><code>&lt;div&gt;</code> → <code>&lt;aside&gt;</code></td>
-    <td><b>0 thẻ <code>&lt;aside&gt;</code></b>; cột lọc/banner bên phải dùng <code>&lt;div&gt;</code>.</td>
-    <td>Bọc cột phụ bằng <code>&lt;aside aria-label="Bộ lọc và gợi ý việc làm"&gt;</code> khi Dev mở file layout JL (đổi đúng 1 thẻ wrapper).</td>
-    <td>Phân tách vùng nội dung bổ trợ khỏi vùng danh sách chính trong <code>&lt;main&gt;</code>.</td>
+    <td><span class="pg">Job Listing</span></td>
+    <td><b>0 thẻ <code>&lt;aside&gt;</code></b>; cột phải (AI Matching, Từ khóa tìm nhiều) bọc bằng <code>&lt;div&gt;</code> (xem ảnh c2l8 ở trên).</td>
+    <td>Bọc cột phụ bằng <code class="wrap">&lt;aside aria-label="Bộ lọc và gợi ý việc làm"&gt;</code> khi mở file layout JL (đổi đúng 1 thẻ wrapper).</td>
+    <td>Phân tách vùng nội dung bổ trợ khỏi danh sách việc làm chính trong <code>&lt;main&gt;</code>.</td>
   </tr>
   <tr>
-    <td><b>Khối SEO Footer</b><br><code>&lt;section&gt;</code> · <code>&lt;h2&gt;/&lt;h3&gt;</code> · <code>&lt;ol&gt;</code> · <code>&lt;table&gt;</code> · <code>&lt;blockquote&gt;</code> · <code>&lt;figure&gt;</code></td>
-    <td>Đã có <code>&lt;blockquote&gt;</code> (1), <code>&lt;p&gt;</code> (89), <code>&lt;table&gt;</code> (1). Còn lỗi: (1) một số URL dính <code>&lt;h1&gt;</code> thừa (<code>giang-vien-tai-ha-noi-kl4-vi.html</code>); (2) bảng thiếu <code>&lt;thead&gt;</code> (<code>thead=0</code>); (3) các bước quy trình chưa chuẩn <code>&lt;ol&gt;</code>.</td>
-    <td>Bọc trọn khối trong <code>&lt;section&gt;</code>; CMS chặn lưu <code>&lt;h1&gt;</code> (chỉ cho <code>&lt;h2&gt;/&lt;h3&gt;</code>); bảng bắt buộc có <code>&lt;thead&gt;&lt;tr&gt;&lt;th&gt;</code> + <code>&lt;tbody&gt;</code>; quy trình dùng <code>&lt;ol&gt;&lt;li&gt;</code>; định nghĩa dùng <code>&lt;blockquote&gt;</code>; nếu chèn ảnh minh họa dùng <code>&lt;figure&gt;&lt;img&gt;&lt;figcaption&gt;</code>.</td>
-    <td>Giúp các đoạn giải đáp, bảng mức lương và danh sách quy trình trong SEO footer có ranh giới cấu trúc chuẩn xác cho cả Google lẫn AI parser.</td>
+    <td><b>Khối SEO Footer</b><br><code>&lt;section&gt;</code> · <code>&lt;h2&gt;</code>/<code>&lt;h3&gt;</code> · <code>&lt;ol&gt;</code> · <code>&lt;table&gt;</code> · <code>&lt;blockquote&gt;</code> · <code>&lt;figure&gt;</code></td>
+    <td><span class="pg">Job Listing</span><br><span class="sm">Trang có SEO Footer</span></td>
+    <td>Đã có <code>&lt;blockquote&gt;</code> (1), <code>&lt;p&gt;</code> (89), <code>&lt;table&gt;</code> (1). Còn lỗi: một số URL dính <code>&lt;h1&gt;</code> thừa (<code>giang-vien-tai-ha-noi-kl4</code>); bảng mức lương <b>thiếu <code>&lt;thead&gt;</code></b> (<code>thead=0</code>); quy trình chưa chuẩn <code>&lt;ol&gt;</code>.
+      <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_jl-seo-footer-table_desktop_v2.png" alt="Bảng mức lương trong SEO Footer Job Listing c2l8 thiếu thead"><div class="shot-cap">Ảnh chụp live 15/12: Bảng trong SEO Footer (c2l8) thiếu thẻ &lt;thead&gt;.</div></div>
+    </td>
+    <td>Bọc trong <code>&lt;section&gt;</code>; CMS chặn lưu <code>&lt;h1&gt;</code> (chỉ <code>&lt;h2&gt;</code>/<code>&lt;h3&gt;</code>); bảng có đủ <code>&lt;thead&gt;</code>/<code>&lt;th&gt;</code> + <code>&lt;tbody&gt;</code>; quy trình dùng <code>&lt;ol&gt;</code>/<code>&lt;li&gt;</code>; định nghĩa dùng <code>&lt;blockquote&gt;</code>; ảnh minh họa (nếu có) dùng <code>&lt;figure&gt;</code>/<code>&lt;figcaption&gt;</code>.</td>
+    <td>Giúp các đoạn giải đáp, bảng mức lương và danh sách quy trình trong SEO footer có cấu trúc rõ ràng cho cả Google lẫn AI parser.</td>
   </tr>
 </table>
 </div>
@@ -321,24 +341,30 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
 
 <!-- ============ MỤC 4: NHÓM TRANG BLOG ============ -->
 <h2 id="blog" data-toc="4. Nhóm trang Blog" data-p="p1"><span class="tag p1">BLOG</span>4. Nhóm trang Blog (<code>/vi/talentcommunity/*</code>)</h2>
-<div class="hm"><span><b>Phạm vi</b> Blog Hub · Trang Chuyên mục · Bài viết chi tiết</span><span><b>Phụ trách</b> Dev Frontend + SEO Content</span><span><a href="#task-blog">Nghiệm thu mục 4</a></span></div>
-<p>Cụm Blog chia thành 3 phần rõ: <b>(4A) Khung dùng chung cụm Blog</b> (chỉnh 1 lần ăn cả 3 loại trang) → <b>(4B) Blog Hub &amp; Trang Chuyên mục</b> → <b>(4C) Bài viết chi tiết</b>.</p>
+<div class="hm"><span><b>Phụ trách</b> Dev Frontend + SEO Content</span><span><a href="#task-blog">Nghiệm thu mục 4</a></span></div>
+<p>Chia rõ 3 phần: <b>(4A) Khung dùng chung cả cụm Blog</b> (sửa 1 lần ăn cả 3 loại trang) → <b>(4B) Blog Hub &amp; Trang Chuyên mục</b> → <b>(4C) Bài viết chi tiết</b>.</p>
 
 <h3>4A. Điểm dùng chung cả cụm Blog (Sub-menu &amp; Cột phụ)</h3>
 <div class="tw">
 <table class="diff">
-  <tr><th>Vùng / Thẻ HTML5</th><th>Hiện trạng (đo 15/12/2026)</th><th>Chỉnh thành</th><th>Lý do</th></tr>
+  <tr><th>Vùng / Thẻ HTML5</th><th>Nhóm trang áp dụng</th><th>Hiện trạng (đo 15/12/2026)</th><th>Chỉnh thành</th><th>Lý do</th></tr>
   <tr>
-    <td><b>Sub-menu chuyên mục Blog</b><br><code>&lt;section&gt;/&lt;h4&gt;</code> → <code>&lt;nav&gt;/&lt;span&gt;</code></td>
-    <td>Khối <code>cb-career-advice-nav</code> đang dùng <code>&lt;section&gt;</code> và chứa <b>2 thẻ <code>&lt;h4&gt;Danh mục&lt;/h4&gt;</code> đứng trước <code>&lt;h1&gt;</code></b> trên cả Blog Hub, Chuyên mục lẫn Bài viết chi tiết.</td>
-    <td>Đổi thẻ bao sang <code>&lt;nav aria-label="Chuyên mục Blog"&gt;</code>; đổi 2 thẻ <code>&lt;h4&gt;Danh mục&lt;/h4&gt;</code> sang <code>&lt;span&gt;</code> hoặc <code>&lt;button&gt;</code>.</td>
-    <td>Chấm dứt tình trạng 3 thẻ <code>&lt;h4&gt;</code> đứng trước <code>&lt;h1&gt;</code> trên toàn bộ cụm Blog và đánh dấu đúng thanh điều hướng chuyên mục.</td>
+    <td><b>Sub-menu chuyên mục Blog</b><br><code>&lt;section&gt;</code> / <code>&lt;h4&gt;</code> → <code>&lt;nav&gt;</code> / <code>&lt;span&gt;</code></td>
+    <td><span class="pg">Blog Hub</span><span class="pg">Blog Chuyên mục</span><span class="pg">Blog Detail</span></td>
+    <td>Khối <code>cb-career-advice-nav</code> đang dùng <code>&lt;section&gt;</code> và chứa <b>2 thẻ <code>&lt;h4&gt;Danh mục&lt;/h4&gt;</code> đứng trước <code>&lt;h1&gt;</code></b> trên toàn bộ cụm Blog.
+      <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_blog-hub-nav-h4_desktop.png" alt="Sub-menu Blog cb-career-advice-nav đang dùng section và h4 Danh mục"><div class="shot-cap">Ảnh chụp live 15/12: Sub-menu Blog dùng &lt;section&gt; + &lt;h4&gt;Danh mục&lt;/h4&gt; (0 &lt;nav&gt;).</div></div>
+    </td>
+    <td>Đổi thẻ bao sang <code class="wrap">&lt;nav aria-label="Chuyên mục Blog"&gt;</code>; đổi 2 thẻ <code>&lt;h4&gt;Danh mục&lt;/h4&gt;</code> sang <code>&lt;span&gt;</code> hoặc <code>&lt;button&gt;</code>.</td>
+    <td>Chấm dứt lỗi 3 thẻ <code>&lt;h4&gt;</code> đứng trước <code>&lt;h1&gt;</code> trên toàn cụm Blog và đánh dấu đúng thanh điều hướng chuyên mục.</td>
   </tr>
   <tr>
-    <td><b>Cột phải &amp; Widget tính lương</b><br><code>&lt;div&gt;/&lt;section&gt;</code> → <code>&lt;aside&gt;</code></td>
-    <td><b>0 thẻ <code>&lt;aside&gt;</code></b> trên cả Blog Hub, Chuyên mục lẫn Bài viết chi tiết; widget tính lương Gross-Net và cột "Quan tâm / Bài viết nổi bật" dùng <code>&lt;section&gt;/&lt;div&gt;</code>.</td>
-    <td>Bọc cột phụ và widget tính lương bằng <code>&lt;aside aria-label="Công cụ và bài viết nổi bật"&gt;</code>.</td>
-    <td>Tách biệt rõ nội dung phụ/công cụ chèn ngang khỏi mạch nội dung chính của bài viết hoặc chuyên mục.</td>
+    <td><b>Cột phải &amp; Widget tính lương</b><br><code>&lt;div&gt;</code> / <code>&lt;section&gt;</code> → <code>&lt;aside&gt;</code></td>
+    <td><span class="pg">Blog Hub</span><span class="pg">Blog Chuyên mục</span><span class="pg">Blog Detail</span></td>
+    <td><b>0 thẻ <code>&lt;aside&gt;</code></b> trên toàn bộ cụm Blog; widget tính lương Gross-Net và cột «Quan tâm / Bài viết nổi bật» dùng <code>&lt;section&gt;</code> / <code>&lt;div&gt;</code>.
+      <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_blog-cat-cards-and-sidebar_desktop.png" alt="Trang chuyên mục Blog: cột phải Quan tâm/Bài viết nổi bật dùng div không có aside"><div class="shot-cap">Ảnh chụp live 15/12 (Chuyên mục Blog): Cột phải 0 &lt;aside&gt;, thẻ bài 0 &lt;article&gt;.</div></div>
+    </td>
+    <td>Bọc cột phụ và widget tính lương bằng <code class="wrap">&lt;aside aria-label="Công cụ và bài viết nổi bật"&gt;</code>.</td>
+    <td>Tách biệt công cụ và khối gợi ý phụ khỏi mạch nội dung chính của bài viết hoặc chuyên mục.</td>
   </tr>
 </table>
 </div>
@@ -346,18 +372,22 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
 <h3>4B. Blog Hub (<code>/vi/talentcommunity</code>) &amp; Trang Chuyên mục (<code>/vi/talentcommunity/bi-quyet-tim-viec</code>)</h3>
 <div class="tw">
 <table class="diff">
-  <tr><th>Vùng DNA / Thẻ HTML5</th><th>Hiện trạng (đo 15/12/2026)</th><th>Chỉnh thành</th><th>Lý do</th></tr>
+  <tr><th>Vùng DNA / Thẻ HTML5</th><th>Nhóm trang áp dụng</th><th>Hiện trạng (đo 15/12/2026)</th><th>Chỉnh thành</th><th>Lý do</th></tr>
   <tr>
-    <td><b>Thứ bậc Heading danh sách bài</b><br><code>&lt;h4&gt;/&lt;h5&gt;</code> → <code>&lt;h2&gt;/&lt;h3&gt;</code></td>
-    <td>Blog Hub có <b>12 lần nhảy cấp (<code>H2→H4</code>, <code>H2→H5</code>)</b> với <b>87 thẻ <code>&lt;h5&gt;</code></b> (nhiều thẻ <code>&lt;h4&gt;/&lt;h5&gt;</code> trống không có chữ).</td>
-    <td>Chuẩn hóa: <code>&lt;h1&gt;</code> tiêu đề Hub/Chuyên mục → <code>&lt;h2&gt;</code> tên từng nhóm chuyên mục → <code>&lt;h3&gt;</code> tiêu đề từng thẻ bài viết. Xóa toàn bộ thẻ heading rỗng.</td>
-    <td>Khôi phục cây phân cấp liền mạch <code>H1 → H2 → H3</code>; tránh dùng heading cấp 5 để thay thế thuộc tính cỡ chữ CSS.</td>
+    <td><b>Thứ bậc Heading danh sách bài</b><br><code>&lt;h4&gt;</code> / <code>&lt;h5&gt;</code> → <code>&lt;h2&gt;</code> / <code>&lt;h3&gt;</code></td>
+    <td><span class="pg">Blog Hub</span><span class="pg">Blog Chuyên mục</span></td>
+    <td>Blog Hub có <b>12 lần nhảy cấp (<code>H2→H4</code>, <code>H2→H5</code>)</b> với <b>87 thẻ <code>&lt;h5&gt;</code></b> (nhiều thẻ <code>&lt;h4&gt;</code>/<code>&lt;h5&gt;</code> rỗng chữ).
+      <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_blog-hub-h5-skips_desktop.png" alt="Blog Hub nhảy cấp trực tiếp từ H2 Bí quyết tìm việc xuống H5 tiêu đề bài viết"><div class="shot-cap">Ảnh chụp live 15/12 (Blog Hub): H2 «Bí quyết tìm việc» nhảy thẳng xuống H5 thẻ bài.</div></div>
+    </td>
+    <td>Chuẩn hóa: <code>&lt;h1&gt;</code> tiêu đề Hub/Chuyên mục → <code>&lt;h2&gt;</code> tên từng nhóm chuyên mục → <code>&lt;h3&gt;</code> tiêu đề thẻ bài viết. Xóa toàn bộ thẻ heading rỗng.</td>
+    <td>Khôi phục cây phân cấp liền mạch <code>H1 → H2 → H3</code>; không dùng heading cấp 5 để thay thế thuộc tính cỡ chữ CSS.</td>
   </tr>
   <tr>
     <td><b>Thẻ bài viết (Post Card)</b><br><code>&lt;div&gt;</code> → <code>&lt;article&gt;</code> + <code>&lt;time&gt;</code></td>
-    <td><b>0 thẻ <code>&lt;article&gt;</code></b> và <b>0 thẻ <code>&lt;time&gt;</code></b> trên cả Blog Hub lẫn Trang Chuyên mục.</td>
-    <td>Bọc mỗi thẻ bài viết bằng <code>&lt;article&gt;</code> gồm: ảnh thumbnail, <code>&lt;h3&gt;&lt;a&gt;Tiêu đề&lt;/a&gt;&lt;/h3&gt;</code>, tóm tắt <code>&lt;p&gt;</code>, ngày đăng <code>&lt;time datetime="YYYY-MM-DD"&gt;</code>.</td>
-    <td>Định nghĩa rõ ranh giới từng bài viết trong trang danh sách và gắn tín hiệu ngày xuất bản máy đọc được.</td>
+    <td><span class="pg">Blog Hub</span><span class="pg">Blog Chuyên mục</span></td>
+    <td><b>0 thẻ <code>&lt;article&gt;</code></b> và <b>0 thẻ <code>&lt;time&gt;</code></b> trên cả Blog Hub lẫn Trang Chuyên mục (xem ảnh Chuyên mục ở mục 4A).</td>
+    <td>Bọc mỗi thẻ bài viết bằng <code>&lt;article&gt;</code> gồm ảnh thumbnail, <code>&lt;h3&gt;&lt;a&gt;Tiêu đề&lt;/a&gt;&lt;/h3&gt;</code>, tóm tắt <code>&lt;p&gt;</code>, ngày đăng <code>&lt;time datetime="YYYY-MM-DD"&gt;</code>.</td>
+    <td>Định nghĩa ranh giới từng bài viết trong danh sách và gắn tín hiệu ngày xuất bản máy đọc được.</td>
   </tr>
 </table>
 </div>
@@ -365,29 +395,37 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
 <h3>4C. Bài viết Blog chi tiết (mẫu <code>truot-phong-van-nhieu-lan...35A5374E.html</code>)</h3>
 <div class="tw">
 <table class="diff">
-  <tr><th>Vùng DNA / Thẻ HTML5</th><th>Hiện trạng (đo 15/12/2026)</th><th>Chỉnh thành</th><th>Lý do</th></tr>
+  <tr><th>Vùng DNA / Thẻ HTML5</th><th>Nhóm trang áp dụng</th><th>Hiện trạng (đo 15/12/2026)</th><th>Chỉnh thành</th><th>Lý do</th></tr>
   <tr>
     <td><b>Breadcrumb bài viết</b><br><code>&lt;section&gt;</code> → <code>&lt;nav&gt;</code> + <code>&lt;ol&gt;</code></td>
-    <td>Đang bọc bằng <code>&lt;section class="cb-career-advice-detail-breakcrumb"&gt;</code> (<code>0</code> thẻ <code>&lt;nav&gt;</code>).</td>
-    <td>Đổi sang <code>&lt;nav aria-label="Breadcrumb"&gt;&lt;ol&gt;&lt;li&gt;&lt;a&gt;...&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;&lt;/nav&gt;</code>.</td>
+    <td><span class="pg">Blog Detail</span></td>
+    <td>Đang bọc bằng <code>&lt;section class="cb-career-advice-detail-breakcrumb"&gt;</code> (<code>0</code> thẻ <code>&lt;nav&gt;</code>).
+      <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_blog-detail-breadcrumb-article_desktop.png" alt="Bài viết Blog chi tiết: Breadcrumb dùng section, bài viết không bọc article, không có time"><div class="shot-cap">Ảnh chụp live 15/12 (Blog Detail): Breadcrumb &lt;section&gt; (0 &lt;nav&gt;) &amp; bài viết 0 &lt;article&gt;, 0 &lt;time&gt;.</div></div>
+    </td>
+    <td>Đổi sang <code class="wrap">&lt;nav aria-label="Breadcrumb"&gt;&lt;ol&gt;&lt;li&gt;&lt;a&gt;...&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;&lt;/nav&gt;</code>.</td>
     <td>Đúng chuẩn HTML5 và WAI-ARIA cho đường dẫn phân cấp theo thứ tự (<code>&lt;ol&gt;</code>).</td>
   </tr>
   <tr>
     <td><b>Khung bao bài viết &amp; Ngày đăng</b><br><code>&lt;article&gt;</code> · <code>&lt;header&gt;</code> · <code>&lt;time datetime&gt;</code></td>
-    <td><b>0 thẻ <code>&lt;article&gt;</code></b> và <b>0 thẻ <code>&lt;time&gt;</code></b> cho toàn bộ nội dung bài viết chi tiết.</td>
-    <td>Bọc trọn bài viết trong <code>&lt;article&gt;</code> (bên trong <code>&lt;main&gt;</code>); phần đầu bài đặt trong <code>&lt;header&gt;</code> gồm <code>&lt;h1&gt;</code>, tác giả và <code>&lt;time datetime="YYYY-MM-DD"&gt;</code> (ngày đăng / cập nhật).</td>
-    <td>Giúp Google và bộ máy AI tách chính xác ranh giới bài viết chính khỏi phần bình luận, widget và bài liên quan xung quanh.</td>
+    <td><span class="pg">Blog Detail</span></td>
+    <td><b>0 thẻ <code>&lt;article&gt;</code></b> và <b>0 thẻ <code>&lt;time&gt;</code></b> cho toàn bộ nội dung bài viết chi tiết (xem ảnh trên).</td>
+    <td>Bọc trọn bài viết trong <code>&lt;article&gt;</code> (bên trong <code>&lt;main&gt;</code>); phần đầu bài đặt trong <code>&lt;header&gt;</code> gồm <code>&lt;h1&gt;</code>, tác giả và <code>&lt;time datetime="YYYY-MM-DD"&gt;</code>.</td>
+    <td>Giúp Google và bộ máy AI tách chính xác ranh giới bài viết chính khỏi widget và bài liên quan xung quanh.</td>
   </tr>
   <tr>
-    <td><b>Thân bài (Nội dung biên tập)</b><br><code>&lt;h2&gt;/&lt;h3&gt;</code> · <code>&lt;p&gt;</code> · <code>&lt;ol&gt;/&lt;ul&gt;</code> · <code>&lt;table&gt;</code> · <code>&lt;picture&gt;</code> · <code>&lt;figure&gt;</code> · <code>&lt;blockquote&gt;</code></td>
-    <td>Thân bài mẫu đã khá tốt: <code>H1→H2→H3</code> sạch, <code>ol=1</code>, <code>ul=25</code>, <code>table=1</code> có đủ <code>&lt;thead&gt;/&lt;th&gt;</code>, 2 ảnh thân bài đã dùng <code>&lt;picture&gt;</code> + <code>&lt;figure&gt;/&lt;figcaption&gt;</code>; chưa có <code>&lt;blockquote&gt;</code> (0).</td>
-    <td><b>Chuẩn hóa thành quy tắc CMS bắt buộc cho mọi bài mới:</b><br>• Bước hướng dẫn có thứ tự → <code>&lt;ol&gt;&lt;li&gt;</code>; liệt kê → <code>&lt;ul&gt;&lt;li&gt;</code>.<br>• Bảng số liệu → <code>&lt;table&gt;</code> kèm <code>&lt;thead&gt;&lt;th&gt;</code>.<br>• Định nghĩa cốt lõi / trích dẫn luật → <code>&lt;blockquote&gt;</code>.<br>• Ảnh minh họa nội dung → <code>&lt;figure&gt;&lt;picture&gt;...&lt;img&gt;&lt;/picture&gt;&lt;figcaption&gt;...&lt;/figcaption&gt;&lt;/figure&gt;</code>.</td>
-    <td>Giữ đồng nhất chất lượng markup cho toàn bộ bài viết Blog xuất bản mới; chú thích nằm sát ảnh trong <code>&lt;figure&gt;</code> giữ trọn ngữ cảnh hình ảnh.</td>
+    <td><b>Thân bài (Nội dung biên tập)</b><br><code>&lt;h2&gt;</code>/<code>&lt;h3&gt;</code> · <code>&lt;p&gt;</code> · <code>&lt;ol&gt;</code>/<code>&lt;ul&gt;</code> · <code>&lt;table&gt;</code> · <code>&lt;picture&gt;</code> · <code>&lt;figure&gt;</code> · <code>&lt;blockquote&gt;</code></td>
+    <td><span class="pg">Blog Detail</span><br><span class="sm">CMS biên tập bài mới</span></td>
+    <td>Thân bài mẫu đã tốt: <code>H1→H2→H3</code> sạch, <code>ol=1</code>, <code>ul=25</code>, <code>table=1</code> có đủ <code>&lt;thead&gt;</code>/<code>&lt;th&gt;</code>, 2 ảnh thân bài dùng <code>&lt;picture&gt;</code> + <code>&lt;figure&gt;</code>/<code>&lt;figcaption&gt;</code>; <code>blockquote=0</code>.</td>
+    <td><b>Chuẩn hóa quy tắc CMS cho mọi bài mới:</b><br>• Bước có thứ tự → <code>&lt;ol&gt;</code>/<code>&lt;li&gt;</code>; liệt kê → <code>&lt;ul&gt;</code>/<code>&lt;li&gt;</code>.<br>• Bảng số liệu → <code>&lt;table&gt;</code> kèm <code>&lt;thead&gt;</code>/<code>&lt;th&gt;</code>.<br>• Định nghĩa cốt lõi / trích dẫn luật → <code>&lt;blockquote&gt;</code>.<br>• Ảnh minh họa → <code>&lt;figure&gt;</code> + <code>&lt;picture&gt;</code> + <code>&lt;figcaption&gt;</code>.</td>
+    <td>Giữ đồng nhất chất lượng markup cho toàn bộ bài viết Blog xuất bản mới; chú thích nằm sát ảnh giữ trọn ngữ cảnh hình ảnh.</td>
   </tr>
   <tr>
-    <td><b>Khối bài viết liên quan cuối bài</b><br><code>&lt;h5&gt;</code> → <code>&lt;aside&gt;</code> + <code>&lt;h2&gt;/&lt;h3&gt;</code></td>
-    <td>Đang nhảy cấp trực tiếp <b><code>H2 → H5</code></b> (6 thẻ <code>&lt;h5&gt;</code>) và nằm chung mạch với thân bài.</td>
-    <td>Đặt ngoài <code>&lt;article&gt;</code> bài chính, bọc trong <code>&lt;aside aria-label="Bài viết liên quan"&gt;</code> với <code>&lt;h2&gt;Bài viết liên quan&lt;/h2&gt;</code> và từng thẻ bài dùng <code>&lt;article&gt;&lt;h3&gt;...&lt;/h3&gt;&lt;/article&gt;</code>.</td>
+    <td><b>Khối bài viết liên quan cuối bài</b><br><code>&lt;h5&gt;</code> → <code>&lt;aside&gt;</code> + <code>&lt;h2&gt;</code>/<code>&lt;h3&gt;</code></td>
+    <td><span class="pg">Blog Detail</span></td>
+    <td>Đang nhảy cấp trực tiếp <b><code>H2 → H5</code></b> (6 thẻ <code>&lt;h5&gt;</code>) và nằm chung mạch với thân bài.
+      <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_blog-detail-related-h5-widget_desktop.png" alt="Khối bài viết liên quan cuối bài Blog chi tiết dùng thẻ h5 nhảy cấp H2 sang H5"><div class="shot-cap">Ảnh chụp live 15/12 (Blog Detail): Khối bài liên quan dùng &lt;h5&gt; (nhảy H2→H5, 0 &lt;aside&gt;).</div></div>
+    </td>
+    <td>Đặt ngoài <code>&lt;article&gt;</code> bài chính, bọc trong <code class="wrap">&lt;aside aria-label="Bài viết liên quan"&gt;</code> với <code>&lt;h2&gt;</code> và từng thẻ bài dùng <code>&lt;article&gt;&lt;h3&gt;...&lt;/h3&gt;&lt;/article&gt;</code>.</td>
     <td>Xóa lỗi nhảy cấp <code>H2→H5</code> và ngăn tiêu đề bài liên quan trộn lẫn vào cấu trúc nội dung bài chính.</td>
   </tr>
 </table>
@@ -435,13 +473,13 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
   <tr><th style="width:52%">Việc cần làm</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
   <tr>
     <td><ol>
-      <li>Đổi <code>cb-career-advice-nav</code> sang <code>&lt;nav&gt;</code>, bỏ 2 thẻ <code>&lt;h4&gt;Danh mục&lt;/h4&gt;</code>; đổi breadcrumb bài viết sang <code>&lt;nav&gt;&lt;ol&gt;</code>.</li>
+      <li>Đổi <code>cb-career-advice-nav</code> sang <code>&lt;nav&gt;</code>, bỏ 2 thẻ <code>&lt;h4&gt;Danh mục&lt;/h4&gt;</code>; đổi breadcrumb bài viết sang <code>&lt;nav&gt;</code> + <code>&lt;ol&gt;</code>.</li>
       <li>Blog Hub &amp; Chuyên mục: bỏ 87 thẻ <code>&lt;h5&gt;</code> &amp; heading rỗng, chuẩn hóa <code>H1→H2→H3</code>; bọc mỗi thẻ bài bằng <code>&lt;article&gt;</code> + <code>&lt;time datetime&gt;</code>.</li>
       <li>Bài chi tiết: bọc trọn bài bằng <code>&lt;article&gt;</code> + <code>&lt;header&gt;</code> + <code>&lt;time datetime&gt;</code>; đưa widget &amp; bài liên quan vào <code>&lt;aside&gt;</code> (<code>H2→H3</code>, bỏ <code>&lt;h5&gt;</code>).</li>
     </ol></td>
     <td><ol>
       <li>0 thẻ heading đứng trước <code>&lt;h1&gt;</code> và 0 lỗi nhảy cấp heading trên Blog Hub, Chuyên mục, Bài chi tiết.</li>
-      <li>Bài chi tiết có 1 <code>&lt;article&gt;</code> chính + <code>&lt;time datetime&gt;</code> + <code>&lt;nav aria-label="Breadcrumb"&gt;</code> + <code>&lt;aside&gt;</code>; Blog Hub/Chuyên mục có <code>&lt;article&gt;</code> cho từng thẻ bài.</li>
+      <li>Bài chi tiết có 1 <code>&lt;article&gt;</code> chính + <code>&lt;time datetime&gt;</code> + <code class="wrap">&lt;nav aria-label="Breadcrumb"&gt;</code> + <code>&lt;aside&gt;</code>; Blog Hub/Chuyên mục có <code>&lt;article&gt;</code> cho từng thẻ bài.</li>
     </ol></td>
   </tr>
 </table></div>
@@ -449,17 +487,17 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
 <!-- ============ MỤC 5: RÀ SOÁT CHI TIẾT GTM ============ -->
 <h2 id="tracking-gtm" data-toc="5. Rà soát chi tiết GTM" data-p="p0"><span class="tag p0">GTM</span>5. Rà soát chi tiết Tracking trong <code>GTM-KTKWM2</code> (2 hành động: Gỡ ngay &amp; Rà chốt)</h2>
 <div class="hm"><span><b>Nguồn đo</b> <code>gtm.js?id=GTM-KTKWM2</code> (682 KB, đo 15/12/2026)</span><span><b>Phụ trách</b> Marketing / Tracking (không chiếm sprint Dev app)</span><span><a href="#task-gtm">Nghiệm thu mục 5</a></span></div>
-<p>Phân tích trực tiếp bên trong container <code>GTM-KTKWM2</code> để đội Marketing/Tracking thao tác chính xác theo từng <code>tag_id</code> với đúng 2 hành động: <b>(A) Chắc chắn gỡ ngay</b> và <b>(B) Rà chốt Giữ / Gỡ</b>.</p>
+<p>Phân tích trực tiếp bên trong container <code>GTM-KTKWM2</code> theo từng <code>tag_id</code> với đúng 2 hành động: <b>(5A) Chắc chắn gỡ ngay</b> và <b>(5B) Marketing rà chốt Giữ / Gỡ</b>.</p>
 
 <h3>5A. Hành động 1 — CHẮC CHẮN GỠ NGAY (0 rủi ro, không ảnh hưởng báo cáo)</h3>
 <div class="tw">
-<table class="diff">
+<table class="gtm">
   <tr><th>Mã / Thành phần</th><th>Hiện trạng trong <code>GTM-KTKWM2</code></th><th>Chỉnh thành</th><th>Lý do</th></tr>
   <tr>
     <td><code>UA-29093916-1</code><br>(<code>tag_id: 4</code> + transaction)</td>
     <td>Đang chạy tag <code>__ua</code> (<code>TRACK_PAGEVIEW</code> &amp; <code>TRACK_TRANSACTION</code>) kèm thư viện <code>analytics.js</code>.</td>
     <td><b>Xóa hẳn tag</b> khỏi container GTM.</td>
-    <td>Google đã ngừng toàn bộ Universal Analytics từ 07/2024; mã này chỉ làm nặng container và tốn CPU main-thread vô ích.</td>
+    <td>Google đã ngừng toàn bộ Universal Analytics từ 07/2024; mã này chỉ làm nặng container và tốn CPU main-thread.</td>
   </tr>
   <tr>
     <td><code>UA-29093916-8</code><br>(<code>tag_id: 5</code> + 2 tag event)</td>
@@ -478,30 +516,30 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
 
 <h3>5B. Hành động 2 — BẢNG RÀ SOÁT ĐỂ MARKETING CHỐT GIỮ / GỠ TỪNG MÃ</h3>
 <div class="tw">
-<table class="diff">
-  <tr><th>Nhóm &amp; Mã (<code>tag_id</code>)</th><th>Hiện trạng trong <code>GTM-KTKWM2</code></th><th>Đề xuất hành động</th><th>Lý do &amp; câu hỏi xác nhận</th></tr>
+<table class="gtm">
+  <tr><th>Nhóm &amp; Mã (<code>tag_id</code>)</th><th>Hiện trạng trong <code>GTM-KTKWM2</code></th><th>Đề xuất hành động</th><th>Lý do &amp; điểm cần xác nhận</th></tr>
   <tr>
     <td><b>GA4 chính SEO</b><br><code>G-649BTQ328X</code> (19 tag)</td>
     <td><code>tag_id: 88</code> (<code>send_page_view: true</code>) + <code>tag_id: 209</code> (event <b><code>Applythanks</code></b>) và 17 tag sự kiện khác.</td>
     <td><span class="st ok">BẮT BUỘC GIỮ</span></td>
-    <td>Đây là property GA4 chính phục vụ đo KPI Pageview và <code>Applythanks</code> của dự án.</td>
+    <td>Property GA4 chính phục vụ đo KPI Pageview và <code>Applythanks</code> của dự án.</td>
   </tr>
   <tr>
     <td><b>5 mã GA4 nghi dư thừa cao nhất</b><br><code>G-6W94C972VK</code> (#240)<br><code>G-VDY4EX4H0P</code> (#242)<br><code>G-BPPHEXV5MW</code> (#243)<br><code>G-H0F7M36D44</code> (#244)<br><code>G-DDKGVNZ9BG</code> (#219)</td>
     <td>Mỗi mã chỉ có <b>đúng 1 tag <code>send_page_view: true</code></b>, <b>không gắn bất kỳ event chuyển đổi nào</b> trong GTM.</td>
-    <td><span class="st bad">ƯU TIÊN RÀ ĐỂ GỠ</span><br>Marketing kiểm tra xem còn dùng báo cáo hay không; nếu là property test/chiến dịch cũ → <b>Tạm dừng / Xóa</b>.</td>
-    <td>5 property chạy song song chỉ để gửi <code>page_view</code> lặp lại trên mọi lượt truy cập, gây phình container và tăng số request gửi ra ngoài.</td>
+    <td><span class="st bad">ƯU TIÊN RÀ ĐỂ GỠ</span><br>Marketing kiểm tra xem còn dùng báo cáo hay không; nếu là bản test / chiến dịch cũ → <b>Tạm dừng / Xóa</b>.</td>
+    <td>5 property chạy song song chỉ để gửi <code>page_view</code> lặp lại trên mọi lượt truy cập, gây phình container và tăng số request ra ngoài.</td>
   </tr>
   <tr>
-    <td><b>7 mã GA4 theo sản phẩm / chiến dịch PMax</b><br><code>G-9WDL9JQ84J</code> (#383 · <code>create_cv_success</code>)<br><code>G-6ZG50DXMHR</code> (#245 · 9 tag · <code>CareerMap</code>)<br><code>G-5DHSN6BF4M</code> (#249 · 3 tag · <code>VNSalary</code>)<br><code>G-36EK1ZC3GR</code> (#247 · <code>PMAX VLTT</code>)<br><code>G-969YXT99VC</code> (#300 · <code>PMAX VLVNN</code>)<br><code>G-HENT922PC6</code> (#246 · <code>PMAX VLIT</code>)<br><code>G-NVKW3M996C</code> (#298 · <code>PMAX VLTN</code>)</td>
-    <td>Mỗi mã gắn theo 1 nhánh sản phẩm (CV Hay, CareerMap, VNSalary) hoặc 1 chiến dịch PMax (VLTT, VLVNN, VLIT, VLTN) và đều bật <code>send_page_view: true</code>.</td>
-    <td><span class="st warn">RÀ THEO CHIẾN DỊCH</span><br>• Chiến dịch PMax nào đã kết thúc → <b>Gỡ</b>.<br>• Nhánh còn chạy → giới hạn trigger chỉ bắn đúng URL sản phẩm (vd <code>G-9WDL9JQ84J</code> chỉ bắn ở <code>/cv-hay*</code>).</td>
-    <td>Tránh việc mã đo của CV Hay, CareerMap hay các chiến dịch PMax cũ vẫn tải và bắn dữ liệu trên mọi trang Job Listing và Blog.</td>
+    <td><b>7 mã GA4 theo sản phẩm / chiến dịch PMax</b><br><code>G-9WDL9JQ84J</code> (#383 · CV Hay)<br><code>G-6ZG50DXMHR</code> (#245 · 9 tag · CareerMap)<br><code>G-5DHSN6BF4M</code> (#249 · 3 tag · VNSalary)<br><code>G-36EK1ZC3GR</code> (#247 · PMAX VLTT)<br><code>G-969YXT99VC</code> (#300 · PMAX VLVNN)<br><code>G-HENT922PC6</code> (#246 · PMAX VLIT)<br><code>G-NVKW3M996C</code> (#298 · PMAX VLTN)</td>
+    <td>Mỗi mã gắn theo 1 nhánh sản phẩm hoặc chiến dịch PMax và đều bật <code>send_page_view: true</code>.</td>
+    <td><span class="st warn">RÀ THEO CHIẾN DỊCH</span><br>• Chiến dịch PMax đã kết thúc → <b>Gỡ</b>.<br>• Nhánh còn chạy → giới hạn trigger chỉ bắn đúng URL sản phẩm (vd <code>G-9WDL9JQ84J</code> chỉ bắn ở <code>/cv-hay*</code>).</td>
+    <td>Tránh việc mã đo của CV Hay, CareerMap hay chiến dịch PMax cũ vẫn tải và bắn dữ liệu trên mọi trang Job Listing và Blog.</td>
   </tr>
   <tr>
-    <td><b>Ads &amp; Retargeting</b><br><code>AW-860177919</code> (#379)<br>Criteo (<code>dynamic.criteo.com</code>)<br>RTB (<code>tags.creativecdn.com</code>)<br>Facebook Pixel (+ Zalo)</td>
+    <td><b>Ads &amp; Retargeting</b><br><code>AW-860177919</code> (#379)<br>Criteo (<code class="wrap">dynamic.criteo.com</code>)<br>RTB (<code class="wrap">tags.creativecdn.com</code>)<br>Facebook Pixel (+ Zalo)</td>
     <td>Đang tải trong cùng container GTM-KTKWM2 và bắn sớm khi mở trang.</td>
-    <td><span class="st warn">RÀ &amp; TRÌ HOÃN TRIGGER</span><br>Chiến dịch Criteo/RTB nào đã dừng → <b>Gỡ</b>; thẻ còn chạy đổi trigger sang <b>Window Loaded</b> hoặc sau tương tác đầu tiên.</td>
+    <td><span class="st warn">RÀ &amp; TRÌ HOÃN TRIGGER</span><br>Chiến dịch Criteo/RTB đã dừng → <b>Gỡ</b>; thẻ còn chạy đổi trigger sang <b>Window Loaded</b> hoặc sau tương tác đầu tiên.</td>
     <td>Giảm tắc nghẽn main-thread ở giai đoạn tải ban đầu (tác động trực tiếp <code>INP</code> trên di động) mà vẫn giữ đủ dữ liệu quảng cáo.</td>
   </tr>
 </table>
@@ -528,17 +566,22 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
 <div class="tw">
 <table>
   <tr><th>Hạng mục</th><th>Phân loại</th><th>Lý do không đưa vào tài liệu này</th></tr>
-  <tr><td>HTML Job Listing &gt; 2 MB / RSC Payload</td><td><span class="st mut">Đã gửi ở luồng khác</span></td><td>Đã gửi chi tiết ở <b>mục #1 tài liệu kỹ thuật ngày 27/11/2026</b>; theo dõi nghiệm thu theo luồng đó để tránh lặp task cho Dev.</td></tr>
+  <tr><td>HTML Job Listing &gt; 2 MB / RSC Payload</td><td><span class="st mut">Đã gửi ở luồng khác</span></td><td>Đã gửi chi tiết ở <b>mục #1 tài liệu kỹ thuật ngày 27/11/2026</b>; theo dõi nghiệm thu theo luồng đó.</td></tr>
   <tr><td>Bật HTTP/2 (kèm Brotli) trên <code>careerviet.vn</code></td><td><span class="st mut">Tạm hoãn theo hạ tầng</span></td><td>Đội hạ tầng CareerViet đang chủ động tạm chuyển HTTP/1 và sẽ bật lại HTTP/2 sau.</td></tr>
-  <tr><td>Schema <code>CollectionPage + ItemList</code></td><td><span class="st mut">Chuyển sang luồng Entity</span></td><td>Thuộc phạm vi công đoạn Entity / Structured Data, tách riêng khỏi tài liệu Semantic HTML5.</td></tr>
-  <tr><td>Task Giảm DOM Job Listing tách riêng</td><td><span class="st mut">Đã gộp</span></td><td>Phần gỡ 249 skeleton &amp; 151 SVG inline đã có ở mục #17 ngày 27/11; phần tinh gọn <code>&lt;div&gt;</code> bọc thừa đã gộp thẳng vào quy chuẩn Job Card ở <a href="#job-listing">mục 3</a>.</td></tr>
+  <tr><td>Schema <code>CollectionPage</code> + <code>ItemList</code></td><td><span class="st mut">Chuyển sang luồng Entity</span></td><td>Thuộc công đoạn Entity / Structured Data, tách riêng khỏi tài liệu Semantic HTML5.</td></tr>
+  <tr><td>Task Giảm DOM Job Listing tách riêng</td><td><span class="st mut">Đã gộp</span></td><td>Phần gỡ 249 skeleton &amp; 151 SVG inline đã có ở mục #17 ngày 27/11; phần tinh gọn <code>&lt;div&gt;</code> bọc thừa đã gộp vào Job Card ở <a href="#job-listing">mục 3</a>.</td></tr>
   <tr><td>CSR Job Listing &amp; Ảnh JPEG NTD bypass Next Image</td><td><span class="st ok">Đã hoàn thành</span></td><td>Đo live 15/12 xác nhận đã SSR đủ 50 tin (~5.300 từ) và 0 ảnh JPEG tĩnh bypass <code>/_next/image</code>.</td></tr>
-  <tr><td>Gộp 3 bộ icon font · 155 <code>&lt;em&gt;</code> icon · Cache 30d→1y · AVIF · Web App Manifest · Dọn toàn bộ cảnh báo W3C · <code>&lt;strong&gt;</code> SEO footer</td><td><span class="st mut">Lược bỏ (tác động SEO thấp)</span></td><td>Công triển khai/QA cao nhưng tác động SEO biên hoặc bằng 0. Riêng quy ước không bọc <code>&lt;strong&gt;</code> trong <code>&lt;h2&gt;/&lt;h3&gt;</code> chuyển nội bộ đội Content tự áp dụng cho bài mới.</td></tr>
+  <tr><td>Gộp 3 bộ icon font · 155 <code>&lt;em&gt;</code> icon · Cache 30d→1y · AVIF · Web App Manifest · Dọn toàn bộ cảnh báo W3C · <code>&lt;strong&gt;</code> SEO footer</td><td><span class="st mut">Lược bỏ (tác động SEO thấp)</span></td><td>Công triển khai/QA cao nhưng tác động SEO biên hoặc bằng 0. Quy ước không bọc <code>&lt;strong&gt;</code> trong <code>&lt;h2&gt;</code>/<code>&lt;h3&gt;</code> chuyển nội bộ đội Content tự áp dụng cho bài mới.</td></tr>
 </table>
 </div>
 
-<div class="foot">GTV SEO · Quy chuẩn Semantic HTML5 theo nhóm trang (Chung · Job Listing · Blog) &amp; Rà soát chi tiết GTM-KTKWM2 · Cập nhật 15/12/2026, đồng bộ 1-1 với Google Sheet tab «2.2 Technical Advance - Semantic HTML5 (15/12)» (gid=472217579).</div>
+<div class="foot">GTV SEO · Quy chuẩn Semantic HTML5 theo nhóm trang (Chung · Job Listing · Blog) kèm ảnh chụp trực tiếp ngày 15/12/2026 &amp; Rà soát chi tiết GTM-KTKWM2 · Đồng bộ 1-1 với Google Sheet tab «2.2 Technical Advance - Semantic HTML5 (15/12)» (gid=472217579).</div>
 </main>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+  <img alt="">
+  <div class="lb-cap"></div>
 </div>
 
 <script>
@@ -565,6 +608,12 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
   document.getElementById('oa').onclick=function(){all(true)};
   document.getElementById('ca').onclick=function(){all(false)};
   window.addEventListener('beforeprint',function(){all(true)});
+  var lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.lb-cap');
+  [].forEach.call(document.querySelectorAll('img.shot'),function(im){
+    im.onclick=function(){li.src=im.src;lc.textContent=im.alt||'';lb.style.display='flex'};
+  });
+  lb.onclick=function(){lb.style.display='none'};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.style.display='none'});
   [].forEach.call(document.querySelectorAll('button.cp'),function(btn){
     btn.addEventListener('click',function(){
       var hd=btn.closest('.code-hd');
