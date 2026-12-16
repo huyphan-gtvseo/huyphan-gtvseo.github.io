@@ -173,7 +173,7 @@ table.tk td p{margin:0}
   <b>Ba ý chính.</b>
   <ol>
     <li><b>Audit tổng thể Blog &amp; Gỡ phạt (Nhóm I — cần CRV duyệt):</b> (1) Đổi cấu trúc Blog Hub &amp; URL từ <b>35 chuyên mục cũ → 21 chuyên mục mới</b> + xử lý <b>18 cặp trùng 2 URL</b> (<a href="#h1">#1</a>); (2) Thực thi Action dọn <b>23.288 → 2.211 URL (-90,5%)</b> và <b>12.584 → 1.167 bài viết</b> (<a href="#h2">#2</a>: 530 bài SEO giữ lại <b>62% clicks nhóm bài 200 live</b> + 637 bài Brand/Sự kiện; toàn bộ nhánh Blog <code>/en/talentcommunity/*</code> trả <b>410 Gone</b> và <b>tắt hẳn chức năng tạo bản EN</b> trên CMS Blog).</li>
-    <li><b>9 hạng mục P0 cần xử lý ngay:</b> 2 mục Audit &amp; Gỡ phạt (<a href="#h1">#1</a>–<a href="#h2">#2</a>); 3 lỗi Technical nền tảng (<a href="#h3">#3</a> gỡ Tag/chặn Search, <a href="#h5">#5</a> sửa phân trang <code>/1</code>, <code>/999</code>, <code>410</code> cho <code>?page=N</code>, <a href="#h7">#7</a> chuẩn hóa Sitemap Blog bỏ giới hạn 2.000 URL &amp; lọc 69% link 307/308); 3 công cụ CMS cốt lõi (<a href="#h11">#11</a> tách Title/Meta/Slug khỏi H1, <a href="#h12">#12</a> Auto-301 &amp; bulk 410/301, <a href="#h13">#13</a> Meta Robots &amp; Custom Canonical); và 1 mục UI/Schema (<a href="#h17">#17</a> hiển thị Tác giả + Ngày thật &amp; bỏ <code>dateModified</code> giả).</li>
+    <li><b>9 hạng mục P0 cần xử lý ngay:</b> 2 mục Audit &amp; Gỡ phạt (<a href="#h1">#1</a>–<a href="#h2">#2</a>); 3 lỗi Technical nền tảng (<a href="#h3">#3</a> gỡ Tag/chặn Search, <a href="#h5">#5</a> sửa phân trang <code>/1</code>, <code>/999</code>, <code>410</code> cho <code>?page=N</code>, <a href="#h7">#7</a> chuẩn hóa Sitemap Blog bỏ giới hạn 2.000 URL &amp; lọc 69% link 307/308); 3 công cụ CMS cốt lõi (<a href="#h11">#11</a> tách Title/Meta/Slug khỏi H1, <a href="#h12">#12</a> Auto-Redirect 301 khi đổi URL/Chuyên mục, <a href="#h13">#13</a> Meta Robots &amp; Custom Canonical); và 1 mục UI/Schema (<a href="#h17">#17</a> hiển thị Tác giả + Ngày thật &amp; bỏ <code>dateModified</code> giả).</li>
     <li><b>5 hạng mục P1</b> được chia đúng đội phụ trách: <b>Technical</b> (sửa typo <code>Xem trang1</code>), <b>CMS</b> (mô tả 21 chuyên mục, bài liên quan SSR — giữ index bình thường cho bài Sự kiện nghề nghiệp) và <b>UI hiển thị</b> (khôi phục biến dynamic <code>&#123;update_day&#125;</code> trên 33 bài, dọn H2/H3 sidebar &amp; chuẩn hóa TOC/FAQ).</li>
   </ol>
 </div>
@@ -188,7 +188,7 @@ table.tk td p{margin:0}
 <tr data-p="p1"><td class="n">9</td><td><a href="#h9">Sửa mẫu cứng Title/Meta rác trang Chuyên mục (- Talent community - Trang 1 &amp; lỗi &quot;Xem trang1&quot;)</a></td><td style="text-align:center"><span class="tag p1" style="margin:0">P1</span></td><td>Template sinh &lt;title&gt; và &lt;meta name=&quot;description&quot;&gt; của toàn bộ 21 trang Chuyên mục Blog</td><td class="n">22/12</td></tr>
 </table></div></details>
 <details class="ov-det" data-sec="cms"><summary>III. HẠNG MỤC ĐIỀU CHỈNH &amp; TỐI ƯU CMS (5 HẠNG MỤC: 3 P0 · 2 P1)</summary><div class="in" style="padding:0"><table class="ov-tbl"><colgroup><col style="width:42px"><col style="width:42%"><col style="width:62px"><col style="width:36%"><col style="width:86px"></colgroup><tr><th class="n">#</th><th>Hạng mục</th><th style="text-align:center">Mức</th><th>Nhóm trang chịu ảnh hưởng</th><th class="n">Deadline</th></tr><tr data-p="p0"><td class="n">11</td><td><a href="#h11">Tách độc lập trường SEO Title, Meta Description &amp; URL Slug khỏi H1 trong CMS</a></td><td style="text-align:center"><span class="tag p0" style="margin:0">P0</span></td><td>CMS quản trị Bài viết Blog &amp; CMS quản trị Chuyên mục Blog (21 chuyên mục)</td><td class="n">22/12</td></tr>
-<tr data-p="p0"><td class="n">12</td><td><a href="#h12">Cơ chế Auto-Redirect 301 khi đổi URL/Chuyên mục &amp; Trình quản lý Xóa 410 / Gộp 301 hàng loạt</a></td><td style="text-align:center"><span class="tag p0" style="margin:0">P0</span></td><td>CMS quản trị Bài viết, Chuyên mục &amp; module quản lý Redirect Blog</td><td class="n">22/12</td></tr>
+<tr data-p="p0"><td class="n">12</td><td><a href="#h12">Cơ chế Auto-Redirect 301 khi đổi URL/Chuyên mục</a></td><td style="text-align:center"><span class="tag p0" style="margin:0">P0</span></td><td>CMS quản trị Bài viết, Chuyên mục &amp; module quản lý Redirect Blog</td><td class="n">22/12</td></tr>
 <tr data-p="p0"><td class="n">13</td><td><a href="#h13">Mở trường chủ động chỉnh Meta Robots (index/noindex) &amp; Custom Canonical trong CMS</a></td><td style="text-align:center"><span class="tag p0" style="margin:0">P0</span></td><td>CMS quản trị Bài viết Blog &amp; CMS quản trị Chuyên mục Blog</td><td class="n">22/12</td></tr>
 <tr data-p="p1"><td class="n">14</td><td><a href="#h14">Mở 2 trường nhập nội dung mô tả trên trang Chuyên mục (Top Intro &amp; Bottom SEO Content)</a></td><td style="text-align:center"><span class="tag p1" style="margin:0">P1</span></td><td>CMS quản trị Chuyên mục &amp; giao diện 21 trang Chuyên mục mới</td><td class="n">26/12</td></tr>
 <tr data-p="p1"><td class="n">15</td><td><a href="#h15">Mở tính năng chọn Bài viết liên quan thủ công (Custom Related Posts) &amp; render SSR</a></td><td style="text-align:center"><span class="tag p1" style="margin:0">P1</span></td><td>CMS Bài viết Blog &amp; khối &quot;Bài viết liên quan&quot; trên trang chi tiết bài viết</td><td class="n">28/12</td></tr>
@@ -584,7 +584,7 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
 
 <!-- ============ HẠNG MỤC 12 ============ -->
 <section class="item-blk" id="blk-12" data-sec="cms" data-p="p0">
-<h2 id="h12" data-toc="12. Auto-Redirect 301 &amp; Bulk 410/301" data-p="p0" data-sec="cms"><span class="tag p0">P0</span>12. Cơ chế Auto-Redirect 301 khi đổi URL/Chuyên mục &amp; Trình quản lý Xóa 410 / Gộp 301 hàng loạt</h2>
+<h2 id="h12" data-toc="12. Cơ chế Auto-Redirect 301" data-p="p0" data-sec="cms"><span class="tag p0">P0</span>12. Cơ chế Auto-Redirect 301 khi đổi URL/Chuyên mục</h2>
 <div class="hm">
   <span><b>Mức</b> P0</span>
   <span><b>Phụ trách</b> CRV (Product + Dev)</span>
@@ -593,15 +593,15 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
   <span><a href="#task-12">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<div class="plain">CMS hiện chưa tự động tạo chuyển hướng <code>301</code> khi sửa đường dẫn hoặc chuyển bài sang chuyên mục mới, và chưa có công cụ import file <code>410/301</code> hàng loạt.</div>
+<div class="plain">CMS hiện chưa tự động tạo chuyển hướng <code>301</code> khi sửa đường dẫn hoặc chuyển bài sang chuyên mục mới.</div>
 <ul>
-  <li><b>Tại sao phải làm ngay (P0):</b> Đợt triển khai này cần chuyển <b>1.167 bài giữ lại</b> vào <b>21 chuyên mục mới</b>, gộp <code>301</code> cho <b>843 URL</b> và trả <code>410</code> cho <b>20.067 URL</b>. Nếu không có cơ chế Auto-301 (chống chuỗi A→B→C và chống vòng lặp) + import CSV, mọi lần chuyển chuyên mục đều có rủi ro rớt 404 hàng loạt.</li>
+  <li><b>Tại sao phải làm ngay (P0):</b> Đợt triển khai này cần chuyển <b>1.167 bài giữ lại</b> vào <b>21 chuyên mục mới</b> (và bảo toàn <b>11.363 backlinks / 339 referring domains</b> theo Ahrefs). Nếu không có cơ chế Auto-301 (chống chuỗi A→B→C và chống vòng lặp), mọi lần đổi slug hoặc chuyển chuyên mục đều có rủi ro rớt 404 hàng loạt.</li>
 </ul>
 <div class="urls"><b>URL / vị trí kiểm tra</b><span>CMS Admin -&gt; Bài viết / Quản lý Redirect Blog</span></div>
 <h3 id="task-12">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Auto-301: bất kỳ bài đã publish nào bị sửa URL Slug hoặc chuyển sang Chuyên mục mới làm đổi đường dẫn -&gt; hệ thống tự tạo rule HTTP 301 từ URL cũ sang URL mới (body rỗng, 1 hop).</li><li>Chống chuỗi &amp; vòng lặp: đổi nhiều lần (A-&gt;B-&gt;C) tự gom thẳng A-&gt;C và B-&gt;C; chặn lưu nếu tạo vòng lặp A-&gt;B-&gt;A; tự cập nhật Sitemap sang URL mới.</li><li>Trình quản lý Bulk 410/301 trong CMS: hỗ trợ import file CSV/Excel (URL nguồn, Action 410 hoặc 301, URL đích) để triển khai đợt dọn 20.067 URL Xóa và 843 URL Gộp 301.</li></ol></td><td><ol><li>Test đổi slug và chuyển chuyên mục 1 bài trên staging: URL cũ tự trả HTTP 301 về URL mới (1 hop).</li><li>Test đổi lần 2 (A-&gt;B-&gt;C): URL A trả 301 thẳng về C.</li><li>Test import CSV 10 URL mẫu (5 bài 410 + 5 bài 301): hệ thống chạy đúng status code.</li></ol></td></tr>
+  <tr><td><ol><li>Auto-301: bất kỳ bài đã publish nào bị sửa URL Slug hoặc chuyển sang Chuyên mục mới làm đổi đường dẫn -&gt; hệ thống tự tạo rule HTTP 301 từ URL cũ sang URL mới (body rỗng, 1 hop).</li><li>Chống chuỗi &amp; vòng lặp: đổi nhiều lần (A-&gt;B-&gt;C) tự gom thẳng A-&gt;C và B-&gt;C; chặn lưu nếu tạo vòng lặp A-&gt;B-&gt;A; tự cập nhật Sitemap sang URL mới.</li></ol></td><td><ol><li>Test đổi slug và chuyển chuyên mục 1 bài trên staging: URL cũ tự trả HTTP 301 về URL mới (1 hop).</li><li>Test đổi lần 2 (A-&gt;B-&gt;C): URL A trả 301 thẳng về C; Sitemap tự cập nhật URL mới.</li></ol></td></tr>
 </table></div>
 </section>
 
