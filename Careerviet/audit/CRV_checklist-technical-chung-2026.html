@@ -1386,12 +1386,18 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
   <tr>
     <td><b>Đầu trang · Tiêu đề chính</b><br><code>&lt;h1&gt;</code> + Skeleton</td>
     <td><span class="pg">Job Listing</span><br><span class="sm">Mọi trang <code class="cw">https://careerviet.vn/viec-lam/*</code></span></td>
-    <td>3/3 trang JL mẫu có <b>2 thẻ <code>&lt;h1&gt;</code> giống hệt nhau</b> trong HTML (1 ở khung loading <code class="cw">SearchJobResultLoading_listHeader</code> byte 37–70 KB; 1 trong <code class="cw">&lt;div hidden id="S:0"&gt;</code> byte 790–827 KB) + 249 nút skeleton chen ngay sau H1, trong đó có <b>6 thẻ <code>&lt;h4&gt;</code> rỗng</b> (lỗi nhảy cấp H1→H4 trong HTML gốc).
+    <td>3/3 trang JL mẫu có <b>2 thẻ <code>&lt;h1&gt;</code> giống hệt nhau</b> trong HTML gốc (kèm 249 nút skeleton chen ngay sau H1, trong đó có <b>6 thẻ <code>&lt;h4&gt;</code> rỗng</b> — lỗi nhảy cấp H1→H4):
+      <br>• <b>Vị trí 1 — <code>&lt;h1&gt;</code> THỪA (cố định ở 37–70 KB; mẫu <code>c2l8</code>: ~44 KB · dòng 24):</b> nằm trong khung chờ loading <code class="cw">SearchJobResultLoading_listHeader</code> (React Suspense fallback), chỉ là bản tạm và bị JS xóa bỏ khi chạy <code>$RC("B:0","S:0")</code>.
+      <br>• <b>Vị trí 2 — <code>&lt;h1&gt;</code> ĐANG SỬ DỤNG (nằm trong <code class="cw">&lt;div hidden id="S:0"&gt;</code> · vị trí không cố định: ~76 KB khi cache nóng, nhưng bị đẩy tụt xuống 790–861 KB ở cuối HTML khi server stream chậm):</b> nằm trong khối dữ liệu thật chứa 50 tin, được Next.js tráo lên hiển thị thật trên DOM.
       <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_jl-h1-and-jobcard-h2-h3-div_desktop_v2.png" alt="Job Listing https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html: H1 trùng 2 thẻ, Job Card dùng div, Job title dùng h2, cột phụ 0 aside"><div class="shot-cap">Job Listing: 2 &lt;h1&gt;, Card &lt;div&gt;, cột phụ 0 &lt;aside&gt;</div></div>
-      <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261216_html5_vs-jl-2-dup-h1-highlight.png" alt="View-source highlight 2 thẻ h1 trùng lặp trên c2l8: Dòng 24 (byte 44.792 trong SearchJobResultLoading_listHeader kèm 6 thẻ h4 rỗng chữ) và Dòng 209 (byte 881.504 trong div hidden id=S:0)"><div class="shot-cap">View-source highlight 2 thẻ &lt;h1&gt; trùng (Dòng 24 &amp; Dòng 209) + 6 &lt;h4&gt; rỗng (bấm phóng to)</div></div>
+      <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261216_html5_vs-jl-2-dup-h1-highlight_v3.png" alt="View-source highlight 2 thẻ h1 trùng lặp trên c2l8: Vị trí 1 H1 THỪA (~44 KB trong SearchJobResultLoading_listHeader kèm 6 thẻ h4 rỗng chữ) và Vị trí 2 H1 ĐANG SỬ DỤNG (~76 KB khi cache nóng, tụt tới 790–861 KB khi stream chậm trong div hidden id=S:0)"><div class="shot-cap">View-source highlight: Vị trí 1 H1 THỪA (~44 KB) vs Vị trí 2 H1 ĐANG SỬ DỤNG (76–861 KB trong hidden S:0) + 6 &lt;h4&gt; rỗng (bấm phóng to)</div></div>
     </td>
-    <td>Giữ duy nhất <b>1 thẻ <code>&lt;h1&gt;</code></b> đặt ngoài Suspense; bỏ thẻ <code>&lt;h1&gt;</code> và khung skeleton (gồm 6 <code>&lt;h4&gt;</code> rỗng) khỏi HTML SSR khi 50 tin đã render sẵn.</td>
-    <td>Đạt chuẩn 1 <code>&lt;h1&gt;</code> duy nhất/trang; giữ mạch 400 ký tự đầu sau H1 liền mạch tới danh sách tin thật.</td>
+    <td><b>Đưa <code>&lt;h1&gt;</code> đang sử dụng (đang nằm trong <code>&lt;div hidden id="S:0"&gt;</code> ở 76–861 KB) lên đúng vị trí cố định đầu trang (~37–70 KB) của <code>&lt;h1&gt;</code> thừa</b> bằng 1 trong 2 cách:
+      <br>1. <b>Khuyến nghị:</b> Tách duy nhất <b>1 thẻ <code>&lt;h1&gt;</code> thật ra ngoài <code>&lt;Suspense&gt;</code></b> (cố định ở ~37–44 KB, không bọc <code>hidden</code>), đồng thời xóa <code>&lt;h1&gt;</code> khỏi cả khung loading <code>SearchJobResultLoading</code> lẫn bên trong <code>S:0</code>.
+      <br>2. Hoặc bỏ hẳn Suspense fallback khung skeleton trong HTML SSR khi 50 tin đã có dữ liệu sẵn từ server (vừa đưa H1 thật + 50 tin lên ~37–44 KB, vừa loại luôn 249 nút skeleton &amp; 6 <code>&lt;h4&gt;</code> rỗng).
+      <br><i>Lưu ý: Không chỉ xóa H1 thừa ở Vị trí 1 rồi giữ nguyên H1 thật trong <code>S:0</code>, vì H1 duy nhất sẽ bị bọc <code>hidden</code> và có thể bị đẩy tụt xuống cuối file (~790–861 KB) tùy tốc độ stream.</i>
+    </td>
+    <td>Đạt chuẩn 1 <code>&lt;h1&gt;</code> duy nhất/trang nằm sớm ở ~37–70 KB để Googlebot đọc ngay đầu tài liệu; giữ mạch 400 ký tự đầu sau H1 liền mạch tới danh sách tin thật.</td>
   </tr>
   <tr>
     <td><b>Khối tin Campaign đầu trang</b><br><code>&lt;h4&gt;</code> → <code>&lt;p&gt;</code></td>
@@ -1479,13 +1485,13 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
   <tr><th style="width:52%">Việc cần làm</th><th>Nghiệm thu sau khi chỉnh (DoD)</th></tr>
   <tr>
     <td><ol>
-      <li>Bỏ thẻ <code>&lt;h1&gt;</code> thứ 2 và khung skeleton (gồm 6 <code>&lt;h4&gt;</code> rỗng) trong fallback SSR; đổi tiêu đề tin Campaign sang <code>&lt;p&gt;</code> (hoặc dời khối Campaign xuống sau H1).</li>
+      <li>Tách duy nhất 1 <code>&lt;h1&gt;</code> thật ra ngoài <code>&lt;Suspense&gt;</code> (đưa lên vị trí ~37–70 KB) và bỏ <code>&lt;h1&gt;</code> thừa + khung skeleton (gồm 6 <code>&lt;h4&gt;</code> rỗng) trong fallback SSR lẫn <code>S:0</code>; đổi tiêu đề tin Campaign sang <code>&lt;p&gt;</code> (hoặc dời khối Campaign xuống sau H1).</li>
       <li>Sửa 1 component Job Card: bọc <code>&lt;article&gt;</code>, job title → <code>&lt;h3&gt;</code>, tên công ty → <code>&lt;p&gt;</code>, thêm <code>datetime="YYYY-MM-DD"</code> cho <code>&lt;time&gt;</code>, bỏ <code>&lt;div&gt;</code> lồng thừa &amp; <code>id</code> trùng.</li>
       <li>Đổi 1 thẻ cột phụ sang <code>&lt;aside&gt;</code>; SEO footer chặn <code>&lt;h1&gt;</code>, bổ sung <code>&lt;thead&gt;</code> cho bảng và <code>&lt;ol&gt;</code> cho quy trình.</li>
       <li>Job Detail: bọc Ngày cập nhật và Hết hạn nộp bằng <code>&lt;time datetime&gt;</code>; gộp 2 <code>&lt;h3&gt;</code> «Các công việc tương tự» thành 1 <code>&lt;h2&gt;</code>; bỏ 6 <code>&lt;h4&gt;</code> rỗng.</li>
     </ol></td>
     <td><ol>
-      <li>100% URL JL mẫu có đúng 1 thẻ <code>&lt;h1&gt;</code>, 0 chuỗi <code>SearchJobResultLoading</code> chen sau H1; 0 heading đứng trước H1 (gồm tin Campaign); 0 heading rỗng trong HTML gốc.</li>
+      <li>100% URL JL mẫu có đúng 1 thẻ <code>&lt;h1&gt;</code> nằm sớm ở vị trí ~37–70 KB (không tụt xuống ~790–861 KB trong <code>&lt;div hidden id="S:0"&gt;</code>), 0 chuỗi <code>SearchJobResultLoading</code> chen sau H1; 0 heading đứng trước H1 (gồm tin Campaign); 0 heading rỗng trong HTML gốc.</li>
       <li>≥ 50 thẻ <code>&lt;article&gt;</code>; 0 job title dùng <code>&lt;h2&gt;</code>; 0 tên công ty dùng <code>&lt;h3&gt;</code>; 100% <code>&lt;time&gt;</code> có <code>datetime</code> ISO-8601.</li>
       <li>0 <code>&lt;h1&gt;</code> thừa trong SEO footer; mọi bảng có <code>&lt;thead&gt;</code> + <code>&lt;th&gt;</code>.</li>
       <li>Job Detail có 2 thẻ <code>&lt;time datetime&gt;</code> (ngày cập nhật, hạn nộp khớp <code>validThrough</code>); 1 heading «Các công việc tương tự»; 0 heading rỗng.</li>
