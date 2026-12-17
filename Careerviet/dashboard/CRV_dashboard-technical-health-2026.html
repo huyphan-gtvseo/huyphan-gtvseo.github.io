@@ -810,7 +810,7 @@
 <script>
 (() => {
   const SEED = JSON.parse(document.getElementById('seed-data').textContent);
-  const STORAGE_KEY = 'gtv_crv_tech_gsc_v20';
+  const STORAGE_KEY = 'gtv_crv_tech_gsc_live';
   const PSI_KEY_STORAGE = 'gtv_crv_psi_api_key';
   const FONT_FAMILY = '"Google Sans",-apple-system,"Segoe UI",sans-serif';
 
@@ -869,7 +869,13 @@
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
   function loadState(){
     try{
-      const raw = localStorage.getItem(STORAGE_KEY);
+      let raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw){
+        for(const legacy of ['gtv_crv_tech_gsc_v20','gtv_crv_tech_gsc_v19','gtv_crv_tech_gsc_v18','gtv_crv_tech_gsc_v17','gtv_crv_tech_gsc_v16','gtv_crv_tech_gsc_v15','gtv_crv_tech_gsc_v14','gtv_crv_tech_gsc_v13','gtv_crv_tech_gsc_v12']){
+          const found = localStorage.getItem(legacy);
+          if(found){ raw = found; try{ localStorage.setItem(STORAGE_KEY, found); }catch(e){} break; }
+        }
+      }
       if(raw){
         const p = JSON.parse(raw);
         if(p && p.itemOverrides && p.gsc){ if(!p.releases) p.releases = clone(SEED.releases); return p; }
@@ -1024,6 +1030,28 @@
       if(data.backlogOverrides) state.backlogOverrides = Object.assign({}, state.backlogOverrides, data.backlogOverrides);
       if(data.itemOverrides) state.itemOverrides = Object.assign({}, state.itemOverrides, data.itemOverrides);
       if(data.releases) mergeSheetReleases(data.releases);
+      if(data.metrics){
+        try{
+          if(data.metrics.psi_urls_cache && data.metrics.psi_urls_cache.value){
+            const remoteUrls = JSON.parse(data.metrics.psi_urls_cache.value);
+            if(Array.isArray(remoteUrls) && remoteUrls.length){
+              const localImgMap = Object.fromEntries((state.gsc.experience.psi_urls || []).map(u => [u.id, { m: u.mobile && u.mobile.img, d: u.desktop && u.desktop.img }]));
+              state.gsc.experience.psi_urls = remoteUrls.map(u => {
+                const imgs = localImgMap[u.id] || {};
+                if(u.mobile && !u.mobile.img && imgs.m) u.mobile.img = imgs.m;
+                if(u.desktop && !u.desktop.img && imgs.d) u.desktop.img = imgs.d;
+                return u;
+              });
+            }
+          }
+          if(data.metrics.psi_comp_cache && data.metrics.psi_comp_cache.value){
+            const remoteComps = JSON.parse(data.metrics.psi_comp_cache.value);
+            if(Array.isArray(remoteComps) && remoteComps.length){
+              state.gsc.experience.competitors = remoteComps;
+            }
+          }
+        }catch(e){}
+      }
       const tShort = new Date().toLocaleTimeString('vi-VN', { hour:'2-digit', minute:'2-digit' });
       try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
       updateCloudBadges(false, tShort);
@@ -2442,7 +2470,11 @@
     if(apiKey) params.set('key', apiKey);
     const resp = await fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?' + params.toString());
     const data = await resp.json();
-    if(!resp.ok) throw new Error((data && data.error && data.error.message) ? data.error.message : ('HTTP '+resp.status));
+    if(!resp.ok){
+      if(resp.status === 429) throw new Error('HTTP 429 (Hết hạn mức miễn phí) — Hãy dán PSI API Key đã bật tại Dữ liệu ▾ › Cấu hình PSI API Key');
+      if(resp.status === 403) throw new Error('HTTP 403 (API Key chưa bật PageSpeed Insights API) — Vào Google Cloud Console bấm Enable PageSpeed Insights API');
+      throw new Error((data && data.error && data.error.message) ? data.error.message : ('HTTP '+resp.status));
+    }
     const lh = data.lighthouseResult || {}, cats = lh.categories || {}, audits = lh.audits || {};
     const sc = k => (cats[k] && cats[k].score != null) ? Math.round(cats[k].score * 100) : null;
     const num = k => (audits[k] && audits[k].numericValue != null) ? audits[k].numericValue : null;
@@ -2651,7 +2683,10 @@
         }
       }
       ui.psiRunning = false;
-      if(!ui.psiStatusText.startsWith('Lỗi')) ui.psiStatusText = `Hoàn tất đo ${targetItems.length} URL (Mobile & Desktop)`;
+      if(!ui.psiStatusText.startsWith('Lỗi')){
+        ui.psiStatusText = `Hoàn tất đo ${targetItems.length} URL — đang lưu lên Google Sheet...`;
+        pushToSheet({ action:'save_psi', psi_urls: state.gsc.experience.psi_urls }, '✓ Đã lưu điểm PageSpeed lên Google Sheet');
+      }
       renderAll();
     };
 
@@ -2833,7 +2868,10 @@
         }
       }
       ui.compRunning = false;
-      if(!ui.psiStatusText.startsWith('Lỗi')) ui.psiStatusText = 'Hoàn tất đo so sánh 4 đối thủ';
+      if(!ui.psiStatusText.startsWith('Lỗi')){
+        ui.psiStatusText = 'Hoàn tất đo so sánh 4 đối thủ — đã lưu lên Google Sheet';
+        pushToSheet({ action:'save_psi', psi_competitors: state.gsc.experience.competitors }, '✓ Đã lưu bảng So sánh Đối thủ lên Google Sheet');
+      }
       renderAll();
     };
     document.getElementById('btnRunCompPsi').onclick = () => runCompRows(comps.map((_,i)=>i));
