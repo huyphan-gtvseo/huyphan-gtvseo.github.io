@@ -1,0 +1,698 @@
+{
+  "crawled_at": "2026-12-17 21:59:37 ICT",
+  "duration_sec": 2.3,
+  "schedule": "Chủ Nhật 23:59 ICT (00:00 Thứ Hai hằng tuần)",
+  "robots": {
+    "status": 200,
+    "ms": 73,
+    "bytes": 1373,
+    "disallow_count": 23,
+    "sitemaps": [
+      "https://careerviet.vn/sitemap/sitemap.xml"
+    ],
+    "blocks_rsc": true,
+    "blocks_resume": true,
+    "blocks_ai_all": false
+  },
+  "sitemaps": {
+    "files": [
+      {
+        "url": "https://careerviet.vn/sitemap.xml",
+        "status": 404,
+        "urls": 0,
+        "lastmod": "—",
+        "ms": 149
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/sitemap.xml",
+        "status": 200,
+        "urls": 13,
+        "lastmod": "2026-12-17",
+        "ms": 57
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/searchjob.xml",
+        "status": 200,
+        "urls": 350,
+        "lastmod": "2026-12-17",
+        "ms": 170
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/searchjob_custom.xml",
+        "status": 200,
+        "urls": 602,
+        "lastmod": "2026-12-17",
+        "ms": 105
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/searchresume.xml",
+        "status": 200,
+        "urls": 228,
+        "lastmod": "2026-12-17",
+        "ms": 174
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/employer.xml",
+        "status": 200,
+        "urls": 1000,
+        "lastmod": "2026-12-17",
+        "ms": 230
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/taletcommunity.xml",
+        "status": 200,
+        "urls": 2026,
+        "lastmod": "2026-12-17",
+        "ms": 254
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/thehiringsite.xml",
+        "status": 200,
+        "urls": 2008,
+        "lastmod": "2026-12-17",
+        "ms": 301
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/job_vi_0.xml",
+        "status": 200,
+        "urls": 5267,
+        "lastmod": "2026-12-17",
+        "ms": 192
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/job_en_0.xml",
+        "status": 200,
+        "urls": 5267,
+        "lastmod": "2026-12-17",
+        "ms": 276
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/job_vi_1.xml",
+        "status": 200,
+        "urls": 5267,
+        "lastmod": "2026-12-17",
+        "ms": 177
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/job_en_1.xml",
+        "status": 200,
+        "urls": 5267,
+        "lastmod": "2026-12-17",
+        "ms": 179
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/job_vi_2.xml",
+        "status": 200,
+        "urls": 5260,
+        "lastmod": "2026-12-17",
+        "ms": 210
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/job_en_2.xml",
+        "status": 200,
+        "urls": 5260,
+        "lastmod": "2026-12-17",
+        "ms": 230
+      },
+      {
+        "url": "https://careerviet.vn/sitemap/job_current_date.xml",
+        "status": 200,
+        "urls": 628,
+        "lastmod": "2026-12-17",
+        "ms": 121
+      }
+    ],
+    "total_files": 15,
+    "total_urls": 38430,
+    "blog_sample_checked": 10,
+    "blog_sample_non200": []
+  },
+  "pages_summary": {
+    "total": 21,
+    "ok_200": 20,
+    "avg_ms": 121,
+    "avg_html_kb": 961.0,
+    "max_html_kb": 1150.5
+  },
+  "pages": [
+    {
+      "label": "Homepage",
+      "group": "core",
+      "url": "https://careerviet.vn/",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/",
+      "ms": 75,
+      "html_kb": 843.6,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/",
+      "h1_count": 1,
+      "h1_kb": 32.5,
+      "schema_types": [
+        "EmploymentAgency",
+        "WebSite"
+      ],
+      "bc_missing_last_url": false,
+      "jp_missing_street": false,
+      "ssr_links": 163,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "Hub Tìm việc làm",
+      "group": "core",
+      "url": "https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html",
+      "ms": 79,
+      "html_kb": 1031.3,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html",
+      "h1_count": 2,
+      "h1_kb": 41.5,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 326,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "Blog Hub",
+      "group": "blog",
+      "url": "https://careerviet.vn/vi/talentcommunity",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/vi/talentcommunity",
+      "ms": 64,
+      "html_kb": 1006.3,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/vi/talentcommunity",
+      "h1_count": 1,
+      "h1_kb": 45.2,
+      "schema_types": [
+        "WebSite"
+      ],
+      "bc_missing_last_url": false,
+      "jp_missing_street": false,
+      "ssr_links": 407,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "Tool Tính lương Gross-Net",
+      "group": "core",
+      "url": "https://careerviet.vn/tinh-luong-gross-net",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/tinh-luong-gross-net",
+      "ms": 111,
+      "html_kb": 752.6,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/tinh-luong-gross-net",
+      "h1_count": 1,
+      "h1_kb": 30.3,
+      "schema_types": [
+        "WebSite"
+      ],
+      "bc_missing_last_url": false,
+      "jp_missing_street": false,
+      "ssr_links": 113,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "Nhà tuyển dụng",
+      "group": "core",
+      "url": "https://careerviet.vn/nha-tuyen-dung/",
+      "initial_status": 308,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/nha-tuyen-dung",
+      "ms": 157,
+      "html_kb": 678.9,
+      "meta_robots": "noindex, nofollow",
+      "is_noindex": true,
+      "canonical": "https://careerviet.vn/",
+      "h1_count": 0,
+      "h1_kb": null,
+      "schema_types": [
+        "WebSite"
+      ],
+      "bc_missing_last_url": false,
+      "jp_missing_street": false,
+      "ssr_links": 65,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "JL Location: TP.HCM",
+      "group": "jl",
+      "url": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
+      "ms": 91,
+      "html_kb": 1030.4,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
+      "h1_count": 2,
+      "h1_kb": 41.8,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 313,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "JL Location: Hà Nội",
+      "group": "jl",
+      "url": "https://careerviet.vn/viec-lam/ha-noi-l4-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/ha-noi-l4-vi.html",
+      "ms": 91,
+      "html_kb": 1067.4,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/ha-noi-l4-vi.html",
+      "h1_count": 2,
+      "h1_kb": 41.7,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 320,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "JL Location: Hải Dương",
+      "group": "jl",
+      "url": "https://careerviet.vn/viec-lam/hai-duong-l320-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/hai-duong-l320-vi.html",
+      "ms": 96,
+      "html_kb": 1054.9,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/hai-duong-l320-vi.html",
+      "h1_count": 2,
+      "h1_kb": 41.7,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 297,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "JL Industry: Kế toán / Kiểm toán",
+      "group": "jl",
+      "url": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-c2-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-c2-vi.html",
+      "ms": 71,
+      "html_kb": 1082.7,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-c2-vi.html",
+      "h1_count": 2,
+      "h1_kb": 48.3,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 350,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "JL Industry: Bán hàng / Kinh doanh",
+      "group": "jl",
+      "url": "https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-c31-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-c31-vi.html",
+      "ms": 99,
+      "html_kb": 1150.5,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-c31-vi.html",
+      "h1_count": 2,
+      "h1_kb": 73.8,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 351,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "JL Ind × Loc: Kế toán TP.HCM",
+      "group": "jl",
+      "url": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html",
+      "ms": 95,
+      "html_kb": 1053.1,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html",
+      "h1_count": 2,
+      "h1_kb": 48.3,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 305,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "JL Ind × Loc: Sản xuất Bình Dương",
+      "group": "jl",
+      "url": "https://careerviet.vn/viec-lam/san-xuat-van-hanh-san-xuat-tai-binh-duong-c25l61-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/san-xuat-van-hanh-san-xuat-tai-binh-duong-c25l61-vi.html",
+      "ms": 95,
+      "html_kb": 965.0,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/san-xuat-van-hanh-san-xuat-tai-binh-duong-c25l61-vi.html",
+      "h1_count": 2,
+      "h1_kb": 41.9,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 266,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "JL Title: Nhân viên kinh doanh",
+      "group": "jl",
+      "url": "https://careerviet.vn/viec-lam/nhan-vien-kinh-doanh-k-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/nhan-vien-kinh-doanh-k-vi.html",
+      "ms": 78,
+      "html_kb": 991.8,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/nhan-vien-kinh-doanh-k-vi.html",
+      "h1_count": 2,
+      "h1_kb": 67.0,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 276,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "JL Title: Kế toán tổng hợp",
+      "group": "jl",
+      "url": "https://careerviet.vn/viec-lam/ke-toan-tong-hop-k-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/ke-toan-tong-hop-k-vi.html",
+      "ms": 83,
+      "html_kb": 992.6,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/ke-toan-tong-hop-k-vi.html",
+      "h1_count": 2,
+      "h1_kb": 41.6,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 289,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "JL Company: Masan Consumer",
+      "group": "jl",
+      "url": "https://careerviet.vn/viec-lam/masan-consumer-k-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/masan-consumer-k-vi.html",
+      "ms": 77,
+      "html_kb": 865.8,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/masan-consumer-k-vi.html",
+      "h1_count": 2,
+      "h1_kb": 41.6,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 150,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "JL Company: Sabeco",
+      "group": "jl",
+      "url": "https://careerviet.vn/viec-lam/sabeco-k-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/sabeco-k-vi.html",
+      "ms": 76,
+      "html_kb": 828.9,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/sabeco-k-vi.html",
+      "h1_count": 2,
+      "h1_kb": 41.5,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 111,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "JL Work mode: Thực tập sinh",
+      "group": "jl",
+      "url": "https://careerviet.vn/viec-lam/thuc-tap-sinh-k-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/thuc-tap-sinh-k-vi.html",
+      "ms": 72,
+      "html_kb": 1043.2,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/thuc-tap-sinh-k-vi.html",
+      "h1_count": 2,
+      "h1_kb": 48.1,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 301,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "Probe: Root Legacy Sitemap",
+      "group": "sitemap_probe",
+      "url": "https://careerviet.vn/sitemap.xml",
+      "initial_status": 404,
+      "final_status": 404,
+      "final_url": "https://careerviet.vn/sitemap.xml",
+      "ms": 194,
+      "html_kb": 0.0,
+      "meta_robots": "",
+      "is_noindex": false,
+      "canonical": "",
+      "h1_count": 0,
+      "h1_kb": null,
+      "schema_types": [],
+      "bc_missing_last_url": false,
+      "jp_missing_street": false,
+      "ssr_links": 0,
+      "has_gross_net_link": false
+    },
+    {
+      "label": "Probe: JL Pagination trang 2",
+      "group": "canonical_probe",
+      "url": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-trang-2-vi.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-trang-2-vi.html",
+      "ms": 58,
+      "html_kb": 967.7,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
+      "h1_count": 2,
+      "h1_kb": 41.8,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 269,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "Probe: JL EN version",
+      "group": "hreflang_probe",
+      "url": "https://careerviet.vn/jobs/ho-chi-minh-l8-en.html",
+      "initial_status": 200,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/jobs/ho-chi-minh-l8-en.html",
+      "ms": 64,
+      "html_kb": 806.7,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/jobs/ho-chi-minh-l8-en.html",
+      "h1_count": 2,
+      "h1_kb": 41.4,
+      "schema_types": [
+        "BreadcrumbList",
+        "WebSite"
+      ],
+      "bc_missing_last_url": true,
+      "jp_missing_street": false,
+      "ssr_links": 268,
+      "has_gross_net_link": true
+    },
+    {
+      "label": "Probe: Blog Pagination /999",
+      "group": "soft404_probe",
+      "url": "https://careerviet.vn/vi/talentcommunity/page/999",
+      "initial_status": 307,
+      "final_status": 200,
+      "final_url": "https://careerviet.vn/vi/talentcommunity",
+      "ms": 787,
+      "html_kb": 1006.3,
+      "meta_robots": "index, follow",
+      "is_noindex": false,
+      "canonical": "https://careerviet.vn/vi/talentcommunity",
+      "h1_count": 1,
+      "h1_kb": 45.2,
+      "schema_types": [
+        "WebSite"
+      ],
+      "bc_missing_last_url": false,
+      "jp_missing_street": false,
+      "ssr_links": 407,
+      "has_gross_net_link": true
+    }
+  ],
+  "psi_live": null,
+  "findings": [
+    {
+      "id": "AUTO-SM-404",
+      "category": "sitemaps",
+      "area": "sitemap",
+      "prio": "P1",
+      "severity": "High",
+      "title": "Đường dẫn gốc /sitemap.xml vẫn trả HTTP 404",
+      "impact": "Crawler mặc định truy cập /sitemap.xml nhận 404 thay vì chuyển hướng sang /sitemap/sitemap.xml",
+      "evidence": "Live check: https://careerviet.vn/sitemap.xml → HTTP 404 (149 ms)"
+    },
+    {
+      "id": "AUTO-RB-CONFLICT",
+      "category": "robots",
+      "area": "sitemap",
+      "prio": "P1",
+      "severity": "High",
+      "title": "Xung đột robots.txt (Disallow /tim-ung-vien/) với /sitemap/searchresume.xml",
+      "impact": "Googlebot nhận tín hiệu trái ngược: Sitemap yêu cầu crawl nhưng robots.txt chặn",
+      "evidence": "robots.txt HTTP 200 có Disallow /tim-ung-vien/ trong khi searchresume.xml vẫn còn URL khai báo"
+    },
+    {
+      "id": "AUTO-IDX-SOFT404",
+      "category": "index",
+      "area": "index",
+      "prio": "P0",
+      "severity": "Critical",
+      "title": "Trang phân trang vượt tổng Blog (/page/999) trả HTTP 307 (chuyển hướng tạm / Soft 404)",
+      "impact": "Gây phình chuỗi 307/Soft 404 khi Googlebot crawl phân trang Blog vượt giới hạn",
+      "evidence": "https://careerviet.vn/vi/talentcommunity/page/999 → init HTTP 307 → final HTTP 200 (https://careerviet.vn/vi/talentcommunity)"
+    },
+    {
+      "id": "AUTO-CR-PAGCAN",
+      "category": "crawl",
+      "area": "redirect",
+      "prio": "P0",
+      "severity": "Critical",
+      "title": "Trang phân trang Job Listing (trang 2) đặt canonical trỏ về trang 1",
+      "impact": "Cản trở Googlebot lập chỉ mục & phân bổ tín hiệu cho các tin tuyển dụng ở trang 2+",
+      "evidence": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-trang-2-vi.html → canonical=https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html"
+    },
+    {
+      "id": "AUTO-IDX-NOINDEX",
+      "category": "index",
+      "area": "index",
+      "prio": "P0",
+      "severity": "Critical",
+      "title": "CẢNH BÁO: 1 trang trọng yếu (Money Page) đang dính thẻ noindex!",
+      "impact": "Rớt khỏi chỉ mục Google ngay lập tức nếu không gỡ noindex",
+      "evidence": "Nhà tuyển dụng (noindex, nofollow)"
+    },
+    {
+      "id": "AUTO-SCH-H1",
+      "category": "schema",
+      "area": "js",
+      "prio": "P0",
+      "severity": "Critical",
+      "title": "14 trang mẫu sai số lượng thẻ H1 (thiếu hoặc trùng lặp >1 thẻ H1)",
+      "impact": "Làm loãng tín hiệu chủ đề chính của trang với Googlebot & AI Search",
+      "evidence": "Hub Tìm việc làm (2 H1), Nhà tuyển dụng (0 H1), JL Location: TP.HCM (2 H1), JL Location: Hà Nội (2 H1)"
+    },
+    {
+      "id": "AUTO-SCH-BC",
+      "category": "schema",
+      "area": "js",
+      "prio": "P0",
+      "severity": "Critical",
+      "title": "15 trang mẫu có Schema BreadcrumbList thiếu trường item/URL ở tầng cuối",
+      "impact": "SERP không hiển thị đủ đường dẫn Breadcrumb & cảnh báo Schema trên GSC",
+      "evidence": "Hub Tìm việc làm, JL Location: TP.HCM, JL Location: Hà Nội, JL Location: Hải Dương"
+    },
+    {
+      "id": "AUTO-PSI-LOW",
+      "category": "pagespeed",
+      "area": "cwv",
+      "prio": "P0",
+      "severity": "Critical",
+      "title": "PageSpeed mẫu Job Listing ở mức Đỏ (Mobile 35/100 · Desktop 40/100 · LCP 3,5s · TBT 1.210ms)",
+      "impact": "Chưa đạt chuẩn CWV trên cả Di động lẫn Máy tính (ngưỡng Tốt >= 90, TBT <= 200ms)",
+      "evidence": "Mẫu đối chứng /viec-lam/hai-duong-l320-vi.html · Cần bật PSI API trong Cloud Console để tự đo mỗi tuần"
+    }
+  ]
+}

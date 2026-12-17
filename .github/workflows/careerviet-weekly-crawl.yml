@@ -1,0 +1,44 @@
+name: CareerViet Weekly Technical Crawl (23:59 Sun / 00:00 Mon ICT)
+
+on:
+  schedule:
+    # 23:59 Sunday ICT (UTC+7) = 16:59 Sunday UTC -> 00:00 Monday ICT
+    - cron: '59 16 * * 0'
+  workflow_dispatch:
+    inputs:
+      category:
+        description: 'Nhóm cần kiểm tra (all / crawl / index / sitemaps / robots / schema / pagespeed / links)'
+        required: false
+        default: 'all'
+
+permissions:
+  contents: write
+
+jobs:
+  weekly-crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run CareerViet live technical crawler
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: python3 scripts/crv_weekly_crawler.py
+
+      - name: Commit & publish live_crawl_latest.json
+        run: |
+          git config user.name "GTV Technical Bot"
+          git config user.email "bot@gtvseo.com"
+          git add Careerviet/dashboard/live_crawl_latest.json
+          if git diff --cached --quiet; then
+            echo "No changes in crawl output."
+          else
+            git commit -m "chore(crawl): weekly live technical audit Careerviet ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
