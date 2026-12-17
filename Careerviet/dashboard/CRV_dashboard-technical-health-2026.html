@@ -9,7 +9,7 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
   :root{
-    --font:"Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,sans-serif;
+    --font:"Google Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
 
     /* Sidebar Enterprise Navy */
     --sb-bg:#0F1B2D;
@@ -412,7 +412,7 @@
   .md-area .ma-bar span{display:block;height:100%;border-radius:999px}
 
   /* Sortable Table Headers */
-  th.sortable{cursor:pointer;user-select:none;transition:background .12s}
+  th.sortable{cursor:pointer;transition:background .12s}
   th.sortable:hover{background:#EEF2F6;color:var(--ink)}
   th.sortable .s-ico{display:inline-block;margin-left:5px;font-size:11px;color:#9AA0A6}
   th.sortable.asc .s-ico,th.sortable.desc .s-ico{color:var(--gsc-blue-dark);font-weight:800}
@@ -491,7 +491,9 @@
 
   .gsc-fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:14px}
   .gsc-fbar.compact{padding:0;background:transparent;border:0;margin-bottom:0;gap:6px}
-  .gsc-dgrp{display:inline-flex;border:1px solid #DADCE0;border-radius:7px;overflow:hidden;background:#fff}
+  .gsc-dgrp{display:inline-flex;border:1px solid #DADCE0;border-radius:7px;overflow:visible;background:#fff;position:relative}
+  .gsc-dgrp>.gsc-dbtn:first-child{border-radius:6px 0 0 6px}
+  .gsc-dgrp>.gsc-fpop-wrap:last-child>.gsc-dbtn{border-radius:0 6px 6px 0;border-right:0}
   .gsc-dbtn{border:0;border-right:1px solid #DADCE0;background:#fff;color:#3C4043;padding:6px 11px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .12s;display:inline-flex;align-items:center;gap:5px}
   .gsc-dbtn:last-child{border-right:0}
   .gsc-dbtn:hover{background:#F8F9FA}
@@ -519,6 +521,18 @@
   .gsc-qtags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
   .gsc-qtag{border:1px solid #E2E8F0;background:#F8FAFC;color:#334155;border-radius:5px;padding:3px 7px;font-size:11.5px;cursor:pointer;font-family:inherit}
   .gsc-qtag:hover{background:#E8F0FE;border-color:#AECBFA;color:#1967D2}
+  .tw td code{white-space:nowrap}
+  body, .card, .kpi-box, .sig-card, .ov-r1-card, .drawer, .dr-box, .ba-box, table, td, th, .gsc-card, .gsc-sc, .gsc-li{user-select:text;-webkit-user-select:text}
+  .gsc-fbar-right{justify-content:flex-end}
+  .ov-fbar-top{display:flex;justify-content:flex-end;margin-bottom:12px}
+  .ov-r1-grid-2x3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  @media(max-width:720px){.ov-r1-grid-2x3{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.ov-r1-grid-2x3{grid-template-columns:1fr}}
+  .num-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+  .num-list li{display:flex;gap:5px;line-height:1.45}
+  .num-list .nl-n{color:var(--muted);font-weight:600;flex-shrink:0;min-width:14px}
+  .btn.syncing{opacity:.72;pointer-events:none}
+
 
 
 
@@ -528,13 +542,13 @@
   .crit-tag.Medium{background:#E8F0FE;color:#1A73E8}
   .crit-tag.Low{background:#F1F3F4;color:#5F6368}
 
-  .card-hd.collapsible{cursor:pointer;user-select:none;transition:background .12s}
+  .card-hd.collapsible{cursor:pointer;transition:background .12s}
   .card-hd.collapsible:hover{background:#FAFBFD}
   .dd-chev{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
   .dd-chev i{font-style:normal;display:inline-block;transition:transform .16s}
   .dd-chev.open i{transform:rotate(180deg)}
   /* ── v12 TABLE SINGLE-LINE / 2-LINE CLAMP & OVERVIEW SIGNAL STRIP ── */
-  .sig-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}
+  .sig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
   @media(max-width:1180px){.sig-grid{grid-template-columns:repeat(3,1fr)}}
   @media(max-width:720px){.sig-grid{grid-template-columns:1fr}}
   .sig-card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:13px 15px;box-shadow:var(--shadow);cursor:pointer;transition:all .14s;display:flex;flex-direction:column;gap:5px}
@@ -692,6 +706,7 @@
         <div class="dd-menu" id="ddTools">
           <button class="dd-item" id="actSnap">📸 Chụp mốc đo hôm nay</button>
           <button class="dd-item" id="actPsiKey">⚙ Cấu hình PSI API Key</button>
+          <button class="dd-item" id="actApiSyncCfg">🔗 Kết nối API (GSC / GA4)</button>
           <div class="dd-sep"></div>
           <button class="dd-item" id="actExportJson">💾 Xuất trạng thái (JSON)</button>
           <label class="dd-item" style="margin:0">📥 Nhập trạng thái (JSON)<input type="file" id="inImportJson" accept=".json" hidden></label>
@@ -726,9 +741,9 @@
 <script>
 (() => {
   const SEED = JSON.parse(document.getElementById('seed-data').textContent);
-  const STORAGE_KEY = 'gtv_crv_tech_gsc_v16';
+  const STORAGE_KEY = 'gtv_crv_tech_gsc_v17';
   const PSI_KEY_STORAGE = 'gtv_crv_psi_api_key';
-  const FONT_FAMILY = '"Be Vietnam Pro",-apple-system,"Segoe UI",sans-serif';
+  const FONT_FAMILY = '"Google Sans",-apple-system,"Segoe UI",sans-serif';
 
   const PRIO_SEV = { P0: 'Critical', P1: 'High', P2: 'Medium', P3: 'Low' };
   const SEV_RANK = { Critical: 0, High: 1, Medium: 2, Low: 3 };
@@ -862,6 +877,43 @@
   function infoBtn(title, body){
     return `<button type="button" class="info-i" data-ititle="${esc(title)}" data-ibody="${esc(body)}" aria-label="Giải thích">i</button>`;
   }
+  const API_SYNC_STORAGE = 'gtv_crv_api_sync_url';
+  function hasTextSelection(){
+    const s = window.getSelection ? window.getSelection().toString().trim() : '';
+    return s.length > 0;
+  }
+  function fmtNumbered(text){
+    const raw = String(text || '').trim();
+    if(!raw) return '—';
+    const parts = raw.split(/\s*·\s*/).map(s => s.trim()).filter(Boolean);
+    if(parts.length <= 1) return esc(raw);
+    return `<ol class="num-list">${parts.map((p, i) => `<li><span class="nl-n">${i+1}.</span><span>${esc(p)}</span></li>`).join('')}</ol>`;
+  }
+  async function syncPlatformApi(platform, btnEl){
+    const endpoint = (localStorage.getItem(API_SYNC_STORAGE) || '').trim();
+    if(btnEl){ btnEl.classList.add('syncing'); btnEl.textContent = '↻ Đang đồng bộ...'; }
+    if(!endpoint){
+      setTimeout(() => {
+        if(btnEl){ btnEl.classList.remove('syncing'); btnEl.textContent = '↻ Đồng bộ API'; }
+        toast(`Chưa cấu hình API ${platform} — thiết lập tại Dữ liệu ▾ › Kết nối API`);
+      }, 320);
+      return;
+    }
+    try{
+      const sep = endpoint.includes('?') ? '&' : '?';
+      const resp = await fetch(`${endpoint}${sep}source=${encodeURIComponent(platform)}&range=${encodeURIComponent(ui.gscDate)}`);
+      if(!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      if(data && data.gsc) state.gsc = Object.assign(state.gsc, data.gsc);
+      if(data && data.brandMetrics) state.brandMetrics = Object.assign(state.brandMetrics, data.brandMetrics);
+      saveState(`Đã đồng bộ trực tiếp từ API ${platform}`);
+      renderAll();
+    }catch(err){
+      if(btnEl){ btnEl.classList.remove('syncing'); btnEl.textContent = '↻ Đồng bộ API'; }
+      toast(`Lỗi đồng bộ API ${platform}: ${err.message}`);
+    }
+  }
+
   function gscDateLabel(){
     const m = { '24h':'24 hours', '7d':'7 days', '28d':'28 days', '3m':'3 months', '6m':'6 months', '12m':'12 months', 'custom': `${ui.gscFrom} → ${ui.gscTo}` };
     return m[ui.gscDate] || '3 months';
@@ -875,14 +927,14 @@
     const isMore = ['6m','12m','custom'].includes(ui.gscDate);
     const popR = o.alignRight ? 'right' : '';
     return `
-      <div class="gsc-fbar ${o.compact?'compact':''}">
+      <div class="gsc-fbar gsc-fbar-right ${o.compact?'compact':''}">
         <div class="gsc-dgrp">
           ${[['24h','24 hours'],['7d','7 days'],['28d','28 days'],['3m','3 months']].map(([k,lbl]) => `
             <button type="button" class="gsc-dbtn ${ui.gscDate===k?'on':''}" data-gsc-d="${k}">${ui.gscDate===k?'✓ ':''}${lbl}</button>
           `).join('')}
           <div class="gsc-fpop-wrap">
             <button type="button" class="gsc-dbtn ${isMore?'on':''}" data-gsc-pop="more">${isMore?('✓ '+gscDateLabel()):'More'} ▾</button>
-            <div class="gsc-fpop ${popR} ${ui.gscPop==='more'?'open':''}">
+            <div class="gsc-fpop right ${ui.gscPop==='more'?'open':''}">
               <div class="gsc-fpop-title">Khoảng thời gian</div>
               <button type="button" class="gsc-fopt ${ui.gscDate==='6m'?'on':''}" data-gsc-d="6m"><span>Last 6 months</span>${ui.gscDate==='6m'?'✓':''}</button>
               <button type="button" class="gsc-fopt ${ui.gscDate==='12m'?'on':''}" data-gsc-d="12m"><span>Last 12 months</span>${ui.gscDate==='12m'?'✓':''}</button>
@@ -901,7 +953,7 @@
 
         <div class="gsc-fpop-wrap">
           <button type="button" class="gsc-fbtn ${ui.gscCompare!=='none'?'on':''}" data-gsc-pop="cmp">${esc(gscCompareLabel())} ▾</button>
-          <div class="gsc-fpop ${popR} ${ui.gscPop==='cmp'?'open':''}">
+          <div class="gsc-fpop right ${ui.gscPop==='cmp'?'open':''}">
             <div class="gsc-fpop-title">Chế độ so sánh</div>
             <button type="button" class="gsc-fopt ${ui.gscCompare==='none'?'on':''}" data-gsc-cmp="none"><span>Không so sánh</span>${ui.gscCompare==='none'?'✓':''}</button>
             <button type="button" class="gsc-fopt ${ui.gscCompare==='prev'?'on':''}" data-gsc-cmp="prev"><span>So với kỳ trước (Previous period)</span>${ui.gscCompare==='prev'?'✓':''}</button>
@@ -912,7 +964,7 @@
         ${o.showUrl ? `
           <div class="gsc-fpop-wrap">
             <button type="button" class="gsc-fbtn ${ui.gscUrlFilter?'on':''}" data-gsc-pop="url">+ Lọc URL</button>
-            <div class="gsc-fpop ${ui.gscPop==='url'?'open':''}" style="min-width:290px">
+            <div class="gsc-fpop right ${ui.gscPop==='url'?'open':''}" style="min-width:290px">
               <div class="gsc-fpop-title">Lọc theo URL (chứa chuỗi)</div>
               <input type="text" class="gsc-url-in" id="inGscUrlFilter" value="${esc(ui.gscUrlFilter)}" placeholder="VD: /viec-lam/, -l8-, -k-vi.html...">
               <div class="gsc-qtags">
@@ -1204,7 +1256,9 @@
     const totalSmUrls = (gi.sitemaps||[]).filter(s=>s.type!=='Sitemap Index').reduce((a,b)=>a+(b.urls||0), 0);
 
     document.getElementById('viewRoot').innerHTML = `
-      <!-- HÀNG 1: 2 GAUGE + 3 CHỈ SỐ ƯU TIÊN HÀNG ĐẦU (PAGESPEED · INDEXED · NOINDEX) -->
+      <div class="ov-fbar-top">${renderGscFilterBar({ showUrl:false })}</div>
+
+      <!-- KHỐI TRÊN: 2 GAUGE + 6 BOX (2 HÀNG × 3 CỘT) -->
       <section class="ov-hero-v16">
         <div class="exec-gauge" id="egTech">
           <div class="eg-lbl">Site Health</div>
@@ -1217,11 +1271,7 @@
           <div class="eg-sub">SOV <b>${fmtPct(state.brandMetrics.traffic_sov)}</b> · AIO <b>${fmtPct(gai.clicks_share)}</b></div>
         </div>
         <div class="ov-r1-wrap">
-          <div class="ov-r1-hd">
-            <span class="ov-r1-lbl">Chỉ số ưu tiên</span>
-            ${renderGscFilterBar({ compact:true, alignRight:true })}
-          </div>
-          <div class="ov-r1-grid">
+          <div class="ov-r1-grid-2x3">
             <div class="ov-r1-card" data-jump="speed_cwv|psi">
               <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">PageSpeed ${infoBtn('PageSpeed (Mobile)','Điểm hiệu suất di động mẫu Job Listing (hai-duong-l320-vi.html): Mobile 35/100 · Desktop 40/100 · LCP 3,5s · TBT 1.210ms · CLS 0.025.')}</span><span class="pc-st bad"></span></div>
               <div class="ov-r1-val-row"><span class="ov-r1-val bad">35</span></div>
@@ -1234,24 +1284,24 @@
               <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">Noindex Pages ${infoBtn('Noindex Pages','GSC 15/12: 16.055.479 trang ở trạng thái Excluded by noindex tag, giảm 30% so với mốc 22,9M ngày 11/10.')}</span><span class="pc-st warn"></span></div>
               <div class="ov-r1-val-row"><span class="ov-r1-val">16,1M</span><span class="ov-r1-d ok">-30%</span></div>
             </div>
+            <div class="ov-r1-card" data-jump="crawl_index|crawl">
+              <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">Avg Response ${infoBtn('Avg Response Time','Thời gian phản hồi trung bình của Googlebot trên GSC 15/12 là 501ms (giảm 127ms so với kỳ 11/10). Ngưỡng tốt GTV: ≤ 500ms.')}</span><span class="pc-st ok"></span></div>
+              <div class="ov-r1-val-row"><span class="ov-r1-val">501ms</span><span class="ov-r1-d ok">-127ms</span></div>
+            </div>
+            <div class="ov-r1-card" data-jump="enhancements|job_postings">
+              <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">Job Postings ${infoBtn('Job Postings Valid','GSC Enhancements 15/12: 11.5K mục Valid (0 Invalid), giảm 5.2K so với mốc 16.7K ngày 07/10.')}</span><span class="pc-st warn"></span></div>
+              <div class="ov-r1-val-row"><span class="ov-r1-val">11.5K</span><span class="ov-r1-d bad">-5.2K</span></div>
+            </div>
+            <div class="ov-r1-card" data-jump="brand_ai|ai">
+              <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">Google AI Clicks ${infoBtn('Google AI Clicks','32.300 clicks từ AI Features (chiếm 19% trên tổng 171.419 clicks tập /viec-lam T11/2026). CTR AI 3,6% vs Non-AI 6,5%.')}</span><span class="pc-st warn"></span></div>
+              <div class="ov-r1-val-row"><span class="ov-r1-val">32,3K</span></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- HÀNG 2: 6 CHỈ SỐ CỐT LÕI ĐỘC LẬP (MỖI BOX 1 CHỈ SỐ · CHỮ RIÊNG · SỐ THUẦN) -->
+      <!-- DẢI DƯỚI: 3 BOX CÒN LẠI GIÃN ĐỀU CÂN ĐỐI -->
       <section class="sig-grid">
-        <div class="sig-card" data-jump="crawl_index|crawl">
-          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Avg Response ${infoBtn('Avg Response Time','Thời gian phản hồi trung bình của Googlebot trên GSC 15/12 là 501ms (giảm 127ms so với kỳ 11/10). Ngưỡng tốt GTV: ≤ 500ms.')}</span><span class="pc-st ok"></span></div>
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px"><span class="sc-val">501ms</span><span class="ov-r1-d ok">-127ms</span></div>
-        </div>
-        <div class="sig-card" data-jump="enhancements|job_postings">
-          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Job Postings ${infoBtn('Job Postings Valid','GSC Enhancements 15/12: 11.5K mục Valid (0 Invalid), giảm 5.2K so với mốc 16.7K ngày 07/10.')}</span><span class="pc-st warn"></span></div>
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px"><span class="sc-val">11.5K</span><span class="ov-r1-d bad">-5.2K</span></div>
-        </div>
-        <div class="sig-card" data-jump="brand_ai|ai">
-          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Google AI Clicks ${infoBtn('Google AI Clicks','32.300 clicks từ AI Features (chiếm 19% trên tổng 171.419 clicks tập /viec-lam T11/2026). CTR AI 3,6% vs Non-AI 6,5%.')}</span><span class="pc-st warn"></span></div>
-          <div class="sc-val">32,3K</div>
-        </div>
         <div class="sig-card" data-jump="schema">
           <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Schema Issues ${infoBtn('Schema Issues','Tổng 9 vấn đề đang mở trên 6 loại Schema theo dõi (3 Fail · 6 Warning). Bấm thẻ để mở chi tiết theo từng loại Schema.')}</span><span class="pc-st bad"></span></div>
           <div class="sc-val" style="color:var(--bad)">${(state.gsc.schema_audit||[]).filter(r=>r.status!=='Pass').length}</div>
@@ -1280,7 +1330,7 @@
 
       <div class="grid2" style="margin-top:18px;margin-bottom:18px">
         <div class="card" style="margin-bottom:0">
-          <div class="card-hd"><h2>Crawl Requests by File Type</h2><span class="meta-r">Tỉ trọng % làm tròn</span></div>
+          <div class="card-hd"><h2>Crawl Requests by File Type</h2></div>
           <div class="card-body" style="padding:14px 18px"><div class="ec-box sm" id="ecFileType"></div></div>
         </div>
         <div class="card" style="margin-bottom:0">
@@ -1299,20 +1349,17 @@
       ${(() => {
         const pRank = { P0:0, P1:1, P2:2, P3:3 };
         const areaMap = Object.fromEntries(SEED.areas.map(a => [a.id, a]));
-        const openBl = backlog.filter(b => b.status!=='done' && b.status!=='rejected')
-          .sort((a,b) => (pRank[a.prio]-pRank[b.prio]));
+        const openBl = backlog.filter(b => b.status!=='done' && b.status!=='rejected' && b.prio==='P0');
         const shown = ui.ovCritExpanded ? openBl : openBl.slice(0, 6);
-        const p0Cnt = openBl.filter(b => b.prio==='P0').length;
-        const p1Cnt = openBl.filter(b => b.prio==='P1').length;
+        const p0Cnt = openBl.length;
         return `
         <div class="card" style="margin-bottom:0">
           <div class="card-hd collapsible" id="hdOvCrit">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <h2>Critical &amp; Latest Tasks (Cập nhật 17/12)</h2>
-              <span class="crit-tag Critical">Critical (P0) - ${p0Cnt}</span>
-              <span class="crit-tag High">High (P1) - ${p1Cnt}</span>
+              <h2>Critical Tasks</h2>
+              <span class="crit-tag Critical">P0 - ${p0Cnt}</span>
             </div>
-            <span class="dd-chev ${ui.ovCritExpanded?'open':''}">${ui.ovCritExpanded?'Thu gọn':'Mở rộng ('+openBl.length+')'} <i>▾</i></span>
+            <span class="dd-chev ${ui.ovCritExpanded?'open':''}">${ui.ovCritExpanded?'Thu gọn':'Mở rộng ('+p0Cnt+')'} <i>▾</i></span>
           </div>
           <div class="tw"><table>
             <thead>
@@ -1346,7 +1393,7 @@
             </tbody>
           </table></div>
           <div class="card-foot-bar">
-            <span>Đang hiển thị ${shown.length} / ${openBl.length} task mở ưu tiên cao nhất</span>
+            <span>Đang hiển thị ${shown.length} / ${openBl.length} task P0</span>
             <div style="display:flex;gap:8px">
               <button class="btn sm" id="btnOvToggleCrit">${ui.ovCritExpanded?'▴ Thu gọn (Top 6)':'▾ Xem thêm ('+(openBl.length-6)+' task)'}</button>
               <button class="btn sm" id="btnOvGoBacklog">Mở toàn bộ CRV Backlog ›</button>
@@ -1367,6 +1414,7 @@
     document.getElementById('lnkCrawl').onclick = e => { e.preventDefault(); jumpTo('crawl_index', 'crawl'); };
     bindGscFilterBar();
     document.querySelectorAll('[data-jump]').forEach(el => el.onclick = () => {
+      if(hasTextSelection()) return;
       const val = el.dataset.jump;
       if(val === 'drill:rsc'){
         ui.view = 'crawl_index'; ui.sub.crawl_index = 'crawl';
@@ -1645,7 +1693,7 @@
           </button>
           <div class="gsc-scores-meta">
             <span>Last updated: ${esc(gc.last_updated || '12/15/26')}</span>
-            <button class="btn sm" id="btnEditCrawl">${ui.showGscForm?'✕ Đóng':'⚙ Cập nhật số'}</button>
+            <button class="btn sm" id="btnEditCrawl">↻ Đồng bộ API</button>
           </div>
         </div>
         ${ui.showGscForm ? `
@@ -1699,7 +1747,7 @@
     document.getElementById('tgReq').onclick = () => { ui.crawlToggles.req = !ui.crawlToggles.req; renderAll(); };
     document.getElementById('tgSize').onclick = () => { ui.crawlToggles.size = !ui.crawlToggles.size; renderAll(); };
     document.getElementById('tgMs').onclick = () => { ui.crawlToggles.ms = !ui.crawlToggles.ms; renderAll(); };
-    document.getElementById('btnEditCrawl').onclick = () => { ui.showGscForm = !ui.showGscForm; renderAll(); };
+    document.getElementById('btnEditCrawl').onclick = e => syncPlatformApi('GSC Crawl Stats', e.currentTarget);
     if(ui.showGscForm){
       document.getElementById('btnSaveCrawl').onclick = () => {
         gc.total_requests = Number(document.getElementById('gc_req').value)||gc.total_requests;
@@ -1820,6 +1868,14 @@
   function renderRobotsTab(){
     const gi = state.gsc.indexing;
     const rb = gi.robots || { url:'https://careerviet.vn/robots.txt', status:'HTTP 200 · Hợp lệ', summary:'' };
+    const pRank = { P0:0, P1:1, P2:2, P3:3 };
+    const rbTasks = [
+      { id:'RB-01', prio:'P0', title:'Nhịp A — Chặn crawl rác (/*_rsc=, /api/*, /vi/jobs/*, *talentcommunity/detail/*)', scope:'Other (?_rsc=) giảm 45% → 35% (16/12)', status:'Pass', cls:'ok', linkRel:'REL-02' },
+      { id:'RB-02', prio:'P0', title:'Nhịp B — Chặn nhóm trang filter sâu sau khi GSC nhận noindex', scope:'16,1M trang Noindex · chờ xong Job Listing 0 tin (#19)', status:'Warning', cls:'warn', linkItem:'4.3' },
+      { id:'RB-03', prio:'P1', title:'Gỡ xung đột /sitemap/searchresume.xml với Disallow /tim-ung-vien/', scope:'228 URL trong sitemap đang bị chặn crawl bởi robots.txt', status:'Fail', cls:'bad', linkItem:'4.4' },
+      { id:'RB-04', prio:'P1', title:'Mở quyền crawl cho AI Crawlers (GPTBot, PerplexityBot, ClaudeBot)', scope:'Phiên AI Assistant (GA4) tăng +111% từ T7/2026', status:'Pass', cls:'ok', linkRel:'REL-08' },
+      { id:'RB-05', prio:'P2', title:'Khai báo Sitemap Index chuẩn (/sitemap/sitemap.xml)', scope:'13 sitemap con · 38.346 URL khai báo hợp lệ', status:'Pass', cls:'ok', linkItem:'4.2' },
+    ];
     document.getElementById('viewRoot').innerHTML = `
       <div class="robots-bar">
         <div class="rb-l">
@@ -1830,25 +1886,39 @@
         <a class="btn pri sm" href="${esc(rb.url)}" target="_blank" rel="noopener">Mở robots.txt ↗</a>
       </div>
 
-      <div class="rb-grid">
-        <div class="rb-tile">
-          <div class="rb-tile-hd"><span>Nhịp A — Chặn crawl rác</span><span class="pill ok">Đã triển khai</span></div>
-          <div class="rb-tile-bd">Đã chặn nhóm URL phát sinh rác lớn (<code>/*_rsc=</code>, <code>/api/*</code>, <code>/vi/jobs/*</code>, <code>*talentcommunity/detail/*</code>). Tỉ trọng Other (?_rsc=) giảm từ 45% xuống 35% (đo 16/12).</div>
-        </div>
-        <div class="rb-tile">
-          <div class="rb-tile-hd"><span>Nhịp B — Chặn trang filter sau noindex</span><span class="pill warn">Chờ GSC nhận noindex</span></div>
-          <div class="rb-tile-bd">Chỉ kích hoạt chặn thêm sau khi GSC xác nhận giảm nhóm <code>Excluded by noindex</code> và xử lý xong bài toán Job Listing 0 tin (#19).</div>
-        </div>
-        <div class="rb-tile">
-          <div class="rb-tile-hd"><span>AI Crawlers (GPTBot · Perplexity · Claude)</span><span class="pill ok">Đang mở</span></div>
-          <div class="rb-tile-bd">Cho phép bot AI thu thập nội dung từ T7/2026, giúp phiên AI Assistant trên GA4 tăng +111%.</div>
-        </div>
-        <div class="rb-tile">
-          <div class="rb-tile-hd"><span>Khai báo Sitemap &amp; Xung đột</span><span class="pill warn">1 xung đột</span></div>
-          <div class="rb-tile-bd">Đã khai báo <code>/sitemap/sitemap.xml</code>. Lưu ý: file <code>/sitemap/searchresume.xml</code> (228 URL <code>/tim-ung-vien/</code>) đang trùng đường dẫn bị chặn trong robots.txt.</div>
-        </div>
+      <div class="card">
+        <div class="card-hd"><h2>Danh sách hạng mục &amp; Quy tắc Robots.txt (${rbTasks.length})</h2></div>
+        <div class="tw"><table>
+          <thead>
+            <tr>
+              <th style="width:105px">Mức độ</th>
+              <th style="width:76px">Ưu tiên</th>
+              <th>Hạng mục / Quy tắc</th>
+              <th>Phạm vi / Tác động</th>
+              <th style="width:110px">Trạng thái</th>
+              <th style="width:24px"></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rbTasks.map(r => {
+              const sev = PRIO_SEV[r.prio];
+              return `
+                <tr class="row-click" ${r.linkRel?`data-rb-rel="${r.linkRel}"`:`data-rb-item="${r.linkItem}"`}>
+                  <td class="nw" data-sort-val="${SEV_RANK[sev]}"><span class="crit-tag ${sev}">${sev}</span></td>
+                  <td class="nw" data-sort-val="${pRank[r.prio]}"><span class="sev ${r.prio}"><span class="sev-dot"></span>${r.prio}</span></td>
+                  <td><div class="clamp2"><strong>${esc(r.title)}</strong></div></td>
+                  <td><div class="clamp2" style="color:var(--ink-2);font-size:12.5px">${esc(r.scope)}</div></td>
+                  <td class="nw"><span class="pill ${r.cls}">${esc(r.status)}</span></td>
+                  <td class="num"><span class="chev-r">›</span></td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table></div>
       </div>
     `;
+    document.querySelectorAll('[data-rb-rel]').forEach(tr => tr.onclick = () => { if(!hasTextSelection()) openDrawer('release', tr.dataset.rbRel); });
+    document.querySelectorAll('[data-rb-item]').forEach(tr => tr.onclick = () => { if(!hasTextSelection()) openDrawer('item', tr.dataset.rbItem); });
   }
 
   function renderCrawlIndexPillar(items, tm){
@@ -1898,7 +1968,7 @@
     return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
       <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="${bg}" stroke="${score!=null?col+'33':'#E2E8F0'}" stroke-width="${size>80?8:5}"/>
       ${score!=null?`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${size>80?8:5}" stroke-linecap="round" stroke-dasharray="${(c*pct).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/>`:''}
-      <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${score!=null?(score>=90?'#0F9D58':(score>=50?'#B06000':'#D93025')):'#9AA0A6'}" font-size="${fs}" font-weight="700" font-family="Be Vietnam Pro, sans-serif">${score!=null?score:'—'}</text>
+      <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${score!=null?(score>=90?'#0F9D58':(score>=50?'#B06000':'#D93025')):'#9AA0A6'}" font-size="${fs}" font-weight="700" font-family="Google Sans, sans-serif">${score!=null?score:'—'}</text>
     </svg>`;
   }
 
@@ -2133,7 +2203,7 @@
     const dskHas = ge.cwv_desktop.good!=null || ge.cwv_desktop.poor!=null;
     document.getElementById('viewRoot').innerHTML = `
       <div style="display:flex;justify-content:flex-end;margin-bottom:14px">
-        <button class="btn pri sm" id="btnEditCwv">${ui.showGscForm?'✕ Đóng':'⚙ Nhập số Core Web Vitals'}</button>
+        <button class="btn pri sm" id="btnEditCwv">↻ Đồng bộ API</button>
       </div>
       ${ui.showGscForm ? `
         <div class="card"><div class="card-hd"><h2>Nhập dữ liệu GSC Core Web Vitals</h2><button class="btn pri sm" id="btnSaveCwv">Lưu</button></div>
@@ -2170,7 +2240,7 @@
     });
     if(mobHas) cwvPie('ecCwvMob', ge.cwv_mobile);
     if(dskHas) cwvPie('ecCwvDsk', ge.cwv_desktop);
-    document.getElementById('btnEditCwv').onclick = () => { ui.showGscForm=!ui.showGscForm; renderAll(); };
+    document.getElementById('btnEditCwv').onclick = e => syncPlatformApi('Core Web Vitals', e.currentTarget);
     if(ui.showGscForm){
       document.getElementById('btnSaveCwv').onclick = () => {
         const rn = id => { const v = document.getElementById(id).value.trim(); return v===''?null:Number(v); };
@@ -2185,7 +2255,7 @@
     const ge = state.gsc.experience;
     document.getElementById('viewRoot').innerHTML = `
       <div style="display:flex;justify-content:flex-end;margin-bottom:14px">
-        <button class="btn pri sm" id="btnEditSec">${ui.showGscForm?'✕ Đóng':'⚙ Cập nhật HTTPS & Security'}</button>
+        <button class="btn pri sm" id="btnEditSec">↻ Đồng bộ API</button>
       </div>
       ${ui.showGscForm ? `
         <div class="card"><div class="card-hd"><h2>Cập nhật HTTPS &amp; Security (GSC)</h2><button class="btn pri sm" id="btnSaveSec">Lưu</button></div>
@@ -2203,7 +2273,7 @@
         <div class="kpi-box"><div class="kl"><span>Security Issues</span><span class="pill ${ge.security.security_issues===0?'ok':'nd'}">${ge.security.security_issues===0?'No issues':'Pending'}</span></div><div class="kv">${ge.security.security_issues!=null?ge.security.security_issues:'Pending'}</div><div class="ks">GSC › Security issues</div></div>
       </div>
     `;
-    document.getElementById('btnEditSec').onclick = () => { ui.showGscForm=!ui.showGscForm; renderAll(); };
+    document.getElementById('btnEditSec').onclick = e => syncPlatformApi('GSC Security & HTTPS', e.currentTarget);
     if(ui.showGscForm){
       document.getElementById('btnSaveSec').onclick = () => {
         const rn = id => { const v=document.getElementById(id).value.trim(); return v===''?null:Number(v); };
@@ -2343,7 +2413,7 @@
           </button>
           <div class="gsc-scores-meta">
             <span>Last updated: ${esc(data.last_updated)}</span>
-            <button class="btn sm" id="btnEditSingleEnh">${ui.showGscForm?'✕ Đóng':'⚙ Cập nhật số'}</button>
+            <button class="btn sm" id="btnEditSingleEnh">↻ Đồng bộ API</button>
           </div>
         </div>
         ${ui.showGscForm ? `
@@ -2405,7 +2475,7 @@
 
     document.getElementById('tgEnhInv').onclick = () => { ui.enhToggles.invalid=!ui.enhToggles.invalid; renderAll(); };
     document.getElementById('tgEnhVal').onclick = () => { ui.enhToggles.valid=!ui.enhToggles.valid; renderAll(); };
-    document.getElementById('btnEditSingleEnh').onclick = () => { ui.showGscForm=!ui.showGscForm; renderAll(); };
+    document.getElementById('btnEditSingleEnh').onclick = e => syncPlatformApi('GSC ' + label, e.currentTarget);
     if(ui.showGscForm){
       document.getElementById('btnSaveSingleEnh').onclick = () => {
         const rn = id => { const v=document.getElementById(id).value.trim(); return v===''?null:Number(v); };
@@ -2530,7 +2600,7 @@
       </div>
 
       <div class="card">
-        <div class="card-hd"><h2>Tổng hợp Schema theo Loại (Bấm từng loại xem danh sách lỗi chi tiết)</h2></div>
+        <div class="card-hd"><h2>Tổng hợp Schema theo Loại</h2></div>
         <div class="tw"><table>
           <thead><tr><th>Loại Schema</th><th>Nhóm trang</th><th style="width:105px">Mức độ</th><th style="width:76px">Ưu tiên</th><th class="num">Số vấn đề đang bị</th><th class="num">Phạm vi lỗi</th><th style="width:110px">Trạng thái</th><th style="width:24px"></th></tr></thead>
           <tbody>
@@ -2550,7 +2620,8 @@
         </table></div>
       </div>
     `;
-    document.querySelectorAll('[data-sch-type]').forEach(tr => tr.onclick = () => { ui.schemaDetailType = tr.dataset.schType; renderAll(); });
+    document.querySelectorAll('[data-sch-type]').forEach(tr => tr.onclick = () => {
+      if(hasTextSelection()) return; ui.schemaDetailType = tr.dataset.schType; renderAll(); });
   }
 
   /* ── PILLAR 4: LINKS & BACKLINKS (WITH % SHARE + TYPE LINK) ── */
@@ -2631,7 +2702,7 @@
 
     document.getElementById('viewRoot').innerHTML = `
       <div style="display:flex;justify-content:flex-end;margin-bottom:14px">
-        <button class="btn pri sm" id="btnEditLinks">${ui.showGscForm?'✕ Đóng':'⚙ Cập nhật số Backlinks & Anchor'}</button>
+        <button class="btn pri sm" id="btnEditLinks">↻ Đồng bộ API</button>
       </div>
       ${ui.showGscForm ? `
         <div class="card"><div class="card-hd"><h2>Cập nhật số liệu Backlinks (GSC External Links)</h2><button class="btn pri sm" id="btnSaveLinks">Lưu</button></div>
@@ -2709,7 +2780,7 @@
       });
     }
 
-    document.getElementById('btnEditLinks').onclick = () => { ui.showGscForm=!ui.showGscForm; renderAll(); };
+    document.getElementById('btnEditLinks').onclick = e => syncPlatformApi('GSC Links', e.currentTarget);
     if(ui.showGscForm){
       document.getElementById('btnSaveLinks').onclick = () => {
         const rn = id => { const v=document.getElementById(id).value.trim(); return v===''?null:Number(v); };
@@ -3236,11 +3307,11 @@
                 return `
                   <tr class="row-click" data-open-rel="${esc(r.id)}">
                     <td><code>${esc(r.code)}</code></td>
-                    <td><div class="clamp2"><strong>${esc(r.title)}</strong>${(r.images&&r.images.length)?` <span style="font-size:11px;color:var(--muted);font-weight:500">· ${r.images.length} ảnh</span>`:''}</div></td>
+                    <td><div class="clamp2"><strong>${esc(r.title)}</strong></div></td>
                     <td style="color:var(--muted)">${esc(r.group)}</td>
                     <td style="font-weight:600">${esc(r.release_date)}</td>
-                    <td style="color:var(--muted);font-size:12.5px">${esc(r.before)}</td>
-                    <td style="font-weight:600;font-size:12.5px">${esc(r.after)}</td>
+                    <td style="color:var(--muted);font-size:12.5px">${fmtNumbered(r.before)}</td>
+                    <td style="font-weight:600;font-size:12.5px">${fmtNumbered(r.after)}</td>
                     <td><span class="pill ${vm.cls}">${vm.label}</span></td>
                     <td class="num"><span class="chev-r">›</span></td>
                   </tr>
@@ -3314,7 +3385,8 @@
   }
 
   /* ── DRAWER ── */
-  function openDrawer(type, id){ ui.drawerType=type; ui.drawerId=id; renderDrawer(); document.getElementById('drawerBd').classList.add('open'); document.getElementById('drawer').classList.add('open'); }
+  function openDrawer(type, id){
+    if(hasTextSelection()) return; ui.drawerType=type; ui.drawerId=id; renderDrawer(); document.getElementById('drawerBd').classList.add('open'); document.getElementById('drawer').classList.add('open'); }
   function closeDrawer(){ ui.drawerType=null; ui.drawerId=null; document.getElementById('drawerBd').classList.remove('open'); document.getElementById('drawer').classList.remove('open'); }
   function renderDrawer(){
     if(!ui.drawerType || !ui.drawerId) return;
@@ -3364,8 +3436,8 @@
         <div class="dr-sec">
           <div class="dr-lbl">So sánh Trước &amp; Sau Release</div>
           <div class="ba-grid">
-            <div class="ba-box"><div class="ba-lbl">Trước (Before)</div><div class="ba-val">${esc(r.before)}</div></div>
-            <div class="ba-box after ${r.verdict}"><div class="ba-lbl">Sau (After)</div><div class="ba-val">${esc(r.after)}</div></div>
+            <div class="ba-box"><div class="ba-lbl">Trước (Before)</div><div class="ba-val">${fmtNumbered(r.before)}</div></div>
+            <div class="ba-box after ${r.verdict}"><div class="ba-lbl">Sau (After)</div><div class="ba-val">${fmtNumbered(r.after)}</div></div>
           </div>
         </div>
         ${r.metrics && r.metrics.length ? `
@@ -3584,6 +3656,14 @@
     const k = v.trim();
     if(k) localStorage.setItem(PSI_KEY_STORAGE, k); else localStorage.removeItem(PSI_KEY_STORAGE);
     toast(k ? 'Đã lưu PSI API Key cục bộ' : 'Đã xóa PSI API Key');
+  };
+  document.getElementById('actApiSyncCfg').onclick = () => {
+    const cur = localStorage.getItem(API_SYNC_STORAGE) || '';
+    const v = prompt('Nhập Endpoint API đồng bộ dữ liệu GSC / GA4 (JSON, để trống để xóa):', cur);
+    if(v === null) return;
+    const u = v.trim();
+    if(u) localStorage.setItem(API_SYNC_STORAGE, u); else localStorage.removeItem(API_SYNC_STORAGE);
+    toast(u ? 'Đã lưu Endpoint API đồng bộ cục bộ' : 'Đã xóa Endpoint API');
   };
   document.getElementById('actSnap').onclick = takeSnapshot;
   document.getElementById('actExportCsv').onclick = exportCsv;
