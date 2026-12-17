@@ -433,13 +433,14 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
 <h2 id="h3" data-toc="3. Gỡ Tag &amp; chặn Search nội bộ" data-p="p0" data-sec="tech"><span class="tag p0">P0</span>3. Gỡ tính năng Tag &amp; chặn index trang Search nội bộ (https://careerviet.vn/vi/talentcommunity/search/tag/* &amp; search/title/*)</h2>
 <div class="hm">
   <span><b>Mức</b> P0</span>
+  <span><b>Trạng thái</b> <span class="pill blu">Đã duyệt 16/12 · Đang triển khai</span></span>
   <span><b>Phụ trách</b> CRV (Product + Dev)</span>
   <span><b>Deadline đề xuất</b> 18/12</span>
   <span><b>Nhóm trang</b> CMS bài viết (khối Tag), giao diện cuối bài, toàn bộ 8.808 URL Tag &amp; 155 URL Search/Title</span>
   <span><a href="#task-3">Việc cần làm &amp; nghiệm thu</a></span>
 </div>
 
-<div class="plain">Hiện mỗi bài Blog vẫn gắn 3–4 thẻ Tag ở cuối bài dẫn sang trang <code>https://careerviet.vn/vi/talentcommunity/search/tag/*</code>, đồng thời mọi chuỗi ký tự nhập sau <code>https://careerviet.vn/vi/talentcommunity/search/title/*</code> hay <code>https://careerviet.vn/vi/talentcommunity/search/tag/*</code> đều tạo ra trang mới trả <code>200 OK</code> cho Google index (chỉ gắn <code>nofollow</code>, <b>thiếu <code>noindex</code></b>).</div>
+<div class="plain"><b>Chốt họp Tech 16/12:</b> Đã duyệt triển khai — <b>gắn <code>noindex</code> toàn bộ các trang Tag</b> (<code>/vi/talentcommunity/search/tag/*</code>) và <b>cập nhật guideline CMS Blog</b> (chốt không sử dụng chức năng điền Tag khi đăng/sửa bài viết). Hiện mỗi bài Blog vẫn gắn 3–4 thẻ Tag dẫn sang trang Tag trả <code>200 OK</code> thiếu <code>noindex</code> (chỉ gắn <code>nofollow</code>).</div>
 <ul>
   <li><b>Đo thực tế:</b> Đã đẻ ra <b>8.808 URL Tag</b> + <b>155 URL Search/Title</b> = <b>8.963 URL rác</b> (38,5% toàn bộ phạm vi audit). Thử chuỗi bịa <a class="u" href="https://careerviet.vn/vi/talentcommunity/search/title/kiem-tra-ky-thuat-99999" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/search/title/kiem-tra-ky-thuat-99999</a> → vẫn trả <code>200 OK</code>, in thẳng chuỗi bịa lên <code>&lt;title&gt;</code> và <code>&lt;h1&gt;</code>.</li>
   <li><b>Tác hại:</b> Tốn lượng crawl khổng lồ và mở lỗ hổng để spammer bơm hàng nghìn trang từ khóa ngoài ngành lên tên miền <code>https://careerviet.vn</code>.</li>
@@ -466,7 +467,7 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
 <h3 id="task-3">Việc cần làm và nghiệm thu</h3>
 <div class="tw"><table class="tk">
   <tr><th style="width:55%">Việc cần làm (GTV đề xuất hướng điều chỉnh)</th><th>Nghiệm thu sau khi chỉnh</th></tr>
-  <tr><td><ol><li>Gỡ hoàn toàn ô nhập Tag trong CMS Blog (không cho tạo thẻ Tag mới).</li><li>Gỡ khối hiển thị link Tag ở cuối bài viết live (hiện mỗi bài vẫn in 3-4 link <code>https://careerviet.vn/vi/talentcommunity/search/tag/*</code>).</li><li>Trả HTTP 410 Gone cho toàn bộ route <code>https://careerviet.vn/vi/talentcommunity/search/tag/*</code> và <code>https://careerviet.vn/en/talentcommunity/search/tag/*</code>.</li><li>Với <code>https://careerviet.vn/vi/talentcommunity/search/title/*</code>: trang có kết quả gắn &lt;meta name=&quot;robots&quot; content=&quot;noindex, follow&quot;&gt; (hiện thiếu noindex); chuỗi tìm kiếm 0 kết quả trả HTTP 404 (không in chuỗi URL vào Title/H1).</li></ol></td><td><ol><li>CMS không còn ô nhập Tag; bài live không còn thẻ link trỏ tới <code>https://careerviet.vn/vi/talentcommunity/search/tag/*</code>.</li><li>curl -I <a class="u" href="https://careerviet.vn/vi/talentcommunity/search/tag/viec-lam" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/search/tag/viec-lam</a> trả HTTP 410.</li><li>curl --compressed <a class="u" href="https://careerviet.vn/vi/talentcommunity/search/title/kiem-tra-ky-thuat-99999" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/search/title/kiem-tra-ky-thuat-99999</a> trả HTTP 404; <a class="u" href="https://careerviet.vn/vi/talentcommunity/search/title/luong" target="_blank" rel="noopener">https://careerviet.vn/vi/talentcommunity/search/title/luong</a> có meta robots=&quot;noindex, follow&quot;.</li></ol></td></tr>
+  <tr><td><ol><li><b>Gắn <code>&lt;meta name=&quot;robots&quot; content=&quot;noindex, follow&quot;&gt;</code> cho toàn bộ trang Tag</b> (<code>https://careerviet.vn/vi/talentcommunity/search/tag/*</code> &amp; <code>/en/talentcommunity/search/tag/*</code>) và rút sạch khỏi Sitemap Blog.</li><li><b>Cập nhật guideline CMS Blog:</b> chốt không sử dụng chức năng điền Tag cho bài viết mới / bài chỉnh sửa; gỡ cụm link Tag cuối bài (nếu có).</li><li>Với trang Search nội bộ <code>https://careerviet.vn/vi/talentcommunity/search/title/*</code>: gắn <code>&lt;meta name=&quot;robots&quot; content=&quot;noindex, follow&quot;&gt;</code>; chuỗi tìm kiếm 0 kết quả trả HTTP 404.</li></ol></td><td><ol><li>100% URL <code>search/tag/*</code> và <code>search/title/*</code> trả <code>&lt;meta name=&quot;robots&quot; content=&quot;noindex, follow&quot;&gt;</code> và không nằm trong Sitemap Blog.</li><li>Đã ban hành guideline CMS Blog không sử dụng trường điền Tag; bài viết mới không sinh thêm URL Tag.</li></ol></td></tr>
 </table></div>
 </section>
 
@@ -504,6 +505,7 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
 <h2 id="h7" data-toc="7. Sửa Sitemap Blog (tên file &amp; 69% URL hỏng)" data-p="p0" data-sec="tech"><span class="tag p0">P0</span>7. Sitemap Blog sai tên file (https://careerviet.vn/sitemap/taletcommunity.xml), giới hạn 2.000 URL &amp; lẫn 69% URL 307/308</h2>
 <div class="hm">
   <span><b>Mức</b> P0</span>
+  <span><b>Trạng thái</b> <span class="pill blu">Đã duyệt 16/12 · Tạo sitemap mới chuẩn hơn</span></span>
   <span><b>Phụ trách</b> CRV (Dev)</span>
   <span><b>Deadline đề xuất</b> 26/12</span>
   <span><b>Nhóm trang</b> File Sitemap Blog https://careerviet.vn/sitemap/taletcommunity.xml và Sitemap Index https://careerviet.vn/sitemap/sitemap.xml</span>
@@ -681,6 +683,7 @@ grep -iE 'name="robots"|rel="canonical"|hreflang|dateModified|NewsArticle|BlogPo
 <h2 id="h17" data-toc="17. UI Tác giả/Ngày thật &amp; Schema Article" data-p="p0" data-sec="ui"><span class="tag p0">P0</span>17. Hiển thị Tác giả + Ngày đăng/Cập nhật thật dưới H1 + Author Box &amp; sửa 4 lỗi Schema NewsArticle</h2>
 <div class="hm">
   <span><b>Mức</b> P0</span>
+  <span><b>Trạng thái</b> <span class="pill blu">Đã duyệt 16/12 · Cập nhật dateModified theo ngày sửa</span></span>
   <span><b>Phụ trách</b> CRV (Product + Dev)</span>
   <span><b>Deadline đề xuất</b> 18/12</span>
   <span><b>Nhóm trang</b> Giao diện đầu/cuối bài viết Blog (https://careerviet.vn/vi/talentcommunity/*.html) &amp; JSON-LD bài viết</span>

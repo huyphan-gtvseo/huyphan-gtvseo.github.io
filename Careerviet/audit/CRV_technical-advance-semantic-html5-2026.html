@@ -184,7 +184,7 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
 <table class="diff">
   <tr><th>Vùng / Thẻ HTML5</th><th>Nhóm trang áp dụng</th><th>Hiện trạng (đo 15/12/2026)</th><th>Chỉnh thành</th><th>Lý do</th></tr>
   <tr>
-    <td><b>Header · Nút điều hướng</b><br><code>&lt;h4&gt;</code> → <code>&lt;a&gt;</code> / <code>&lt;span&gt;</code></td>
+    <td><b>Header · Nút điều hướng</b> <span class="st ok">Đã duyệt 16/12 · Làm trước</span><br><code>&lt;h4&gt;</code> → <code>&lt;a&gt;</code> / <code>&lt;span&gt;</code></td>
     <td><span class="pg">Toàn site</span><br><span class="sm">Homepage · JL · JD · Blog</span></td>
     <td>Khối nút «Dành cho nhà tuyển dụng» (phần tử <code class="cw">.employer-site &gt; &lt;h4&gt;</code> dùng cho menu di động, render sẵn trong HTML Header) xuất hiện <b>trước thẻ <code>&lt;h1&gt;</code></b> trên toàn bộ website.
       <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_header-h4-and-menu-no-nav_desktop_v4.png" alt="Header https://careerviet.vn/vi: khoanh vùng Main Menu (0 nav) và nút Dành cho nhà tuyển dụng (.employer-site dùng h4 đứng trước h1)"><div class="shot-cap">Header: 0 &lt;nav&gt;, nút NTD dùng &lt;h4&gt; trước &lt;h1&gt;</div></div>
@@ -283,7 +283,7 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
     <td>Đạt chuẩn 1 <code>&lt;h1&gt;</code> duy nhất/trang nằm sớm ở ~37–70 KB để Googlebot đọc ngay đầu tài liệu; giữ mạch 400 ký tự đầu sau H1 liền mạch tới danh sách tin thật.</td>
   </tr>
   <tr>
-    <td><b>Khối tin Campaign đầu trang</b><br><code>&lt;h4&gt;</code> → <code>&lt;p&gt;</code></td>
+    <td><b>Khối tin Campaign đầu trang</b> <span class="st ok">Đã duyệt 16/12 · Làm trước</span><br><code>&lt;h4&gt;</code> → <code>&lt;p&gt;</code></td>
     <td><span class="pg">Job Listing</span><br><span class="sm">Trang có tin Campaign</span></td>
     <td>0–5 thẻ tin Campaign tùy trang (<code class="cw">&lt;article&gt;</code> chứa <code class="cw">&lt;h4 class="campaign-job-card__title"&gt;</code>) nằm <b>trước thẻ <code>&lt;h1&gt;</code></b> trong <code>&lt;main&gt;</code>: <a class="u" href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</a> có 1 thẻ («Senior Data Analyst»), <a class="u" href="https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-tai-ha-noi-c31l4-vi.html" target="_blank" rel="noopener">https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-tai-ha-noi-c31l4-vi.html</a> có 5 thẻ. Vẫn còn sau khi JS chạy.
       <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_html5_jl-campaign-h4-before-h1_desktop_v3.png" alt="Job Listing c2l8: thẻ tin Campaign Senior Data Analyst dùng h4 đứng trước h1"><div class="shot-cap">Tin Campaign: &lt;h4&gt; đứng trước &lt;h1&gt; (bấm phóng to)</div></div>
@@ -393,7 +393,7 @@ python3 -c "import re; h=open('page.html',encoding='utf-8').read(); print({t:len
 <table class="diff">
   <tr><th>Vùng / Thẻ HTML5</th><th>Nhóm trang áp dụng</th><th>Hiện trạng (đo 15/12/2026)</th><th>Chỉnh thành</th><th>Lý do</th></tr>
   <tr>
-    <td><b>Sub-menu chuyên mục Blog</b><br><code>&lt;section&gt;</code> / <code>&lt;h4&gt;</code> → <code>&lt;nav&gt;</code> / <code>&lt;span&gt;</code></td>
+    <td><b>Sub-menu chuyên mục Blog</b> <span class="st ok">Đã duyệt 16/12 · Làm trước</span><br><code>&lt;section&gt;</code> / <code>&lt;h4&gt;</code> → <code>&lt;nav&gt;</code> / <code>&lt;span&gt;</code></td>
     <td><span class="pg">Blog Hub</span><span class="pg">Blog Chuyên mục</span><span class="pg">Blog Detail</span></td>
     <td>Khối <code class="cw">cb-career-advice-nav</code> đang dùng <code>&lt;section&gt;</code> và chứa <b>2 thẻ <code>&lt;h4&gt;Danh mục&lt;/h4&gt;</code> đứng trước <code>&lt;h1&gt;</code></b> trên toàn bộ cụm Blog.
       <div class="shot-box"><img class="shot" src="./assets/html5-20261215/20261215_blog-hub-nav-h4_desktop.png" alt="Sub-menu Blog cb-career-advice-nav đang dùng section và h4 Danh mục"><div class="shot-cap">Sub-menu Blog: 0 &lt;nav&gt;, dùng &lt;h4&gt;Danh mục&lt;/h4&gt;</div></div>
