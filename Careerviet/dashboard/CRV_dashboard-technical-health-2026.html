@@ -471,6 +471,55 @@
   .rb-tile{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
   .rb-tile-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:13px}
   .rb-tile-bd{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .ov-hero-v16{display:grid;grid-template-columns:170px 170px minmax(0,1fr);gap:14px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:14px;align-items:stretch}
+  @media(max-width:1060px){.ov-hero-v16{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.ov-hero-v16{grid-template-columns:1fr}}
+  .ov-r1-wrap{display:flex;flex-direction:column;justify-content:center;gap:10px;border-left:1px solid #EDF0F5;padding-left:16px}
+  @media(max-width:1060px){.ov-r1-wrap{grid-column:1/-1;border-left:0;border-top:1px solid #EDF0F5;padding-left:0;padding-top:14px}}
+  .ov-r1-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .ov-r1-lbl{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .ov-r1-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:720px){.ov-r1-grid{grid-template-columns:1fr}}
+  .ov-r1-card{background:#FAFBFD;border:1px solid #E8ECF2;border-radius:10px;padding:14px 16px;cursor:pointer;transition:all .14s;display:flex;flex-direction:column;gap:8px}
+  .ov-r1-card:hover{background:#fff;border-color:#C6D7FA;box-shadow:0 3px 10px rgba(26,115,232,.08)}
+  .ov-r1-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+  .ov-r1-val-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .ov-r1-val{font-size:26px;font-weight:700;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+  .ov-r1-val.bad{color:var(--bad)}
+  .ov-r1-d{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ov-r1-d.ok{color:var(--ok)}.ov-r1-d.bad{color:var(--bad)}.ov-r1-d.warn{color:#B06000}
+
+  .gsc-fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:14px}
+  .gsc-fbar.compact{padding:0;background:transparent;border:0;margin-bottom:0;gap:6px}
+  .gsc-dgrp{display:inline-flex;border:1px solid #DADCE0;border-radius:7px;overflow:hidden;background:#fff}
+  .gsc-dbtn{border:0;border-right:1px solid #DADCE0;background:#fff;color:#3C4043;padding:6px 11px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .12s;display:inline-flex;align-items:center;gap:5px}
+  .gsc-dbtn:last-child{border-right:0}
+  .gsc-dbtn:hover{background:#F8F9FA}
+  .gsc-dbtn.on{background:#E8F0FE;color:#1967D2;font-weight:600}
+  .gsc-fbar.compact .gsc-dbtn{padding:4px 9px;font-size:11.5px}
+  .gsc-fsep{width:1px;height:22px;background:#DADCE0;margin:0 2px}
+  .gsc-fbtn{border:1px solid #DADCE0;background:#fff;color:#3C4043;border-radius:7px;padding:6px 11px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:all .12s}
+  .gsc-fbtn:hover{background:#F8F9FA;border-color:#BDC1C6}
+  .gsc-fbtn.on{background:#E8F0FE;border-color:#AECBFA;color:#1967D2;font-weight:600}
+  .gsc-fbar.compact .gsc-fbtn{padding:4px 9px;font-size:11.5px}
+  .gsc-chip{display:inline-flex;align-items:center;gap:6px;background:#E8F0FE;color:#1967D2;border:1px solid #AECBFA;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600}
+  .gsc-chip button{border:0;background:transparent;color:#1967D2;cursor:pointer;font-size:14px;line-height:1;padding:0 2px}
+  .gsc-fpop-wrap{position:relative;display:inline-block}
+  .gsc-fpop{position:absolute;top:calc(100% + 6px);left:0;z-index:120;background:#fff;border:1px solid #DADCE0;border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.16);padding:12px;min-width:250px;display:none}
+  .gsc-fpop.right{left:auto;right:0}
+  .gsc-fpop.open{display:block}
+  .gsc-fpop-title{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+  .gsc-fopt{width:100%;text-align:left;border:0;background:transparent;padding:7px 9px;border-radius:6px;font-size:12.5px;color:var(--ink);cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:space-between}
+  .gsc-fopt:hover{background:#F1F5F9}
+  .gsc-fopt.on{background:#E8F0FE;color:#1967D2;font-weight:600}
+  .gsc-date-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+  .gsc-date-inputs label{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
+  .gsc-date-inputs input{width:100%;border:1px solid #DADCE0;border-radius:6px;padding:5px 7px;font-size:12px;font-family:inherit}
+  .gsc-url-in{width:100%;border:1px solid #DADCE0;border-radius:6px;padding:7px 9px;font-size:12.5px;font-family:inherit;margin-bottom:8px}
+  .gsc-qtags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+  .gsc-qtag{border:1px solid #E2E8F0;background:#F8FAFC;color:#334155;border-radius:5px;padding:3px 7px;font-size:11.5px;cursor:pointer;font-family:inherit}
+  .gsc-qtag:hover{background:#E8F0FE;border-color:#AECBFA;color:#1967D2}
+
 
 
   .crit-tag{display:inline-flex;align-items:center;gap:5px;padding:2.5px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
@@ -677,7 +726,7 @@
 <script>
 (() => {
   const SEED = JSON.parse(document.getElementById('seed-data').textContent);
-  const STORAGE_KEY = 'gtv_crv_tech_gsc_v15';
+  const STORAGE_KEY = 'gtv_crv_tech_gsc_v16';
   const PSI_KEY_STORAGE = 'gtv_crv_psi_api_key';
   const FONT_FAMILY = '"Be Vietnam Pro",-apple-system,"Segoe UI",sans-serif';
 
@@ -777,6 +826,7 @@
     compRunning: false,
     aiUrlQuery: '',
     aiUrlPage: 1,
+    gscDate: '3m', gscFrom: '2026-09-18', gscTo: '2026-12-15', gscCompare: 'none', gscUrlFilter: '', gscPop: null,
     relFilter: 'all',
     showRelForm: false,
     ovCritExpanded: false,
@@ -812,6 +862,114 @@
   function infoBtn(title, body){
     return `<button type="button" class="info-i" data-ititle="${esc(title)}" data-ibody="${esc(body)}" aria-label="Giải thích">i</button>`;
   }
+  function gscDateLabel(){
+    const m = { '24h':'24 hours', '7d':'7 days', '28d':'28 days', '3m':'3 months', '6m':'6 months', '12m':'12 months', 'custom': `${ui.gscFrom} → ${ui.gscTo}` };
+    return m[ui.gscDate] || '3 months';
+  }
+  function gscCompareLabel(){
+    const m = { none:'So sánh: Tắt', prev:'So sánh: Kỳ trước', yoy:'So sánh: Cùng kỳ năm trước' };
+    return m[ui.gscCompare] || 'So sánh: Tắt';
+  }
+  function renderGscFilterBar(opts){
+    const o = Object.assign({ showUrl:false, compact:false, alignRight:false }, opts || {});
+    const isMore = ['6m','12m','custom'].includes(ui.gscDate);
+    const popR = o.alignRight ? 'right' : '';
+    return `
+      <div class="gsc-fbar ${o.compact?'compact':''}">
+        <div class="gsc-dgrp">
+          ${[['24h','24 hours'],['7d','7 days'],['28d','28 days'],['3m','3 months']].map(([k,lbl]) => `
+            <button type="button" class="gsc-dbtn ${ui.gscDate===k?'on':''}" data-gsc-d="${k}">${ui.gscDate===k?'✓ ':''}${lbl}</button>
+          `).join('')}
+          <div class="gsc-fpop-wrap">
+            <button type="button" class="gsc-dbtn ${isMore?'on':''}" data-gsc-pop="more">${isMore?('✓ '+gscDateLabel()):'More'} ▾</button>
+            <div class="gsc-fpop ${popR} ${ui.gscPop==='more'?'open':''}">
+              <div class="gsc-fpop-title">Khoảng thời gian</div>
+              <button type="button" class="gsc-fopt ${ui.gscDate==='6m'?'on':''}" data-gsc-d="6m"><span>Last 6 months</span>${ui.gscDate==='6m'?'✓':''}</button>
+              <button type="button" class="gsc-fopt ${ui.gscDate==='12m'?'on':''}" data-gsc-d="12m"><span>Last 12 months</span>${ui.gscDate==='12m'?'✓':''}</button>
+              <div style="border-top:1px solid #EDF0F5;margin:8px 0"></div>
+              <div class="gsc-fpop-title">Tùy chọn ngày</div>
+              <div class="gsc-date-inputs">
+                <div><label>Từ ngày</label><input type="date" id="inGscFrom" value="${esc(ui.gscFrom)}"></div>
+                <div><label>Đến ngày</label><input type="date" id="inGscTo" value="${esc(ui.gscTo)}"></div>
+              </div>
+              <button type="button" class="btn pri sm" id="btnApplyGscDate" style="width:100%">Áp dụng ngày</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gsc-fsep"></div>
+
+        <div class="gsc-fpop-wrap">
+          <button type="button" class="gsc-fbtn ${ui.gscCompare!=='none'?'on':''}" data-gsc-pop="cmp">${esc(gscCompareLabel())} ▾</button>
+          <div class="gsc-fpop ${popR} ${ui.gscPop==='cmp'?'open':''}">
+            <div class="gsc-fpop-title">Chế độ so sánh</div>
+            <button type="button" class="gsc-fopt ${ui.gscCompare==='none'?'on':''}" data-gsc-cmp="none"><span>Không so sánh</span>${ui.gscCompare==='none'?'✓':''}</button>
+            <button type="button" class="gsc-fopt ${ui.gscCompare==='prev'?'on':''}" data-gsc-cmp="prev"><span>So với kỳ trước (Previous period)</span>${ui.gscCompare==='prev'?'✓':''}</button>
+            <button type="button" class="gsc-fopt ${ui.gscCompare==='yoy'?'on':''}" data-gsc-cmp="yoy"><span>So với năm trước (YoY)</span>${ui.gscCompare==='yoy'?'✓':''}</button>
+          </div>
+        </div>
+
+        ${o.showUrl ? `
+          <div class="gsc-fpop-wrap">
+            <button type="button" class="gsc-fbtn ${ui.gscUrlFilter?'on':''}" data-gsc-pop="url">+ Lọc URL</button>
+            <div class="gsc-fpop ${ui.gscPop==='url'?'open':''}" style="min-width:290px">
+              <div class="gsc-fpop-title">Lọc theo URL (chứa chuỗi)</div>
+              <input type="text" class="gsc-url-in" id="inGscUrlFilter" value="${esc(ui.gscUrlFilter)}" placeholder="VD: /viec-lam/, -l8-, -k-vi.html...">
+              <div class="gsc-qtags">
+                ${['/viec-lam/','-k-vi.html','-l8-','-kl','/nha-tuyen-dung/','/talentcommunity/'].map(t => `<button type="button" class="gsc-qtag" data-gsc-qurl="${t}">${t}</button>`).join('')}
+              </div>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn pri sm" id="btnApplyGscUrl" style="flex:1">Áp dụng lọc URL</button>
+                ${ui.gscUrlFilter?'<button type="button" class="btn sm" id="btnClearGscUrl">Xóa</button>':''}
+              </div>
+            </div>
+          </div>
+          ${ui.gscUrlFilter ? `<span class="gsc-chip">URL chứa: ${esc(ui.gscUrlFilter)} <button type="button" id="btnRmGscUrlChip" title="Gỡ lọc URL">×</button></span>` : ''}
+        ` : ''}
+      </div>
+    `;
+  }
+  function bindGscFilterBar(){
+    document.querySelectorAll('[data-gsc-d]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      ui.gscDate = b.dataset.gscD;
+      ui.gscPop = null;
+      renderAll();
+    });
+    document.querySelectorAll('[data-gsc-pop]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      const k = b.dataset.gscPop;
+      ui.gscPop = (ui.gscPop === k) ? null : k;
+      renderAll();
+    });
+    document.querySelectorAll('[data-gsc-cmp]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      ui.gscCompare = b.dataset.gscCmp;
+      ui.gscPop = null;
+      renderAll();
+    });
+    const btnDate = document.getElementById('btnApplyGscDate');
+    if(btnDate) btnDate.onclick = e => {
+      e.stopPropagation();
+      const f = document.getElementById('inGscFrom').value, t = document.getElementById('inGscTo').value;
+      if(f && t){ ui.gscFrom = f; ui.gscTo = t; ui.gscDate = 'custom'; ui.gscPop = null; renderAll(); }
+    };
+    document.querySelectorAll('[data-gsc-qurl]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      ui.gscUrlFilter = b.dataset.gscQurl; ui.aiUrlPage = 1; ui.gscPop = null; renderAll();
+    });
+    const btnUrl = document.getElementById('btnApplyGscUrl');
+    if(btnUrl) btnUrl.onclick = e => {
+      e.stopPropagation();
+      ui.gscUrlFilter = (document.getElementById('inGscUrlFilter').value || '').trim();
+      ui.aiUrlPage = 1; ui.gscPop = null; renderAll();
+    };
+    const btnClr = document.getElementById('btnClearGscUrl');
+    if(btnClr) btnClr.onclick = e => { e.stopPropagation(); ui.gscUrlFilter = ''; ui.aiUrlPage = 1; ui.gscPop = null; renderAll(); };
+    const btnChip = document.getElementById('btnRmGscUrlChip');
+    if(btnChip) btnChip.onclick = e => { e.stopPropagation(); ui.gscUrlFilter = ''; ui.aiUrlPage = 1; renderAll(); };
+  }
+
   function fmt(n){ return n==null ? '—' : Number(n).toLocaleString('vi-VN'); }
   function fmtPct(v){ if(v==null || isNaN(Number(v))) return '—'; const n = Number(v); if(n > 0 && n < 0.5) return '<1%'; return Math.round(n) + '%'; }
   function fmtM(n){
@@ -1046,8 +1204,8 @@
     const totalSmUrls = (gi.sitemaps||[]).filter(s=>s.type!=='Sitemap Index').reduce((a,b)=>a+(b.urls||0), 0);
 
     document.getElementById('viewRoot').innerHTML = `
-      <!-- TẦNG 1: HERO CHÍNH + BIẾN ĐỘNG TUẦN NÀY -->
-      <section class="ov-hero">
+      <!-- HÀNG 1: 2 GAUGE + 3 CHỈ SỐ ƯU TIÊN HÀNG ĐẦU (PAGESPEED · INDEXED · NOINDEX) -->
+      <section class="ov-hero-v16">
         <div class="exec-gauge" id="egTech">
           <div class="eg-lbl">Site Health</div>
           <div class="eg-chart" id="ecGaugeTech"></div>
@@ -1058,45 +1216,48 @@
           <div class="eg-chart" id="ecGaugeBrand"></div>
           <div class="eg-sub">SOV <b>${fmtPct(state.brandMetrics.traffic_sov)}</b> · AIO <b>${fmtPct(gai.clicks_share)}</b></div>
         </div>
-        <div class="wow-wrap">
-          <div class="wow-hd">
-            <span>Biến động tuần này</span>
-            <span style="font-weight:500;text-transform:none">15/12/2026</span>
+        <div class="ov-r1-wrap">
+          <div class="ov-r1-hd">
+            <span class="ov-r1-lbl">Chỉ số ưu tiên</span>
+            ${renderGscFilterBar({ compact:true, alignRight:true })}
           </div>
-          <div class="wow-grid">
-            ${deltas.map(d => `
-              <div class="wow-item" data-jump="${esc(d.jump)}">
-                <div class="wi-lbl">${esc(d.metric)}</div>
-                <div class="wi-row">
-                  <span class="wi-val">${esc(d.val)}</span>
-                  <span class="wi-d ${d.dir}">${esc(d.delta)}</span>
-                </div>
-              </div>
-            `).join('')}
+          <div class="ov-r1-grid">
+            <div class="ov-r1-card" data-jump="speed_cwv|psi">
+              <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">PageSpeed ${infoBtn('PageSpeed (Mobile)','Điểm hiệu suất di động mẫu Job Listing (hai-duong-l320-vi.html): Mobile 35/100 · Desktop 40/100 · LCP 3,5s · TBT 1.210ms · CLS 0.025.')}</span><span class="pc-st bad"></span></div>
+              <div class="ov-r1-val-row"><span class="ov-r1-val bad">35</span></div>
+            </div>
+            <div class="ov-r1-card" data-jump="crawl_index|indexing">
+              <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">Indexed Pages ${infoBtn('Indexed Pages','Tổng số trang đang được lập chỉ mục trên GSC (2,76M trang Indexed).')}</span><span class="pc-st warn"></span></div>
+              <div class="ov-r1-val-row"><span class="ov-r1-val">2,76M</span></div>
+            </div>
+            <div class="ov-r1-card" data-jump="crawl_index|indexing">
+              <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">Noindex Pages ${infoBtn('Noindex Pages','GSC 15/12: 16.055.479 trang ở trạng thái Excluded by noindex tag, giảm 30% so với mốc 22,9M ngày 11/10.')}</span><span class="pc-st warn"></span></div>
+              <div class="ov-r1-val-row"><span class="ov-r1-val">16,1M</span><span class="ov-r1-d ok">-30%</span></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- TẦNG 2: 6 CHỈ SỐ CỐT LÕI ĐỘC LẬP (MỖI BOX 1 CHỈ SỐ · CHỮ RIÊNG · SỐ THUẦN) -->
+      <!-- HÀNG 2: 6 CHỈ SỐ CỐT LÕI ĐỘC LẬP (MỖI BOX 1 CHỈ SỐ · CHỮ RIÊNG · SỐ THUẦN) -->
       <section class="sig-grid">
-        <div class="sig-card" data-jump="speed_cwv|psi">
-          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap">PageSpeed ${infoBtn('PageSpeed (Mobile)','Điểm hiệu suất di động mẫu Job Listing (hai-duong-l320-vi.html): Mobile 35/100 · Desktop 40/100 · LCP 3,5s · TBT 1.210ms · CLS 0.025.')}</span><span class="pc-st bad"></span></div>
-          <div class="sc-val" style="color:var(--bad)">35</div>
+        <div class="sig-card" data-jump="crawl_index|crawl">
+          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Avg Response ${infoBtn('Avg Response Time','Thời gian phản hồi trung bình của Googlebot trên GSC 15/12 là 501ms (giảm 127ms so với kỳ 11/10). Ngưỡng tốt GTV: ≤ 500ms.')}</span><span class="pc-st ok"></span></div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px"><span class="sc-val">501ms</span><span class="ov-r1-d ok">-127ms</span></div>
         </div>
-        <div class="sig-card" data-jump="crawl_index|indexing">
-          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px">Indexed Pages ${infoBtn('Indexed Pages','Tổng số trang đang được lập chỉ mục trên GSC (2,76M Indexed so với 23,6M Not Indexed).')}</span><span class="pc-st warn"></span></div>
-          <div class="sc-val">2,76M</div>
+        <div class="sig-card" data-jump="enhancements|job_postings">
+          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Job Postings ${infoBtn('Job Postings Valid','GSC Enhancements 15/12: 11.5K mục Valid (0 Invalid), giảm 5.2K so với mốc 16.7K ngày 07/10.')}</span><span class="pc-st warn"></span></div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px"><span class="sc-val">11.5K</span><span class="ov-r1-d bad">-5.2K</span></div>
         </div>
         <div class="sig-card" data-jump="brand_ai|ai">
-          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px">Google AI Clicks ${infoBtn('Google AI Clicks','32.300 clicks từ AI Features (chiếm 19% trên tổng 171.419 clicks tập /viec-lam T11/2026). CTR AI 3,6% vs Non-AI 6,5%.')}</span><span class="pc-st warn"></span></div>
+          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Google AI Clicks ${infoBtn('Google AI Clicks','32.300 clicks từ AI Features (chiếm 19% trên tổng 171.419 clicks tập /viec-lam T11/2026). CTR AI 3,6% vs Non-AI 6,5%.')}</span><span class="pc-st warn"></span></div>
           <div class="sc-val">32,3K</div>
         </div>
         <div class="sig-card" data-jump="schema">
-          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px">Schema Issues ${infoBtn('Schema Issues','Tổng 9 vấn đề đang mở trên 6 loại Schema theo dõi (3 Fail · 6 Warning). Bấm thẻ để mở chi tiết theo từng loại Schema.')}</span><span class="pc-st bad"></span></div>
+          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Schema Issues ${infoBtn('Schema Issues','Tổng 9 vấn đề đang mở trên 6 loại Schema theo dõi (3 Fail · 6 Warning). Bấm thẻ để mở chi tiết theo từng loại Schema.')}</span><span class="pc-st bad"></span></div>
           <div class="sc-val" style="color:var(--bad)">${(state.gsc.schema_audit||[]).filter(r=>r.status!=='Pass').length}</div>
         </div>
         <div class="sig-card" data-jump="links|internal">
-          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px">Internal Links ${infoBtn('Internal Links','Tổng 40,55M internal links trên GSC (07/12/2026), gồm 489.445 link Footer có dấu (#23) và 1.410 cặp Autolink sai (#32).')}</span><span class="pc-st warn"></span></div>
+          <div class="sc-top"><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap">Internal Links ${infoBtn('Internal Links','Tổng 40,55M internal links trên GSC (07/12/2026), gồm 489.445 link Footer có dấu (#23) và 1.410 cặp Autolink sai (#32).')}</span><span class="pc-st warn"></span></div>
           <div class="sc-val">40,55M</div>
         </div>
         <div class="sig-card" data-jump="links|external">
@@ -1204,6 +1365,7 @@
     document.querySelectorAll('[data-ov-bl]').forEach(tr => tr.onclick = () => openDrawer('backlog', tr.dataset.ovBl));
     document.getElementById('egBrand').onclick = () => jumpTo('brand_ai', 'brand');
     document.getElementById('lnkCrawl').onclick = e => { e.preventDefault(); jumpTo('crawl_index', 'crawl'); };
+    bindGscFilterBar();
     document.querySelectorAll('[data-jump]').forEach(el => el.onclick = () => {
       const val = el.dataset.jump;
       if(val === 'drill:rsc'){
@@ -1280,7 +1442,8 @@
   }
 
   function renderCrawlCombo(elId){
-    const ct = SEED.crawl_trend;
+    const ctAll = SEED.crawl_trend;
+    const ct = (ui.gscDate==='24h'||ui.gscDate==='7d') ? ctAll.slice(-2) : (ui.gscDate==='28d' ? ctAll.slice(-4) : ctAll);
     mountChart(elId, {
       tooltip:{ trigger:'axis', backgroundColor:'#0F1B2D', textStyle:{color:'#F8FAFC',fontSize:12} },
       legend:{ top:0, right:8, itemGap:16, textStyle:{color:'#5F6368',fontSize:11.5} },
@@ -1465,6 +1628,7 @@
     `;
 
     document.getElementById('viewRoot').innerHTML = `
+      ${renderGscFilterBar({ showUrl:false })}
       <div class="gsc-card">
         <div class="gsc-scores">
           <button class="gsc-sc ${t.req?'on':''} c-blue" id="tgReq">
@@ -1512,7 +1676,8 @@
     `;
 
     // GSC Multi-line toggle chart (Blue = Requests, Purple = Download Size, Orange = Response Time)
-    const ct = SEED.crawl_trend;
+    const ctAll = SEED.crawl_trend;
+    const ct = (ui.gscDate==='24h'||ui.gscDate==='7d') ? ctAll.slice(-2) : (ui.gscDate==='28d' ? ctAll.slice(-4) : ctAll);
     const dlSeries = ct.map(d => Math.round((d.req / 1e6) * 0.105 * 100) / 100);
     const series = [];
     if(t.req) series.push({ name:'Total crawl requests', type:'line', yAxisIndex:0, showSymbol:false, lineStyle:{width:2.2,color:'#4285F4'}, itemStyle:{color:'#4285F4'}, data:ct.map(d=>d.req) });
@@ -1545,6 +1710,7 @@
       };
     }
 
+    bindGscFilterBar();
     document.querySelectorAll('[data-crawl-drill]').forEach(li => li.onclick = () => {
       const key = li.dataset.crawlDrill, name = li.dataset.drillName, pct = li.dataset.drillPct;
       const preset = (gc.drilldowns && gc.drilldowns[key]) || null;
@@ -2615,12 +2781,14 @@
   function renderGscAiTab(){
     const gai = state.gsc.ai_clicks;
     const q = (ui.aiUrlQuery || '').trim().toLowerCase();
-    const filteredUrls = gai.top_impacted.filter(u => !q || `${u.url} ${u.group} ${u.note}`.toLowerCase().includes(q));
+    const uf = (ui.gscUrlFilter || '').trim().toLowerCase();
+    const filteredUrls = gai.top_impacted.filter(u => (!q || `${u.url} ${u.group} ${u.note}`.toLowerCase().includes(q)) && (!uf || u.url.toLowerCase().includes(uf)));
     const perPage = 10, totalPages = Math.max(1, Math.ceil(filteredUrls.length / perPage));
     if(ui.aiUrlPage > totalPages) ui.aiUrlPage = totalPages;
     const pageRows = filteredUrls.slice((ui.aiUrlPage - 1) * perPage, ui.aiUrlPage * perPage);
 
     document.getElementById('viewRoot').innerHTML = `
+      ${renderGscFilterBar({ showUrl:true })}
       <div class="grid4">
         <div class="kpi-box">
           <div class="kl"><span>AI Clicks</span>${infoBtn('AI Clicks', `${fmt(gai.clicks)} clicks từ AI Features trên tổng ${fmt(gai.total_clicks)} clicks (${fmtPct(gai.clicks_share)}) — mẫu ${gai.period}.`)}</div>
@@ -2735,6 +2903,7 @@
     document.getElementById('inAiUrlSearch').oninput = e => { ui.aiUrlQuery = e.target.value; ui.aiUrlPage = 1; renderAll(); };
     document.getElementById('aiPgPrev').onclick = () => { if(ui.aiUrlPage>1){ ui.aiUrlPage--; renderAll(); } };
     document.getElementById('aiPgNext').onclick = () => { if(ui.aiUrlPage<totalPages){ ui.aiUrlPage++; renderAll(); } };
+    bindGscFilterBar();
   }
 
   function renderBrandTab(brandChecks, bm){
@@ -3403,6 +3572,7 @@
       return;
     }
     if(!e.target.closest('#infoPop')) closeInfoPop();
+    if(ui.gscPop && !e.target.closest('.gsc-fpop-wrap')){ ui.gscPop = null; renderAll(); }
   }, true);
   window.addEventListener('scroll', closeInfoPop, true);
   window.addEventListener('resize', closeInfoPop);
