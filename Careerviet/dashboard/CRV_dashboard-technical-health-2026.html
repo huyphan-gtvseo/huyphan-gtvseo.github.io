@@ -419,10 +419,10 @@
   const STORAGE_KEY = 'gtv_crv_tech_brand_v3';
 
   const ST_META = {
-    pass:   { label: 'Đạt', cls: 'ok' },
-    warn:   { label: 'Cần xem', cls: 'warn' },
+    pass:   { label: 'Pass', cls: 'ok' },
+    warn:   { label: 'Warning', cls: 'warn' },
     fail:   { label: 'Fail', cls: 'bad' },
-    nodata: { label: 'Thiếu data', cls: 'nd' },
+    nodata: { label: 'No Data', cls: 'nd' },
   };
   const BL_GROUP = {
     dot2:  { label: 'Đợt 2 Chung', cls: 'bad' },
@@ -632,7 +632,7 @@
     const iClock = `<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4l2.5 1.5" stroke-linecap="round"/></svg>`;
 
     document.getElementById('sbNav').innerHTML = `
-      <div class="sb-sec">Tổng quan</div>
+      <div class="sb-sec">Overview</div>
       <button class="nav-item ${ui.view==='overview'?'on':''}" data-nav="overview">
         <span class="ni-ico">${iGrid}</span><span class="ni-lbl">Overview</span>
       </button>
@@ -641,11 +641,11 @@
         <span class="ni-cnt purp">${bm.score!=null?Math.round(bm.score):'--'}</span>
       </button>
       <button class="nav-item ${ui.view==='issues'?'on':''}" data-nav="issues">
-        <span class="ni-ico">${iAlert}</span><span class="ni-lbl">Tất cả vấn đề</span>
+        <span class="ni-ico">${iAlert}</span><span class="ni-lbl">All Issues</span>
         <span class="ni-cnt ${tm.totals.fail?'err':''}">${issuesCnt}</span>
       </button>
 
-      <div class="sb-sec">Checklist GTV (8 khu vực)</div>
+      <div class="sb-sec">Technical Audit (GTV)</div>
       ${SEED.areas.map(a => {
         const b = tm.byArea[a.id], key = 'area:' + a.id;
         return `
@@ -657,13 +657,13 @@
         `;
       }).join('')}
 
-      <div class="sb-sec">Vận hành CareerViet</div>
+      <div class="sb-sec">Operations</div>
       <button class="nav-item ${ui.view==='backlog'?'on':''}" data-nav="backlog">
-        <span class="ni-ico">${iList}</span><span class="ni-lbl">Backlog thực thi CRV</span>
+        <span class="ni-ico">${iList}</span><span class="ni-lbl">CRV Backlog</span>
         <span class="ni-cnt">${blOpen}</span>
       </button>
       <button class="nav-item ${ui.view==='standards'?'on':''}" data-nav="standards">
-        <span class="ni-ico">${iClock}</span><span class="ni-lbl">Ngưỡng GTV &amp; Lịch sử</span>
+        <span class="ni-ico">${iClock}</span><span class="ni-lbl">Thresholds &amp; History</span>
         <span class="ni-cnt">${state.snapshots.length}</span>
       </button>
     `;
@@ -688,24 +688,24 @@
 
     document.getElementById('viewRoot').innerHTML = `
       <section class="exec-strip">
-        <div class="exec-gauge" id="egTech" title="Xem danh sách vấn đề Technical">
-          <div class="eg-lbl">Technical Health</div>
+        <div class="exec-gauge" id="egTech">
+          <div class="eg-lbl">Site Health</div>
           <div class="eg-chart" id="ecGaugeTech"></div>
-          <div class="eg-sub"><b>${tm.totals.fail}</b> lỗi · <span style="color:var(--bad);font-weight:600">${tm.prioFail.P0} P0</span></div>
+          <div class="eg-sub"><b>${tm.totals.fail}</b> Fail · <span style="color:var(--bad);font-weight:600">${tm.prioFail.P0} P0</span></div>
         </div>
-        <div class="exec-gauge" id="egBrand" title="Mở trang đo Brand Health">
+        <div class="exec-gauge" id="egBrand">
           <div class="eg-lbl">Brand Health</div>
           <div class="eg-chart" id="ecGaugeBrand"></div>
           <div class="eg-sub">SOV <b>${state.brandMetrics.traffic_sov??'--'}%</b> · AI <b>${state.brandMetrics.ai_click_share??'--'}%</b></div>
         </div>
         <div class="exec-kpis">
           <div class="ek">
-            <span class="kl">Checklist GTV (83 mục)</span>
+            <span class="kl">GTV Checklist (83)</span>
             <span class="kv">${tm.totals.pass}<span style="font-size:14px;color:var(--muted-2)">/${tm.totals.total - tm.totals.nodata}</span></span>
-            <span class="kd">Đạt · <span class="bad">${tm.totals.fail} Fail</span> · ${tm.totals.nodata} Trống</span>
+            <span class="kd">Pass · <span class="bad">${tm.totals.fail} Fail</span> · ${tm.totals.nodata} N/A</span>
           </div>
           <div class="ek">
-            <span class="kl">Crawl HTML hiệu dụng</span>
+            <span class="kl">HTML Crawl Share</span>
             <span class="kv">34,3%</span>
             <span class="kd"><span class="bad">35% ?_rsc=</span> · 20,2% JSON</span>
           </div>
@@ -715,9 +715,9 @@
             <span class="kd"><span class="bad">&gt;500 ms</span> · HTML 1.016 ms</span>
           </div>
           <div class="ek">
-            <span class="kl">Indexed / Not Indexed</span>
+            <span class="kl">Indexed / Total</span>
             <span class="kv">2,76M</span>
-            <span class="kd">vs <b>26,66M</b> · <span class="bad">63,7%</span> JL 0 tin</span>
+            <span class="kd">/ <b>29,42M</b> · <span class="bad">63,7%</span> JL 0-job</span>
           </div>
         </div>
       </section>
@@ -725,14 +725,14 @@
       <div class="grid2-w">
         <div class="card" style="margin-bottom:0">
           <div class="card-hd">
-            <div><h2>Crawl Requests &amp; Thời gian phản hồi (GSC 13 tuần)</h2><div class="sub">Hover để xem chi tiết từng tuần · Đường đỏ đứt = ngưỡng cờ đỏ GTV 500 ms</div></div>
+            <h2>Crawl Requests &amp; Avg Response Time (GSC 13W)</h2>
           </div>
           <div class="card-body" style="padding:14px 18px"><div class="ec-box" id="ecCrawlTrend"></div></div>
         </div>
 
         <div class="card" style="margin-bottom:0">
           <div class="card-hd">
-            <div><h2>Điểm Sức khỏe 8 Khu vực GTV</h2><div class="sub">Xếp từ yếu nhất lên trên · Bấm vào cột để mở chi tiết khu vực</div></div>
+            <h2>Health Score by Area (GTV)</h2>
           </div>
           <div class="card-body" style="padding:14px 18px"><div class="ec-box" id="ecAreasBar"></div></div>
         </div>
@@ -741,20 +741,18 @@
       <div class="grid2" style="margin-top:18px;margin-bottom:0">
         <div class="card" style="margin-bottom:0">
           <div class="card-hd">
-            <div><h2>Phân bổ Crawl Budget theo File Type</h2><div class="sub">Tổng 182,3 triệu request (GSC 11/10) · Đo live 16/12: ?_rsc= còn 35%</div></div>
+            <h2>Crawl Budget by File Type</h2>
+            <span style="font:500 11.5px var(--mono);color:var(--muted)">182,3M req · live 16/12: 35% ?_rsc=</span>
           </div>
           <div class="card-body" style="padding:14px 18px"><div class="ec-box sm" id="ecFileType"></div></div>
         </div>
 
         <div class="card" style="margin-bottom:0">
           <div class="card-hd">
-            <div>
-              <h2>${ui.ovRightMode==='index'?'Phân bố GSC Page Indexing (29,42M URL)':'Tiến độ Backlog Thực thi CRV (38 task)'}</h2>
-              <div class="sub">${ui.ovRightMode==='index'?'So sánh quy mô các nhóm URL trong chỉ mục (thang log)':'Phân bổ trạng thái thực thi theo 4 luồng việc sau họp 16/12'}</div>
-            </div>
+            <h2>${ui.ovRightMode==='index'?'GSC Page Indexing (29,42M URL)':'CRV Execution Backlog (38 tasks)'}</h2>
             <div class="seg-tabs">
               <button class="seg-tab ${ui.ovRightMode==='index'?'on':''}" id="ovSwIdx">Page Indexing</button>
-              <button class="seg-tab ${ui.ovRightMode==='backlog'?'on':''}" id="ovSwBl">Backlog CRV</button>
+              <button class="seg-tab ${ui.ovRightMode==='backlog'?'on':''}" id="ovSwBl">CRV Backlog</button>
             </div>
           </div>
           <div class="card-body" style="padding:14px 18px"><div class="ec-box sm" id="ecRightDist"></div></div>
@@ -827,9 +825,8 @@
         formatter: params => {
           const item = sortedAreas[params[0].dataIndex];
           const b = item.b;
-          return `<div style="font-weight:700;margin-bottom:4px">${item.name} (${item.score}/100)</div>`
-            + `<div>Đạt: <b style="color:#4ADE80">${b.pass}</b> · Cần xem: <b style="color:#FBBF24">${b.warn}</b> · Fail: <b style="color:#F87171">${b.fail}</b> · Trống: ${b.nodata}</div>`
-            + `<div style="color:#94A3B8;font-size:11px;margin-top:4px">Bấm vào cột để mở checklist khu vực</div>`;
+          return `<div style="font-weight:700;margin-bottom:4px">${item.name} — ${item.score}/100</div>`
+            + `<div>Pass: <b style="color:#4ADE80">${b.pass}</b> · Warn: <b style="color:#FBBF24">${b.warn}</b> · Fail: <b style="color:#F87171">${b.fail}</b> · N/A: ${b.nodata}</div>`;
         }
       },
       grid: { left: 12, right: 44, top: 14, bottom: 24, containLabel: true },
@@ -955,11 +952,8 @@
         </div>
         <div class="bh-right">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-            <div>
-              <div style="font-size:15px;font-weight:700;color:var(--ink)">Hồ sơ Sức khỏe Thương hiệu — CareerViet</div>
-              <div style="font-size:12.5px;color:var(--muted)">Kết hợp chuẩn Entity (<code>EN-01→15</code>), dữ liệu AI Features (T11/2026) và Share of Voice 12 tháng.</div>
-            </div>
-            <button class="btn pri sm" id="btnToggleBm">${ui.showBrandForm ? '✕ Đóng khung nhập' : '⚙ Nhập chỉ số đo Brand'}</button>
+            <div style="font-size:15px;font-weight:700;color:var(--ink)">Brand Health — CareerViet</div>
+            <button class="btn pri sm" id="btnToggleBm">${ui.showBrandForm ? '✕ Đóng' : '⚙ Nhập chỉ số Brand'}</button>
           </div>
           <div class="bh-pillars">
             ${BRAND_PILLARS.map(p => {
@@ -1005,14 +999,15 @@
       <div class="grid2">
         <div class="card" style="margin-bottom:0">
           <div class="card-hd">
-            <div><h2>Traffic Share of Voice (%) — 12 tháng</h2><div class="sub">CareerViet vs TopCV · Vieclam24h · VietnamWorks (hover để so từng tháng)</div></div>
+            <h2>Traffic Share of Voice (12M)</h2>
           </div>
           <div class="card-body" style="padding:14px 18px"><div class="ec-box" id="ecSovTrend"></div></div>
         </div>
 
         <div class="card" style="margin-bottom:0">
           <div class="card-hd">
-            <div><h2>Tác động AI Features lên CTR (T11/2026)</h2><div class="sub">32.300 AI clicks (18,8%) · So sánh CTR có AI vs không AI theo 7 nhóm Intent</div></div>
+            <h2>AI Features CTR Impact (T11/2026)</h2>
+            <span style="font:500 11.5px var(--mono);color:var(--muted)">32,3k AI clicks · 18,8%</span>
           </div>
           <div class="card-body" style="padding:14px 18px"><div class="ec-box" id="ecAiCtr"></div></div>
         </div>
@@ -1020,10 +1015,10 @@
 
       <div class="card" style="margin-top:18px">
         <div class="card-hd">
-          <div><h2>Checklist Đo Brand &amp; Entity Health (Chuẩn GTV)</h2><div class="sub">12 tiêu chí từ <code>tier-1-entity.md</code>, GEO &amp; SOV · Bấm vào dòng để mở chi tiết</div></div>
+          <h2>Brand &amp; Entity Checklist (GTV)</h2>
         </div>
         <div class="tw"><table>
-          <thead><tr><th style="width:62px">Mức</th><th>Mã &amp; Tiêu chí Brand / Entity</th><th>Hiện trạng tóm tắt</th><th style="width:130px">Trạng thái</th><th style="width:28px"></th></tr></thead>
+          <thead><tr><th style="width:62px">Priority</th><th>Check</th><th>Current Status</th><th style="width:130px">Status</th><th style="width:28px"></th></tr></thead>
           <tbody>
             ${brandChecks.map(c => `
               <tr class="row-click" data-open-brand="${esc(c.id)}">
@@ -1032,10 +1027,10 @@
                 <td><div class="cell-sum" title="${esc(c.summary)}">${esc(c.summary)}</div></td>
                 <td class="no-drawer">
                   <select class="inline-sel ${c.status}" data-edit-br="${esc(c.id)}">
-                    <option value="pass" ${c.status==='pass'?'selected':''}>Đạt</option>
-                    <option value="warn" ${c.status==='warn'?'selected':''}>Cần xem</option>
+                    <option value="pass" ${c.status==='pass'?'selected':''}>Pass</option>
+                    <option value="warn" ${c.status==='warn'?'selected':''}>Warning</option>
                     <option value="fail" ${c.status==='fail'?'selected':''}>Fail</option>
-                    <option value="nodata" ${c.status==='nodata'?'selected':''}>Thiếu data</option>
+                    <option value="nodata" ${c.status==='nodata'?'selected':''}>No Data</option>
                   </select>
                 </td>
                 <td class="num"><span class="chev-r">›</span></td>
@@ -1137,13 +1132,13 @@
     if(isIssues) filtered.sort((a,b) => (stRank[a.status]-stRank[b.status]) || (rank[a.prio]-rank[b.prio]));
 
     const areaStats = !isIssues ? tm.byArea[areaId] : null;
-    document.getElementById('tbTitle').textContent = isIssues ? 'Tất cả vấn đề' : `${areaMap[areaId].num}. ${areaMap[areaId].name}`;
-    document.getElementById('tbSub').textContent = isIssues ? `${tm.totals.fail} Fail · ${tm.totals.warn} Cần xem` : `Trọng số ${areaMap[areaId].weight}%`;
+    document.getElementById('tbTitle').textContent = isIssues ? 'All Issues' : `${areaMap[areaId].num}. ${areaMap[areaId].name}`;
+    document.getElementById('tbSub').textContent = isIssues ? `${tm.totals.fail} Fail · ${tm.totals.warn} Warning` : `Weight ${areaMap[areaId].weight}%`;
 
     const c = isIssues ? tm.totals : areaStats;
     const statusTabs = isIssues
-      ? [['all', `Vấn đề mở (${tm.totals.fail+tm.totals.warn})`],['fail', `Fail (${tm.totals.fail})`],['warn', `Cần xem (${tm.totals.warn})`],['nodata', `Thiếu data (${tm.totals.nodata})`],['pass', `Đạt (${tm.totals.pass})`]]
-      : [['all', `Tất cả (${c.total})`],['fail', `Fail (${c.fail})`],['warn', `Cần xem (${c.warn})`],['pass', `Đạt (${c.pass})`],['nodata', `Thiếu data (${c.nodata})`]];
+      ? [['all', `Open (${tm.totals.fail+tm.totals.warn})`],['fail', `Fail (${tm.totals.fail})`],['warn', `Warning (${tm.totals.warn})`],['nodata', `No Data (${tm.totals.nodata})`],['pass', `Pass (${tm.totals.pass})`]]
+      : [['all', `All (${c.total})`],['fail', `Fail (${c.fail})`],['warn', `Warning (${c.warn})`],['pass', `Pass (${c.pass})`],['nodata', `No Data (${c.nodata})`]];
 
     document.getElementById('viewRoot').innerHTML = `
       ${!isIssues ? `
@@ -1151,16 +1146,13 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
             <div style="display:flex;align-items:center;gap:16px">
               <div style="width:110px;height:86px" id="ecAreaGauge"></div>
-              <div>
-                <div style="font-size:15.5px;font-weight:700">${areaMap[areaId].num}. ${esc(areaMap[areaId].name)}</div>
-                <div style="font-size:12.5px;color:var(--muted);margin-top:2px">${esc(areaMap[areaId].desc)}</div>
-              </div>
+              <div style="font-size:15.5px;font-weight:700">${areaMap[areaId].num}. ${esc(areaMap[areaId].name)}</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <span class="pill ok">Đạt ${areaStats.pass}</span>
-              <span class="pill warn">Cần xem ${areaStats.warn}</span>
+              <span class="pill ok">Pass ${areaStats.pass}</span>
+              <span class="pill warn">Warning ${areaStats.warn}</span>
               <span class="pill bad">Fail ${areaStats.fail}</span>
-              <span class="pill nd">Thiếu data ${areaStats.nodata}</span>
+              <span class="pill nd">No Data ${areaStats.nodata}</span>
             </div>
           </div>
         </div>
@@ -1169,12 +1161,10 @@
       <div class="card">
         <div class="filter-bar">
           <div class="seg-tabs">${statusTabs.map(([k,l]) => `<button class="seg-tab ${ui.statusFilter===k?'on':''}" data-st-f="${k}">${l}</button>`).join('')}</div>
-          <div class="seg-tabs">${['all','P0','P1','P2','P3'].map(p => `<button class="seg-tab ${ui.prioFilter===p?'on':''}" data-pr-f="${p}">${p==='all'?'Mọi mức':p}</button>`).join('')}</div>
-          <div class="spacer"></div>
-          <span style="font-size:12px;color:var(--muted)">Bấm dòng mở chi tiết</span>
+          <div class="seg-tabs">${['all','P0','P1','P2','P3'].map(p => `<button class="seg-tab ${ui.prioFilter===p?'on':''}" data-pr-f="${p}">${p==='all'?'All':p}</button>`).join('')}</div>
         </div>
         <div class="tw"><table>
-          <thead><tr><th style="width:62px">Mức</th><th>Hạng mục kiểm tra</th><th>Tóm tắt hiện trạng</th>${isIssues?'<th>Khu vực</th>':''}<th style="width:130px">Trạng thái</th><th style="width:28px"></th></tr></thead>
+          <thead><tr><th style="width:62px">Priority</th><th>Check</th><th>Current Status</th>${isIssues?'<th>Area</th>':''}<th style="width:130px">Status</th><th style="width:28px"></th></tr></thead>
           <tbody>
             ${filtered.length ? filtered.map(it => `
               <tr class="row-click" data-open-item="${esc(it.id)}">
@@ -1184,10 +1174,10 @@
                 ${isIssues?`<td style="white-space:nowrap;font-size:12px;color:var(--muted)">${areaMap[it.area].num}. ${esc(AREA_SHORT[it.area])}</td>`:''}
                 <td class="no-drawer">
                   <select class="inline-sel ${it.status}" data-edit-st="${esc(it.id)}">
-                    <option value="pass" ${it.status==='pass'?'selected':''}>Đạt</option>
-                    <option value="warn" ${it.status==='warn'?'selected':''}>Cần xem</option>
+                    <option value="pass" ${it.status==='pass'?'selected':''}>Pass</option>
+                    <option value="warn" ${it.status==='warn'?'selected':''}>Warning</option>
                     <option value="fail" ${it.status==='fail'?'selected':''}>Fail</option>
-                    <option value="nodata" ${it.status==='nodata'?'selected':''}>Thiếu data</option>
+                    <option value="nodata" ${it.status==='nodata'?'selected':''}>No Data</option>
                   </select>
                 </td>
                 <td class="num"><span class="chev-r">›</span></td>
@@ -1275,21 +1265,21 @@
 
   /* ── VIEW 5: STANDARDS & HISTORY ── */
   function renderStandardsView(){
-    document.getElementById('tbTitle').textContent = 'Ngưỡng GTV & Lịch sử';
-    document.getElementById('tbSub').textContent = 'Whitelist 14 ngưỡng + Snapshots';
+    document.getElementById('tbTitle').textContent = 'Thresholds & History';
+    document.getElementById('tbSub').textContent = 'GTV Standard v1.6';
     const snaps = state.snapshots;
 
     document.getElementById('viewRoot').innerHTML = `
       <div class="card">
         <div class="card-hd">
-          <div><h2>Lịch sử Kỳ đo (Technical &amp; Brand Health)</h2><div class="sub">Chụp mốc hàng tuần để theo dõi đường xu hướng cải thiện</div></div>
-          <button class="btn pri sm" id="btnSnapStd">📸 Chụp mốc hôm nay</button>
+          <h2>Audit History (Site Health &amp; Brand Health)</h2>
+          <button class="btn pri sm" id="btnSnapStd">📸 Chụp mốc đo</button>
         </div>
         <div class="card-body" style="padding:14px 20px">
-          ${snaps.length >= 2 ? `<div class="ec-box trend" id="ecSnapTrend"></div>` : `<div style="font-size:12.5px;color:var(--muted);padding:12px 14px;background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:8px">Hiện có ${snaps.length} mốc đo. Khi chụp từ 2 mốc trở lên, biểu đồ xu hướng song song Technical &amp; Brand Health sẽ tự động vẽ bằng ECharts tại đây.</div>`}
+          ${snaps.length >= 2 ? `<div class="ec-box trend" id="ecSnapTrend"></div>` : `<div style="font-size:12.5px;color:var(--muted);padding:12px 14px;background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:8px">Chụp từ 2 mốc đo trở lên để hiển thị biểu đồ xu hướng Site Health &amp; Brand Health.</div>`}
         </div>
         <div class="tw"><table>
-          <thead><tr><th>Ngày</th><th class="num">Technical</th><th class="num">Brand</th><th class="num">Đạt</th><th class="num">Fail</th><th class="num">P0</th><th>Ghi chú</th><th class="num no-print"></th></tr></thead>
+          <thead><tr><th>Date</th><th class="num">Site Health</th><th class="num">Brand Health</th><th class="num">Pass</th><th class="num">Fail</th><th class="num">P0</th><th>Note</th><th class="num no-print"></th></tr></thead>
           <tbody>
             ${snaps.map((s,i) => `
               <tr>
@@ -1300,7 +1290,7 @@
                 <td class="num" style="color:var(--bad);font-weight:600">${s.fail}</td>
                 <td class="num"><span class="pill ${s.p0?'bad':'ok'}">${s.p0}</span></td>
                 <td style="font-size:12.5px;color:var(--ink-2)">${esc(s.note)}</td>
-                <td class="num no-print">${i===0?'<span style="font-size:11px;color:var(--muted-2)">Gốc</span>':`<button class="btn ghost sm" data-del-snap="${i}">✕</button>`}</td>
+                <td class="num no-print">${i===0?'<span style="font-size:11px;color:var(--muted-2)">Base</span>':`<button class="btn ghost sm" data-del-snap="${i}">✕</button>`}</td>
               </tr>
             `).join('')}
           </tbody>
@@ -1308,15 +1298,15 @@
       </div>
 
       <div class="card">
-        <div class="card-hd"><div><h2>Bảng Ngưỡng Chuẩn Whitelist GTV (v1.6)</h2><div class="sub">Không áp dụng chỉ số legacy (FID, AMP, PageSpeed &gt;80, rel=next/prev)</div></div></div>
+        <div class="card-hd"><h2>GTV Thresholds Whitelist (v1.6)</h2></div>
         <div class="tw"><table>
-          <thead><tr><th>Chỉ số</th><th>Ngưỡng chuẩn GTV</th><th>Nguồn</th></tr></thead>
+          <thead><tr><th>Metric</th><th>GTV Standard</th><th>Source</th></tr></thead>
           <tbody>${SEED.thresholds.map(([k,v,s])=>`<tr><td><strong>${esc(k)}</strong></td><td>${esc(v)}</td><td style="font-size:12px;color:var(--muted)">${esc(s)}</td></tr>`).join('')}</tbody>
         </table></div>
       </div>
 
       <div class="card">
-        <div class="card-hd"><h2>Nguồn dữ liệu đầu vào</h2></div>
+        <div class="card-hd"><h2>Data Sources</h2></div>
         <div class="card-body"><ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.75">${SEED.meta.sources.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
       </div>
     `;
