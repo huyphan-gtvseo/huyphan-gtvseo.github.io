@@ -5,286 +5,337 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>CareerViet — Technical &amp; Brand Health Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
   :root{
-    --bg:#F5F7FA;
+    /* Ahrefs Enterprise Palette */
+    --sb-bg:#0F1B2D;
+    --sb-bg-hover:rgba(255,255,255,.06);
+    --sb-bg-active:rgba(37,99,235,.22);
+    --sb-border:rgba(255,255,255,.08);
+    --sb-ink:#CBD5E1;
+    --sb-muted:#64748B;
+
+    --bg:#F4F6FA;
     --surface:#FFFFFF;
-    --surface-2:#F9FAFB;
-    --border:#E5E7EB;
-    --border-strong:#D1D5DB;
-    --ink:#111827;
-    --ink-2:#374151;
-    --muted:#6B7280;
-    --muted-2:#9CA3AF;
+    --surface-2:#F8FAFC;
+    --border:#E6ECF2;
+    --border-strong:#CBD5E1;
 
-    --brand:#1A56DB;
-    --brand-hover:#1E429F;
-    --brand-soft:#EFF6FF;
+    --ink:#0F172A;
+    --ink-2:#334155;
+    --muted:#64748B;
+    --muted-2:#94A3B8;
+
+    --brand:#0066FF;
+    --brand-hover:#0052CC;
+    --brand-soft:#EEF5FF;
     --brand-border:#BFDBFE;
-    --purple:#7C3AED;
-    --purple-bg:#F5F3FF;
-    --purple-bd:#DDD6FE;
+    --accent:#FF8800;
 
-    --ok:#15803D;   --ok-bg:#F0FDF4;   --ok-bd:#BBF7D0;
-    --warn:#B45309; --warn-bg:#FFFBEB; --warn-bd:#FDE68A;
+    --ok:#16A34A;   --ok-bg:#ECFDF5;   --ok-bd:#A7F3D0;
+    --warn:#D97706; --warn-bg:#FFFBEB; --warn-bd:#FDE68A;
     --bad:#DC2626;  --bad-bg:#FEF2F2;  --bad-bd:#FECACA;
-    --nd:#4B5563;   --nd-bg:#F3F4F6;   --nd-bd:#E5E7EB;
+    --nd:#475569;   --nd-bg:#F1F5F9;   --nd-bd:#E2E8F0;
+    --purp:#7C3AED; --purp-bg:#F5F3FF; --purp-bd:#DDD6FE;
 
     --sidebar-w:252px;
-    --header-h:56px;
+    --header-h:58px;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-    --radius:10px;
-    --shadow:0 1px 2px rgba(16,24,40,.05);
+    --r:12px;
+    --shadow:0 1px 3px rgba(15,23,42,.04),0 1px 2px rgba(15,23,42,.02);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink);font:13.5px/1.5 "Be Vietnam Pro","Inter",-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink);font:13.5px/1.55 "Be Vietnam Pro","Inter",-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
   a{color:var(--brand);text-decoration:none}
   a:hover{text-decoration:underline}
-  code{font:11.5px/1.4 var(--mono);background:#F3F4F6;color:#1F2937;padding:2px 5px;border-radius:4px;border:1px solid #E5E7EB}
+  code{font:11.5px/1.4 var(--mono);background:#F1F5F9;color:#1E293B;padding:2px 6px;border-radius:5px;border:1px solid #E2E8F0}
 
   .app{display:flex;min-height:100vh;width:100%;overflow-x:clip}
 
-  /* Sidebar */
+  /* ── DARK NAVY AHREFS SIDEBAR ── */
   .sidebar{
-    width:var(--sidebar-w);flex-shrink:0;background:var(--surface);
-    border-right:1px solid var(--border);display:flex;flex-direction:column;
-    position:fixed;top:0;bottom:0;left:0;z-index:50;transition:transform .2s ease;
+    width:var(--sidebar-w);flex-shrink:0;
+    background:var(--sb-bg);color:var(--sb-ink);
+    display:flex;flex-direction:column;
+    position:fixed;top:0;bottom:0;left:0;z-index:50;
+    transition:transform .2s ease;
+    box-shadow:2px 0 12px rgba(15,27,45,.08);
   }
-  .sb-head{height:var(--header-h);padding:0 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
-  .sb-logo{width:28px;height:28px;border-radius:7px;background:#111827;color:#fff;font:700 11px var(--mono);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .sb-domain .d-name{font-weight:700;font-size:13.5px;color:var(--ink);line-height:1.2}
-  .sb-domain .d-sub{font-size:11px;color:var(--muted)}
-  .sb-nav{flex:1;overflow-y:auto;padding:10px 10px 16px}
-  .sb-sec{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted-2);padding:12px 10px 5px}
+  .sb-head{
+    height:var(--header-h);padding:0 18px;
+    border-bottom:1px solid var(--sb-border);
+    display:flex;align-items:center;gap:11px;flex-shrink:0;
+  }
+  .sb-logo{
+    width:30px;height:30px;border-radius:8px;
+    background:linear-gradient(135deg,#0066FF 0%,#2563EB 100%);
+    color:#fff;font:800 12px var(--mono);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 8px rgba(0,102,255,.35);flex-shrink:0;
+  }
+  .sb-domain .d-name{font-weight:700;font-size:14px;color:#fff;letter-spacing:-.01em;line-height:1.2}
+  .sb-domain .d-sub{font-size:11px;color:#94A3B8;display:flex;align-items:center;gap:5px;margin-top:1px}
+  .live-dot{width:6px;height:6px;border-radius:50%;background:#22C55E;display:inline-block}
+
+  .sb-nav{flex:1;overflow-y:auto;padding:12px 10px 18px}
+  .sb-nav::-webkit-scrollbar{width:5px}
+  .sb-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:4px}
+  .sb-sec{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--sb-muted);padding:14px 10px 6px}
   .sb-sec:first-child{padding-top:2px}
   .nav-item{
-    width:100%;border:0;background:transparent;display:flex;align-items:center;gap:9px;
-    padding:7px 10px;border-radius:7px;font:500 13px/1.35 inherit;color:var(--ink-2);
-    cursor:pointer;text-align:left;transition:background .12s,color .12s;margin-bottom:1px;
+    width:100%;border:0;background:transparent;
+    display:flex;align-items:center;gap:10px;
+    padding:8px 11px;border-radius:8px;
+    font:500 13px/1.3 inherit;color:var(--sb-ink);
+    cursor:pointer;text-align:left;transition:all .14s;
+    margin-bottom:2px;position:relative;
   }
-  .nav-item:hover{background:#F3F4F6;color:var(--ink)}
-  .nav-item.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
-  .nav-item .ni-ico{width:16px;height:16px;flex-shrink:0;opacity:.78;display:inline-flex;align-items:center;justify-content:center}
-  .nav-item.on .ni-ico{opacity:1;color:var(--brand)}
+  .nav-item:hover{background:var(--sb-bg-hover);color:#fff}
+  .nav-item.on{background:var(--sb-bg-active);color:#fff;font-weight:600}
+  .nav-item.on::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:#3B82F6}
+  .nav-item .ni-ico{width:16px;height:16px;flex-shrink:0;opacity:.75;display:inline-flex;align-items:center;justify-content:center}
+  .nav-item.on .ni-ico{opacity:1;color:#60A5FA}
   .nav-item .ni-lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .nav-item .ni-cnt{font:600 11px var(--mono);padding:1px 6px;border-radius:999px;background:#F3F4F6;color:var(--muted);flex-shrink:0}
-  .nav-item .ni-cnt.err{background:var(--bad-bg);color:var(--bad)}
-  .nav-item .ni-cnt.ok{background:var(--ok-bg);color:var(--ok)}
-  .nav-item .ni-cnt.purp{background:var(--purple-bg);color:var(--purple)}
-  .nav-item.on .ni-cnt{background:#DBEAFE;color:var(--brand)}
-  .nav-item.on .ni-cnt.err{background:var(--bad-bg);color:var(--bad)}
+  .nav-item .ni-cnt{font:600 11px var(--mono);padding:1.5px 6.5px;border-radius:999px;background:rgba(255,255,255,.08);color:#94A3B8;flex-shrink:0}
+  .nav-item .ni-cnt.err{background:rgba(239,68,68,.18);color:#FCA5A5}
+  .nav-item .ni-cnt.ok{background:rgba(34,197,94,.16);color:#86EFAC}
+  .nav-item .ni-cnt.purp{background:rgba(139,92,246,.22);color:#C4B5FD}
+  .nav-item.on .ni-cnt{background:rgba(59,130,246,.32);color:#DBEAFE}
+  .nav-item.on .ni-cnt.err{background:rgba(239,68,68,.28);color:#FECACA}
 
-  .sb-foot{border-top:1px solid var(--border);padding:10px 12px;background:var(--surface-2);display:flex;flex-direction:column;gap:7px;flex-shrink:0}
+  .sb-foot{
+    border-top:1px solid var(--sb-border);
+    padding:12px 14px;background:rgba(0,0,0,.18);
+    display:flex;flex-direction:column;gap:8px;flex-shrink:0;
+  }
+  .sb-scores{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sb-sc-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:6px 9px}
+  .sb-sc-box .sl{font-size:10px;color:#94A3B8;text-transform:uppercase;letter-spacing:.05em}
+  .sb-sc-box .sv{font:700 14px var(--mono);color:#fff;margin-top:1px}
   .sb-foot-row{display:flex;gap:6px}
-  .sb-meta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  .sb-btn{
+    font:600 12px inherit;padding:7px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.07);color:#E2E8F0;cursor:pointer;transition:all .14s;
+  }
+  .sb-btn:hover{background:rgba(255,255,255,.14);color:#fff}
+  .sb-btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+  .sb-btn.pri:hover{background:var(--brand-hover)}
 
-  /* Main */
+  /* ── MAIN WORKSPACE ── */
   .main{flex:1;margin-left:var(--sidebar-w);min-width:0;display:flex;flex-direction:column}
   .topbar{
-    height:var(--header-h);background:var(--surface);border-bottom:1px solid var(--border);
-    padding:0 24px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;
+    height:var(--header-h);background:var(--surface);
+    border-bottom:1px solid var(--border);
+    padding:0 28px;display:flex;align-items:center;gap:12px;
+    position:sticky;top:0;z-index:30;
   }
-  .menu-toggle{display:none;border:1px solid var(--border);background:#fff;border-radius:6px;width:32px;height:32px;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);flex-shrink:0}
-  .tb-title{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tb-pill{font:500 11.5px var(--mono);color:var(--muted);background:var(--surface-2);border:1px solid var(--border);padding:3px 8px;border-radius:6px;white-space:nowrap}
-  .tb-saved{font:600 11px inherit;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-bd);padding:3px 8px;border-radius:999px;display:none;white-space:nowrap;flex-shrink:0}
+  .menu-toggle{display:none;border:1px solid var(--border);background:#fff;border-radius:7px;width:34px;height:34px;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);flex-shrink:0}
+  .tb-title{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb-sep{color:var(--border-strong);font-size:16px}
+  .tb-sub{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .tb-saved{font:600 11px inherit;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-bd);padding:3px 9px;border-radius:999px;display:none;white-space:nowrap;flex-shrink:0}
   .tb-saved.show{display:inline-flex;align-items:center;gap:4px}
   .spacer{flex:1}
 
   .search-wrap{position:relative}
-  .search-in{font:13px inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--border);border-radius:7px;padding:6px 10px 6px 30px;width:220px;transition:all .15s}
-  .search-in:focus{outline:none;background:#fff;border-color:var(--brand);box-shadow:0 0 0 3px rgba(26,86,219,.1);width:260px}
-  .search-ico{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--muted-2);pointer-events:none;width:14px;height:14px}
+  .search-in{font:13px inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:7px 11px 7px 32px;width:230px;transition:all .15s}
+  .search-in:focus{outline:none;background:#fff;border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,102,255,.1);width:270px}
+  .search-ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted-2);pointer-events:none;width:14px;height:14px}
 
-  .btn{font:500 12.5px/1.2 inherit;padding:7px 11px;border-radius:7px;border:1px solid var(--border-strong);background:#fff;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .12s;white-space:nowrap}
-  .btn:hover{background:#F9FAFB;border-color:#9CA3AF;color:var(--ink)}
+  .btn{font:500 12.5px/1.2 inherit;padding:7px 12px;border-radius:8px;border:1px solid var(--border-strong);background:#fff;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .13s;white-space:nowrap}
+  .btn:hover{background:#F8FAFC;border-color:#94A3B8;color:var(--ink)}
   .btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
   .btn.pri:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
-  .btn.sm{padding:5px 9px;font-size:12px}
+  .btn.sm{padding:6px 10px;font-size:12px}
   .btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
-  .btn.ghost:hover{background:#F3F4F6;color:var(--ink)}
+  .btn.ghost:hover{background:#F1F5F9;color:var(--ink)}
 
   .dd{position:relative}
-  .dd-menu{position:absolute;right:0;top:calc(100% + 4px);min-width:196px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 10px 24px rgba(15,23,42,.12);padding:5px;display:none;z-index:60}
+  .dd-menu{position:absolute;right:0;top:calc(100% + 5px);min-width:205px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 28px rgba(15,23,42,.12);padding:6px;display:none;z-index:60}
   .dd-menu.open{display:block}
-  .dd-item{width:100%;border:0;background:transparent;text-align:left;padding:7px 10px;border-radius:5px;font:500 12.5px inherit;color:var(--ink-2);cursor:pointer;display:flex;align-items:center;gap:8px}
-  .dd-item:hover{background:#F3F4F6;color:var(--ink)}
+  .dd-item{width:100%;border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:6px;font:500 12.5px inherit;color:var(--ink-2);cursor:pointer;display:flex;align-items:center;gap:8px}
+  .dd-item:hover{background:#F1F5F9;color:var(--ink)}
   .dd-item.danger{color:var(--bad)}
   .dd-item.danger:hover{background:var(--bad-bg)}
-  .dd-sep{height:1px;background:var(--border);margin:4px 0}
+  .dd-sep{height:1px;background:var(--border);margin:5px 0}
 
-  .content{padding:20px 24px 56px;max-width:1280px;width:100%;margin:0 auto}
+  .content{padding:22px 28px 60px;max-width:1320px;width:100%;margin:0 auto}
 
-  /* Grids & Cards */
-  .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
-  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-  .grid2-asym{display:grid;grid-template-columns:.92fr 1.08fr;gap:16px;margin-bottom:16px}
-  .grid4>*,.grid3>*,.grid2>*,.grid2-asym>*{min-width:0}
-  @media(max-width:1180px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid2-asym{grid-template-columns:1fr}}
-  @media(max-width:680px){.grid4,.grid3{grid-template-columns:1fr}}
+  /* ── ARCHITECTURAL CARDS ── */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+  .card-hd{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .card-hd h2{margin:0;font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .card-hd .sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .card-body{padding:18px 22px}
 
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
-  .card-hd{padding:13px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .card-hd h2{margin:0;font-size:14px;font-weight:700;color:var(--ink)}
-  .card-hd .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
-  .card-body{padding:16px 18px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  .grid2-w{display:grid;grid-template-columns:1.12fr .88fr;gap:18px;margin-bottom:18px}
+  .grid2>*,.grid2-w>*{min-width:0}
+  @media(max-width:1120px){.grid2,.grid2-w{grid-template-columns:1fr}}
 
-  /* Visual KPI Gauge Cards */
-  .v-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;transition:border-color .15s,box-shadow .15s}
-  .v-card.clickable{cursor:pointer}
-  .v-card.clickable:hover{border-color:var(--brand-border);box-shadow:0 4px 12px rgba(26,86,219,.07)}
-  .vc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-  .vc-lbl{font-size:12px;font-weight:600;color:var(--muted)}
-  .vc-main{display:flex;align-items:center;gap:14px}
-  .vc-ring{width:76px;height:76px;flex-shrink:0}
-  .vc-stats{flex:1;min-width:0}
-  .vc-big{font:700 22px/1.15 var(--mono);color:var(--ink);letter-spacing:-.02em}
-  .vc-sub{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
-  .vc-foot{margin-top:11px;padding-top:9px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted)}
-
-  /* 8 Visual Area Tiles (4x2 Grid) */
-  .area-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-  @media(max-width:1100px){.area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:560px){.area-grid{grid-template-columns:1fr}}
-  .a-tile{
-    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:13px 15px;box-shadow:var(--shadow);cursor:pointer;
-    transition:all .14s;display:flex;flex-direction:column;gap:9px;
+  /* ── EXECUTIVE SUMMARY STRIP (AHREFS SIGNATURE) ── */
+  .exec-strip{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+    box-shadow:var(--shadow);margin-bottom:18px;
+    display:grid;grid-template-columns:225px 225px 1fr;
+    align-items:stretch;
   }
-  .a-tile:hover{border-color:var(--brand);transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,23,42,.06)}
-  .at-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-  .at-name{font-weight:600;font-size:13px;color:var(--ink);line-height:1.3}
-  .at-w{font:500 10.5px var(--mono);color:var(--muted-2)}
-  .at-mid{display:flex;align-items:baseline;justify-content:space-between}
-  .at-score{font:700 24px/1 var(--mono);letter-spacing:-.02em}
-  .at-score span{font-size:11.5px;font-weight:500;color:var(--muted-2)}
-  .seg-bar{display:flex;height:6px;border-radius:999px;overflow:hidden;background:#F3F4F6;gap:1px}
-  .seg-bar span{display:block;height:100%}
-  .at-bot{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--mono);color:var(--muted)}
+  @media(max-width:1140px){.exec-strip{grid-template-columns:1fr 1fr}}
+  @media(max-width:680px){.exec-strip{grid-template-columns:1fr}}
+  .exec-gauge{
+    padding:16px 18px;border-right:1px solid var(--border);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    cursor:pointer;transition:background .15s;
+  }
+  .exec-gauge:hover{background:#FAFCFF}
+  .eg-lbl{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+  .eg-chart{width:170px;height:132px}
+  .eg-sub{font-size:11.5px;color:var(--muted);margin-top:-6px;text-align:center}
+  .eg-sub b{color:var(--ink)}
 
-  /* SVG Charts */
-  .chart-wrap{position:relative;width:100%}
-  .chart-wrap svg{display:block;width:100%;height:auto}
-  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--ink-2);margin-bottom:8px}
-  .leg-item{display:inline-flex;align-items:center;gap:6px}
-  .leg-dot{width:9px;height:9px;border-radius:50%}
-  .leg-line{width:14px;height:3px;border-radius:2px}
+  .exec-kpis{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    align-items:center;padding:12px 6px;
+  }
+  @media(max-width:1140px){.exec-kpis{grid-column:1 / -1;border-top:1px solid var(--border);grid-template-columns:repeat(2,1fr)}}
+  .ek{padding:10px 20px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
+  .ek:last-child{border-right:none}
+  @media(max-width:1140px){.ek:nth-child(2){border-right:none}}
+  .ek .kl{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .ek .kv{font:700 24px/1.15 var(--mono);color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+  .ek .kd{font-size:12px;color:var(--muted);line-height:1.35}
+  .ek .kd b{color:var(--ink-2)}
+  .ek .kd .bad{color:var(--bad);font-weight:600}
+  .ek .kd .ok{color:var(--ok);font-weight:600}
 
-  /* Visual Horizontal Bar List */
-  .hbar{margin-bottom:11px}
-  .hbar:last-child{margin-bottom:0}
-  .hbar-hd{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;gap:8px}
-  .hbar-hd .hl{color:var(--ink-2);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .hbar-hd .hv{font:600 12px var(--mono);color:var(--ink);white-space:nowrap}
-  .hbar-tr{height:8px;background:#F3F4F6;border-radius:999px;overflow:hidden}
-  .hbar-fl{height:100%;border-radius:999px}
+  /* ECharts Container */
+  .ec-box{width:100%;height:305px}
+  .ec-box.sm{height:255px}
+  .ec-box.trend{height:215px}
 
-  /* Tables */
+  /* Segmented Controls */
+  .seg-tabs{display:inline-flex;background:#F1F5F9;padding:3px;border-radius:8px;gap:2px;flex-wrap:wrap}
+  .seg-tab{border:0;background:transparent;padding:5px 11px;border-radius:6px;font:500 12px inherit;color:var(--ink-2);cursor:pointer;transition:all .12s}
+  .seg-tab:hover{color:var(--ink)}
+  .seg-tab.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+
+  /* Tables (Clean & Restrained) */
+  .filter-bar{padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface)}
   .tw{overflow-x:auto}
   table{border-collapse:collapse;width:100%;font-size:13px}
-  th{background:var(--surface-2);color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:9px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
-  td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+  th{background:var(--surface-2);color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:10px 18px;border-bottom:1px solid var(--border);white-space:nowrap}
+  td{padding:12px 18px;border-bottom:1px solid var(--border);vertical-align:middle}
   tbody tr:last-child td{border-bottom:none}
   th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   tbody tr.row-click{cursor:pointer;transition:background .1s}
   tbody tr.row-click:hover{background:#F8FAFC}
 
-  /* Badges */
-  .pill{display:inline-flex;align-items:center;gap:4px;font:600 11px/1.2 inherit;padding:2.5px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
-  .pill.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
-  .pill.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}
-  .pill.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-bd)}
-  .pill.nd{background:var(--nd-bg);color:var(--nd);border-color:var(--nd-bd)}
-  .pill.info{background:var(--brand-soft);color:var(--brand);border-color:var(--brand-border)}
-  .pill.purp{background:var(--purple-bg);color:var(--purple);border-color:var(--purple-bd)}
+  /* Subtle Semantic Badges */
+  .pill{display:inline-flex;align-items:center;gap:5px;font:600 11.5px/1.2 inherit;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}
+  .pill.warn{background:var(--warn-bg);color:var(--warn)}
+  .pill.bad{background:var(--bad-bg);color:var(--bad)}
+  .pill.nd{background:var(--nd-bg);color:var(--nd)}
+  .pill.info{background:var(--brand-soft);color:var(--brand)}
+  .pill.purp{background:var(--purp-bg);color:var(--purp)}
 
-  .sev{display:inline-flex;align-items:center;gap:5px;font:600 11.5px var(--mono);white-space:nowrap}
+  .sev{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--mono);white-space:nowrap}
   .sev-dot{width:7px;height:7px;border-radius:50%}
   .sev.P0{color:#DC2626}.sev.P0 .sev-dot{background:#DC2626}
   .sev.P1{color:#D97706}.sev.P1 .sev-dot{background:#F59E0B}
-  .sev.P2{color:#1A56DB}.sev.P2 .sev-dot{background:#3B82F6}
-  .sev.P3{color:#6B7280}.sev.P3 .sev-dot{background:#9CA3AF}
+  .sev.P2{color:#0066FF}.sev.P2 .sev-dot{background:#3B82F6}
+  .sev.P3{color:#64748B}.sev.P3 .sev-dot{background:#94A3B8}
 
-  select.inline-sel{font:600 12px inherit;padding:4px 8px;border-radius:6px;border:1px solid var(--border);cursor:pointer;background:#fff;min-width:110px}
+  select.inline-sel{font:600 12px inherit;padding:5px 9px;border-radius:7px;border:1px solid var(--border);cursor:pointer;background:#fff;min-width:112px}
   select.inline-sel.pass,select.inline-sel.done{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
   select.inline-sel.warn,select.inline-sel.wait_gtv,select.inline-sel.wait_crv{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}
   select.inline-sel.fail,select.inline-sel.todo{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-bd)}
   select.inline-sel.nodata,select.inline-sel.rejected{background:var(--nd-bg);color:var(--nd);border-color:var(--nd-bd)}
   select.inline-sel.in_progress{background:var(--brand-soft);color:var(--brand);border-color:var(--brand-border)}
 
-  .filter-bar{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface)}
-  .seg-tabs{display:inline-flex;background:#F3F4F6;padding:3px;border-radius:7px;gap:2px;flex-wrap:wrap}
-  .seg-tab{border:0;background:transparent;padding:5px 10px;border-radius:5px;font:500 12px inherit;color:var(--ink-2);cursor:pointer;transition:all .12s}
-  .seg-tab:hover{color:var(--ink)}
-  .seg-tab.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .cell-title{font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .cell-sum{color:var(--muted);font-size:12.5px;max-width:440px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ref-chip{font:500 10.5px var(--mono);color:var(--muted);background:#F1F5F9;padding:1.5px 6px;border-radius:4px}
+  .chev-r{color:var(--muted-2);font-size:16px}
 
-  .cell-title{font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .cell-sum{color:var(--muted);font-size:12px;max-width:410px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ref-chip{font:500 10.5px var(--mono);color:var(--muted);background:#F3F4F6;padding:1px 5px;border-radius:4px;border:1px solid #E5E7EB}
-  .chev-r{color:var(--muted-2);font-size:15px}
+  /* Brand Pillar Strip */
+  .brand-hero{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+    box-shadow:var(--shadow);margin-bottom:18px;
+    display:grid;grid-template-columns:230px 1fr;align-items:center;
+  }
+  @media(max-width:980px){.brand-hero{grid-template-columns:1fr}}
+  .bh-right{padding:18px 24px;display:flex;flex-direction:column;gap:14px}
+  .bh-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  @media(max-width:780px){.bh-pillars{grid-template-columns:repeat(2,1fr)}}
+  .bp-item{background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:11px 13px}
+  .bp-top{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+  .bp-val{font:700 20px var(--mono);color:var(--ink)}
+  .bp-bar{height:5px;border-radius:999px;background:#E2E8F0;overflow:hidden;margin-top:7px}
+  .bp-bar span{display:block;height:100%;border-radius:999px}
 
-  /* Brand Metrics Input Form */
-  .bm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-  @media(max-width:960px){.bm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .bm-field{display:flex;flex-direction:column;gap:4px}
-  .bm-field label{font-size:11px;font-weight:600;color:var(--muted)}
-  .bm-field input{font:600 13px var(--mono);padding:7px 9px;border:1px solid var(--border-strong);border-radius:6px;color:var(--ink);background:#fff;width:100%}
-  .bm-field input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+  .bm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  @media(max-width:960px){.bm-grid{grid-template-columns:repeat(2,1fr)}}
+  .bm-field{display:flex;flex-direction:column;gap:5px}
+  .bm-field label{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .bm-field input{font:600 13px var(--mono);padding:8px 10px;border:1px solid var(--border-strong);border-radius:7px;color:var(--ink);background:#fff;width:100%}
+  .bm-field input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,102,255,.1)}
 
-  /* Decision Cards */
-  .dec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  /* Decisions */
+  .dec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   @media(max-width:860px){.dec-grid{grid-template-columns:1fr}}
-  .dec-card{border:1px solid var(--border);border-radius:8px;padding:12px 14px;background:#fff}
-  .dec-card .dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
-  .dec-card .dt{font-weight:600;font-size:13px;color:var(--ink);margin-bottom:3px}
-  .dec-card .dd{font-size:12px;color:var(--muted);line-height:1.45}
+  .dec-card{border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:#fff}
+  .dec-card .dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+  .dec-card .dt{font-weight:600;font-size:13.5px;color:var(--ink);margin-bottom:4px}
+  .dec-card .dd{font-size:12.5px;color:var(--muted);line-height:1.5}
 
-  /* Drawer */
-  .drawer-bd{position:fixed;inset:0;background:rgba(15,23,42,.28);backdrop-filter:blur(1px);z-index:80;opacity:0;pointer-events:none;transition:opacity .18s}
+  /* Slide-over Drawer */
+  .drawer-bd{position:fixed;inset:0;background:rgba(15,23,42,.32);backdrop-filter:blur(2px);z-index:80;opacity:0;pointer-events:none;transition:opacity .18s}
   .drawer-bd.open{opacity:1;pointer-events:auto}
-  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,96vw);background:var(--surface);border-left:1px solid var(--border);box-shadow:-12px 0 36px rgba(15,23,42,.12);z-index:90;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,96vw);background:var(--surface);border-left:1px solid var(--border);box-shadow:-16px 0 40px rgba(15,23,42,.14);z-index:90;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s cubic-bezier(.16,1,.3,1)}
   .drawer.open{transform:translateX(0)}
-  .dr-hd{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-  .dr-hd h3{margin:5px 0 0;font-size:15px;font-weight:700;line-height:1.35;color:var(--ink)}
-  .dr-close{border:1px solid var(--border);background:#fff;width:30px;height:30px;border-radius:6px;cursor:pointer;font-size:16px;color:var(--muted);flex-shrink:0}
-  .dr-close:hover{background:#F3F4F6;color:var(--ink)}
-  .dr-body{flex:1;overflow-y:auto;padding:18px 20px}
-  .dr-sec{margin-bottom:15px}
-  .dr-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
-  .dr-box{background:var(--surface-2);border:1px solid var(--border);border-radius:7px;padding:10px 12px;font-size:13px;color:var(--ink-2);line-height:1.55}
+  .dr-hd{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .dr-hd h3{margin:6px 0 0;font-size:15.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .dr-close{border:1px solid var(--border);background:#fff;width:32px;height:32px;border-radius:7px;cursor:pointer;font-size:17px;color:var(--muted);flex-shrink:0}
+  .dr-close:hover{background:#F1F5F9;color:var(--ink)}
+  .dr-body{flex:1;overflow-y:auto;padding:20px 22px}
+  .dr-sec{margin-bottom:16px}
+  .dr-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:7px}
+  .dr-box{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:11px 13px;font-size:13px;color:var(--ink-2);line-height:1.6}
   .dr-box.blue{background:var(--brand-soft);border-color:var(--brand-border);color:#1E3A8A}
-  .dr-status-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .dr-st-btn{border:1px solid var(--border);background:#fff;border-radius:6px;padding:7px 5px;font:600 12px inherit;color:var(--ink-2);cursor:pointer;text-align:center}
+  .dr-status-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .dr-st-btn{border:1px solid var(--border);background:#fff;border-radius:7px;padding:8px 6px;font:600 12px inherit;color:var(--ink-2);cursor:pointer;text-align:center}
   .dr-st-btn.on.pass{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
   .dr-st-btn.on.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
   .dr-st-btn.on.fail{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
   .dr-st-btn.on.nodata{background:var(--nd-bg);color:var(--nd);border-color:var(--nd)}
-  .dr-textarea{width:100%;font:13px/1.5 inherit;padding:9px 11px;border:1px solid var(--border-strong);border-radius:7px;color:var(--ink);resize:vertical;min-height:76px}
-  .dr-textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+  .dr-textarea{width:100%;font:13px/1.5 inherit;padding:10px 12px;border:1px solid var(--border-strong);border-radius:8px;color:var(--ink);resize:vertical;min-height:80px}
+  .dr-textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,102,255,.1)}
 
-  .toast{position:fixed;bottom:20px;right:20px;background:#111827;color:#fff;padding:9px 14px;border-radius:8px;font-size:12.5px;font-weight:500;box-shadow:0 10px 24px rgba(0,0,0,.2);opacity:0;transform:translateY(8px);pointer-events:none;transition:all .18s;z-index:120}
+  .toast{position:fixed;bottom:22px;right:22px;background:#0F1B2D;color:#fff;padding:10px 16px;border-radius:9px;font-size:12.5px;font-weight:500;box-shadow:0 10px 26px rgba(15,27,45,.25);opacity:0;transform:translateY(8px);pointer-events:none;transition:all .18s;z-index:120}
   .toast.show{opacity:1;transform:translateY(0)}
 
-  .sb-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:45}
+  .sb-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:45}
   @media(max-width:960px){
     .sidebar{transform:translateX(-100%)}
     .sidebar.open{transform:translateX(0)}
     .sb-backdrop.open{display:block}
     .main{margin-left:0}
-    .topbar{padding:0 12px;gap:8px}
-    .content{padding:14px 12px 48px}
+    .topbar{padding:0 14px;gap:8px}
+    .content{padding:16px 14px 48px}
     .menu-toggle{display:inline-flex}
-    .search-in{width:126px;font-size:12px}
-    .search-in:focus{width:155px}
-    .tb-pill,.tb-saved{display:none!important}
+    .search-in{width:130px;font-size:12px}
+    .search-in:focus{width:165px}
+    .tb-sep,.tb-sub,.tb-saved{display:none!important}
     .cell-sum{max-width:170px}
+    .exec-gauge{border-right:none;border-bottom:1px solid var(--border)}
   }
   @media print{
     .sidebar,.topbar,.filter-bar,.no-print{display:none!important}
     .main{margin-left:0}
-    .card,.v-card,.a-tile{box-shadow:none;break-inside:avoid}
+    .card,.exec-strip,.brand-hero{box-shadow:none;break-inside:avoid}
   }
 </style>
 </head>
@@ -293,24 +344,24 @@
 <div class="sb-backdrop" id="sbBackdrop"></div>
 
 <div class="app">
-  <!-- LEFT SIDEBAR -->
+  <!-- LEFT NAVY SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="sb-head">
       <div class="sb-logo">CV</div>
       <div class="sb-domain">
         <div class="d-name">careerviet.vn</div>
-        <div class="d-sub">GTV Enterprise Audit · v3</div>
+        <div class="d-sub"><span class="live-dot"></span>GTV Audit · 17/12/2026</div>
       </div>
     </div>
     <nav class="sb-nav" id="sbNav"></nav>
     <div class="sb-foot">
-      <div class="sb-meta">
-        <span>Tech: <b id="sbTechScore" style="font-family:var(--mono)">--</b></span>
-        <span>Brand: <b id="sbBrandScore" style="font-family:var(--mono)">--</b></span>
+      <div class="sb-scores">
+        <div class="sb-sc-box"><div class="sl">Technical</div><div class="sv" id="sbTechScore">--</div></div>
+        <div class="sb-sc-box"><div class="sl">Brand</div><div class="sv" id="sbBrandScore">--</div></div>
       </div>
       <div class="sb-foot-row">
-        <button class="btn pri sm" style="flex:1" id="btnSnapSb">📸 Chụp mốc đo</button>
-        <button class="btn sm" id="btnCsvSb">CSV</button>
+        <button class="sb-btn pri" style="flex:1" id="btnSnapSb">Chụp mốc đo</button>
+        <button class="sb-btn" id="btnCsvSb">CSV</button>
       </div>
     </div>
   </aside>
@@ -320,7 +371,8 @@
     <header class="topbar">
       <button class="menu-toggle" id="btnMenu" aria-label="Menu">☰</button>
       <div class="tb-title" id="tbTitle">Overview</div>
-      <span class="tb-pill" id="tbSub">17/12/2026</span>
+      <span class="tb-sep">/</span>
+      <span class="tb-sub" id="tbSub">Technical &amp; Brand Health</span>
       <span class="tb-saved" id="tbSaved">● Đã lưu cục bộ</span>
       <div class="spacer"></div>
       <div class="search-wrap">
@@ -387,16 +439,37 @@
     rejected:    { label: 'CRV từ chối', cls: 'nd' },
   };
   const AREA_SHORT = {
-    crawl: 'Crawl & Log', index: 'Index Coverage', redirect: 'Redirect & Can.',
-    sitemap: 'Sitemap & Robots', cwv: 'CWV & Speed', js: 'JS & HTML5',
-    https: 'HTTPS & Mobile', hreflang: 'Hreflang'
+    crawl: 'Crawl & Log', index: 'Index Coverage', redirect: 'Redirect & Canonical',
+    sitemap: 'Sitemap & Robots', cwv: 'CWV & Speed', js: 'JS & Semantic HTML',
+    https: 'HTTPS & Mobile', hreflang: 'Hreflang (VI/EN)'
   };
   const BRAND_PILLARS = [
-    { id: 'entity',    name: 'Entity & Trust',  weight: 30, color: '#1A56DB' },
+    { id: 'entity',    name: 'Entity & Trust',  weight: 30, color: '#0066FF' },
     { id: 'ai',        name: 'AI & GEO Brand',  weight: 25, color: '#7C3AED' },
-    { id: 'sov',       name: 'Search SOV',      weight: 25, color: '#0891B2' },
-    { id: 'authority', name: 'Authority',       weight: 20, color: '#D97706' },
+    { id: 'sov',       name: 'Search SOV',      weight: 25, color: '#0EA5E9' },
+    { id: 'authority', name: 'Authority',       weight: 20, color: '#F59E0B' },
   ];
+
+  // Track active ECharts instances for clean disposal & responsive resize
+  let activeCharts = [];
+  function clearCharts(){
+    activeCharts.forEach(c => { try{ c.dispose(); }catch(e){} });
+    activeCharts = [];
+  }
+  function mountChart(elId, option, onClick){
+    const el = document.getElementById(elId);
+    if(!el) return null;
+    if(typeof echarts === 'undefined'){
+      el.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#64748B;font-size:12.5px;background:#F8FAFC;border-radius:8px">Cần kết nối mạng để tải thư viện biểu đồ ECharts.</div>`;
+      return null;
+    }
+    const inst = echarts.init(el, null, { renderer: 'svg' });
+    inst.setOption(option);
+    if(onClick) inst.on('click', onClick);
+    activeCharts.push(inst);
+    return inst;
+  }
+  window.addEventListener('resize', () => activeCharts.forEach(c => { try{ c.resize(); }catch(e){} }));
 
   function loadState(){
     try{
@@ -406,25 +479,19 @@
         if(p && p.itemOverrides) return p;
       }
     }catch(e){}
-    return {
-      itemOverrides: {},
-      brandOverrides: {},
-      brandMetrics: { ...SEED.brand_metrics },
-      backlogOverrides: {},
-      snapshots: [],
-      dirty: false
-    };
+    return { itemOverrides:{}, brandOverrides:{}, brandMetrics:{...SEED.brand_metrics}, backlogOverrides:{}, snapshots:[], dirty:false };
   }
 
   let state = loadState();
   const ui = {
-    view: 'overview', // overview | brand | issues | area:<id> | backlog | standards
+    view: 'overview',
+    ovRightMode: 'index', // index | backlog
     statusFilter: 'all',
     prioFilter: 'all',
     blTab: 'dot2',
     showBrandForm: false,
     query: '',
-    drawerType: null, // item | brand | backlog
+    drawerType: null,
     drawerId: null,
   };
 
@@ -441,7 +508,7 @@
   }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function fmt(n){ return Number(n).toLocaleString('vi-VN'); }
-  function scColor(sc){ return sc==null ? '#9CA3AF' : (sc>=80 ? '#15803D' : (sc>=50 ? '#D97706' : '#DC2626')); }
+  function scColor(sc){ return sc==null ? '#94A3B8' : (sc>=80 ? '#16A34A' : (sc>=50 ? '#F59E0B' : '#EF4444')); }
 
   function getItems(){
     return SEED.checklist.map(it => {
@@ -492,83 +559,72 @@
     const byPillar = {};
     BRAND_PILLARS.forEach(p => byPillar[p.id] = { pillar: p, total: 0, pass: 0, warn: 0, fail: 0, nodata: 0, score: null });
     const totals = { total: checks.length, pass: 0, warn: 0, fail: 0, nodata: 0 };
-    checks.forEach(c => {
-      totals[c.status]++;
-      const p = byPillar[c.pillar]; p.total++; p[c.status]++;
-    });
-
-    // Base score per pillar from checklist + live quantitative inputs when provided
+    checks.forEach(c => { totals[c.status]++; const p = byPillar[c.pillar]; p.total++; p[c.status]++; });
     const bm = metrics || {};
     BRAND_PILLARS.forEach(p => {
-      const b = byPillar[p.id];
-      const denom = b.pass + b.warn + b.fail;
+      const b = byPillar[p.id], denom = b.pass + b.warn + b.fail;
       const ckScore = denom ? ((b.pass + 0.5*b.warn)/denom)*100 : null;
-      const quantScores = [];
-      if(p.id === 'sov'){
-        if(bm.traffic_sov != null && bm.traffic_sov !== '') quantScores.push(Math.min(100, (Number(bm.traffic_sov)/35)*100));
-        if(bm.top3_cov != null && bm.top3_cov !== '') quantScores.push(Math.min(100, (Number(bm.top3_cov)/65)*100));
-      } else if(p.id === 'ai'){
-        if(bm.ai_click_share != null && bm.ai_click_share !== '') quantScores.push(Math.min(100, (Number(bm.ai_click_share)/25)*100));
-        if(bm.ai_mention_rate != null && bm.ai_mention_rate !== '') quantScores.push(Math.min(100, Number(bm.ai_mention_rate)));
-      } else if(p.id === 'authority'){
-        if(bm.domain_rating != null && bm.domain_rating !== '') quantScores.push(Math.min(100, Number(bm.domain_rating)));
-        if(bm.sentiment_pos != null && bm.sentiment_pos !== '') quantScores.push(Math.min(100, Number(bm.sentiment_pos)));
-        if(bm.branded_share != null && bm.branded_share !== '') quantScores.push(Math.min(100, (Number(bm.branded_share)/40)*100));
+      const qs = [];
+      if(p.id==='sov'){
+        if(bm.traffic_sov!=null && bm.traffic_sov!=='') qs.push(Math.min(100, (Number(bm.traffic_sov)/35)*100));
+        if(bm.top3_cov!=null && bm.top3_cov!=='') qs.push(Math.min(100, (Number(bm.top3_cov)/65)*100));
+      } else if(p.id==='ai'){
+        if(bm.ai_click_share!=null && bm.ai_click_share!=='') qs.push(Math.min(100, (Number(bm.ai_click_share)/25)*100));
+        if(bm.ai_mention_rate!=null && bm.ai_mention_rate!=='') qs.push(Math.min(100, Number(bm.ai_mention_rate)));
+      } else if(p.id==='authority'){
+        if(bm.domain_rating!=null && bm.domain_rating!=='') qs.push(Math.min(100, Number(bm.domain_rating)));
+        if(bm.sentiment_pos!=null && bm.sentiment_pos!=='') qs.push(Math.min(100, Number(bm.sentiment_pos)));
+        if(bm.branded_share!=null && bm.branded_share!=='') qs.push(Math.min(100, (Number(bm.branded_share)/40)*100));
       }
-      if(ckScore != null && quantScores.length){
-        const qAvg = quantScores.reduce((a,x)=>a+x,0)/quantScores.length;
-        b.score = Math.round((ckScore * 0.5 + qAvg * 0.5)*10)/10;
-      } else if(ckScore != null){
-        b.score = Math.round(ckScore*10)/10;
-      } else if(quantScores.length){
-        b.score = Math.round((quantScores.reduce((a,x)=>a+x,0)/quantScores.length)*10)/10;
-      } else {
-        b.score = null;
-      }
+      if(ckScore!=null && qs.length) b.score = Math.round((ckScore*0.5 + (qs.reduce((a,x)=>a+x,0)/qs.length)*0.5)*10)/10;
+      else if(ckScore!=null) b.score = Math.round(ckScore*10)/10;
+      else if(qs.length) b.score = Math.round((qs.reduce((a,x)=>a+x,0)/qs.length)*10)/10;
+      else b.score = null;
     });
-
-    let wSum = 0, wTotal = 0;
-    BRAND_PILLARS.forEach(p => {
-      const b = byPillar[p.id];
-      if(b.score != null){ wSum += p.weight; wTotal += b.score * p.weight; }
-    });
-    return { totals, byPillar, score: wSum ? Math.round((wTotal/wSum)*10)/10 : null };
-  }
-
-  function svgRing(val, color, size=76, label=''){
-    const r = 30, circ = 2*Math.PI*r;
-    const pct = val != null ? Math.max(0, Math.min(100, val)) : 0;
-    const dash = (pct/100)*circ;
-    return `
-      <svg class="vc-ring" style="width:${size}px;height:${size}px" viewBox="0 0 74 74">
-        <circle cx="37" cy="37" r="${r}" fill="none" stroke="#F1F5F9" stroke-width="7"/>
-        <circle cx="37" cy="37" r="${r}" fill="none" stroke="${color}" stroke-width="7"
-          stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 37 37)"/>
-        <text x="37" y="${label?36:41}" text-anchor="middle" font-size="16" font-weight="700" fill="#111827" font-family="ui-monospace,monospace">${val!=null ? (Number.isInteger(val)?val:val.toFixed(1).replace('.',',')) : '--'}</text>
-        ${label ? `<text x="37" y="48" text-anchor="middle" font-size="8.5" fill="#6B7280">${esc(label)}</text>` : ''}
-      </svg>
-    `;
+    let wSum = 0, wTot = 0;
+    BRAND_PILLARS.forEach(p => { const b = byPillar[p.id]; if(b.score!=null){ wSum+=p.weight; wTot+=b.score*p.weight; } });
+    return { totals, byPillar, score: wSum ? Math.round((wTot/wSum)*10)/10 : null };
   }
 
   function ensureSnapshot(){
     if(state.snapshots.length === 0){
-      const tm = computeTech(getItems());
-      const bm = computeBrand(getBrandChecks(), state.brandMetrics);
+      const tm = computeTech(getItems()), bm = computeBrand(getBrandChecks(), state.brandMetrics);
       state.snapshots.push({
-        date: '2026-12-17',
-        tech: tm.score, brand: bm.score,
+        date: '2026-12-17', tech: tm.score, brand: bm.score,
         pass: tm.totals.pass, warn: tm.totals.warn, fail: tm.totals.fail, nodata: tm.totals.nodata,
-        p0: tm.prioFail.P0,
-        note: 'Baseline khởi tạo (GSC 11/10 · SOV · AI T11 · Kiểm live 15–16/12)'
+        p0: tm.prioFail.P0, note: 'Baseline khởi tạo (GSC 11/10 · SOV · AI T11 · Kiểm live 15–16/12)'
       });
     }
   }
 
-  /* ─── SIDEBAR ─── */
+  /* ── ECHARTS GAUGE PRESET (AHREFS RADIAL) ── */
+  function gaugeOption(val, color){
+    return {
+      animationDuration: 650,
+      series: [{
+        type: 'gauge',
+        startAngle: 215, endAngle: -35,
+        min: 0, max: 100,
+        radius: '92%', center: ['50%', '58%'],
+        progress: { show: true, roundCap: true, width: 11, itemStyle: { color } },
+        axisLine: { roundCap: true, lineStyle: { width: 11, color: [[1, '#EEF2F7']] } },
+        pointer: { show: false },
+        axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false },
+        title: { show: false },
+        detail: {
+          valueAnimation: true, offsetCenter: [0, '4%'],
+          fontSize: 28, fontWeight: 700, fontFamily: 'ui-monospace, Menlo, monospace', color: '#0F172A',
+          formatter: v => v != null ? Number(v).toFixed(1).replace('.', ',') : '--'
+        },
+        data: [{ value: val != null ? val : 0 }]
+      }]
+    };
+  }
+
+  /* ── SIDEBAR ── */
   function renderSidebar(tm, bm, backlog){
     const issuesCnt = tm.totals.fail + tm.totals.warn;
     const blOpen = backlog.filter(b => b.status !== 'done').length;
-
     const iGrid = `<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>`;
     const iBrand = `<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2.5l2.3 4.7 5.2.8-3.8 3.6.9 5.2L10 14.3 5.4 16.8l.9-5.2-3.8-3.6 5.2-.8L10 2.5z" stroke-linejoin="round"/></svg>`;
     const iAlert = `<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="M10 6.5v4M10 13.5h.01" stroke-linecap="round"/></svg>`;
@@ -582,7 +638,7 @@
       </button>
       <button class="nav-item ${ui.view==='brand'?'on':''}" data-nav="brand">
         <span class="ni-ico">${iBrand}</span><span class="ni-lbl">Brand Health</span>
-        <span class="ni-cnt purp">${bm.score != null ? Math.round(bm.score) : '--'}</span>
+        <span class="ni-cnt purp">${bm.score!=null?Math.round(bm.score):'--'}</span>
       </button>
       <button class="nav-item ${ui.view==='issues'?'on':''}" data-nav="issues">
         <span class="ni-ico">${iAlert}</span><span class="ni-lbl">Tất cả vấn đề</span>
@@ -613,11 +669,11 @@
     `;
 
     const stEl = document.getElementById('sbTechScore');
-    stEl.textContent = tm.score != null ? tm.score.toFixed(1).replace('.',',') : '--';
-    stEl.style.color = scColor(tm.score);
+    stEl.textContent = (tm.score!=null?tm.score.toFixed(1).replace('.',','):'--') + '/100';
+    stEl.style.color = tm.score>=80?'#4ADE80':(tm.score>=50?'#FBBF24':'#F87171');
     const sbEl = document.getElementById('sbBrandScore');
-    sbEl.textContent = bm.score != null ? bm.score.toFixed(1).replace('.',',') : '--';
-    sbEl.style.color = scColor(bm.score);
+    sbEl.textContent = (bm.score!=null?bm.score.toFixed(1).replace('.',','):'--') + '/100';
+    sbEl.style.color = bm.score>=80?'#4ADE80':(bm.score>=50?'#FBBF24':'#F87171');
 
     document.querySelectorAll('[data-nav]').forEach(btn => btn.onclick = () => {
       ui.view = btn.dataset.nav; ui.statusFilter = 'all'; ui.prioFilter = 'all';
@@ -625,531 +681,432 @@
     });
   }
 
-  /* ─── SVG CHARTS HELPERS ─── */
-  function buildRadarSvg(tm){
-    const cx = 195, cy = 148, R = 104, N = SEED.areas.length;
-    const pt = (idx, val) => {
-      const ang = -Math.PI/2 + (2*Math.PI*idx)/N;
-      const r = R * (Math.max(0, Math.min(100, val))/100);
-      return [cx + r*Math.cos(ang), cy + r*Math.sin(ang)];
-    };
-    let svg = `<svg viewBox="0 0 390 296" width="100%" role="img" aria-label="Biểu đồ Radar 8 khu vực Technical">`;
-    // Grid rings
-    [25, 50, 75, 100].forEach(lvl => {
-      const pts = SEED.areas.map((_,i) => pt(i, lvl).map(n=>n.toFixed(1)).join(',')).join(' ');
-      svg += `<polygon points="${pts}" fill="none" stroke="#E5E7EB" stroke-width="1"/>`;
-    });
-    // Target 80 ring
-    const pts80 = SEED.areas.map((_,i) => pt(i, 80).map(n=>n.toFixed(1)).join(',')).join(' ');
-    svg += `<polygon points="${pts80}" fill="none" stroke="#15803D" stroke-width="1.2" stroke-dasharray="4 3" opacity=".65"/>`;
-    // Axes
-    SEED.areas.forEach((a, i) => {
-      const [x,y] = pt(i, 100);
-      svg += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#E5E7EB" stroke-width="1"/>`;
-    });
-    // Data polygon
-    const dataPts = SEED.areas.map((a, i) => pt(i, tm.byArea[a.id].score || 0));
-    svg += `<polygon points="${dataPts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="rgba(26,86,219,.16)" stroke="#1A56DB" stroke-width="2.2"/>`;
-    // Dots & Labels
-    SEED.areas.forEach((a, i) => {
-      const sc = tm.byArea[a.id].score;
-      const [dx, dy] = dataPts[i];
-      const [lx, ly] = pt(i, 122);
-      const col = scColor(sc);
-      const anchor = Math.abs(lx - cx) < 12 ? 'middle' : (lx > cx ? 'start' : 'end');
-      svg += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.8" style="cursor:pointer" data-radar-area="${a.id}"><title>${esc(a.name)}: ${sc!=null?Math.round(sc):'N/A'}/100</title></circle>`;
-      svg += `<text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="${anchor}" font-size="10.5" font-weight="600" fill="#374151" style="cursor:pointer" data-radar-area="${a.id}">${esc(AREA_SHORT[a.id])}</text>`;
-      svg += `<text x="${lx.toFixed(1)}" y="${(ly+15).toFixed(1)}" text-anchor="${anchor}" font-size="10" font-weight="700" fill="${col}" font-family="ui-monospace,monospace">${sc!=null?Math.round(sc):'--'}</text>`;
-    });
-    svg += `</svg>`;
-    return svg;
-  }
-
-  function buildCrawlTrendSvg(){
-    const data = SEED.crawl_trend;
-    const W = 520, H = 248, pL = 44, pR = 44, pT = 18, pB = 30;
-    const cw = W - pL - pR, ch = H - pT - pB;
-    const maxReq = 3500000, maxMs = 900;
-    const step = cw / data.length;
-    const barW = Math.max(10, step * 0.52);
-
-    let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Xu hướng Crawl Requests và Response Time">`;
-    // Horizontal grid
-    [0, 300, 600, 900].forEach(ms => {
-      const y = pT + ch * (1 - ms/maxMs);
-      svg += `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W-pR}" y2="${y.toFixed(1)}" stroke="#F1F5F9" stroke-width="1"/>`;
-      svg += `<text x="${W-pR+6}" y="${(y+3).toFixed(1)}" font-size="9.5" fill="#9CA3AF" font-family="ui-monospace,monospace">${ms}ms</text>`;
-    });
-    // Left axis labels (M req)
-    [0, 1, 2, 3].forEach(m => {
-      const y = pT + ch * (1 - (m*1000000)/maxReq);
-      svg += `<text x="${pL-6}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#9CA3AF" font-family="ui-monospace,monospace">${m}M</text>`;
-    });
-    // Red 500ms GTV threshold line
-    const y500 = pT + ch * (1 - 500/maxMs);
-    svg += `<line x1="${pL}" y1="${y500.toFixed(1)}" x2="${W-pR}" y2="${y500.toFixed(1)}" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 3" opacity=".8"/>`;
-    svg += `<rect x="${W-pR-112}" y="${(y500+4).toFixed(1)}" width="108" height="15" rx="3" fill="#FEF2F2" stroke="#FECACA" stroke-width="0.8"/>`;
-    svg += `<text x="${W-pR-58}" y="${(y500+14.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#DC2626">Ngưỡng đỏ: 500ms</text>`;
-
-    // Bars (Crawl requests)
-    const linePts = [];
-    data.forEach((d, i) => {
-      const xCenter = pL + step*i + step/2;
-      const bh = (d.req / maxReq) * ch;
-      const by = pT + ch - bh;
-      svg += `<rect x="${(xCenter - barW/2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="#DBEAFE"><title>${d.date}: ${fmt(d.req)} req/ngày</title></rect>`;
-      const ly = pT + ch * (1 - d.ms/maxMs);
-      linePts.push([xCenter, ly, d]);
-      if(i % 2 === 0){
-        svg += `<text x="${xCenter.toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#6B7280" font-family="ui-monospace,monospace">${d.date}</text>`;
-      }
-    });
-    // Line (Avg response ms)
-    const pathD = linePts.map((p, i) => `${i===0?'M':'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-    svg += `<path d="${pathD}" fill="none" stroke="#DC2626" stroke-width="2.2"/>`;
-    linePts.forEach(([x, y, d]) => {
-      svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#DC2626" stroke="#fff" stroke-width="1.5"><title>${d.date}: ${d.ms} ms · ${fmt(d.req)} req/ngày</title></circle>`;
-    });
-    svg += `</svg>`;
-    return svg;
-  }
-
-  function buildSovLineSvg(){
-    const data = SEED.sov_trend;
-    const W = 540, H = 232, pL = 36, pR = 68, pT = 16, pB = 28;
-    const cw = W - pL - pR, ch = H - pT - pB;
-    const maxV = 60;
-    const series = [
-      { k: 'topcv', name: 'TopCV',  col: '#6B7280', w: 1.8, dash: '4 3', yOff: 0 },
-      { k: 'vl24',  name: 'VL24h',  col: '#D97706', w: 1.8, dash: '',    yOff: -9 },
-      { k: 'crv',   name: 'CRV',    col: '#1A56DB', w: 2.8, dash: '',    yOff: 3 },
-      { k: 'vnw',   name: 'VNW',    col: '#8B5CF6', w: 1.6, dash: '',    yOff: 12 },
-    ];
-    let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Traffic SOV 12 tháng">`;
-    [0, 15, 30, 45, 60].forEach(v => {
-      const y = pT + ch*(1 - v/maxV);
-      svg += `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W-pR}" y2="${y.toFixed(1)}" stroke="#F1F5F9"/>`;
-      svg += `<text x="${pL-6}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#9CA3AF" font-family="ui-monospace,monospace">${v}%</text>`;
-    });
-    data.forEach((d, i) => {
-      const x = pL + (i/(data.length-1))*cw;
-      if(i % 2 === 0 || i === data.length-1){
-        svg += `<text x="${x.toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="9.5" fill="#6B7280" font-family="ui-monospace,monospace">${d.m}</text>`;
-      }
-    });
-    series.forEach(s => {
-      const pts = data.map((d, i) => [pL + (i/(data.length-1))*cw, pT + ch*(1 - d[s.k]/maxV), d[s.k], d.m]);
-      const pathD = pts.map((p, i) => `${i===0?'M':'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-      svg += `<path d="${pathD}" fill="none" stroke="${s.col}" stroke-width="${s.w}" ${s.dash?`stroke-dasharray="${s.dash}"`:''}/>`;
-      if(s.k === 'crv'){
-        pts.forEach(([x,y,v,m]) => {
-          svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#1A56DB" stroke="#fff" stroke-width="1.5"><title>CareerViet ${m}: ${v}%</title></circle>`;
-        });
-      }
-      const last = pts[pts.length-1];
-      svg += `<text x="${(W-pR+7).toFixed(1)}" y="${(last[1]+3+s.yOff).toFixed(1)}" text-anchor="start" font-size="9.5" font-weight="700" fill="${s.col}" font-family="ui-monospace,monospace">${s.name} ${last[2]}%</text>`;
-    });
-    svg += `</svg>`;
-    return svg;
-  }
-
-  function buildAiIntentSvg(){
-    const data = SEED.ai_intents;
-    const W = 500, rowH = 31, pL = 112, pR = 54, pT = 8, pB = 22;
-    const H = pT + data.length * rowH + pB, maxCtr = 11;
-    const bwMax = W - pL - pR;
-    let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="So sánh CTR có AI và không AI">`;
-    [0, 5, 10].forEach(v => {
-      const x = pL + (v/maxCtr)*bwMax;
-      svg += `<line x1="${x.toFixed(1)}" y1="${pT}" x2="${x.toFixed(1)}" y2="${H-pB}" stroke="#F1F5F9"/>`;
-      svg += `<text x="${x.toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="#9CA3AF" font-family="ui-monospace,monospace">${v}%</text>`;
-    });
-    data.forEach((d, i) => {
-      const y = pT + i * rowH;
-      const wNo = (d.ctr_no / maxCtr) * bwMax;
-      const wAi = (d.ctr_ai / maxCtr) * bwMax;
-      svg += `<text x="${pL-8}" y="${y+17}" text-anchor="end" font-size="11" font-weight="600" fill="#374151">${esc(d.intent)}</text>`;
-      // Bar không AI (top thin gray)
-      svg += `<rect x="${pL}" y="${y+4}" width="${wNo.toFixed(1)}" height="8" rx="3" fill="#CBD5E1"><title>CTR không AI: ${d.ctr_no}%</title></rect>`;
-      // Bar có AI (bottom purple/blue)
-      svg += `<rect x="${pL}" y="${y+14}" width="${wAi.toFixed(1)}" height="8" rx="3" fill="#7C3AED"><title>CTR có AI: ${d.ctr_ai}% (${fmt(d.clicks)} clicks)</title></rect>`;
-      svg += `<text x="${(pL + Math.max(wNo, wAi) + 6).toFixed(1)}" y="${y+16}" font-size="10" font-weight="700" fill="#7C3AED" font-family="ui-monospace,monospace">${d.ctr_ai}% / ${d.ctr_no}%</text>`;
-    });
-    svg += `</svg>`;
-    return svg;
-  }
-
-  /* ─── VIEW 1: VISUAL-FIRST OVERVIEW ─── */
+  /* ── VIEW 1: OVERVIEW (AHREFS ENTERPRISE + APACHE ECHARTS) ── */
   function renderOverview(items, brandChecks, backlog, tm, bm){
     document.getElementById('tbTitle').textContent = 'Overview';
-    document.getElementById('tbSub').textContent = 'careerviet.vn · Tổng quan trực quan';
+    document.getElementById('tbSub').textContent = 'Site Health & Brand Intelligence';
 
-    const g = SEED.gsc;
-    const idxPct = Math.round((g.indexed / (g.indexed + g.not_indexed)) * 1000) / 10;
-
-    // 4 Executive Gauge Cards
-    const row1 = `
-      <div class="grid4">
-        <div class="v-card clickable" id="vcTech">
-          <div class="vc-top"><span class="vc-lbl">Technical Health</span><span class="pill ${tm.prioFail.P0?'bad':'ok'}">${tm.prioFail.P0?`${tm.prioFail.P0} P0`:'0 P0'}</span></div>
-          <div class="vc-main">
-            ${svgRing(tm.score, scColor(tm.score), 76, '/100')}
-            <div class="vc-stats">
-              <div class="vc-big" style="color:var(--bad)">${tm.totals.fail} lỗi</div>
-              <div class="vc-sub">Đạt ${tm.totals.pass} · Xem ${tm.totals.warn}<br>Thiếu data: ${tm.totals.nodata}</div>
-            </div>
-          </div>
-          <div class="vc-foot"><span>8 khu vực GTV</span><span style="color:var(--brand);font-weight:600">Chi tiết →</span></div>
+    document.getElementById('viewRoot').innerHTML = `
+      <section class="exec-strip">
+        <div class="exec-gauge" id="egTech" title="Xem danh sách vấn đề Technical">
+          <div class="eg-lbl">Technical Health</div>
+          <div class="eg-chart" id="ecGaugeTech"></div>
+          <div class="eg-sub"><b>${tm.totals.fail}</b> lỗi · <span style="color:var(--bad);font-weight:600">${tm.prioFail.P0} P0</span></div>
         </div>
-
-        <div class="v-card clickable" id="vcBrand">
-          <div class="vc-top"><span class="vc-lbl">Brand Health</span><span class="pill purp">4 trụ cột</span></div>
-          <div class="vc-main">
-            ${svgRing(bm.score, scColor(bm.score), 76, '/100')}
-            <div class="vc-stats">
-              <div class="vc-big">${state.brandMetrics.traffic_sov ?? '--'}% <span style="font-size:12px;color:var(--muted)">SOV</span></div>
-              <div class="vc-sub">AI clicks: <b>18,8%</b><br>Top 3: <b>43,3%</b> (TopCV 64,5%)</div>
-            </div>
-          </div>
-          <div class="vc-foot"><span>Entity · AI · SOV</span><span style="color:var(--purple);font-weight:600">Đo Brand →</span></div>
+        <div class="exec-gauge" id="egBrand" title="Mở trang đo Brand Health">
+          <div class="eg-lbl">Brand Health</div>
+          <div class="eg-chart" id="ecGaugeBrand"></div>
+          <div class="eg-sub">SOV <b>${state.brandMetrics.traffic_sov??'--'}%</b> · AI <b>${state.brandMetrics.ai_click_share??'--'}%</b></div>
         </div>
-
-        <div class="v-card clickable" id="vcCrawl">
-          <div class="vc-top"><span class="vc-lbl">Hiệu suất Crawl (HTML)</span><span class="pill bad">628 ms</span></div>
-          <div class="vc-main">
-            ${svgRing(34.3, '#1A56DB', 76, 'HTML%')}
-            <div class="vc-stats">
-              <div class="vc-big">35% <span style="font-size:12px;color:var(--bad)">?_rsc=</span></div>
-              <div class="vc-sub">JSON API: <b>20,2%</b><br>HTML mục tiêu &gt;60%</div>
-            </div>
+        <div class="exec-kpis">
+          <div class="ek">
+            <span class="kl">Checklist GTV (83 mục)</span>
+            <span class="kv">${tm.totals.pass}<span style="font-size:14px;color:var(--muted-2)">/${tm.totals.total - tm.totals.nodata}</span></span>
+            <span class="kd">Đạt · <span class="bad">${tm.totals.fail} Fail</span> · ${tm.totals.nodata} Trống</span>
           </div>
-          <div class="vc-foot"><span>182,3M req (GSC)</span><span>Đo live 16/12</span></div>
-        </div>
-
-        <div class="v-card clickable" id="vcIndex">
-          <div class="vc-top"><span class="vc-lbl">Tỷ lệ Index sạch</span><span class="pill bad">63,7% 0-job</span></div>
-          <div class="vc-main">
-            ${svgRing(idxPct, '#D97706', 76, 'Index%')}
-            <div class="vc-stats">
-              <div class="vc-big">2,76M</div>
-              <div class="vc-sub">Not Indexed: <b>26,66M</b><br>Noindex tag: <b>22,80M</b></div>
-            </div>
+          <div class="ek">
+            <span class="kl">Crawl HTML hiệu dụng</span>
+            <span class="kv">34,3%</span>
+            <span class="kd"><span class="bad">35% ?_rsc=</span> · 20,2% JSON</span>
           </div>
-          <div class="vc-foot"><span>Tỷ lệ 1 : 9,7</span><span>#19 · Blog #2</span></div>
+          <div class="ek">
+            <span class="kl">Avg Response (GSC)</span>
+            <span class="kv">628<span style="font-size:14px;color:var(--muted-2)">ms</span></span>
+            <span class="kd"><span class="bad">&gt;500 ms</span> · HTML 1.016 ms</span>
+          </div>
+          <div class="ek">
+            <span class="kl">Indexed / Not Indexed</span>
+            <span class="kv">2,76M</span>
+            <span class="kd">vs <b>26,66M</b> · <span class="bad">63,7%</span> JL 0 tin</span>
+          </div>
         </div>
-      </div>
-    `;
+      </section>
 
-    // Row 2: Radar Chart + GSC Crawl Trend
-    const row2 = `
-      <div class="grid2-asym">
+      <div class="grid2-w">
         <div class="card" style="margin-bottom:0">
           <div class="card-hd">
-            <div><h2>Bản đồ Sức khỏe 8 Khu vực Technical</h2><div class="sub">Vòng nét đứt xanh = mục tiêu 80 điểm · Bấm vào trục để mở khu vực</div></div>
+            <div><h2>Crawl Requests &amp; Thời gian phản hồi (GSC 13 tuần)</h2><div class="sub">Hover để xem chi tiết từng tuần · Đường đỏ đứt = ngưỡng cờ đỏ GTV 500 ms</div></div>
           </div>
-          <div class="card-body" style="padding:10px 14px">
-            <div class="chart-wrap">${buildRadarSvg(tm)}</div>
-          </div>
+          <div class="card-body" style="padding:14px 18px"><div class="ec-box" id="ecCrawlTrend"></div></div>
         </div>
 
         <div class="card" style="margin-bottom:0">
           <div class="card-hd">
-            <div><h2>Crawl Requests &amp; Thời gian phản hồi (GSC 13 tuần)</h2><div class="sub">Cột xanh = Request/ngày · Đường đỏ = Avg Response Time (ms)</div></div>
+            <div><h2>Điểm Sức khỏe 8 Khu vực GTV</h2><div class="sub">Xếp từ yếu nhất lên trên · Bấm vào cột để mở chi tiết khu vực</div></div>
           </div>
-          <div class="card-body">
-            <div class="legend">
-              <span class="leg-item"><span class="leg-dot" style="background:#BFDBFE"></span>Crawl req/ngày</span>
-              <span class="leg-item"><span class="leg-line" style="background:#DC2626"></span>Avg Response (ms)</span>
-              <span class="leg-item"><span class="leg-line" style="background:#DC2626;opacity:.6"></span>Ngưỡng đỏ 500ms</span>
+          <div class="card-body" style="padding:14px 18px"><div class="ec-box" id="ecAreasBar"></div></div>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:18px;margin-bottom:0">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-hd">
+            <div><h2>Phân bổ Crawl Budget theo File Type</h2><div class="sub">Tổng 182,3 triệu request (GSC 11/10) · Đo live 16/12: ?_rsc= còn 35%</div></div>
+          </div>
+          <div class="card-body" style="padding:14px 18px"><div class="ec-box sm" id="ecFileType"></div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0">
+          <div class="card-hd">
+            <div>
+              <h2>${ui.ovRightMode==='index'?'Phân bố GSC Page Indexing (29,42M URL)':'Tiến độ Backlog Thực thi CRV (38 task)'}</h2>
+              <div class="sub">${ui.ovRightMode==='index'?'So sánh quy mô các nhóm URL trong chỉ mục (thang log)':'Phân bổ trạng thái thực thi theo 4 luồng việc sau họp 16/12'}</div>
             </div>
-            <div class="chart-wrap">${buildCrawlTrendSvg()}</div>
+            <div class="seg-tabs">
+              <button class="seg-tab ${ui.ovRightMode==='index'?'on':''}" id="ovSwIdx">Page Indexing</button>
+              <button class="seg-tab ${ui.ovRightMode==='backlog'?'on':''}" id="ovSwBl">Backlog CRV</button>
+            </div>
           </div>
+          <div class="card-body" style="padding:14px 18px"><div class="ec-box sm" id="ecRightDist"></div></div>
         </div>
       </div>
     `;
 
-    // Row 3: 8 Visual Area Tiles (4x2) — Scannable at a glance, NO wall of text!
-    const areaTiles = `
-      <div style="display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px">
-        <h2 style="margin:0;font-size:14px;font-weight:700;color:var(--ink)">8 Khu vực Checklist GTV (bấm thẻ để kiểm tra)</h2>
-        <span style="font-size:11.5px;color:var(--muted)">Màu thanh: <b style="color:var(--ok)">Đạt</b> · <b style="color:var(--warn)">Xem</b> · <b style="color:var(--bad)">Fail</b> · Trống</span>
-      </div>
-      <div class="area-grid">
-        ${SEED.areas.map(a => {
-          const b = tm.byArea[a.id];
-          const sc = b.score != null ? Math.round(b.score) : null;
-          const col = scColor(b.score);
-          const pP = (b.pass/b.total*100).toFixed(1), pW = (b.warn/b.total*100).toFixed(1), pF = (b.fail/b.total*100).toFixed(1), pN = (b.nodata/b.total*100).toFixed(1);
-          return `
-            <div class="a-tile" data-tile-area="${a.id}">
-              <div class="at-top">
-                <div class="at-name">${a.num}. ${esc(AREA_SHORT[a.id])}</div>
-                <span class="at-w">${a.weight}%</span>
-              </div>
-              <div class="at-mid">
-                <div class="at-score" style="color:${col}">${sc!=null?sc:'--'}<span>/100</span></div>
-                <span class="pill ${b.fail?'bad':'ok'}">${b.fail ? `${b.fail} lỗi` : 'Sạch lỗi'}</span>
-              </div>
-              <div class="seg-bar">
-                <span style="width:${pP}%;background:#15803D"></span>
-                <span style="width:${pW}%;background:#F59E0B"></span>
-                <span style="width:${pF}%;background:#DC2626"></span>
-                <span style="width:${pN}%;background:#D1D5DB"></span>
-              </div>
-              <div class="at-bot">
-                <span>Đạt ${b.pass} · Xem ${b.warn}</span>
-                <span>Trống ${b.nodata}</span>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
+    // 1. Dual Radial Gauges
+    mountChart('ecGaugeTech', gaugeOption(tm.score, scColor(tm.score)));
+    mountChart('ecGaugeBrand', gaugeOption(bm.score, '#0066FF'));
+    document.getElementById('egTech').onclick = () => { ui.view = 'issues'; renderAll(); };
+    document.getElementById('egBrand').onclick = () => { ui.view = 'brand'; renderAll(); };
 
-    // Row 4: Page Indexing Visual Bars + Backlog Visual Progress
-    const idxBars = [
-      { l: 'Excluded by noindex tag', v: 22799328, w: 100, c: '#F59E0B' },
-      { l: 'Crawled – currently not indexed', v: 2856273, w: 46, c: '#DC2626' },
-      { l: 'Indexed (đang trong chỉ mục)', v: 2758304, w: 45, c: '#15803D' },
-      { l: 'Duplicate & Canonical khác', v: 644541, w: 28, c: '#EF4444' },
-      { l: 'Page with redirect', v: 220776, w: 18, c: '#FB923C' },
-      { l: '404 / 4xx / 5xx / Soft 404', v: 139951, w: 14, c: '#991B1B' },
-    ];
-
-    const blDone = backlog.filter(b => b.status==='done').length;
-    const blProg = backlog.filter(b => b.status==='in_progress').length;
-    const blWait = backlog.filter(b => b.status==='wait_gtv' || b.status==='wait_crv').length;
-    const blTodo = backlog.filter(b => b.status==='todo').length;
-    const blGroups = [
-      { k: 'dot1', l: 'Đợt 1 · Technical Chung', c: '#15803D' },
-      { k: 'dot2', l: 'Đợt 2 · Technical Chung', c: '#DC2626' },
-      { k: 'blog', l: 'Phần II · Blog (16 mục)', c: '#D97706' },
-      { k: 'html5', l: 'Phần III · HTML5 & GTM', c: '#1A56DB' },
-    ].map(g => {
-      const list = backlog.filter(b => b.group===g.k);
-      const d = list.filter(b => b.status==='done').length;
-      const ip = list.filter(b => b.status==='in_progress').length;
-      return { ...g, total: list.length, done: d, ip, pct: list.length ? Math.round((d/list.length)*100) : 0, ipPct: list.length ? Math.round((ip/list.length)*100) : 0 };
+    // 2. GSC Crawl Requests + Response Time (Smooth Combo Chart)
+    const ct = SEED.crawl_trend;
+    mountChart('ecCrawlTrend', {
+      animationDuration: 600,
+      tooltip: {
+        trigger: 'axis', backgroundColor: '#0F1B2D', borderColor: '#1E293B', textStyle: { color: '#F8FAFC', fontSize: 12 },
+        axisPointer: { type: 'cross', lineStyle: { color: '#94A3B8' }, crossStyle: { color: '#94A3B8' } },
+        formatter: params => {
+          const d = params[0].axisValue;
+          const req = params.find(p => p.seriesName.includes('Request'));
+          const ms = params.find(p => p.seriesName.includes('Response'));
+          return `<div style="font-weight:700;margin-bottom:4px">Tuần ${d}/2026</div>`
+            + (req ? `<div>● Crawl: <b>${fmt(req.value)}</b> req/ngày</div>` : '')
+            + (ms ? `<div>● Response: <b style="color:#FCA5A5">${ms.value} ms</b></div>` : '');
+        }
+      },
+      legend: { top: 0, right: 0, textStyle: { color: '#64748B', fontSize: 11.5 }, itemWidth: 12, itemHeight: 8 },
+      grid: { left: 46, right: 48, top: 34, bottom: 26 },
+      xAxis: { type: 'category', data: ct.map(d => d.date), axisLine: { lineStyle: { color: '#E2E8F0' } }, axisLabel: { color: '#64748B', fontSize: 11 } },
+      yAxis: [
+        { type: 'value', max: 3500000, splitLine: { lineStyle: { color: '#F1F5F9' } }, axisLabel: { color: '#94A3B8', fontSize: 10.5, formatter: v => (v/1e6)+'M' } },
+        { type: 'value', max: 900, splitLine: { show: false }, axisLabel: { color: '#94A3B8', fontSize: 10.5, formatter: v => v+'ms' } }
+      ],
+      series: [
+        {
+          name: 'Crawl Requests/ngày', type: 'bar', barMaxWidth: 22,
+          itemStyle: { borderRadius: [5,5,0,0], color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#93C5FD'},{offset:1,color:'#DBEAFE'}]) },
+          data: ct.map(d => d.req)
+        },
+        {
+          name: 'Avg Response (ms)', type: 'line', yAxisIndex: 1, smooth: 0.35, symbol: 'circle', symbolSize: 6,
+          lineStyle: { width: 2.5, color: '#EF4444' },
+          itemStyle: { color: '#EF4444', borderColor: '#fff', borderWidth: 1.5 },
+          areaStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(239,68,68,.16)'},{offset:1,color:'rgba(239,68,68,0)'}]) },
+          markLine: {
+            silent: true, symbol: 'none',
+            lineStyle: { color: '#DC2626', type: 'dashed', width: 1.3 },
+            label: { formatter: 'Ngưỡng đỏ 500ms', position: 'insideEndTop', color: '#DC2626', fontSize: 10.5, fontWeight: 600 },
+            data: [{ yAxis: 500 }]
+          },
+          data: ct.map(d => d.ms)
+        }
+      ]
     });
 
-    const row4 = `
-      <div class="grid2">
-        <div class="card" style="margin-bottom:0">
-          <div class="card-hd">
-            <div><h2>Phân bố Page Indexing (GSC)</h2><div class="sub">Thang trực quan log · Mốc 04/10/2026 (29,42M URL)</div></div>
-            <a href="#" id="lnkIdx" style="font-size:12px;font-weight:600">Mở Index Coverage →</a>
-          </div>
-          <div class="card-body">
-            ${idxBars.map(x => `
-              <div class="hbar">
-                <div class="hbar-hd"><span class="hl">${x.l}</span><span class="hv">${fmt(x.v)}</span></div>
-                <div class="hbar-tr"><div class="hbar-fl" style="width:${x.w}%;background:${x.c}"></div></div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
+    // 3. 8 Areas Health Ranking Horizontal Bar (Sorted Weakest -> Strongest)
+    const sortedAreas = SEED.areas.map(a => {
+      const b = tm.byArea[a.id];
+      return { id: a.id, name: `${a.num}. ${AREA_SHORT[a.id]}`, score: b.score != null ? Math.round(b.score) : 0, b };
+    }).sort((x, y) => y.score - x.score); // ECharts draws bottom-to-top, so weakest sits at top!
 
-        <div class="card" style="margin-bottom:0">
-          <div class="card-hd">
-            <div><h2>Tiến độ Thực thi Backlog CRV</h2><div class="sub">38 hạng mục · Họp Tech 16/12/2026</div></div>
-            <a href="#" id="lnkBl" style="font-size:12px;font-weight:600">Mở Backlog →</a>
-          </div>
-          <div class="card-body">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-              <span class="pill ok">Đóng: ${blDone}</span>
-              <span class="pill info">Đang làm: ${blProg}</span>
-              <span class="pill warn">Chờ duyệt/kiểm: ${blWait}</span>
-              <span class="pill bad">Chưa làm: ${blTodo}</span>
-            </div>
-            ${blGroups.map(g => `
-              <div class="hbar">
-                <div class="hbar-hd"><span class="hl">${g.l}</span><span class="hv">${g.done}/${g.total} xong${g.ip?` · ${g.ip} đang làm`:''}</span></div>
-                <div class="seg-bar" style="height:8px">
-                  <span style="width:${g.pct}%;background:#15803D"></span>
-                  <span style="width:${g.ipPct}%;background:#1A56DB"></span>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      </div>
-    `;
-
-    document.getElementById('viewRoot').innerHTML = row1 + row2 + areaTiles + row4;
-
-    document.getElementById('vcTech').onclick = () => { ui.view = 'issues'; renderAll(); };
-    document.getElementById('vcBrand').onclick = () => { ui.view = 'brand'; renderAll(); };
-    document.getElementById('vcCrawl').onclick = () => { ui.view = 'area:crawl'; renderAll(); };
-    document.getElementById('vcIndex').onclick = () => { ui.view = 'area:index'; renderAll(); };
-    document.querySelectorAll('[data-tile-area],[data-radar-area]').forEach(el => {
-      el.onclick = () => { ui.view = 'area:' + (el.dataset.tileArea || el.dataset.radarArea); ui.statusFilter = 'all'; renderAll(); };
+    mountChart('ecAreasBar', {
+      animationDuration: 600,
+      tooltip: {
+        trigger: 'axis', axisPointer: { type: 'shadow' },
+        backgroundColor: '#0F1B2D', borderColor: '#1E293B', textStyle: { color: '#F8FAFC', fontSize: 12 },
+        formatter: params => {
+          const item = sortedAreas[params[0].dataIndex];
+          const b = item.b;
+          return `<div style="font-weight:700;margin-bottom:4px">${item.name} (${item.score}/100)</div>`
+            + `<div>Đạt: <b style="color:#4ADE80">${b.pass}</b> · Cần xem: <b style="color:#FBBF24">${b.warn}</b> · Fail: <b style="color:#F87171">${b.fail}</b> · Trống: ${b.nodata}</div>`
+            + `<div style="color:#94A3B8;font-size:11px;margin-top:4px">Bấm vào cột để mở checklist khu vực</div>`;
+        }
+      },
+      grid: { left: 12, right: 44, top: 14, bottom: 24, containLabel: true },
+      xAxis: { type: 'value', max: 100, splitLine: { lineStyle: { color: '#F1F5F9' } }, axisLabel: { color: '#94A3B8', fontSize: 10.5 } },
+      yAxis: { type: 'category', data: sortedAreas.map(x => x.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#334155', fontWeight: 500, fontSize: 12 } },
+      series: [{
+        type: 'bar', barWidth: 16, showBackground: true, backgroundStyle: { color: '#F1F5F9', borderRadius: 6 },
+        label: { show: true, position: 'right', fontFamily: 'ui-monospace,monospace', fontWeight: 700, fontSize: 11.5, color: '#334155', formatter: '{c}' },
+        markLine: {
+          silent: true, symbol: 'none',
+          lineStyle: { color: '#16A34A', type: 'dashed', width: 1.2 },
+          label: { formatter: '80', position: 'end', color: '#16A34A', fontSize: 10.5, fontWeight: 700 },
+          data: [{ xAxis: 80 }]
+        },
+        data: sortedAreas.map(x => ({
+          value: x.score, areaId: x.id,
+          itemStyle: { borderRadius: 6, color: scColor(x.score) }
+        }))
+      }]
+    }, params => {
+      if(params.data && params.data.areaId){
+        ui.view = 'area:' + params.data.areaId; ui.statusFilter = 'all'; renderAll();
+      }
     });
-    document.getElementById('lnkIdx').onclick = e => { e.preventDefault(); ui.view = 'area:index'; renderAll(); };
-    document.getElementById('lnkBl').onclick = e => { e.preventDefault(); ui.view = 'backlog'; renderAll(); };
+
+    // 4. Crawl File Type Donut Chart
+    mountChart('ecFileType', {
+      animationDuration: 600,
+      tooltip: {
+        trigger: 'item', backgroundColor: '#0F1B2D', borderColor: '#1E293B', textStyle: { color: '#F8FAFC', fontSize: 12 },
+        formatter: p => `<b>${p.name}</b><br>Tỷ trọng: <b>${p.value}%</b>`
+      },
+      legend: {
+        orient: 'vertical', right: 8, top: 'middle', itemGap: 14, icon: 'circle', itemWidth: 9,
+        textStyle: { color: '#334155', fontSize: 12 },
+        formatter: name => {
+          const map = { 'Other (?_rsc=)': '44,5%', 'HTML (Nội dung)': '34,3%', 'JSON (/api/*)': '20,2%', 'Khác / Image': '0,9%' };
+          return `${name}   ${map[name] || ''}`;
+        }
+      },
+      title: { text: '182,3M', subtext: 'Crawl req', left: '29.5%', top: '40%', textAlign: 'center', textStyle: { fontSize: 20, fontWeight: 700, fontFamily: 'ui-monospace,monospace', color: '#0F172A' }, subtextStyle: { fontSize: 11, color: '#64748B' } },
+      series: [{
+        type: 'pie', radius: ['56%', '78%'], center: ['30%', '50%'],
+        avoidLabelOverlap: false,
+        itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
+        label: { show: false },
+        emphasis: { scale: true, scaleSize: 6 },
+        data: [
+          { value: 44.52, name: 'Other (?_rsc=)', itemStyle: { color: '#EF4444' } },
+          { value: 34.32, name: 'HTML (Nội dung)', itemStyle: { color: '#0066FF' } },
+          { value: 20.22, name: 'JSON (/api/*)', itemStyle: { color: '#F59E0B' } },
+          { value: 0.94,  name: 'Khác / Image', itemStyle: { color: '#CBD5E1' } },
+        ]
+      }]
+    });
+
+    // 5. Right Distribution Chart (Page Indexing vs Backlog CRV switchable)
+    if(ui.ovRightMode === 'index'){
+      const idxData = [
+        { name: '404/5xx/Soft404', val: 139951, col: '#991B1B' },
+        { name: 'Page with redirect', val: 220776, col: '#FB923C' },
+        { name: 'Duplicate/Canonical', val: 644541, col: '#EF4444' },
+        { name: 'Indexed (Sạch)', val: 2758304, col: '#16A34A' },
+        { name: 'Crawled not indexed', val: 2856273, col: '#DC2626' },
+        { name: 'Excluded by noindex', val: 22799328, col: '#F59E0B' },
+      ];
+      mountChart('ecRightDist', {
+        animationDuration: 550,
+        tooltip: {
+          trigger: 'axis', axisPointer: { type: 'shadow' },
+          backgroundColor: '#0F1B2D', borderColor: '#1E293B', textStyle: { color: '#F8FAFC', fontSize: 12 },
+          formatter: p => `<b>${p[0].name}</b><br>${fmt(p[0].value)} trang`
+        },
+        grid: { left: 12, right: 64, top: 10, bottom: 20, containLabel: true },
+        xAxis: { type: 'log', min: 10000, splitLine: { lineStyle: { color: '#F1F5F9' } }, axisLabel: { show: false } },
+        yAxis: { type: 'category', data: idxData.map(d => d.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#334155', fontSize: 11.5 } },
+        series: [{
+          type: 'bar', barWidth: 16,
+          label: { show: true, position: 'right', fontFamily: 'ui-monospace,monospace', fontSize: 11, fontWeight: 600, color: '#334155', formatter: p => p.value >= 1e6 ? (p.value/1e6).toFixed(2).replace('.',',')+'M' : fmt(p.value) },
+          data: idxData.map(d => ({ value: d.val, itemStyle: { color: d.col, borderRadius: [0,5,5,0] } }))
+        }]
+      });
+    } else {
+      const groups = [
+        { k: 'html5', n: 'HTML5 & GTM' },
+        { k: 'blog',  n: 'Blog (16 mục)' },
+        { k: 'dot2',  n: 'Đợt 2 Chung' },
+        { k: 'dot1',  n: 'Đợt 1 Đạt' },
+      ];
+      const cnt = (k, fn) => backlog.filter(b => b.group===k && fn(b.status)).length;
+      mountChart('ecRightDist', {
+        animationDuration: 550,
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#0F1B2D', borderColor: '#1E293B', textStyle: { color: '#F8FAFC', fontSize: 12 } },
+        legend: { top: 0, right: 0, textStyle: { color: '#64748B', fontSize: 11 }, itemWidth: 10, itemHeight: 10, icon: 'circle' },
+        grid: { left: 104, right: 20, top: 32, bottom: 20 },
+        xAxis: { type: 'value', splitLine: { lineStyle: { color: '#F1F5F9' } }, axisLabel: { color: '#94A3B8', fontSize: 10.5 } },
+        yAxis: { type: 'category', data: groups.map(g => g.n), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#334155', fontSize: 12 } },
+        series: [
+          { name: 'Đã đóng', type: 'bar', stack: 't', barWidth: 18, itemStyle: { color: '#16A34A' }, data: groups.map(g => cnt(g.k, s => s==='done')) },
+          { name: 'Đang làm', type: 'bar', stack: 't', itemStyle: { color: '#0066FF' }, data: groups.map(g => cnt(g.k, s => s==='in_progress')) },
+          { name: 'Chờ duyệt', type: 'bar', stack: 't', itemStyle: { color: '#F59E0B' }, data: groups.map(g => cnt(g.k, s => s==='wait_gtv'||s==='wait_crv')) },
+          { name: 'Chưa làm', type: 'bar', stack: 't', itemStyle: { color: '#EF4444', borderRadius: [0,4,4,0] }, data: groups.map(g => cnt(g.k, s => s==='todo')) },
+        ]
+      });
+    }
+
+    document.getElementById('ovSwIdx').onclick = () => { ui.ovRightMode = 'index'; renderAll(); };
+    document.getElementById('ovSwBl').onclick = () => { ui.ovRightMode = 'backlog'; renderAll(); };
   }
 
-  /* ─── VIEW 2: BRAND HEALTH MODULE ─── */
+  /* ── VIEW 2: BRAND HEALTH (ECHARTS SOV + AI FEATURES + CALCULATOR) ── */
   function renderBrandView(brandChecks, bm){
     document.getElementById('tbTitle').textContent = 'Brand Health';
     document.getElementById('tbSub').textContent = 'Entity · AI Visibility · Search SOV · Authority';
-
     const m = state.brandMetrics;
-    const pillarCards = BRAND_PILLARS.map(p => {
-      const b = bm.byPillar[p.id];
-      const sc = b.score != null ? Math.round(b.score) : null;
-      return `
-        <div class="v-card">
-          <div class="vc-top"><span class="vc-lbl">${esc(p.name)}</span><span style="font:600 11px var(--mono);color:var(--muted)">${p.weight}%</span></div>
-          <div class="vc-main">
-            ${svgRing(sc, scColor(sc), 68, '/100')}
-            <div class="vc-stats">
-              <div class="vc-sub" style="margin-top:0">
-                <b style="color:var(--ok)">${b.pass}</b> Đạt · <b style="color:var(--warn)">${b.warn}</b> Xem<br>
-                <b style="color:var(--bad)">${b.fail}</b> Fail · <b>${b.nodata}</b> Trống
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    const inputPanel = ui.showBrandForm ? `
-      <div class="card">
-        <div class="card-hd">
-          <div><h2>Nhập chỉ số đo Brand Health (cập nhật tự động điểm tổng)</h2><div class="sub">Để trống nếu kỳ hiện tại chưa đo — hệ thống không tự điền số giả.</div></div>
-          <button class="btn pri sm" id="btnSaveBm">Lưu &amp; Tính lại điểm</button>
-        </div>
-        <div class="card-body">
-          <div class="bm-grid">
-            <div class="bm-field"><label>Traffic SOV (%)</label><input type="number" step="0.1" id="bm_traffic_sov" value="${m.traffic_sov ?? ''}" placeholder="vd: 18"></div>
-            <div class="bm-field"><label>Keyword SOV (%)</label><input type="number" step="0.1" id="bm_kw_sov" value="${m.kw_sov ?? ''}" placeholder="vd: 22"></div>
-            <div class="bm-field"><label>Top 3 Coverage (%)</label><input type="number" step="0.1" id="bm_top3_cov" value="${m.top3_cov ?? ''}" placeholder="vd: 43.3"></div>
-            <div class="bm-field"><label>AI Clicks Share (%)</label><input type="number" step="0.1" id="bm_ai_click_share" value="${m.ai_click_share ?? ''}" placeholder="vd: 18.8"></div>
-            <div class="bm-field"><label>CTR trong AI (%)</label><input type="number" step="0.1" id="bm_ai_ctr" value="${m.ai_ctr ?? ''}" placeholder="vd: 3.6"></div>
-            <div class="bm-field"><label>Branded Search Share (%)</label><input type="number" step="0.1" id="bm_branded_share" value="${m.branded_share ?? ''}" placeholder="Chưa đo"></div>
-            <div class="bm-field"><label>AI Mention Rate (%)</label><input type="number" step="0.1" id="bm_ai_mention_rate" value="${m.ai_mention_rate ?? ''}" placeholder="Chưa đo"></div>
-            <div class="bm-field"><label>Brand Sentiment + (%) / DR</label>
-              <div style="display:flex;gap:6px">
-                <input type="number" step="1" id="bm_sentiment_pos" value="${m.sentiment_pos ?? ''}" placeholder="Sent%">
-                <input type="number" step="1" id="bm_domain_rating" value="${m.domain_rating ?? ''}" placeholder="DR">
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    ` : '';
 
     document.getElementById('viewRoot').innerHTML = `
-      <div class="card" style="padding:16px 20px">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
-          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
-            ${svgRing(bm.score, scColor(bm.score), 86, 'BRAND')}
+      <section class="brand-hero">
+        <div class="exec-gauge" style="cursor:default">
+          <div class="eg-lbl">Brand Health Score</div>
+          <div class="eg-chart" id="ecGaugeBrandMain"></div>
+          <div class="eg-sub">Tổng hợp <b>4 trụ cột</b> GTV</div>
+        </div>
+        <div class="bh-right">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
             <div>
-              <div style="font-size:16px;font-weight:700;color:var(--ink)">Điểm Sức khỏe Thương hiệu (Brand Health Score)</div>
-              <div style="font-size:12.5px;color:var(--muted);margin-top:3px">Đo tổng hợp 4 trụ cột GTV: Entity &amp; Trust (30%) · AI &amp; GEO (25%) · Search SOV (25%) · Authority (20%).</div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-                <span class="pill info">Traffic SOV: ${m.traffic_sov ?? '--'}%</span>
-                <span class="pill purp">AI Clicks: ${m.ai_click_share ?? '--'}%</span>
-                <span class="pill warn">Top 3: ${m.top3_cov ?? '--'}%</span>
-                <span class="pill nd">Branded: ${m.branded_share != null ? m.branded_share + '%' : 'Chưa đo'}</span>
-                <span class="pill nd">AI Mention: ${m.ai_mention_rate != null ? m.ai_mention_rate + '%' : 'Chưa đo'}</span>
+              <div style="font-size:15px;font-weight:700;color:var(--ink)">Hồ sơ Sức khỏe Thương hiệu — CareerViet</div>
+              <div style="font-size:12.5px;color:var(--muted)">Kết hợp chuẩn Entity (<code>EN-01→15</code>), dữ liệu AI Features (T11/2026) và Share of Voice 12 tháng.</div>
+            </div>
+            <button class="btn pri sm" id="btnToggleBm">${ui.showBrandForm ? '✕ Đóng khung nhập' : '⚙ Nhập chỉ số đo Brand'}</button>
+          </div>
+          <div class="bh-pillars">
+            ${BRAND_PILLARS.map(p => {
+              const b = bm.byPillar[p.id], sc = b.score != null ? Math.round(b.score) : null;
+              return `
+                <div class="bp-item">
+                  <div class="bp-top"><span>${esc(p.name)}</span><span>${p.weight}%</span></div>
+                  <div class="bp-val" style="color:${scColor(sc)}">${sc!=null?sc:'--'}<span style="font-size:12px;color:var(--muted-2);font-weight:500">/100</span></div>
+                  <div class="bp-bar"><span style="width:${sc||0}%;background:${p.color}"></span></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </section>
+
+      ${ui.showBrandForm ? `
+        <div class="card">
+          <div class="card-hd">
+            <div><h2>Nhập chỉ số đo Brand Health kỳ mới</h2><div class="sub">Để trống nếu chưa có số đo — hệ thống tự tính lại điểm và lưu cục bộ.</div></div>
+            <button class="btn pri sm" id="btnSaveBm">Lưu &amp; Tính lại điểm</button>
+          </div>
+          <div class="card-body">
+            <div class="bm-grid">
+              <div class="bm-field"><label>Traffic SOV (%)</label><input type="number" step="0.1" id="bm_traffic_sov" value="${m.traffic_sov ?? ''}"></div>
+              <div class="bm-field"><label>Keyword SOV (%)</label><input type="number" step="0.1" id="bm_kw_sov" value="${m.kw_sov ?? ''}"></div>
+              <div class="bm-field"><label>Top 3 Coverage (%)</label><input type="number" step="0.1" id="bm_top3_cov" value="${m.top3_cov ?? ''}"></div>
+              <div class="bm-field"><label>AI Clicks Share (%)</label><input type="number" step="0.1" id="bm_ai_click_share" value="${m.ai_click_share ?? ''}"></div>
+              <div class="bm-field"><label>CTR trong AI (%)</label><input type="number" step="0.1" id="bm_ai_ctr" value="${m.ai_ctr ?? ''}"></div>
+              <div class="bm-field"><label>Branded Search Share (%)</label><input type="number" step="0.1" id="bm_branded_share" value="${m.branded_share ?? ''}" placeholder="Chưa đo"></div>
+              <div class="bm-field"><label>AI Mention Rate (%)</label><input type="number" step="0.1" id="bm_ai_mention_rate" value="${m.ai_mention_rate ?? ''}" placeholder="Chưa đo"></div>
+              <div class="bm-field"><label>Sentiment + (%) · DR</label>
+                <div style="display:flex;gap:6px">
+                  <input type="number" step="1" id="bm_sentiment_pos" value="${m.sentiment_pos ?? ''}" placeholder="Sent%">
+                  <input type="number" step="1" id="bm_domain_rating" value="${m.domain_rating ?? ''}" placeholder="DR">
+                </div>
               </div>
             </div>
           </div>
-          <button class="btn pri" id="btnToggleBm">${ui.showBrandForm ? '✕ Đóng khung nhập' : '⚙ Nhập chỉ số đo Brand'}</button>
         </div>
-      </div>
-
-      ${inputPanel}
-
-      <div class="grid4">${pillarCards}</div>
+      ` : ''}
 
       <div class="grid2">
         <div class="card" style="margin-bottom:0">
           <div class="card-hd">
-            <div><h2>Traffic Share of Voice (%) — 12 tháng</h2><div class="sub">CareerViet vs TopCV · Vieclam24h · VietnamWorks (08/25 → 07/26)</div></div>
+            <div><h2>Traffic Share of Voice (%) — 12 tháng</h2><div class="sub">CareerViet vs TopCV · Vieclam24h · VietnamWorks (hover để so từng tháng)</div></div>
           </div>
-          <div class="card-body">
-            <div class="legend">
-              <span class="leg-item"><span class="leg-line" style="background:#1A56DB"></span><b>CareerViet</b></span>
-              <span class="leg-item"><span class="leg-line" style="background:#9CA3AF"></span>TopCV</span>
-              <span class="leg-item"><span class="leg-line" style="background:#F59E0B"></span>Vieclam24h</span>
-              <span class="leg-item"><span class="leg-line" style="background:#A78BFA"></span>VietnamWorks</span>
-            </div>
-            <div class="chart-wrap">${buildSovLineSvg()}</div>
-          </div>
+          <div class="card-body" style="padding:14px 18px"><div class="ec-box" id="ecSovTrend"></div></div>
         </div>
 
         <div class="card" style="margin-bottom:0">
           <div class="card-hd">
-            <div><h2>Tác động AI Features lên CTR (T11/2026)</h2><div class="sub">32.300 AI clicks (18,8%) · Nhóm /viec-lam theo 7 Intent</div></div>
+            <div><h2>Tác động AI Features lên CTR (T11/2026)</h2><div class="sub">32.300 AI clicks (18,8%) · So sánh CTR có AI vs không AI theo 7 nhóm Intent</div></div>
           </div>
-          <div class="card-body">
-            <div class="legend">
-              <span class="leg-item"><span class="leg-dot" style="background:#7C3AED"></span>CTR có AI (TB 3,6%)</span>
-              <span class="leg-item"><span class="leg-dot" style="background:#CBD5E1"></span>CTR không AI (TB 6,5%)</span>
-            </div>
-            <div class="chart-wrap">${buildAiIntentSvg()}</div>
-          </div>
+          <div class="card-body" style="padding:14px 18px"><div class="ec-box" id="ecAiCtr"></div></div>
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" style="margin-top:18px">
         <div class="card-hd">
-          <div><h2>Checklist Đo Brand &amp; Entity Health (Chuẩn GTV)</h2><div class="sub">12 tiêu chí cốt lõi từ <code>tier-1-entity.md</code> (EN-01→15), GEO &amp; SOV · Bấm dòng xem chi tiết</div></div>
+          <div><h2>Checklist Đo Brand &amp; Entity Health (Chuẩn GTV)</h2><div class="sub">12 tiêu chí từ <code>tier-1-entity.md</code>, GEO &amp; SOV · Bấm vào dòng để mở chi tiết</div></div>
         </div>
-        <div class="tw">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:62px">Mức</th>
-                <th>Mã &amp; Tiêu chí Brand / Entity</th>
-                <th>Hiện trạng tóm tắt</th>
-                <th style="width:130px">Trạng thái</th>
-                <th style="width:28px"></th>
+        <div class="tw"><table>
+          <thead><tr><th style="width:62px">Mức</th><th>Mã &amp; Tiêu chí Brand / Entity</th><th>Hiện trạng tóm tắt</th><th style="width:130px">Trạng thái</th><th style="width:28px"></th></tr></thead>
+          <tbody>
+            ${brandChecks.map(c => `
+              <tr class="row-click" data-open-brand="${esc(c.id)}">
+                <td><span class="sev ${c.prio}"><span class="sev-dot"></span>${c.prio}</span></td>
+                <td><div class="cell-title"><code>${esc(c.id)}</code><span>${esc(c.name)}</span></div></td>
+                <td><div class="cell-sum" title="${esc(c.summary)}">${esc(c.summary)}</div></td>
+                <td class="no-drawer">
+                  <select class="inline-sel ${c.status}" data-edit-br="${esc(c.id)}">
+                    <option value="pass" ${c.status==='pass'?'selected':''}>Đạt</option>
+                    <option value="warn" ${c.status==='warn'?'selected':''}>Cần xem</option>
+                    <option value="fail" ${c.status==='fail'?'selected':''}>Fail</option>
+                    <option value="nodata" ${c.status==='nodata'?'selected':''}>Thiếu data</option>
+                  </select>
+                </td>
+                <td class="num"><span class="chev-r">›</span></td>
               </tr>
-            </thead>
-            <tbody>
-              ${brandChecks.map(c => `
-                <tr class="row-click" data-open-brand="${esc(c.id)}">
-                  <td><span class="sev ${c.prio}"><span class="sev-dot"></span>${c.prio}</span></td>
-                  <td><div class="cell-title"><code>${esc(c.id)}</code><span>${esc(c.name)}</span></div></td>
-                  <td><div class="cell-sum" title="${esc(c.summary)}">${esc(c.summary)}</div></td>
-                  <td class="no-drawer">
-                    <select class="inline-sel ${c.status}" data-edit-br="${esc(c.id)}">
-                      <option value="pass" ${c.status==='pass'?'selected':''}>Đạt</option>
-                      <option value="warn" ${c.status==='warn'?'selected':''}>Cần xem</option>
-                      <option value="fail" ${c.status==='fail'?'selected':''}>Fail</option>
-                      <option value="nodata" ${c.status==='nodata'?'selected':''}>Thiếu data</option>
-                    </select>
-                  </td>
-                  <td class="num"><span class="chev-r">›</span></td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
+            `).join('')}
+          </tbody>
+        </table></div>
       </div>
     `;
+
+    mountChart('ecGaugeBrandMain', gaugeOption(bm.score, '#0066FF'));
+
+    // Multi-line Smooth Area Chart — Traffic SOV 12m
+    const sv = SEED.sov_trend;
+    mountChart('ecSovTrend', {
+      animationDuration: 650,
+      tooltip: {
+        trigger: 'axis', backgroundColor: '#0F1B2D', borderColor: '#1E293B', textStyle: { color: '#F8FAFC', fontSize: 12 },
+        valueFormatter: v => v + '%'
+      },
+      legend: { top: 0, right: 0, textStyle: { color: '#64748B', fontSize: 11.5 }, icon: 'roundRect', itemWidth: 12, itemHeight: 3 },
+      grid: { left: 40, right: 18, top: 36, bottom: 26 },
+      xAxis: { type: 'category', boundaryGap: false, data: sv.map(d => d.m), axisLine: { lineStyle: { color: '#E2E8F0' } }, axisLabel: { color: '#64748B', fontSize: 11 } },
+      yAxis: { type: 'value', max: 60, splitLine: { lineStyle: { color: '#F1F5F9' } }, axisLabel: { color: '#94A3B8', fontSize: 11, formatter: '{value}%' } },
+      series: [
+        {
+          name: 'CareerViet', type: 'line', smooth: 0.35, symbol: 'circle', symbolSize: 6,
+          lineStyle: { width: 3, color: '#0066FF' }, itemStyle: { color: '#0066FF', borderColor: '#fff', borderWidth: 1.5 },
+          areaStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(0,102,255,.18)'},{offset:1,color:'rgba(0,102,255,0)'}]) },
+          data: sv.map(d => d.crv)
+        },
+        { name: 'TopCV', type: 'line', smooth: 0.35, symbol: 'none', lineStyle: { width: 2, color: '#94A3B8', type: 'dashed' }, itemStyle: { color: '#94A3B8' }, data: sv.map(d => d.topcv) },
+        { name: 'Vieclam24h', type: 'line', smooth: 0.35, symbol: 'none', lineStyle: { width: 2, color: '#F59E0B' }, itemStyle: { color: '#F59E0B' }, data: sv.map(d => d.vl24) },
+        { name: 'VietnamWorks', type: 'line', smooth: 0.35, symbol: 'none', lineStyle: { width: 1.8, color: '#8B5CF6' }, itemStyle: { color: '#8B5CF6' }, data: sv.map(d => d.vnw) },
+      ]
+    });
+
+    // Grouped Rounded Bar Chart — AI Features CTR
+    const ai = [...SEED.ai_intents].reverse();
+    mountChart('ecAiCtr', {
+      animationDuration: 650,
+      tooltip: {
+        trigger: 'axis', axisPointer: { type: 'shadow' },
+        backgroundColor: '#0F1B2D', borderColor: '#1E293B', textStyle: { color: '#F8FAFC', fontSize: 12 },
+        formatter: params => {
+          const item = ai[params[0].dataIndex];
+          return `<div style="font-weight:700;margin-bottom:4px">${item.intent}</div>`
+            + `<div>CTR có AI: <b style="color:#C4B5FD">${item.ctr_ai}%</b> · Không AI: <b>${item.ctr_no}%</b></div>`
+            + `<div style="color:#94A3B8;font-size:11px;margin-top:3px">${fmt(item.clicks)} AI clicks (${item.share}% tổng clicks nhóm)</div>`;
+        }
+      },
+      legend: { top: 0, right: 0, textStyle: { color: '#64748B', fontSize: 11.5 }, icon: 'circle', itemWidth: 9 },
+      grid: { left: 108, right: 24, top: 34, bottom: 26 },
+      xAxis: { type: 'value', max: 11, splitLine: { lineStyle: { color: '#F1F5F9' } }, axisLabel: { color: '#94A3B8', fontSize: 10.5, formatter: '{value}%' } },
+      yAxis: { type: 'category', data: ai.map(d => d.intent), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#334155', fontSize: 11.5, fontWeight: 500 } },
+      series: [
+        { name: 'CTR không AI', type: 'bar', barGap: '20%', barWidth: 9, itemStyle: { color: '#CBD5E1', borderRadius: [0,4,4,0] }, data: ai.map(d => d.ctr_no) },
+        { name: 'CTR có AI', type: 'bar', barWidth: 9, itemStyle: { color: '#7C3AED', borderRadius: [0,4,4,0] }, data: ai.map(d => d.ctr_ai) },
+      ]
+    });
 
     document.getElementById('btnToggleBm').onclick = () => { ui.showBrandForm = !ui.showBrandForm; renderAll(); };
     if(ui.showBrandForm){
       document.getElementById('btnSaveBm').onclick = () => {
-        const readNum = id => { const v = document.getElementById(id).value.trim(); return v === '' ? null : Number(v); };
+        const rn = id => { const v = document.getElementById(id).value.trim(); return v==='' ? null : Number(v); };
         state.brandMetrics = {
-          traffic_sov: readNum('bm_traffic_sov'),
-          kw_sov: readNum('bm_kw_sov'),
-          top3_cov: readNum('bm_top3_cov'),
-          ai_click_share: readNum('bm_ai_click_share'),
-          ai_ctr: readNum('bm_ai_ctr'),
-          branded_share: readNum('bm_branded_share'),
-          ai_mention_rate: readNum('bm_ai_mention_rate'),
-          sentiment_pos: readNum('bm_sentiment_pos'),
-          domain_rating: readNum('bm_domain_rating'),
+          traffic_sov: rn('bm_traffic_sov'), kw_sov: rn('bm_kw_sov'), top3_cov: rn('bm_top3_cov'),
+          ai_click_share: rn('bm_ai_click_share'), ai_ctr: rn('bm_ai_ctr'), branded_share: rn('bm_branded_share'),
+          ai_mention_rate: rn('bm_ai_mention_rate'), sentiment_pos: rn('bm_sentiment_pos'), domain_rating: rn('bm_domain_rating'),
         };
-        ui.showBrandForm = false;
-        saveState('Đã cập nhật chỉ số Brand Health');
-        renderAll();
+        ui.showBrandForm = false; saveState('Đã cập nhật chỉ số Brand Health'); renderAll();
       };
     }
     document.querySelectorAll('[data-open-brand]').forEach(tr => tr.onclick = e => { if(e.target.closest('.no-drawer')) return; openDrawer('brand', tr.dataset.openBrand); });
@@ -1157,34 +1114,31 @@
       const id = sel.dataset.editBr;
       if(!state.brandOverrides[id]) state.brandOverrides[id] = {};
       state.brandOverrides[id].status = sel.value;
-      saveState(`Đã cập nhật ${id} → ${ST_META[sel.value].label}`);
-      renderAll();
+      saveState(`Đã cập nhật ${id} → ${ST_META[sel.value].label}`); renderAll();
     });
   }
 
-  /* ─── VIEW 3: AREA CHECKLIST & ALL ISSUES ─── */
+  /* ── VIEW 3: AREA CHECKLIST & ALL ISSUES ── */
   function renderChecklistView(items, tm, areaId){
     const areaMap = Object.fromEntries(SEED.areas.map(a => [a.id, a]));
     const isIssues = !areaId;
-
     let base = isIssues
-      ? (ui.statusFilter === 'all' ? items.filter(i => i.status==='fail' || i.status==='warn') : items.filter(i => i.status===ui.statusFilter))
+      ? (ui.statusFilter==='all' ? items.filter(i => i.status==='fail'||i.status==='warn') : items.filter(i => i.status===ui.statusFilter))
       : items.filter(i => i.area === areaId);
 
     const q = ui.query.trim().toLowerCase();
     const filtered = base.filter(it => {
-      if(!isIssues && ui.statusFilter !== 'all' && it.status !== ui.statusFilter) return false;
-      if(ui.prioFilter !== 'all' && it.prio !== ui.prioFilter) return false;
+      if(!isIssues && ui.statusFilter!=='all' && it.status!==ui.statusFilter) return false;
+      if(ui.prioFilter!=='all' && it.prio!==ui.prioFilter) return false;
       if(q && !`${it.id} ${it.name} ${it.summary} ${it.evidence} ${it.crv_ref} ${it.note}`.toLowerCase().includes(q)) return false;
       return true;
     });
-
-    const rank = { P0: 0, P1: 1, P2: 2, P3: 3 }, stRank = { fail: 0, warn: 1, nodata: 2, pass: 3 };
+    const rank = { P0:0, P1:1, P2:2, P3:3 }, stRank = { fail:0, warn:1, nodata:2, pass:3 };
     if(isIssues) filtered.sort((a,b) => (stRank[a.status]-stRank[b.status]) || (rank[a.prio]-rank[b.prio]));
 
     const areaStats = !isIssues ? tm.byArea[areaId] : null;
     document.getElementById('tbTitle').textContent = isIssues ? 'Tất cả vấn đề' : `${areaMap[areaId].num}. ${areaMap[areaId].name}`;
-    document.getElementById('tbSub').textContent = isIssues ? `${tm.totals.fail} Fail · ${tm.totals.warn} Cần xem` : `Trọng số ${areaMap[areaId].weight}% · ${areaStats.score!=null?Math.round(areaStats.score)+'/100':'N/A'}`;
+    document.getElementById('tbSub').textContent = isIssues ? `${tm.totals.fail} Fail · ${tm.totals.warn} Cần xem` : `Trọng số ${areaMap[areaId].weight}%`;
 
     const c = isIssues ? tm.totals : areaStats;
     const statusTabs = isIssues
@@ -1193,20 +1147,20 @@
 
     document.getElementById('viewRoot').innerHTML = `
       ${!isIssues ? `
-        <div class="card" style="padding:14px 18px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <div class="card" style="padding:14px 20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
             <div style="display:flex;align-items:center;gap:16px">
-              ${svgRing(areaStats.score!=null?Math.round(areaStats.score):null, scColor(areaStats.score), 68, '/100')}
+              <div style="width:110px;height:86px" id="ecAreaGauge"></div>
               <div>
-                <div style="font-size:15px;font-weight:700">${areaMap[areaId].num}. ${esc(areaMap[areaId].name)}</div>
+                <div style="font-size:15.5px;font-weight:700">${areaMap[areaId].num}. ${esc(areaMap[areaId].name)}</div>
                 <div style="font-size:12.5px;color:var(--muted);margin-top:2px">${esc(areaMap[areaId].desc)}</div>
               </div>
             </div>
-            <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
               <span class="pill ok">Đạt ${areaStats.pass}</span>
-              <span class="pill warn">Xem ${areaStats.warn}</span>
+              <span class="pill warn">Cần xem ${areaStats.warn}</span>
               <span class="pill bad">Fail ${areaStats.fail}</span>
-              <span class="pill nd">Trống ${areaStats.nodata}</span>
+              <span class="pill nd">Thiếu data ${areaStats.nodata}</span>
             </div>
           </div>
         </div>
@@ -1217,46 +1171,40 @@
           <div class="seg-tabs">${statusTabs.map(([k,l]) => `<button class="seg-tab ${ui.statusFilter===k?'on':''}" data-st-f="${k}">${l}</button>`).join('')}</div>
           <div class="seg-tabs">${['all','P0','P1','P2','P3'].map(p => `<button class="seg-tab ${ui.prioFilter===p?'on':''}" data-pr-f="${p}">${p==='all'?'Mọi mức':p}</button>`).join('')}</div>
           <div class="spacer"></div>
-          <span style="font-size:11.5px;color:var(--muted)">Bấm dòng xem chi tiết</span>
+          <span style="font-size:12px;color:var(--muted)">Bấm dòng mở chi tiết</span>
         </div>
-        <div class="tw">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:62px">Mức</th>
-                <th>Hạng mục kiểm tra</th>
-                <th>Tóm tắt hiện trạng</th>
-                ${isIssues ? '<th>Khu vực</th>' : ''}
-                <th style="width:128px">Trạng thái</th>
-                <th style="width:26px"></th>
+        <div class="tw"><table>
+          <thead><tr><th style="width:62px">Mức</th><th>Hạng mục kiểm tra</th><th>Tóm tắt hiện trạng</th>${isIssues?'<th>Khu vực</th>':''}<th style="width:130px">Trạng thái</th><th style="width:28px"></th></tr></thead>
+          <tbody>
+            ${filtered.length ? filtered.map(it => `
+              <tr class="row-click" data-open-item="${esc(it.id)}">
+                <td><span class="sev ${it.prio}"><span class="sev-dot"></span>${it.prio}</span></td>
+                <td><div class="cell-title"><code>${esc(it.id)}</code><span>${esc(it.name)}</span>${it.crv_ref&&!it.crv_ref.includes('định kỳ')?`<span class="ref-chip">${esc(it.crv_ref)}</span>`:''}</div></td>
+                <td><div class="cell-sum" title="${esc(it.summary)}">${esc(it.summary)}</div></td>
+                ${isIssues?`<td style="white-space:nowrap;font-size:12px;color:var(--muted)">${areaMap[it.area].num}. ${esc(AREA_SHORT[it.area])}</td>`:''}
+                <td class="no-drawer">
+                  <select class="inline-sel ${it.status}" data-edit-st="${esc(it.id)}">
+                    <option value="pass" ${it.status==='pass'?'selected':''}>Đạt</option>
+                    <option value="warn" ${it.status==='warn'?'selected':''}>Cần xem</option>
+                    <option value="fail" ${it.status==='fail'?'selected':''}>Fail</option>
+                    <option value="nodata" ${it.status==='nodata'?'selected':''}>Thiếu data</option>
+                  </select>
+                </td>
+                <td class="num"><span class="chev-r">›</span></td>
               </tr>
-            </thead>
-            <tbody>
-              ${filtered.length ? filtered.map(it => `
-                <tr class="row-click" data-open-item="${esc(it.id)}">
-                  <td><span class="sev ${it.prio}"><span class="sev-dot"></span>${it.prio}</span></td>
-                  <td>
-                    <div class="cell-title"><code>${esc(it.id)}</code><span>${esc(it.name)}</span>
-                    ${it.crv_ref && !it.crv_ref.includes('định kỳ') ? `<span class="ref-chip">${esc(it.crv_ref)}</span>` : ''}</div>
-                  </td>
-                  <td><div class="cell-sum" title="${esc(it.summary)}">${esc(it.summary)}</div></td>
-                  ${isIssues ? `<td style="white-space:nowrap;font-size:12px;color:var(--muted)">${areaMap[it.area].num}. ${esc(AREA_SHORT[it.area])}</td>` : ''}
-                  <td class="no-drawer">
-                    <select class="inline-sel ${it.status}" data-edit-st="${esc(it.id)}">
-                      <option value="pass" ${it.status==='pass'?'selected':''}>Đạt</option>
-                      <option value="warn" ${it.status==='warn'?'selected':''}>Cần xem</option>
-                      <option value="fail" ${it.status==='fail'?'selected':''}>Fail</option>
-                      <option value="nodata" ${it.status==='nodata'?'selected':''}>Thiếu data</option>
-                    </select>
-                  </td>
-                  <td class="num"><span class="chev-r">›</span></td>
-                </tr>
-              `).join('') : `<tr><td colspan="${isIssues?6:5}" style="text-align:center;padding:26px;color:var(--muted)">Không có hạng mục khớp bộ lọc.</td></tr>`}
-            </tbody>
-          </table>
-        </div>
+            `).join('') : `<tr><td colspan="${isIssues?6:5}" style="text-align:center;padding:28px;color:var(--muted)">Không có hạng mục khớp bộ lọc.</td></tr>`}
+          </tbody>
+        </table></div>
       </div>
     `;
+
+    if(!isIssues){
+      const sc = areaStats.score != null ? Math.round(areaStats.score) : 0;
+      mountChart('ecAreaGauge', {
+        ...gaugeOption(sc, scColor(areaStats.score)),
+        series: [{ ...gaugeOption(sc, scColor(areaStats.score)).series[0], progress:{show:true,roundCap:true,width:8,itemStyle:{color:scColor(areaStats.score)}}, axisLine:{roundCap:true,lineStyle:{width:8,color:[[1,'#EEF2F7']]}}, detail:{fontSize:20,fontWeight:700,fontFamily:'ui-monospace,monospace',color:'#0F172A',offsetCenter:[0,'8%'],formatter:'{value}'} }]
+      });
+    }
 
     document.querySelectorAll('[data-st-f]').forEach(b => b.onclick = () => { ui.statusFilter = b.dataset.stF; renderAll(); });
     document.querySelectorAll('[data-pr-f]').forEach(b => b.onclick = () => { ui.prioFilter = b.dataset.prF; renderAll(); });
@@ -1265,21 +1213,20 @@
       const id = sel.dataset.editSt;
       if(!state.itemOverrides[id]) state.itemOverrides[id] = {};
       state.itemOverrides[id].status = sel.value;
-      saveState(`Đã cập nhật ${id} → ${ST_META[sel.value].label}`);
-      renderAll();
+      saveState(`Đã cập nhật ${id} → ${ST_META[sel.value].label}`); renderAll();
     });
   }
 
-  /* ─── VIEW 4: BACKLOG CRV ─── */
+  /* ── VIEW 4: BACKLOG CRV ── */
   function renderBacklogView(backlog){
     document.getElementById('tbTitle').textContent = 'Backlog thực thi CRV';
     document.getElementById('tbSub').textContent = '38 task · 6 quyết định';
-    const gCnt = { all: backlog.length, dot2: 0, blog: 0, html5: 0, dot1: 0 };
+    const gCnt = { all: backlog.length, dot2:0, blog:0, html5:0, dot1:0 };
     backlog.forEach(b => gCnt[b.group]++);
     const q = ui.query.trim().toLowerCase();
     const list = backlog.filter(b => {
-      if(ui.blTab !== 'all' && ui.blTab !== 'decisions' && b.group !== ui.blTab) return false;
-      if(ui.prioFilter !== 'all' && b.prio !== ui.prioFilter) return false;
+      if(ui.blTab!=='all' && ui.blTab!=='decisions' && b.group!==ui.blTab) return false;
+      if(ui.prioFilter!=='all' && b.prio!==ui.prioFilter) return false;
       if(q && !`${b.id} ${b.title} ${b.detail} ${b.holder} ${b.due}`.toLowerCase().includes(q)) return false;
       return true;
     });
@@ -1295,23 +1242,23 @@
             <button class="seg-tab ${ui.blTab==='all'?'on':''}" data-bl-t="all">Tất cả (${gCnt.all})</button>
             <button class="seg-tab ${ui.blTab==='decisions'?'on':''}" data-bl-t="decisions">6 Quyết định</button>
           </div>
-          ${ui.blTab !== 'decisions' ? `<div class="seg-tabs">${['all','P0','P1','P2'].map(p => `<button class="seg-tab ${ui.prioFilter===p?'on':''}" data-pr-f="${p}">${p==='all'?'Mọi mức':p}</button>`).join('')}</div>` : ''}
+          ${ui.blTab!=='decisions'?`<div class="seg-tabs">${['all','P0','P1','P2'].map(p=>`<button class="seg-tab ${ui.prioFilter===p?'on':''}" data-pr-f="${p}">${p==='all'?'Mọi mức':p}</button>`).join('')}</div>`:''}
         </div>
-        ${ui.blTab === 'decisions' ? `
+        ${ui.blTab==='decisions' ? `
           <div class="card-body"><div class="dec-grid">
-            ${SEED.decisions.map(d => `<div class="dec-card"><div class="dh"><code>${esc(d.id)} · ${esc(d.ref)}</code><span class="pill ${d.tone}">${esc(d.status)}</span></div><div class="dt">${esc(d.title)}</div><div class="dd">${esc(d.detail)}</div></div>`).join('')}
+            ${SEED.decisions.map(d=>`<div class="dec-card"><div class="dh"><code>${esc(d.id)} · ${esc(d.ref)}</code><span class="pill ${d.tone}">${esc(d.status)}</span></div><div class="dt">${esc(d.title)}</div><div class="dd">${esc(d.detail)}</div></div>`).join('')}
           </div></div>
         ` : `
           <div class="tw"><table>
-            <thead><tr><th style="width:62px">Mức</th><th>Mã &amp; Hạng mục</th><th>Bên giữ việc</th><th>Hạn</th><th style="width:138px">Trạng thái</th><th style="width:26px"></th></tr></thead>
+            <thead><tr><th style="width:62px">Mức</th><th>Mã &amp; Hạng mục</th><th>Bên giữ việc</th><th>Hạn</th><th style="width:140px">Trạng thái</th><th style="width:28px"></th></tr></thead>
             <tbody>
-              ${list.map(b => `
+              ${list.map(b=>`
                 <tr class="row-click" data-open-bl="${esc(b.id)}">
                   <td><span class="sev ${b.prio}"><span class="sev-dot"></span>${b.prio}</span></td>
                   <td><div class="cell-title"><code>${esc(b.id)}</code><span>${esc(b.title)}</span></div><div class="cell-sum">${esc(b.detail)}</div></td>
                   <td style="white-space:nowrap;font-size:12px;color:var(--ink-2)">${esc(b.holder)}</td>
                   <td style="white-space:nowrap;font:500 12px var(--mono);color:var(--muted)">${esc(b.due)}</td>
-                  <td class="no-drawer"><select class="inline-sel ${b.status}" data-bl-st="${esc(b.id)}">${Object.entries(BL_ST).map(([k,v]) => `<option value="${k}" ${b.status===k?'selected':''}>${v.label}</option>`).join('')}</select></td>
+                  <td class="no-drawer"><select class="inline-sel ${b.status}" data-bl-st="${esc(b.id)}">${Object.entries(BL_ST).map(([k,v])=>`<option value="${k}" ${b.status===k?'selected':''}>${v.label}</option>`).join('')}</select></td>
                   <td class="num"><span class="chev-r">›</span></td>
                 </tr>
               `).join('')}
@@ -1326,42 +1273,23 @@
     document.querySelectorAll('[data-bl-st]').forEach(sel => sel.onchange = () => { state.backlogOverrides[sel.dataset.blSt] = { status: sel.value }; saveState(`Đã cập nhật ${sel.dataset.blSt}`); renderAll(); });
   }
 
-  /* ─── VIEW 5: STANDARDS & HISTORY ─── */
+  /* ── VIEW 5: STANDARDS & HISTORY ── */
   function renderStandardsView(){
     document.getElementById('tbTitle').textContent = 'Ngưỡng GTV & Lịch sử';
-    document.getElementById('tbSub').textContent = '14 ngưỡng chuẩn + Audit Snapshots';
+    document.getElementById('tbSub').textContent = 'Whitelist 14 ngưỡng + Snapshots';
     const snaps = state.snapshots;
-    let trend = `<div style="font-size:12.5px;color:var(--muted);padding:10px 12px;background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:6px">Hiện có ${snaps.length} mốc đo. Bấm <b>Chụp mốc đo</b> định kỳ để vẽ biểu đồ xu hướng song song Technical Health &amp; Brand Health.</div>`;
-    if(snaps.length >= 2){
-      const W=760,H=165,pL=38,pR=24,pT=18,pB=28,cw=W-pL-pR,ch=H-pT-pB;
-      const tPts = snaps.map((s,i) => [pL+(i/(snaps.length-1))*cw, pT+ch*(1-(Number(s.tech||0)/100)), s]);
-      const bPts = snaps.map((s,i) => [pL+(i/(snaps.length-1))*cw, pT+ch*(1-(Number(s.brand||0)/100)), s]);
-      let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:175px">`;
-      [0,50,80,100].forEach(v => {
-        const y = pT+ch*(1-v/100);
-        svg += `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="${v===80?'#15803D':'#E5E7EB'}" stroke-dasharray="${v===80?'4 3':''}"/>`;
-        svg += `<text x="${pL-7}" y="${y+4}" text-anchor="end" font-size="10" fill="#6B7280" font-family="ui-monospace,monospace">${v}</text>`;
-      });
-      svg += `<path d="${tPts.map((p,i)=>`${i?'L':'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="none" stroke="#1A56DB" stroke-width="2.2"/>`;
-      svg += `<path d="${bPts.map((p,i)=>`${i?'L':'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-dasharray="4 2"/>`;
-      tPts.forEach(([x,y,s]) => {
-        svg += `<circle cx="${x}" cy="${y}" r="4" fill="#1A56DB" stroke="#fff" stroke-width="1.5"/>`;
-        svg += `<text x="${x}" y="${H-7}" text-anchor="middle" font-size="10" fill="#6B7280" font-family="ui-monospace,monospace">${esc(s.date)}</text>`;
-      });
-      bPts.forEach(([x,y]) => svg += `<circle cx="${x}" cy="${y}" r="4" fill="#7C3AED" stroke="#fff" stroke-width="1.5"/>`);
-      svg += `</svg>`;
-      trend = `<div class="legend"><span class="leg-item"><span class="leg-line" style="background:#1A56DB"></span>Technical Health</span><span class="leg-item"><span class="leg-line" style="background:#7C3AED"></span>Brand Health</span></div>` + svg;
-    }
 
     document.getElementById('viewRoot').innerHTML = `
       <div class="card">
         <div class="card-hd">
-          <div><h2>Lịch sử Kỳ đo (Technical &amp; Brand Snapshots)</h2><div class="sub">Theo dõi tiến triển giữa các kỳ kiểm định</div></div>
+          <div><h2>Lịch sử Kỳ đo (Technical &amp; Brand Health)</h2><div class="sub">Chụp mốc hàng tuần để theo dõi đường xu hướng cải thiện</div></div>
           <button class="btn pri sm" id="btnSnapStd">📸 Chụp mốc hôm nay</button>
         </div>
-        <div class="card-body" style="padding-bottom:10px">${trend}</div>
+        <div class="card-body" style="padding:14px 20px">
+          ${snaps.length >= 2 ? `<div class="ec-box trend" id="ecSnapTrend"></div>` : `<div style="font-size:12.5px;color:var(--muted);padding:12px 14px;background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:8px">Hiện có ${snaps.length} mốc đo. Khi chụp từ 2 mốc trở lên, biểu đồ xu hướng song song Technical &amp; Brand Health sẽ tự động vẽ bằng ECharts tại đây.</div>`}
+        </div>
         <div class="tw"><table>
-          <thead><tr><th>Ngày</th><th class="num">Technical</th><th class="num">Brand</th><th class="num">Đạt</th><th class="num">Fail</th><th class="num">Lỗi P0</th><th>Ghi chú</th><th class="num no-print"></th></tr></thead>
+          <thead><tr><th>Ngày</th><th class="num">Technical</th><th class="num">Brand</th><th class="num">Đạt</th><th class="num">Fail</th><th class="num">P0</th><th>Ghi chú</th><th class="num no-print"></th></tr></thead>
           <tbody>
             ${snaps.map((s,i) => `
               <tr>
@@ -1383,54 +1311,53 @@
         <div class="card-hd"><div><h2>Bảng Ngưỡng Chuẩn Whitelist GTV (v1.6)</h2><div class="sub">Không áp dụng chỉ số legacy (FID, AMP, PageSpeed &gt;80, rel=next/prev)</div></div></div>
         <div class="tw"><table>
           <thead><tr><th>Chỉ số</th><th>Ngưỡng chuẩn GTV</th><th>Nguồn</th></tr></thead>
-          <tbody>${SEED.thresholds.map(([k,v,s]) => `<tr><td><strong>${esc(k)}</strong></td><td>${esc(v)}</td><td style="font-size:12px;color:var(--muted)">${esc(s)}</td></tr>`).join('')}</tbody>
+          <tbody>${SEED.thresholds.map(([k,v,s])=>`<tr><td><strong>${esc(k)}</strong></td><td>${esc(v)}</td><td style="font-size:12px;color:var(--muted)">${esc(s)}</td></tr>`).join('')}</tbody>
         </table></div>
       </div>
 
       <div class="card">
         <div class="card-hd"><h2>Nguồn dữ liệu đầu vào</h2></div>
-        <div class="card-body"><ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.7">${SEED.meta.sources.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+        <div class="card-body"><ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.75">${SEED.meta.sources.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
       </div>
     `;
+
+    if(snaps.length >= 2){
+      mountChart('ecSnapTrend', {
+        tooltip: { trigger: 'axis', backgroundColor: '#0F1B2D', borderColor: '#1E293B', textStyle: { color: '#F8FAFC', fontSize: 12 } },
+        legend: { top: 0, right: 0, textStyle: { color: '#64748B', fontSize: 11.5 } },
+        grid: { left: 38, right: 20, top: 32, bottom: 26 },
+        xAxis: { type: 'category', data: snaps.map(s => s.date), axisLine: { lineStyle: { color: '#E2E8F0' } }, axisLabel: { color: '#64748B', fontSize: 11 } },
+        yAxis: { type: 'value', max: 100, splitLine: { lineStyle: { color: '#F1F5F9' } }, axisLabel: { color: '#94A3B8', fontSize: 10.5 } },
+        series: [
+          { name: 'Technical Health', type: 'line', smooth: 0.3, lineStyle: { width: 2.6, color: '#0066FF' }, itemStyle: { color: '#0066FF' }, areaStyle: { color: 'rgba(0,102,255,.1)' }, data: snaps.map(s => s.tech) },
+          { name: 'Brand Health', type: 'line', smooth: 0.3, lineStyle: { width: 2.6, color: '#7C3AED' }, itemStyle: { color: '#7C3AED' }, data: snaps.map(s => s.brand) },
+        ]
+      });
+    }
+
     document.getElementById('btnSnapStd').onclick = takeSnapshot;
     document.querySelectorAll('[data-del-snap]').forEach(b => b.onclick = () => { state.snapshots.splice(Number(b.dataset.delSnap), 1); saveState('Đã xóa mốc đo'); renderAll(); });
   }
 
-  /* ─── DRAWER ─── */
-  function openDrawer(type, id){
-    ui.drawerType = type; ui.drawerId = id; renderDrawer();
-    document.getElementById('drawerBd').classList.add('open');
-    document.getElementById('drawer').classList.add('open');
-  }
-  function closeDrawer(){
-    ui.drawerType = null; ui.drawerId = null;
-    document.getElementById('drawerBd').classList.remove('open');
-    document.getElementById('drawer').classList.remove('open');
-  }
+  /* ── DRAWER ── */
+  function openDrawer(type, id){ ui.drawerType = type; ui.drawerId = id; renderDrawer(); document.getElementById('drawerBd').classList.add('open'); document.getElementById('drawer').classList.add('open'); }
+  function closeDrawer(){ ui.drawerType = null; ui.drawerId = null; document.getElementById('drawerBd').classList.remove('open'); document.getElementById('drawer').classList.remove('open'); }
   function renderDrawer(){
     if(!ui.drawerType || !ui.drawerId) return;
     const areaMap = Object.fromEntries(SEED.areas.map(a => [a.id, a]));
-
-    if(ui.drawerType === 'item' || ui.drawerType === 'brand'){
-      const isBr = ui.drawerType === 'brand';
+    if(ui.drawerType==='item' || ui.drawerType==='brand'){
+      const isBr = ui.drawerType==='brand';
       const it = (isBr ? getBrandChecks() : getItems()).find(x => x.id === ui.drawerId);
       if(!it) return;
-      document.getElementById('drMeta').innerHTML = `
-        <span class="sev ${it.prio}"><span class="sev-dot"></span>${it.prio}</span>
-        <code>${esc(it.id)}</code>
-        <span style="font-size:12px;color:var(--muted)">${isBr ? 'Brand Health · ' + it.pillar.toUpperCase() : areaMap[it.area].num + '. ' + esc(areaMap[it.area].name)}</span>
-      `;
+      document.getElementById('drMeta').innerHTML = `<span class="sev ${it.prio}"><span class="sev-dot"></span>${it.prio}</span><code>${esc(it.id)}</code><span style="font-size:12px;color:var(--muted)">${isBr?'Brand Health · '+it.pillar.toUpperCase():areaMap[it.area].num+'. '+esc(areaMap[it.area].name)}</span>`;
       document.getElementById('drTitle').textContent = it.name;
       document.getElementById('drBody').innerHTML = `
-        <div class="dr-sec">
-          <div class="dr-lbl">Cập nhật trạng thái</div>
-          <div class="dr-status-grid">
-            ${['pass','warn','fail','nodata'].map(k => `<button class="dr-st-btn ${it.status===k?'on':''} ${k}" data-dr-st="${k}">${ST_META[k].label}</button>`).join('')}
-          </div>
+        <div class="dr-sec"><div class="dr-lbl">Cập nhật trạng thái</div>
+          <div class="dr-status-grid">${['pass','warn','fail','nodata'].map(k=>`<button class="dr-st-btn ${it.status===k?'on':''} ${k}" data-dr-st="${k}">${ST_META[k].label}</button>`).join('')}</div>
         </div>
         <div class="dr-sec"><div class="dr-lbl">Hiện trạng thực tế CareerViet</div><div class="dr-box">${esc(it.evidence)}</div></div>
         <div class="dr-sec"><div class="dr-lbl">Tiêu chí ĐẠT &amp; Chuẩn GTV</div><div class="dr-box">${esc(it.criteria)}</div></div>
-        ${it.falsifiability ? `<div class="dr-sec"><div class="dr-lbl">Xác minh sau sửa (Falsifiability)</div><div class="dr-box blue">${esc(it.falsifiability)}</div></div>` : ''}
+        ${it.falsifiability?`<div class="dr-sec"><div class="dr-lbl">Chỉ báo xác minh sau sửa (Falsifiability)</div><div class="dr-box blue">${esc(it.falsifiability)}</div></div>`:''}
         <div class="dr-sec"><div class="dr-lbl">PIC${it.crv_ref?' &amp; Task liên kết':''}</div><div class="dr-box"><b>PIC:</b> ${esc(it.owner)}${it.crv_ref?` · <b>Task:</b> <code>${esc(it.crv_ref)}</code>`:''}${it.method?`<div style="margin-top:4px"><b>Cách đo:</b> ${esc(it.method)}</div>`:''}</div></div>
         <div class="dr-sec"><div class="dr-lbl">Ghi chú vận hành</div><textarea class="dr-textarea" id="drNote">${esc(it.note)}</textarea></div>
       `;
@@ -1444,50 +1371,34 @@
       document.getElementById('drNote').onchange = e => {
         const map = isBr ? state.brandOverrides : state.itemOverrides;
         if(!map[it.id]) map[it.id] = {};
-        map[it.id].note = e.target.value;
-        saveState(`Đã lưu ghi chú ${it.id}`);
+        map[it.id].note = e.target.value; saveState(`Đã lưu ghi chú ${it.id}`);
       };
-    } else if(ui.drawerType === 'backlog'){
-      const b = getBacklog().find(x => x.id === ui.drawerId);
-      if(!b) return;
+    } else if(ui.drawerType==='backlog'){
+      const b = getBacklog().find(x => x.id === ui.drawerId); if(!b) return;
       const ar = areaMap[b.area], gm = BL_GROUP[b.group];
       document.getElementById('drMeta').innerHTML = `<span class="sev ${b.prio}"><span class="sev-dot"></span>${b.prio}</span><code>${esc(b.id)}</code><span class="pill ${gm.cls}">${esc(gm.label)}</span>`;
       document.getElementById('drTitle').textContent = b.title;
       document.getElementById('drBody').innerHTML = `
         <div class="dr-sec"><div class="dr-lbl">Trạng thái</div>
-          <select class="inline-sel ${b.status}" id="drBlSel" style="width:100%;padding:8px 10px;font-size:13px">${Object.entries(BL_ST).map(([k,v])=>`<option value="${k}" ${b.status===k?'selected':''}>${v.label}</option>`).join('')}</select>
+          <select class="inline-sel ${b.status}" id="drBlSel" style="width:100%;padding:9px 10px;font-size:13px">${Object.entries(BL_ST).map(([k,v])=>`<option value="${k}" ${b.status===k?'selected':''}>${v.label}</option>`).join('')}</select>
         </div>
         <div class="dr-sec"><div class="dr-lbl">Chi tiết họp 16/12/2026</div><div class="dr-box">${esc(b.detail)}</div></div>
         <div class="dr-sec"><div class="dr-lbl">Thông tin theo dõi</div><div class="dr-box"><div><b>Bên giữ việc:</b> ${esc(b.holder)}</div><div style="margin-top:4px"><b>Hạn:</b> <code>${esc(b.due)}</code></div><div style="margin-top:4px"><b>Khu vực GTV:</b> ${ar?`${ar.num}. ${esc(ar.name)}`:'—'}</div></div></div>
       `;
-      document.getElementById('drBlSel').onchange = e => {
-        state.backlogOverrides[b.id] = { status: e.target.value };
-        saveState(`Đã cập nhật ${b.id}`);
-        renderAll(); renderDrawer();
-      };
+      document.getElementById('drBlSel').onchange = e => { state.backlogOverrides[b.id] = { status: e.target.value }; saveState(`Đã cập nhật ${b.id}`); renderAll(); renderDrawer(); };
     }
   }
 
-  /* ─── ACTIONS ─── */
+  /* ── ACTIONS ── */
   function takeSnapshot(){
     const today = new Date().toISOString().slice(0,10);
     const note = prompt('Ghi chú cho mốc đo kỳ này:', `Kiểm định kỳ ${today}`);
     if(note === null) return;
     const tm = computeTech(getItems()), bm = computeBrand(getBrandChecks(), state.brandMetrics);
-    state.snapshots.push({
-      date: today, tech: tm.score, brand: bm.score,
-      pass: tm.totals.pass, warn: tm.totals.warn, fail: tm.totals.fail, nodata: tm.totals.nodata,
-      p0: tm.prioFail.P0, note: note.trim() || `Mốc đo ${today}`
-    });
-    saveState(`Đã chụp mốc ${today} (Tech ${tm.score} · Brand ${bm.score})`);
-    renderAll();
+    state.snapshots.push({ date: today, tech: tm.score, brand: bm.score, pass: tm.totals.pass, warn: tm.totals.warn, fail: tm.totals.fail, nodata: tm.totals.nodata, p0: tm.prioFail.P0, note: note.trim() || `Mốc đo ${today}` });
+    saveState(`Đã chụp mốc ${today} (Tech ${tm.score} · Brand ${bm.score})`); renderAll();
   }
-  function dl(name, content, mime){
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([content], { type: mime }));
-    a.download = name; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  }
+  function dl(name, content, mime){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content],{type:mime})); a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
   function exportCsv(){
     const items = getItems(), areaMap = Object.fromEntries(SEED.areas.map(a => [a.id, a]));
     const cols = ['Mã','Khu vực','Mức','Hạng mục','Trạng thái','Tóm tắt','Bằng chứng','Tiêu chí ĐẠT','Task CRV','PIC','Ghi chú'];
@@ -1499,17 +1410,18 @@
   }
 
   function renderAll(){
+    clearCharts();
     const items = getItems(), brandChecks = getBrandChecks(), backlog = getBacklog();
     const tm = computeTech(items), bm = computeBrand(brandChecks, state.brandMetrics);
     if(state.dirty) document.getElementById('tbSaved').classList.add('show');
     renderSidebar(tm, bm, backlog);
 
-    if(ui.view === 'overview') renderOverview(items, brandChecks, backlog, tm, bm);
-    else if(ui.view === 'brand') renderBrandView(brandChecks, bm);
-    else if(ui.view === 'issues') renderChecklistView(items, tm, null);
+    if(ui.view==='overview') renderOverview(items, brandChecks, backlog, tm, bm);
+    else if(ui.view==='brand') renderBrandView(brandChecks, bm);
+    else if(ui.view==='issues') renderChecklistView(items, tm, null);
     else if(ui.view.startsWith('area:')) renderChecklistView(items, tm, ui.view.slice(5));
-    else if(ui.view === 'backlog') renderBacklogView(backlog);
-    else if(ui.view === 'standards') renderStandardsView();
+    else if(ui.view==='backlog') renderBacklogView(backlog);
+    else if(ui.view==='standards') renderStandardsView();
   }
 
   function closeMobileSidebar(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('sbBackdrop').classList.remove('open'); }
@@ -1525,7 +1437,7 @@
 
   document.getElementById('globalSearch').oninput = e => {
     ui.query = e.target.value;
-    if(ui.query.trim() && (ui.view==='overview' || ui.view==='standards' || ui.view==='brand')){ ui.view='issues'; ui.statusFilter='all'; }
+    if(ui.query.trim() && (ui.view==='overview'||ui.view==='standards'||ui.view==='brand')){ ui.view='issues'; ui.statusFilter='all'; }
     renderAll();
   };
 
