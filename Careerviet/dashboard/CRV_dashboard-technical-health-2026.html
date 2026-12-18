@@ -762,7 +762,7 @@
   @media(max-width:1180px){.ov-hero-v23 .exec-gauge:nth-child(2){border-right:0}}
   @media(max-width:640px){.ov-hero-v23 .exec-gauge{border-right:0;border-bottom:1px solid #EDF0F5;padding-bottom:14px}}
 
-  .ov-tech-wrap{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding-left:4px;min-width:0}
+  .ov-tech-wrap{display:flex;flex-direction:column;justify-content:center;gap:14px;padding-left:4px;min-width:0}
   @media(max-width:1180px){.ov-tech-wrap{grid-column:1/-1;border-top:1px solid #EDF0F5;padding-left:0;padding-top:16px}}
   .ov-tech-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .ov-tech-title{font-size:16px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
@@ -2376,12 +2376,7 @@
             </div>
           </div>
 
-          <div class="ov-stack-bar" aria-label="Phân bổ mức độ nghiêm trọng">
-            <div class="ov-stack-seg" style="width:${pctW(p0CntErr)}%;background:#D93025" title="Errors P0: ${p0CntErr}"></div>
-            <div class="ov-stack-seg" style="width:${pctW(p1CntWarn)}%;background:#E65100" title="Warnings P1: ${p1CntWarn}"></div>
-            <div class="ov-stack-seg" style="width:${pctW(p2CntNot)}%;background:#1A73E8" title="Notices P2/P3: ${p2CntNot}"></div>
-            <div class="ov-stack-seg" style="width:${pctW(passCnt)}%;background:#188038" title="Đạt: ${passCnt}"></div>
-          </div>
+
         </div>
       </section>
 
