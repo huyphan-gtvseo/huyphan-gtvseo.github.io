@@ -752,15 +752,13 @@
   }
 
   /* ── v23 OVERVIEW HERO + 4-BOX TECHNICAL SUMMARY + 6-BOX METRICS + SITEMAP DETAIL + BACKLOG HUB ── */
-  .ov-hero-v23{display:grid;grid-template-columns:206px 206px minmax(0,1fr);gap:16px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px;align-items:stretch;box-shadow:var(--shadow)}
-  @media(max-width:1180px){.ov-hero-v23{grid-template-columns:1fr 1fr}}
-  @media(max-width:640px){.ov-hero-v23{grid-template-columns:1fr}}
-  .ov-hero-v23 .exec-gauge{padding:8px 10px;border-right:1px solid #EDF0F5;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .ov-hero-v23 .exec-gauge .eg-lbl{font-size:12px;font-weight:700;letter-spacing:.05em;margin-bottom:4px}
-  .ov-hero-v23 .exec-gauge .eg-chart{width:176px;height:142px}
-  .ov-hero-v23 .exec-gauge .eg-sub{font-size:12.5px;margin-top:2px}
-  @media(max-width:1180px){.ov-hero-v23 .exec-gauge:nth-child(2){border-right:0}}
-  @media(max-width:640px){.ov-hero-v23 .exec-gauge{border-right:0;border-bottom:1px solid #EDF0F5;padding-bottom:14px}}
+  .ov-hero-v23{display:grid;grid-template-columns:272px minmax(0,1fr);gap:22px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:14px;align-items:stretch;box-shadow:var(--shadow)}
+  @media(max-width:960px){.ov-hero-v23{grid-template-columns:1fr}}
+  .ov-hero-v23 .exec-gauge{padding:6px 18px 6px 4px;border-right:1px solid #EDF0F5;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ov-hero-v23 .exec-gauge .eg-lbl{font-size:13.5px;font-weight:800;letter-spacing:.06em;color:#475569;margin-bottom:6px;text-transform:uppercase}
+  .ov-hero-v23 .exec-gauge .eg-chart{width:206px;height:178px}
+  .ov-hero-v23 .exec-gauge .eg-sub{font-size:12.5px;margin-top:4px}
+  @media(max-width:960px){.ov-hero-v23 .exec-gauge{border-right:0;border-bottom:1px solid #EDF0F5;padding:4px 0 16px}}
 
   .ov-tech-wrap{display:flex;flex-direction:column;justify-content:center;gap:14px;padding-left:4px;min-width:0}
   @media(max-width:1180px){.ov-tech-wrap{grid-column:1/-1;border-top:1px solid #EDF0F5;padding-left:0;padding-top:16px}}
@@ -1886,6 +1884,29 @@
     };
   }
 
+  function siteHealthRingOption(score, color){
+    const val = score != null ? Math.round(score) : 0;
+    return {
+      series: [{
+        type: 'gauge', startAngle: 90, endAngle: -270, min: 0, max: 100, radius: '92%',
+        progress: { show: true, width: 16, roundCap: true, itemStyle: { color } },
+        axisLine: { lineStyle: { width: 16, color: [[1, '#E8EDF3']] } },
+        pointer: { show: false }, axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false },
+        detail: {
+          valueAnimation: true,
+          offsetCenter: [0, '2%'],
+          formatter: v => `{num|${Math.round(v)}}
+{sub|/ 100 ĐIỂM}`,
+          rich: {
+            num: { fontSize: 44, fontWeight: 800, fontFamily: FONT_FAMILY, color: color, lineHeight: 48 },
+            sub: { fontSize: 12.5, fontWeight: 600, fontFamily: FONT_FAMILY, color: '#64748B', lineHeight: 22 }
+          }
+        },
+        data: [{ value: val }]
+      }]
+    };
+  }
+
   function sparkSvg(vals, color){
     if(!vals || vals.length < 2) return '<span style="color:#9AA0A6">—</span>';
     const max = Math.max(...vals, 1), min = Math.min(...vals, 0), span = Math.max(max - min, 1);
@@ -2334,17 +2355,11 @@
     document.getElementById('viewRoot').innerHTML = `
       <div class="ov-fbar-top">${renderGscFilterBar({ showUrl:false })}</div>
 
-      <!-- KHỐI HERO: 2 GAUGE LỚN (SỐ CHẴN) + TỔNG QUAN TÌNH TRẠNG TECHNICAL (4 Ô + THANH PHÂN BỔ) -->
+      <!-- KHỐI HERO: SITE HEALTH SCORE + TỔNG QUAN TÌNH TRẠNG TECHNICAL (4 Ô) -->
       <section class="ov-hero-v23">
         <div class="exec-gauge" id="egTech">
-          <div class="eg-lbl">Site Health</div>
+          <div class="eg-lbl">SITE HEALTH SCORE</div>
           <div class="eg-chart" id="ecGaugeTech"></div>
-          <div class="eg-sub"><b>${tm.totals.fail}</b> Fail · <span style="color:var(--bad);font-weight:600">${tm.prioFail.P0} P0</span></div>
-        </div>
-        <div class="exec-gauge" id="egBrand">
-          <div class="eg-lbl">Brand &amp; AIO</div>
-          <div class="eg-chart" id="ecGaugeBrand"></div>
-          <div class="eg-sub">SOV <b>${fmtPct(state.brandMetrics.traffic_sov)}</b> · AIO <b>${fmtPct(gai.clicks_share)}</b></div>
         </div>
         <div class="ov-tech-wrap">
           <div class="ov-tech-hd">
@@ -2476,10 +2491,8 @@
       </div>
     `;
 
-    mountChart('ecGaugeTech', gaugeOption(tm.score, scColor(tm.score)));
-    mountChart('ecGaugeBrand', gaugeOption(bm.score, '#4285F4'));
+    mountChart('ecGaugeTech', siteHealthRingOption(tm.score, scColor(tm.score)));
     document.getElementById('egTech').onclick = () => jumpTo('issues');
-    document.getElementById('egBrand').onclick = () => jumpTo('brand_ai', 'brand');
     document.getElementById('ovTcP0').onclick = () => { if(hasTextSelection()) return; ui.view='issues'; ui.statusFilter='all'; ui.prioFilter='P0'; renderAll(); };
     document.getElementById('ovTcP1').onclick = () => { if(hasTextSelection()) return; ui.view='issues'; ui.statusFilter='all'; ui.prioFilter='P1'; renderAll(); };
     document.getElementById('ovTcReg').onclick = () => { if(hasTextSelection()) return; jumpTo('standards','diff'); };
