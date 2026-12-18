@@ -1035,18 +1035,48 @@
   window.addEventListener('resize', () => activeCharts.forEach(c => { try{ c.resize(); }catch(e){} }));
 
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  /* ── FIX 18/12: lưu gọn vào trình duyệt (bỏ ảnh Release có sẵn trong file) + dọn khoá phiên bản cũ ── */
+  const SEED_REL_IMG = Object.fromEntries((SEED.releases || []).map(r => [r.id, new Set((r.images || []).map(x => x.src))]));
+  function slimState(){
+    const s = Object.assign({}, state);
+    s.releases = (state.releases || []).map(r => {
+      const seedSet = SEED_REL_IMG[r.id];
+      if(!seedSet || !Array.isArray(r.images)) return r;
+      return Object.assign({}, r, { images: r.images.filter(x => !seedSet.has(x.src)) });
+    });
+    return JSON.stringify(s);
+  }
+  function restoreSeedImages(p){
+    const seedMap = Object.fromEntries((SEED.releases || []).map(r => [r.id, r.images || []]));
+    (p.releases || []).forEach(r => {
+      const own = Array.isArray(r.images) ? r.images : [];
+      const seen = new Set(own.map(x => x.src));
+      r.images = [...(seedMap[r.id] || []).filter(x => !seen.has(x.src)), ...own];
+    });
+  }
+  function cleanupLegacyKeys(){
+    try{ Object.keys(localStorage).forEach(k => { if(/^gtv_crv_tech_gsc_v\d+$/.test(k)) localStorage.removeItem(k); }); }catch(e){}
+  }
+  function writeState(){
+    try{ localStorage.setItem(STORAGE_KEY, slimState()); return true; }
+    catch(e){
+      cleanupLegacyKeys();
+      try{ localStorage.setItem(STORAGE_KEY, slimState()); return true; }catch(e2){ return false; }
+    }
+  }
+
   function loadState(){
     try{
       let raw = localStorage.getItem(STORAGE_KEY);
       if(!raw){
         for(const legacy of ['gtv_crv_tech_gsc_v20','gtv_crv_tech_gsc_v19','gtv_crv_tech_gsc_v18','gtv_crv_tech_gsc_v17','gtv_crv_tech_gsc_v16','gtv_crv_tech_gsc_v15','gtv_crv_tech_gsc_v14','gtv_crv_tech_gsc_v13','gtv_crv_tech_gsc_v12']){
           const found = localStorage.getItem(legacy);
-          if(found){ raw = found; try{ localStorage.setItem(STORAGE_KEY, found); }catch(e){} break; }
+          if(found){ raw = found; break; }
         }
       }
       if(raw){
         const p = JSON.parse(raw);
-        if(p && p.itemOverrides && p.gsc){ if(!p.releases) p.releases = clone(SEED.releases); return p; }
+        if(p && p.itemOverrides && p.gsc){ if(!p.releases) p.releases = clone(SEED.releases); else restoreSeedImages(p); return p; }
       }
     }catch(e){}
     return {
@@ -1056,6 +1086,7 @@
   }
 
   let state = loadState();
+  if(writeState()) cleanupLegacyKeys();
   const ui = {
     view: 'overview',
     sub: {
@@ -1113,7 +1144,7 @@
 
   function saveState(msg){
     state.dirty = true;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if(!writeState()){ toast('Bộ nhớ trình duyệt đầy, chưa lưu được trên máy này'); return; }
     
     if(msg) toast(msg);
   }
@@ -1238,7 +1269,7 @@
       }
       const tShort = new Date().toLocaleTimeString('vi-VN', { hour:'2-digit', minute:'2-digit' });
       const afterSig = sheetStateSig();
-      try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+      writeState();
       updateCloudBadges(false, tShort);
       if(afterSig !== beforeSig){
         renderAll();
@@ -1257,6 +1288,7 @@
     if(!url) return true;
     const auth = getEditorAuth();
     if(!auth || !auth.pin){
+      toast('Chưa mở quyền biên tập: kết quả chỉ lưu trên máy này, chưa lên Google Sheet');
       return false;
     }
     updateCloudBadges(true);
@@ -3566,7 +3598,7 @@
       const key = (localStorage.getItem(PSI_KEY_STORAGE) || '').trim();
       ui.psiRunning = true;
       const totalSteps = targetItems.length * 2;
-      let done = 0;
+      let done = 0, okCount = 0;
       for(const item of targetItems){
         for(const strat of ['mobile', 'desktop']){
           ui.psiStatusText = `Đang đo (${done+1}/${totalSteps}): ${item.label} — ${strat==='mobile'?'Di động':'Máy tính'}`;
@@ -3574,6 +3606,7 @@
           renderAll();
           try{
             item[strat] = await fetchPsiFull(item.url, strat, key);
+            okCount++;
             ui.psiOpenId = item.id;
             saveState(`Xong ${item.label} (${strat}): ${item[strat].perf}/100`);
           }catch(err){
@@ -3584,8 +3617,8 @@
         }
       }
       ui.psiRunning = false;
-      if(!ui.psiStatusText.startsWith('Lỗi')){
-        ui.psiStatusText = `Hoàn tất đo ${targetItems.length} URL — đang lưu lên Google Sheet...`;
+      if(okCount > 0){
+        ui.psiStatusText = `Đo xong ${okCount}/${totalSteps} lượt — đang lưu lên Google Sheet...`;
         pushToSheet({ action:'save_psi', psi_urls: state.gsc.experience.psi_urls }, '✓ Đã lưu điểm PageSpeed lên Google Sheet');
       }
       renderAll();
@@ -3753,7 +3786,7 @@
       const key = (localStorage.getItem(PSI_KEY_STORAGE) || '').trim();
       ui.compRunning = true;
       const keys = ['crv','topcv','vnw','vl24h'];
-      const total = indices.length * 4; let done = 0;
+      const total = indices.length * 4; let done = 0, okCount = 0;
       for(const idx of indices){
         const row = comps[idx];
         for(const k of keys){
@@ -3762,15 +3795,15 @@
           renderAll();
           try{
             const res = await fetchPsiFull(row[k].url, strat, key);
-            row[k][fld] = res.perf; row[k].lcp = res.lcp;
+            row[k][fld] = res.perf; row[k].lcp = res.lcp; okCount++;
             saveState(`Xong ${k.toUpperCase()}: ${res.perf}/100`);
           }catch(err){ ui.psiStatusText = `Lỗi ${k.toUpperCase()}: ${err.message}`; toast('PSI lỗi: '+err.message); }
           done++; ui.psiProgress = Math.round((done/total)*100);
         }
       }
       ui.compRunning = false;
-      if(!ui.psiStatusText.startsWith('Lỗi')){
-        ui.psiStatusText = 'Hoàn tất đo so sánh 4 đối thủ — đã lưu lên Google Sheet';
+      if(okCount > 0){
+        ui.psiStatusText = `Đo xong ${okCount}/${total} lượt so sánh — đang lưu lên Google Sheet...`;
         pushToSheet({ action:'save_psi', psi_competitors: state.gsc.experience.competitors }, '✓ Đã lưu bảng So sánh Đối thủ lên Google Sheet');
       }
       renderAll();
