@@ -1,10 +1,10 @@
 {
-  "crawled_at": "2026-12-18 10:56:28 ICT",
-  "duration_sec": 3.5,
+  "crawled_at": "2026-12-18 11:15:09 ICT",
+  "duration_sec": 5.8,
   "schedule": "Chủ Nhật 23:59 ICT (00:00 Thứ Hai hằng tuần)",
   "robots": {
     "status": 200,
-    "ms": 87,
+    "ms": 88,
     "bytes": 1373,
     "sha256": "b2cc135d1411",
     "disallow_count": 23,
@@ -23,7 +23,7 @@
         "status": 404,
         "urls": 0,
         "lastmod": "—",
-        "ms": 145,
+        "ms": 189,
         "intent_counts": {},
         "sample_urls": []
       },
@@ -32,7 +32,7 @@
         "status": 200,
         "urls": 13,
         "lastmod": "2026-12-18",
-        "ms": 66,
+        "ms": 83,
         "intent_counts": {
           "Sitemap Index": 13
         },
@@ -109,7 +109,7 @@
         "status": 200,
         "urls": 350,
         "lastmod": "2026-12-18",
-        "ms": 1988,
+        "ms": 174,
         "intent_counts": {
           "Job × Industry": 43,
           "Job × Industry (EN)": 43,
@@ -372,7 +372,7 @@
         "status": 200,
         "urls": 602,
         "lastmod": "2026-12-18",
-        "ms": 106,
+        "ms": 168,
         "intent_counts": {
           "Job × Work mode": 8,
           "Job × Title / Company": 385,
@@ -652,7 +652,7 @@
         "status": 200,
         "urls": 228,
         "lastmod": "2026-12-18",
-        "ms": 159,
+        "ms": 81,
         "intent_counts": {
           "Resume × Location": 71,
           "Resume Search": 114,
@@ -966,7 +966,7 @@
         "status": 200,
         "urls": 1000,
         "lastmod": "2026-12-18",
-        "ms": 168,
+        "ms": 211,
         "intent_counts": {
           "Company / Recruiter": 1000
         },
@@ -1278,7 +1278,7 @@
         "status": 200,
         "urls": 2026,
         "lastmod": "2026-12-18",
-        "ms": 269,
+        "ms": 387,
         "intent_counts": {
           "Blog — Category": 26,
           "Blog — Article": 2000
@@ -1571,7 +1571,7 @@
         "status": 200,
         "urls": 2008,
         "lastmod": "2026-12-18",
-        "ms": 215,
+        "ms": 231,
         "intent_counts": {
           "Hiring Site — Category": 8,
           "Hiring Site — Article": 2000
@@ -1774,7 +1774,7 @@
         "status": 200,
         "urls": 5198,
         "lastmod": "2026-12-18",
-        "ms": 667,
+        "ms": 321,
         "intent_counts": {
           "Job Detail (VI)": 5198
         },
@@ -2086,7 +2086,7 @@
         "status": 200,
         "urls": 5198,
         "lastmod": "2026-12-18",
-        "ms": 166,
+        "ms": 292,
         "intent_counts": {
           "Job Detail (EN)": 5198
         },
@@ -2398,7 +2398,7 @@
         "status": 200,
         "urls": 5197,
         "lastmod": "2026-12-18",
-        "ms": 218,
+        "ms": 375,
         "intent_counts": {
           "Job Detail (VI)": 5197
         },
@@ -2710,7 +2710,7 @@
         "status": 200,
         "urls": 5197,
         "lastmod": "2026-12-18",
-        "ms": 193,
+        "ms": 313,
         "intent_counts": {
           "Job Detail (EN)": 5197
         },
@@ -3022,7 +3022,7 @@
         "status": 200,
         "urls": 5190,
         "lastmod": "2026-12-18",
-        "ms": 212,
+        "ms": 469,
         "intent_counts": {
           "Job Detail (VI)": 5190
         },
@@ -3334,7 +3334,7 @@
         "status": 200,
         "urls": 5190,
         "lastmod": "2026-12-18",
-        "ms": 221,
+        "ms": 421,
         "intent_counts": {
           "Job Detail (EN)": 5190
         },
@@ -3644,12 +3644,12 @@
       {
         "url": "https://careerviet.vn/sitemap/job_current_date.xml",
         "status": 200,
-        "urls": 152,
+        "urls": 182,
         "lastmod": "2026-12-18",
-        "ms": 134,
+        "ms": 298,
         "intent_counts": {
-          "Job Detail (VI)": 76,
-          "Job Detail (EN)": 76
+          "Job Detail (VI)": 91,
+          "Job Detail (EN)": 91
         },
         "sample_urls": [
           {
@@ -3956,16 +3956,16 @@
       }
     ],
     "total_files": 15,
-    "total_urls": 37536,
+    "total_urls": 37566,
     "blog_sample_checked": 10,
     "blog_sample_non200": []
   },
   "pages_summary": {
     "total": 21,
     "ok_200": 20,
-    "avg_ms": 120,
-    "avg_html_kb": 961.5,
-    "max_html_kb": 1150.8
+    "avg_ms": 656,
+    "avg_html_kb": 961.0,
+    "max_html_kb": 1149.3
   },
   "pages": [
     {
@@ -3975,8 +3975,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/",
-      "ms": 65,
-      "html_kb": 843.8,
+      "ms": 271,
+      "html_kb": 843.3,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/",
@@ -3998,8 +3998,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html",
-      "ms": 85,
-      "html_kb": 1031.6,
+      "ms": 257,
+      "html_kb": 1028.4,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html",
@@ -4021,8 +4021,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/vi/talentcommunity",
-      "ms": 68,
-      "html_kb": 1006.3,
+      "ms": 275,
+      "html_kb": 1005.0,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/vi/talentcommunity",
@@ -4043,7 +4043,7 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/tinh-luong-gross-net",
-      "ms": 56,
+      "ms": 444,
       "html_kb": 752.6,
       "meta_robots": "index, follow",
       "is_noindex": false,
@@ -4065,7 +4065,7 @@
       "initial_status": 308,
       "final_status": 200,
       "final_url": "https://careerviet.vn/nha-tuyen-dung",
-      "ms": 121,
+      "ms": 338,
       "html_kb": 678.9,
       "meta_robots": "noindex, nofollow",
       "is_noindex": true,
@@ -4087,8 +4087,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
-      "ms": 92,
-      "html_kb": 1035.6,
+      "ms": 283,
+      "html_kb": 1035.2,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
@@ -4110,7 +4110,7 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ha-noi-l4-vi.html",
-      "ms": 125,
+      "ms": 770,
       "html_kb": 1072.5,
       "meta_robots": "index, follow",
       "is_noindex": false,
@@ -4133,7 +4133,7 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/hai-duong-l320-vi.html",
-      "ms": 136,
+      "ms": 591,
       "html_kb": 1053.4,
       "meta_robots": "index, follow",
       "is_noindex": false,
@@ -4156,7 +4156,7 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-c2-vi.html",
-      "ms": 146,
+      "ms": 783,
       "html_kb": 1082.4,
       "meta_robots": "index, follow",
       "is_noindex": false,
@@ -4179,13 +4179,13 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-c31-vi.html",
-      "ms": 104,
-      "html_kb": 1150.8,
+      "ms": 729,
+      "html_kb": 1149.3,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-c31-vi.html",
       "h1_count": 2,
-      "h1_kb": 73.9,
+      "h1_kb": 74.6,
       "schema_types": [
         "BreadcrumbList",
         "WebSite"
@@ -4202,8 +4202,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html",
-      "ms": 114,
-      "html_kb": 1053.6,
+      "ms": 448,
+      "html_kb": 1053.5,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html",
@@ -4225,8 +4225,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/san-xuat-van-hanh-san-xuat-tai-binh-duong-c25l61-vi.html",
-      "ms": 98,
-      "html_kb": 963.0,
+      "ms": 804,
+      "html_kb": 962.8,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/san-xuat-van-hanh-san-xuat-tai-binh-duong-c25l61-vi.html",
@@ -4248,8 +4248,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/nhan-vien-kinh-doanh-k-vi.html",
-      "ms": 100,
-      "html_kb": 992.0,
+      "ms": 1110,
+      "html_kb": 991.7,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/nhan-vien-kinh-doanh-k-vi.html",
@@ -4271,7 +4271,7 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ke-toan-tong-hop-k-vi.html",
-      "ms": 110,
+      "ms": 457,
       "html_kb": 993.8,
       "meta_robots": "index, follow",
       "is_noindex": false,
@@ -4294,7 +4294,7 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/masan-consumer-k-vi.html",
-      "ms": 97,
+      "ms": 1212,
       "html_kb": 866.5,
       "meta_robots": "index, follow",
       "is_noindex": false,
@@ -4317,7 +4317,7 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/sabeco-k-vi.html",
-      "ms": 97,
+      "ms": 1064,
       "html_kb": 828.9,
       "meta_robots": "index, follow",
       "is_noindex": false,
@@ -4340,7 +4340,7 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/thuc-tap-sinh-k-vi.html",
-      "ms": 95,
+      "ms": 1157,
       "html_kb": 1042.0,
       "meta_robots": "index, follow",
       "is_noindex": false,
@@ -4363,7 +4363,7 @@
       "initial_status": 404,
       "final_status": 404,
       "final_url": "https://careerviet.vn/sitemap.xml",
-      "ms": 110,
+      "ms": 335,
       "html_kb": 0.0,
       "meta_robots": "",
       "is_noindex": false,
@@ -4383,8 +4383,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-trang-2-vi.html",
-      "ms": 100,
-      "html_kb": 967.7,
+      "ms": 1007,
+      "html_kb": 968.9,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
@@ -4396,7 +4396,7 @@
       ],
       "bc_missing_last_url": true,
       "jp_missing_street": false,
-      "ssr_links": 267,
+      "ssr_links": 269,
       "has_gross_net_link": true
     },
     {
@@ -4406,8 +4406,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/jobs/ho-chi-minh-l8-en.html",
-      "ms": 97,
-      "html_kb": 808.1,
+      "ms": 552,
+      "html_kb": 807.8,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/jobs/ho-chi-minh-l8-en.html",
@@ -4429,13 +4429,13 @@
       "initial_status": 307,
       "final_status": 200,
       "final_url": "https://careerviet.vn/vi/talentcommunity",
-      "ms": 488,
-      "html_kb": 1006.3,
+      "ms": 574,
+      "html_kb": 1003.6,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/vi/talentcommunity",
       "h1_count": 1,
-      "h1_kb": 45.2,
+      "h1_kb": 44.9,
       "schema_types": [
         "WebSite"
       ],
@@ -4448,26 +4448,6 @@
   "psi_live": null,
   "findings": [
     {
-      "id": "AUTO-SM-404",
-      "category": "sitemaps",
-      "area": "sitemap",
-      "prio": "P1",
-      "severity": "High",
-      "title": "Đường dẫn gốc /sitemap.xml vẫn trả HTTP 404",
-      "impact": "Crawler mặc định truy cập /sitemap.xml nhận 404 thay vì chuyển hướng sang /sitemap/sitemap.xml",
-      "evidence": "Live check: https://careerviet.vn/sitemap.xml → HTTP 404 (145 ms)"
-    },
-    {
-      "id": "AUTO-RB-CONFLICT",
-      "category": "robots",
-      "area": "sitemap",
-      "prio": "P1",
-      "severity": "High",
-      "title": "Xung đột robots.txt (Disallow /tim-ung-vien/) với /sitemap/searchresume.xml",
-      "impact": "Googlebot nhận tín hiệu trái ngược: Sitemap yêu cầu crawl nhưng robots.txt chặn",
-      "evidence": "robots.txt HTTP 200 có Disallow /tim-ung-vien/ trong khi searchresume.xml vẫn còn URL khai báo"
-    },
-    {
       "id": "AUTO-IDX-SOFT404",
       "category": "index",
       "area": "index",
@@ -4475,7 +4455,15 @@
       "severity": "Critical",
       "title": "Trang phân trang vượt tổng Blog (/page/999) trả HTTP 307 (chuyển hướng tạm / Soft 404)",
       "impact": "Gây phình chuỗi 307/Soft 404 khi Googlebot crawl phân trang Blog vượt giới hạn",
-      "evidence": "https://careerviet.vn/vi/talentcommunity/page/999 → init HTTP 307 → final HTTP 200 (https://careerviet.vn/vi/talentcommunity)"
+      "evidence": "https://careerviet.vn/vi/talentcommunity/page/999 → init HTTP 307 → final HTTP 200 (https://careerviet.vn/vi/talentcommunity)",
+      "demo_urls": [
+        "https://careerviet.vn/vi/talentcommunity/page/999",
+        "https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/page/999"
+      ],
+      "code_tag": "HTTP/2 307 Temporary Redirect → Location: /vi/talentcommunity",
+      "code_detail": "Route phân trang vượt tổng số trang đang trả HTTP 307 redirect tạm về trang chủ Blog thay vì trả mã HTTP 404/410 chuẩn.",
+      "screenshot": "./assets/crawl-evidence/AUTO-IDX-SOFT404.jpg",
+      "screenshot_cap": "Truy cập /vi/talentcommunity/page/999 bị redirect 307 về /vi/talentcommunity (Soft 404)"
     },
     {
       "id": "AUTO-CR-PAGCAN",
@@ -4485,7 +4473,15 @@
       "severity": "Critical",
       "title": "Trang phân trang Job Listing (trang 2) đặt canonical trỏ về trang 1",
       "impact": "Cản trở Googlebot lập chỉ mục & phân bổ tín hiệu cho các tin tuyển dụng ở trang 2+",
-      "evidence": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-trang-2-vi.html → canonical=https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html"
+      "evidence": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-trang-2-vi.html → canonical=https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
+      "demo_urls": [
+        "https://careerviet.vn/viec-lam/ho-chi-minh-l8-trang-2-vi.html",
+        "https://careerviet.vn/viec-lam/ha-noi-l4-trang-2-vi.html"
+      ],
+      "code_tag": "<link rel=\"canonical\" href=\".../ho-chi-minh-l8-vi.html\">",
+      "code_detail": "Trên trang 2 (https://careerviet.vn/viec-lam/ho-chi-minh-l8-trang-2-vi.html), thẻ <link rel=\"canonical\"> đang trỏ ngược về trang 1 (https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html) thay vì tự trỏ chính URL trang 2 (self-canonical).",
+      "screenshot": "./assets/crawl-evidence/AUTO-CR-PAGCAN.jpg",
+      "screenshot_cap": "Trang 2 (-trang-2-vi.html) xuất thẻ <link rel=\"canonical\"> trỏ nhầm về trang 1"
     },
     {
       "id": "AUTO-IDX-NOINDEX",
@@ -4495,7 +4491,14 @@
       "severity": "Critical",
       "title": "CẢNH BÁO: 1 trang trọng yếu (Money Page) đang dính thẻ noindex!",
       "impact": "Rớt khỏi chỉ mục Google ngay lập tức nếu không gỡ noindex",
-      "evidence": "Nhà tuyển dụng (noindex, nofollow)"
+      "evidence": "Nhà tuyển dụng (noindex, nofollow)",
+      "demo_urls": [
+        "https://careerviet.vn/nha-tuyen-dung/"
+      ],
+      "code_tag": "<meta name=\"robots\" content=\"noindex, nofollow\">",
+      "code_detail": "Thẻ <meta name=\"robots\"> trong <head> của trang Nhà tuyển dụng đang xuất \"noindex, nofollow\" khiến Googlebot loại trang khỏi chỉ mục. Cần đổi về \"index, follow\".",
+      "screenshot": "./assets/crawl-evidence/AUTO-IDX-NOINDEX.jpg",
+      "screenshot_cap": "Trang Nhà tuyển dụng đang xuất thẻ <meta name=\"robots\" content=\"noindex, nofollow\"> trong DOM"
     },
     {
       "id": "AUTO-SCH-H1",
@@ -4505,7 +4508,15 @@
       "severity": "Critical",
       "title": "14 trang mẫu sai số lượng thẻ H1 (thiếu hoặc trùng lặp >1 thẻ H1)",
       "impact": "Làm loãng tín hiệu chủ đề chính của trang với Googlebot & AI Search",
-      "evidence": "Hub Tìm việc làm (2 H1), Nhà tuyển dụng (0 H1), JL Location: TP.HCM (2 H1), JL Location: Hà Nội (2 H1)"
+      "evidence": "Hub Tìm việc làm (2 H1), Nhà tuyển dụng (0 H1), JL Location: TP.HCM (2 H1), JL Location: Hà Nội (2 H1)",
+      "demo_urls": [
+        "https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html",
+        "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html"
+      ],
+      "code_tag": "<h1> (Trùng 2 thẻ <h1> hoặc 0 thẻ <h1> trên DOM)",
+      "code_detail": "Trang Job Listing xuất 2 thẻ <h1> song song (1 thẻ ẩn/banner + 1 thẻ tiêu đề danh sách) hoặc trang Nhà tuyển dụng có 0 thẻ <h1>. Cần giữ duy nhất 1 thẻ <h1> chính xác cho mỗi URL.",
+      "screenshot": "./assets/crawl-evidence/AUTO-SCH-H1.jpg",
+      "screenshot_cap": "Phát hiện 2 thẻ <h1> xuất hiện cùng lúc trong DOM trang Job Listing TP.HCM"
     },
     {
       "id": "AUTO-SCH-BC",
@@ -4515,7 +4526,15 @@
       "severity": "Critical",
       "title": "15 trang mẫu có Schema BreadcrumbList thiếu trường item/URL ở tầng cuối",
       "impact": "SERP không hiển thị đủ đường dẫn Breadcrumb & cảnh báo Schema trên GSC",
-      "evidence": "Hub Tìm việc làm, JL Location: TP.HCM, JL Location: Hà Nội, JL Location: Hải Dương"
+      "evidence": "Hub Tìm việc làm, JL Location: TP.HCM, JL Location: Hà Nội, JL Location: Hải Dương",
+      "demo_urls": [
+        "https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html",
+        "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html"
+      ],
+      "code_tag": "<script type=\"application/ld+json\"> (@type: BreadcrumbList)",
+      "code_detail": "Phần tử ListItem cuối cùng trong mảng \"itemListElement\" bị thiếu thuộc tính \"item\" (URL đầy đủ) hoặc \"item.@id\" rỗng, dẫn tới cảnh báo Breadcrumb trên GSC.",
+      "screenshot": "./assets/crawl-evidence/AUTO-SCH-BC.jpg",
+      "screenshot_cap": "Khối JSON-LD BreadcrumbList tầng cuối thiếu thuộc tính item/URL trên trang Job Listing"
     },
     {
       "id": "AUTO-PSI-LOW",
@@ -4525,7 +4544,68 @@
       "severity": "Critical",
       "title": "PageSpeed mẫu Job Listing ở mức Đỏ (Mobile 35/100 · Desktop 40/100 · LCP 3,5s · TBT 1.210ms)",
       "impact": "Chưa đạt chuẩn CWV trên cả Di động lẫn Máy tính (ngưỡng Tốt >= 90, TBT <= 200ms)",
-      "evidence": "Mẫu đối chứng /viec-lam/hai-duong-l320-vi.html · Cần bật PSI API trong Cloud Console để tự đo mỗi tuần"
+      "evidence": "Mẫu đối chứng /viec-lam/hai-duong-l320-vi.html · Cần bật PSI API trong Cloud Console để tự đo mỗi tuần",
+      "demo_urls": [
+        "https://careerviet.vn/viec-lam/hai-duong-l320-vi.html",
+        "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fcareerviet.vn%2Fviec-lam%2Fhai-duong-l320-vi.html"
+      ],
+      "code_tag": "CWV Mobile: LCP 3,5s · TBT 1.210ms · <script> JS Hydration",
+      "code_detail": "JS bundle Next.js + script quảng cáo/tracking gây Total Blocking Time 1.210ms (ngưỡng tốt ≤ 200ms) và kéo LCP lên 3,5s (ngưỡng tốt ≤ 2,5s).",
+      "screenshot": "./assets/crawl-evidence/AUTO-PSI-LOW.jpg",
+      "screenshot_cap": "Ảnh đo PageSpeed Insights mẫu Job Listing Hải Dương (Mobile 35/100 · Desktop 40/100)"
+    },
+    {
+      "id": "AUTO-SM-404",
+      "category": "sitemaps",
+      "area": "sitemap",
+      "prio": "P1",
+      "severity": "High",
+      "title": "Đường dẫn gốc /sitemap.xml vẫn trả HTTP 404",
+      "impact": "Crawler mặc định truy cập /sitemap.xml nhận 404 thay vì chuyển hướng sang /sitemap/sitemap.xml",
+      "evidence": "Live check: https://careerviet.vn/sitemap.xml → HTTP 404 (189 ms)",
+      "demo_urls": [
+        "https://careerviet.vn/sitemap.xml",
+        "https://careerviet.vn/sitemap/sitemap.xml"
+      ],
+      "code_tag": "HTTP 404 Not Found (GET /sitemap.xml)",
+      "code_detail": "Server/Nginx chưa cấu hình chuyển hướng HTTP 301 từ đường dẫn gốc /sitemap.xml sang /sitemap/sitemap.xml (Sitemap Index đang sống).",
+      "screenshot": "./assets/crawl-evidence/AUTO-SM-404.jpg",
+      "screenshot_cap": "Truy cập trực tiếp /sitemap.xml trả HTTP 404 thay vì 301 sang /sitemap/sitemap.xml"
+    },
+    {
+      "id": "AUTO-RB-CONFLICT",
+      "category": "robots",
+      "area": "sitemap",
+      "prio": "P1",
+      "severity": "High",
+      "title": "Xung đột robots.txt (Disallow /tim-ung-vien/) với /sitemap/searchresume.xml",
+      "impact": "Googlebot nhận tín hiệu trái ngược: Sitemap yêu cầu crawl nhưng robots.txt chặn",
+      "evidence": "robots.txt HTTP 200 có Disallow /tim-ung-vien/ trong khi searchresume.xml vẫn còn URL khai báo",
+      "demo_urls": [
+        "https://careerviet.vn/robots.txt",
+        "https://careerviet.vn/sitemap/searchresume.xml"
+      ],
+      "code_tag": "Disallow: /tim-ung-vien/ ↔ <sitemap>/sitemap/searchresume.xml",
+      "code_detail": "Trong robots.txt đang đặt Disallow: /tim-ung-vien/, nhưng Sitemap Index vẫn khai báo /sitemap/searchresume.xml chứa 228 URL /vi/tim-ung-vien/*.",
+      "screenshot": "./assets/crawl-evidence/AUTO-RB-CONFLICT.jpg",
+      "screenshot_cap": "Dòng Disallow: /tim-ung-vien/ trong robots.txt xung đột trực tiếp với /sitemap/searchresume.xml"
+    },
+    {
+      "id": "AUTO-CR-TTFB",
+      "category": "crawl",
+      "area": "crawl",
+      "prio": "P1",
+      "severity": "High",
+      "title": "1 trang mẫu phản hồi chậm ≥ 1.200 ms (chậm nhất 1212 ms)",
+      "impact": "Vượt xa ngưỡng tốt 500 ms, ảnh hưởng tốc độ thu thập dữ liệu Googlebot",
+      "evidence": "Chậm nhất: JL Company: Masan Consumer (https://careerviet.vn/viec-lam/masan-consumer-k-vi.html) = 1212 ms",
+      "demo_urls": [
+        "https://careerviet.vn/viec-lam/masan-consumer-k-vi.html"
+      ],
+      "code_tag": "HTTP TTFB ≥ 1.200 ms (ngưỡng tốt ≤ 500 ms)",
+      "code_detail": "Thời gian phản hồi máy chủ (TTFB) đạt 1212 ms trên trang JL Company: Masan Consumer, cần kiểm tra cache SSR/API.",
+      "screenshot": "./assets/crawl-evidence/AUTO-PSI-LOW.jpg",
+      "screenshot_cap": "Thời gian phản hồi server vượt ngưỡng 500 ms"
     }
   ]
 }

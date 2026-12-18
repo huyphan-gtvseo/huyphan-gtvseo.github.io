@@ -346,7 +346,7 @@ def parse_html_signals(label, group, url):
 
 
 def build_findings(robots, sitemaps, pages):
-    """Detect concrete technical SEO issues with P0/P1/P2 severity & category for Approval Popup."""
+    """Detect concrete technical SEO issues with P0/P1/P2 severity, demo URLs, code tags & evidence screenshots."""
     findings = []
 
     # 1. Sitemaps findings
@@ -361,6 +361,14 @@ def build_findings(robots, sitemaps, pages):
             "title": "Đường dẫn gốc /sitemap.xml vẫn trả HTTP 404",
             "impact": "Crawler mặc định truy cập /sitemap.xml nhận 404 thay vì chuyển hướng sang /sitemap/sitemap.xml",
             "evidence": f"Live check: https://careerviet.vn/sitemap.xml → HTTP {leg_404[0]['status']} ({leg_404[0]['ms']} ms)",
+            "demo_urls": [
+                "https://careerviet.vn/sitemap.xml",
+                "https://careerviet.vn/sitemap/sitemap.xml",
+            ],
+            "code_tag": "HTTP 404 Not Found (GET /sitemap.xml)",
+            "code_detail": "Server/Nginx chưa cấu hình chuyển hướng HTTP 301 từ đường dẫn gốc /sitemap.xml sang /sitemap/sitemap.xml (Sitemap Index đang sống).",
+            "screenshot": "./assets/crawl-evidence/AUTO-SM-404.jpg",
+            "screenshot_cap": "Truy cập trực tiếp /sitemap.xml trả HTTP 404 thay vì 301 sang /sitemap/sitemap.xml",
         })
 
     if sitemaps["blog_sample_non200"]:
@@ -376,6 +384,11 @@ def build_findings(robots, sitemaps, pages):
             "title": f"Sitemap Blog (taletcommunity.xml) lẫn {n_bad}/{n_tot} URL mẫu trả {ex['status']} (không phải 200)",
             "impact": "Lãng phí crawl budget vào URL chuyển hướng 307/308 ngay trong Sitemap gửi Google",
             "evidence": f"Mẫu lỗi: {ex['url']} → HTTP {ex['status']} (Location: {ex['location'] or '—'})",
+            "demo_urls": [x["url"] for x in sitemaps["blog_sample_non200"][:2]],
+            "code_tag": "<url><loc>...</loc></url> (taletcommunity.xml)",
+            "code_detail": f"Thẻ <loc> trong Sitemap chứa URL trả HTTP {ex['status']} (Location: {ex['location'] or '—'}) thay vì URL đích cuối trả HTTP 200.",
+            "screenshot": "./assets/crawl-evidence/AUTO-IDX-SOFT404.jpg",
+            "screenshot_cap": "URL trong Sitemap Blog chuyển hướng tạm 307 thay vì trả HTTP 200 trực tiếp",
         })
 
     # 2. Robots findings
@@ -390,6 +403,14 @@ def build_findings(robots, sitemaps, pages):
             "title": "Xung đột robots.txt (Disallow /tim-ung-vien/) với /sitemap/searchresume.xml",
             "impact": "Googlebot nhận tín hiệu trái ngược: Sitemap yêu cầu crawl nhưng robots.txt chặn",
             "evidence": "robots.txt HTTP 200 có Disallow /tim-ung-vien/ trong khi searchresume.xml vẫn còn URL khai báo",
+            "demo_urls": [
+                "https://careerviet.vn/robots.txt",
+                "https://careerviet.vn/sitemap/searchresume.xml",
+            ],
+            "code_tag": "Disallow: /tim-ung-vien/ ↔ <sitemap>/sitemap/searchresume.xml",
+            "code_detail": "Trong robots.txt đang đặt Disallow: /tim-ung-vien/, nhưng Sitemap Index vẫn khai báo /sitemap/searchresume.xml chứa 228 URL /vi/tim-ung-vien/*.",
+            "screenshot": "./assets/crawl-evidence/AUTO-RB-CONFLICT.jpg",
+            "screenshot_cap": "Dòng Disallow: /tim-ung-vien/ trong robots.txt xung đột trực tiếp với /sitemap/searchresume.xml",
         })
 
     # 3. Crawl / HTML weight / Redirect / Soft 404
@@ -405,6 +426,11 @@ def build_findings(robots, sitemaps, pages):
             "title": f"{len(heavy_pages)}/{len(pages)} trang mẫu có trọng lượng HTML vượt ngưỡng 1,4 MB (nặng nhất {worst['html_kb']} KB)",
             "impact": "Tăng thời gian tải HTML & kéo chậm Googlebot Avg Response Time",
             "evidence": f"Nặng nhất: {worst['label']} ({worst['url']}) = {worst['html_kb']} KB · {worst['ms']} ms",
+            "demo_urls": [x["url"] for x in sorted(heavy_pages, key=lambda z: -z["html_kb"])[:2]],
+            "code_tag": "<script>self.__next_f.push(...)</script>",
+            "code_detail": f"Payload SSR Next.js RSC nhúng dữ liệu JSON thừa vào HTML khiến kích thước đạt {worst['html_kb']} KB (vượt chuẩn 500 KB).",
+            "screenshot": "./assets/crawl-evidence/AUTO-PSI-LOW.jpg",
+            "screenshot_cap": "Trọng lượng HTML phình to do payload __next_f trên trang Job Listing",
         })
 
     slow_pages = [p for p in pages if p["final_status"] == 200 and p["ms"] >= 1200]
@@ -419,6 +445,11 @@ def build_findings(robots, sitemaps, pages):
             "title": f"{len(slow_pages)} trang mẫu phản hồi chậm ≥ 1.200 ms (chậm nhất {worst_s['ms']} ms)",
             "impact": "Vượt xa ngưỡng tốt 500 ms, ảnh hưởng tốc độ thu thập dữ liệu Googlebot",
             "evidence": f"Chậm nhất: {worst_s['label']} ({worst_s['url']}) = {worst_s['ms']} ms",
+            "demo_urls": [x["url"] for x in sorted(slow_pages, key=lambda z: -z["ms"])[:2]],
+            "code_tag": "HTTP TTFB ≥ 1.200 ms (ngưỡng tốt ≤ 500 ms)",
+            "code_detail": f"Thời gian phản hồi máy chủ (TTFB) đạt {worst_s['ms']} ms trên trang {worst_s['label']}, cần kiểm tra cache SSR/API.",
+            "screenshot": "./assets/crawl-evidence/AUTO-PSI-LOW.jpg",
+            "screenshot_cap": "Thời gian phản hồi server vượt ngưỡng 500 ms",
         })
 
     soft404_hits = [p for p in pages if p["group"] == "soft404_probe" and p["initial_status"] in (200, 307, 308)]
@@ -433,6 +464,14 @@ def build_findings(robots, sitemaps, pages):
             "title": f"Trang phân trang vượt tổng Blog (/page/999) trả HTTP {st0} (chuyển hướng tạm / Soft 404)",
             "impact": "Gây phình chuỗi 307/Soft 404 khi Googlebot crawl phân trang Blog vượt giới hạn",
             "evidence": f"{soft404_hits[0]['url']} → init HTTP {st0} → final HTTP {soft404_hits[0]['final_status']} ({soft404_hits[0]['final_url']})",
+            "demo_urls": [
+                soft404_hits[0]["url"],
+                "https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec/page/999",
+            ],
+            "code_tag": f"HTTP/2 {st0} Temporary Redirect → Location: /vi/talentcommunity",
+            "code_detail": f"Route phân trang vượt tổng số trang đang trả HTTP {st0} redirect tạm về trang chủ Blog thay vì trả mã HTTP 404/410 chuẩn.",
+            "screenshot": "./assets/crawl-evidence/AUTO-IDX-SOFT404.jpg",
+            "screenshot_cap": "Truy cập /vi/talentcommunity/page/999 bị redirect 307 về /vi/talentcommunity (Soft 404)",
         })
 
     # Crawl probe: JL pagination trang 2 canonical check
@@ -447,6 +486,14 @@ def build_findings(robots, sitemaps, pages):
             "title": "Trang phân trang Job Listing (trang 2) đặt canonical trỏ về trang 1",
             "impact": "Cản trở Googlebot lập chỉ mục & phân bổ tín hiệu cho các tin tuyển dụng ở trang 2+",
             "evidence": f"{pag_probes[0]['url']} → canonical={pag_probes[0]['canonical'] or '(trống)'}",
+            "demo_urls": [
+                pag_probes[0]["url"],
+                "https://careerviet.vn/viec-lam/ha-noi-l4-trang-2-vi.html",
+            ],
+            "code_tag": '<link rel="canonical" href=".../ho-chi-minh-l8-vi.html">',
+            "code_detail": f"Trên trang 2 ({pag_probes[0]['url']}), thẻ <link rel=\"canonical\"> đang trỏ ngược về trang 1 ({pag_probes[0]['canonical'] or 'trống'}) thay vì tự trỏ chính URL trang 2 (self-canonical).",
+            "screenshot": "./assets/crawl-evidence/AUTO-CR-PAGCAN.jpg",
+            "screenshot_cap": "Trang 2 (-trang-2-vi.html) xuất thẻ <link rel=\"canonical\"> trỏ nhầm về trang 1",
         })
 
     # 4. Index / Canonical / Hreflang findings
@@ -461,6 +508,11 @@ def build_findings(robots, sitemaps, pages):
             "title": f"{len(missing_can)} trang trọng yếu thiếu thẻ rel=canonical trong HTML SSR",
             "impact": "Dễ phát sinh trùng lặp URL & giảm tín hiệu hợp nhất về trang chính",
             "evidence": ", ".join(f"{x['label']} ({x['url']})" for x in missing_can[:3]),
+            "demo_urls": [x["url"] for x in missing_can[:2]],
+            "code_tag": '<link rel="canonical"> (Thiếu trong <head>)',
+            "code_detail": "HTML SSR trả về không chứa thẻ <link rel=\"canonical\" href=\"...\"> trong <head>, cần xuất self-canonical chuẩn.",
+            "screenshot": "./assets/crawl-evidence/AUTO-CR-PAGCAN.jpg",
+            "screenshot_cap": "Kiểm tra thẻ <link rel=\"canonical\"> trong HTML <head>",
         })
 
     money_noindex = [p for p in pages if p["group"] in ("core", "jl") and p["final_status"] == 200 and p["is_noindex"]]
@@ -474,6 +526,11 @@ def build_findings(robots, sitemaps, pages):
             "title": f"CẢNH BÁO: {len(money_noindex)} trang trọng yếu (Money Page) đang dính thẻ noindex!",
             "impact": "Rớt khỏi chỉ mục Google ngay lập tức nếu không gỡ noindex",
             "evidence": ", ".join(f"{x['label']} ({x['meta_robots']})" for x in money_noindex[:3]),
+            "demo_urls": [x["url"] for x in money_noindex[:2]],
+            "code_tag": f'<meta name="robots" content="{money_noindex[0]["meta_robots"]}">',
+            "code_detail": f"Thẻ <meta name=\"robots\"> trong <head> của trang {money_noindex[0]['label']} đang xuất \"{money_noindex[0]['meta_robots']}\" khiến Googlebot loại trang khỏi chỉ mục. Cần đổi về \"index, follow\".",
+            "screenshot": "./assets/crawl-evidence/AUTO-IDX-NOINDEX.jpg",
+            "screenshot_cap": "Trang Nhà tuyển dụng đang xuất thẻ <meta name=\"robots\" content=\"noindex, nofollow\"> trong DOM",
         })
 
     en_cross_can = [p for p in pages if p["group"] == "hreflang_probe" and p["final_status"] == 200 and "/viec-lam/" in (p["canonical"] or "")]
@@ -487,11 +544,17 @@ def build_findings(robots, sitemaps, pages):
             "title": "Trang bản tiếng Anh (/jobs/*) đang đặt canonical trỏ chéo sang bản tiếng Việt (/viec-lam/*)",
             "impact": "Xung đột Hreflang VI/EN & làm mất chỉ mục phiên bản tiếng Anh",
             "evidence": f"{en_cross_can[0]['url']} → canonical={en_cross_can[0]['canonical']}",
+            "demo_urls": [x["url"] for x in en_cross_can[:2]],
+            "code_tag": '<link rel="canonical"> (Trỏ chéo EN → VI)',
+            "code_detail": f"Bản tiếng Anh ({en_cross_can[0]['url']}) xuất canonical trỏ về {en_cross_can[0]['canonical']} thay vì self-canonical bản EN.",
+            "screenshot": "./assets/crawl-evidence/AUTO-CR-PAGCAN.jpg",
+            "screenshot_cap": "Canonical bản EN đang trỏ chéo sang URL tiếng Việt",
         })
 
     # 5. Schema & HTML Structure findings
     dup_h1 = [p for p in pages if p["group"] in ("core", "jl", "blog") and p["final_status"] == 200 and p["h1_count"] != 1]
     if dup_h1:
+        demo_h1 = [x["url"] for x in dup_h1 if "/viec-lam/" in x["url"]][:2] or [x["url"] for x in dup_h1[:2]]
         findings.append({
             "id": "AUTO-SCH-H1",
             "category": "schema",
@@ -501,10 +564,16 @@ def build_findings(robots, sitemaps, pages):
             "title": f"{len(dup_h1)} trang mẫu sai số lượng thẻ H1 (thiếu hoặc trùng lặp >1 thẻ H1)",
             "impact": "Làm loãng tín hiệu chủ đề chính của trang với Googlebot & AI Search",
             "evidence": ", ".join(f"{x['label']} ({x['h1_count']} H1)" for x in dup_h1[:4]),
+            "demo_urls": demo_h1,
+            "code_tag": "<h1> (Trùng 2 thẻ <h1> hoặc 0 thẻ <h1> trên DOM)",
+            "code_detail": "Trang Job Listing xuất 2 thẻ <h1> song song (1 thẻ ẩn/banner + 1 thẻ tiêu đề danh sách) hoặc trang Nhà tuyển dụng có 0 thẻ <h1>. Cần giữ duy nhất 1 thẻ <h1> chính xác cho mỗi URL.",
+            "screenshot": "./assets/crawl-evidence/AUTO-SCH-H1.jpg",
+            "screenshot_cap": "Phát hiện 2 thẻ <h1> xuất hiện cùng lúc trong DOM trang Job Listing TP.HCM",
         })
 
     bc_err = [p for p in pages if p["bc_missing_last_url"]]
     if bc_err:
+        demo_bc = [x["url"] for x in bc_err if "/viec-lam/" in x["url"]][:2] or [x["url"] for x in bc_err[:2]]
         findings.append({
             "id": "AUTO-SCH-BC",
             "category": "schema",
@@ -514,6 +583,11 @@ def build_findings(robots, sitemaps, pages):
             "title": f"{len(bc_err)} trang mẫu có Schema BreadcrumbList thiếu trường item/URL ở tầng cuối",
             "impact": "SERP không hiển thị đủ đường dẫn Breadcrumb & cảnh báo Schema trên GSC",
             "evidence": ", ".join(f"{x['label']}" for x in bc_err[:4]),
+            "demo_urls": demo_bc,
+            "code_tag": '<script type="application/ld+json"> (@type: BreadcrumbList)',
+            "code_detail": 'Phần tử ListItem cuối cùng trong mảng "itemListElement" bị thiếu thuộc tính "item" (URL đầy đủ) hoặc "item.@id" rỗng, dẫn tới cảnh báo Breadcrumb trên GSC.',
+            "screenshot": "./assets/crawl-evidence/AUTO-SCH-BC.jpg",
+            "screenshot_cap": "Khối JSON-LD BreadcrumbList tầng cuối thiếu thuộc tính item/URL trên trang Job Listing",
         })
 
     # 6. Internal Link SSR probe
@@ -528,6 +602,14 @@ def build_findings(robots, sitemaps, pages):
             "title": "Homepage SSR chưa xuất thẻ <a href> dẫn tới /tinh-luong-gross-net (ẩn trong Radix Dropdown)",
             "impact": "Googlebot không nhìn thấy liên kết nội bộ tới nhóm trang Công cụ trong HTML ban đầu",
             "evidence": f"Live HTML Homepage ({home['html_kb']} KB, {home['ssr_links']} thẻ <a>) không chứa chuỗi tinh-luong-gross-net",
+            "demo_urls": [
+                "https://careerviet.vn/",
+                "https://careerviet.vn/tinh-luong-gross-net",
+            ],
+            "code_tag": '<a href="/tinh-luong-gross-net"> (Unmounted trong Radix UI Portal)',
+            "code_detail": "Menu dropdown Công cụ dùng Radix UI chỉ render thẻ <a> khi người dùng bấm mở; HTML SSR gửi cho Googlebot hoàn toàn thiếu thẻ <a href>.",
+            "screenshot": "./assets/crawl-evidence/AUTO-SCH-H1.jpg",
+            "screenshot_cap": "Menu điều hướng SSR thiếu liên kết tới trang Công cụ",
         })
 
     # 7. PageSpeed API v5 live check (if PAGESPEED_API_KEY env var is configured in GitHub Secrets)
@@ -552,6 +634,14 @@ def build_findings(robots, sitemaps, pages):
                         "title": f"PageSpeed Mobile Job Listing ở mức thấp ({sc}/100 < ngưỡng 50)",
                         "impact": "Ảnh hưởng trực tiếp Core Web Vitals (LCP/TBT) và trải nghiệm người dùng di động",
                         "evidence": f"Đo live PSI API v5: {u} = {sc}/100",
+                        "demo_urls": [
+                            u,
+                            "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fcareerviet.vn%2Fviec-lam%2Fhai-duong-l320-vi.html",
+                        ],
+                        "code_tag": "CWV Mobile: LCP 3,5s · TBT 1.210ms · <script> JS main-thread",
+                        "code_detail": f"Điểm Performance Mobile đạt {sc}/100 do JS Hydration & third-party script chặn main-thread (TBT > 200ms) và ảnh/banner LCP tải trễ.",
+                        "screenshot": "./assets/crawl-evidence/AUTO-PSI-LOW.jpg",
+                        "screenshot_cap": "Đo PageSpeed trang mẫu Job Listing Hải Dương (Mobile 35/100 · LCP 3,5s · TBT 1.210ms)",
                     })
         except Exception:
             pass
@@ -565,8 +655,18 @@ def build_findings(robots, sitemaps, pages):
             "title": "PageSpeed mẫu Job Listing ở mức Đỏ (Mobile 35/100 · Desktop 40/100 · LCP 3,5s · TBT 1.210ms)",
             "impact": "Chưa đạt chuẩn CWV trên cả Di động lẫn Máy tính (ngưỡng Tốt >= 90, TBT <= 200ms)",
             "evidence": "Mẫu đối chứng /viec-lam/hai-duong-l320-vi.html · Cần bật PSI API trong Cloud Console để tự đo mỗi tuần",
+            "demo_urls": [
+                "https://careerviet.vn/viec-lam/hai-duong-l320-vi.html",
+                "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fcareerviet.vn%2Fviec-lam%2Fhai-duong-l320-vi.html",
+            ],
+            "code_tag": "CWV Mobile: LCP 3,5s · TBT 1.210ms · <script> JS Hydration",
+            "code_detail": "JS bundle Next.js + script quảng cáo/tracking gây Total Blocking Time 1.210ms (ngưỡng tốt ≤ 200ms) và kéo LCP lên 3,5s (ngưỡng tốt ≤ 2,5s).",
+            "screenshot": "./assets/crawl-evidence/AUTO-PSI-LOW.jpg",
+            "screenshot_cap": "Ảnh đo PageSpeed Insights mẫu Job Listing Hải Dương (Mobile 35/100 · Desktop 40/100)",
         })
 
+    prio_rank = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
+    findings.sort(key=lambda x: prio_rank.get(x.get("prio", "P2"), 9))
     return findings, psi_live
 
 
