@@ -919,7 +919,6 @@
           <button class="dd-item" id="actSnap">📸 Chụp mốc đo hôm nay</button>
           <button class="dd-item" id="actPsiKey">⚙ Cấu hình PSI API Key</button>
           <button class="dd-item" id="actApiSyncCfg">🔗 Kết nối Google Sheet Online</button>
-          <button class="dd-item" id="actAdminKey">🔑 Quyền cập nhật (Team)</button>
           <div class="dd-sep"></div>
           <button class="dd-item" id="actExportJson">💾 Xuất trạng thái (JSON)</button>
           <label class="dd-item" style="margin:0">📥 Nhập trạng thái (JSON)<input type="file" id="inImportJson" accept=".json" hidden></label>
@@ -1313,67 +1312,6 @@
     };
   }
 
-  function openRoleLockModal(onUnlocked){
-    const cur = getEditorAuth();
-    if(cur && cur.pin){
-      if(confirm(`Khoá quyền biên tập của "${cur.editor}" về chế độ Chỉ xem?`)){
-        localStorage.removeItem(EDITOR_AUTH_STORAGE);
-        updateCloudBadges(false);
-        toast('Đã chuyển sang chế độ Chỉ xem');
-      }
-      return;
-    }
-    document.getElementById('cloudModTitle').textContent = 'Mở quyền cập nhật tiến độ';
-    document.getElementById('cloudModBody').innerHTML = `
-      <div class="mod-field">
-        <label>Tên của bạn (ghi vào lịch sử Audit_Log)</label>
-        <input type="text" id="inEdName" value="${esc((cur&&cur.editor)||'')}" placeholder="VD: Huy Phan (GTV)">
-      </div>
-      <div class="mod-field">
-        <label>Mã PIN biên tập</label>
-        <input type="password" id="inEdPin" placeholder="Nhập mã PIN (mặc định: GTV2026)">
-      </div>
-    `;
-    document.getElementById('cloudModFt').innerHTML = `
-      <button type="button" class="btn sm" id="btnCancelMod2">Hủy</button>
-      <button type="button" class="btn pri sm" id="btnUnlockEd">Xác nhận mở quyền</button>
-    `;
-    document.getElementById('cloudMod').classList.add('open');
-    document.getElementById('btnCancelMod2').onclick = closeCloudModal;
-    document.getElementById('btnUnlockEd').onclick = async () => {
-      const name = (document.getElementById('inEdName').value || '').trim();
-      const pin = (document.getElementById('inEdPin').value || '').trim();
-      if(!name || !pin){ toast('Nhập đủ Tên và Mã PIN'); return; }
-      const url = getSheetApiUrl();
-      if(url){
-        const btn = document.getElementById('btnUnlockEd');
-        btn.disabled = true; btn.textContent = 'Đang kiểm tra PIN...';
-        try{
-          const resp = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'verify_pin', pin: pin })
-          });
-          const data = await resp.json();
-          if(!data || !data.ok){
-            btn.disabled = false; btn.textContent = 'Xác nhận mở quyền';
-            toast('Sai mã PIN biên tập!');
-            return;
-          }
-        }catch(err){
-          btn.disabled = false; btn.textContent = 'Xác nhận mở quyền';
-          toast('Không kết nối được Apps Script: ' + err.message);
-          return;
-        }
-      }
-      localStorage.setItem(EDITOR_AUTH_STORAGE, JSON.stringify({ editor: name, pin: pin }));
-      closeCloudModal();
-      updateCloudBadges(false);
-      toast(`Đã mở quyền biên tập cho ${name}`);
-      if(typeof onUnlocked === 'function') onUnlocked();
-    };
-  }
-
   /* ── LIVE CRAWL DATA + CATEGORY CRAWL TRIGGER + APPROVAL POPUP ── */
   let liveCrawlData = clone(SEED.live_crawl || { crawled_at:'', schedule:'Chủ Nhật 23:59 ICT (00:00 Thứ Hai hằng tuần)', findings:[], pages:[] });
   let liveCrawlHistory = clone(SEED.live_crawl_history || []);
@@ -1427,27 +1365,23 @@
     return false;
   }
 
-  function openScanDeniedModal(cat, catLabel){
+  function openScanDeniedModal(){
     document.querySelector('#cloudMod .mod-card').classList.remove('wide');
-    document.getElementById('cloudModTitle').textContent = 'Giới hạn quyền sử dụng';
+    document.getElementById('cloudModTitle').textContent = 'Không có quyền quét lỗi';
     document.getElementById('cloudModBody').innerHTML = `
       <div class="denied-box">
         <div class="denied-ico">🔒</div>
-        <div class="denied-title">Chức năng Quét lỗi chưa được mở cho tài khoản của bạn</div>
+        <div class="denied-title">Bạn chưa có quyền sử dụng chức năng quét lỗi</div>
         <div class="denied-msg">
-          Chức năng này chỉ dành cho <strong>chủ sở hữu file</strong> hoặc người được cấp quyền. Cần được chia sẻ quyền truy cập mới có thể quét lỗi và thêm hạng mục vào Dashboard.
+          Chức năng quét lỗi chỉ dành cho <strong>chủ sở hữu file</strong>. Vui lòng yêu cầu chủ sở hữu chia sẻ quyền truy cập để sử dụng chức năng này.
         </div>
       </div>
     `;
     document.getElementById('cloudModFt').innerHTML = `
-      <button type="button" class="btn sm" id="btnDeniedUnlock" style="margin-right:auto">🔑 Chủ sở hữu mở khóa</button>
       <button type="button" class="btn pri sm" id="btnDeniedClose">Đóng</button>
     `;
     document.getElementById('cloudMod').classList.add('open');
     document.getElementById('btnDeniedClose').onclick = closeCloudModal;
-    document.getElementById('btnDeniedUnlock').onclick = () => {
-      openRoleLockModal(() => openCrawlReviewModal(cat, catLabel));
-    };
   }
 
   function openCrawlReviewModal(cat, catLabel){
@@ -5525,7 +5459,6 @@
     toast(k ? 'Đã lưu PSI API Key cục bộ' : 'Đã xóa PSI API Key');
   };
   document.getElementById('actApiSyncCfg').onclick = openSheetConfigModal;
-  document.getElementById('actAdminKey').onclick = openRoleLockModal;
   document.getElementById('btnTopScan').onclick = () => openCrawlReviewModal('all', 'Toàn site');
   document.getElementById('cloudModClose').onclick = closeCloudModal;
   document.getElementById('cloudMod').onclick = e => { if(e.target.id === 'cloudMod') closeCloudModal(); };
