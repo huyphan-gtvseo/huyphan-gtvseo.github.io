@@ -2349,7 +2349,7 @@
         <div class="ov-tech-wrap">
           <div class="ov-tech-hd">
             <div class="ov-tech-title">
-              <span>Tổng quan Tình trạng Technical (${esc(runLabel)})</span>
+              <span>Tổng quan Tình trạng Technical</span>
             </div>
             <div class="ov-tech-badges">
               <span class="ov-tbadge new">+${newCount} Mới</span>
@@ -2376,19 +2376,11 @@
             </div>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:7px">
-            <div class="ov-stack-bar" aria-label="Phân bổ mức độ nghiêm trọng">
-              <div class="ov-stack-seg" style="width:${pctW(p0CntErr)}%;background:#D93025" title="Errors P0: ${p0CntErr}"></div>
-              <div class="ov-stack-seg" style="width:${pctW(p1CntWarn)}%;background:#E65100" title="Warnings P1: ${p1CntWarn}"></div>
-              <div class="ov-stack-seg" style="width:${pctW(p2CntNot)}%;background:#1A73E8" title="Notices P2/P3: ${p2CntNot}"></div>
-              <div class="ov-stack-seg" style="width:${pctW(passCnt)}%;background:#188038" title="Đạt: ${passCnt}"></div>
-            </div>
-            <div class="ov-stack-leg">
-              <span><i class="ov-dot" style="background:#D93025"></i>Errors P0 (${p0CntErr})</span>
-              <span><i class="ov-dot" style="background:#E65100"></i>Warnings P1 (${p1CntWarn})</span>
-              <span><i class="ov-dot" style="background:#1A73E8"></i>Notices P2 (${p2CntNot})</span>
-              <span><i class="ov-dot" style="background:#188038"></i>Đạt (${passCnt})</span>
-            </div>
+          <div class="ov-stack-bar" aria-label="Phân bổ mức độ nghiêm trọng">
+            <div class="ov-stack-seg" style="width:${pctW(p0CntErr)}%;background:#D93025" title="Errors P0: ${p0CntErr}"></div>
+            <div class="ov-stack-seg" style="width:${pctW(p1CntWarn)}%;background:#E65100" title="Warnings P1: ${p1CntWarn}"></div>
+            <div class="ov-stack-seg" style="width:${pctW(p2CntNot)}%;background:#1A73E8" title="Notices P2/P3: ${p2CntNot}"></div>
+            <div class="ov-stack-seg" style="width:${pctW(passCnt)}%;background:#188038" title="Đạt: ${passCnt}"></div>
           </div>
         </div>
       </section>
@@ -2421,47 +2413,22 @@
         </div>
       </section>
 
-      <!-- BẢNG HEALTH SCORE BY PAGE GROUP (7 NHÓM TRANG CHÍNH) -->
-      ${(() => {
-        const pgStats = computePageGroups(items, backlog);
-        return `
-        <div class="card" style="margin-bottom:18px">
-          <div class="card-hd">
-            <h2>Health Score by Page Group</h2>
-            <span class="meta-r">7 nhóm trang</span>
-          </div>
-          <div class="card-body" style="padding:14px 18px">
-            <div class="pg-split">
-              <div class="pg-chart-box" id="ecPageGroupBar"></div>
-              <div class="pg-list">
-                ${pgStats.map(g => `
-                  <div class="pg-row" data-open-pg="${g.id}">
-                    <div class="pg-name">${esc(g.name)}</div>
-                    <div class="pg-sc" style="color:${scColor(g.score)}">${g.score}/100</div>
-                    <div class="pg-badges">
-                      ${g.p0 > 0 ? `<span class="pg-b p0">${g.p0} P0</span>` : ''}
-                      ${g.p1 > 0 ? `<span class="pg-b p1">${g.p1} P1</span>` : ''}
-                      ${g.p0===0 && g.p1===0 ? `<span class="pg-b ok">Ổn định</span>` : ''}
-                    </div>
-                    <span class="chev-r">›</span>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        </div>`;
-      })()}
-
-      <!-- TẦNG 3: BIỂU ĐỒ TRỰC QUAN -->
-      <div class="grid2-w">
+      <!-- TẦNG 3: 2 BIỂU ĐỒ HEALTH SCORE (PAGE GROUP & AREA) SONG SONG -->
+      <div class="grid2" style="margin-bottom:18px">
         <div class="card" style="margin-bottom:0">
-          <div class="card-hd"><h2>Crawl Requests &amp; Avg Response Time (GSC)</h2><a href="#" id="lnkCrawl" style="font-size:12px;font-weight:600">Crawl Stats ›</a></div>
-          <div class="card-body" style="padding:14px 18px"><div class="ec-box" id="ecCrawlTrend"></div></div>
+          <div class="card-hd"><h2>Health Score by Page Group</h2></div>
+          <div class="card-body" style="padding:14px 18px"><div class="ec-box" id="ecPageGroupBar"></div></div>
         </div>
         <div class="card" style="margin-bottom:0">
           <div class="card-hd"><h2>Health Score by Area (GTV)</h2><span class="meta-r">${tm.totals.pass}/${tm.totals.total - tm.totals.nodata} Pass</span></div>
           <div class="card-body" style="padding:14px 18px"><div class="ec-box" id="ecAreasBar"></div></div>
         </div>
+      </div>
+
+      <!-- TẦNG 4: CRAWL REQUESTS & AVG RESPONSE TIME (FULL WIDTH) -->
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-hd"><h2>Crawl Requests &amp; Avg Response Time (GSC)</h2><a href="#" id="lnkCrawl" style="font-size:12px;font-weight:600">Crawl Stats ›</a></div>
+        <div class="card-body" style="padding:14px 18px"><div class="ec-box" id="ecCrawlTrend"></div></div>
       </div>
 
       <div class="grid2" style="margin-top:18px;margin-bottom:18px">
@@ -2560,17 +2527,22 @@
     mountChart('ecPageGroupBar', {
       animationDuration: 550,
       tooltip: { trigger:'axis', axisPointer:{type:'shadow'}, backgroundColor:'#202124', textStyle:{color:'#fff',fontSize:12}, formatter: p => { const x = pgChartData[p[0].dataIndex]; return `<b>${x.name} — ${x.score}/100</b><br>Lỗi P0: ${x.p0} · Cảnh báo P1: ${x.p1} · Đạt: ${x.passed}/${x.totalChecks}`; } },
-      grid: { left: 10, right: 40, top: 22, bottom: 22, containLabel: true },
+      grid: { left: 12, right: 40, top: 22, bottom: 24, containLabel: true },
       xAxis: { type:'value', max:100, splitLine:{lineStyle:{color:'#F1F3F4'}}, axisLabel:{color:'#5F6368',fontSize:11} },
-      yAxis: { type:'category', data:pgChartData.map(x=>x.name), axisLine:{show:false}, axisTick:{show:false}, axisLabel:{color:'#202124',fontWeight:600,fontSize:12.5} },
+      yAxis: { type:'category', triggerEvent:true, data:pgChartData.map(x=>x.name), axisLine:{show:false}, axisTick:{show:false}, axisLabel:{color:'#202124',fontWeight:500,fontSize:12} },
       series: [{
-        type:'bar', barWidth:16, showBackground:true, backgroundStyle:{color:'#F1F3F4',borderRadius:5},
+        type:'bar', barWidth:15, showBackground:true, backgroundStyle:{color:'#F1F3F4',borderRadius:5},
         label:{show:true,position:'right',fontWeight:700,fontSize:11.5,color:'#202124',formatter:'{c}'},
         markLine:{silent:true,symbol:'none',lineStyle:{color:'#0F9D58',type:'dashed',width:1.2},label:{formatter:'80',position:'end',color:'#0F9D58',fontSize:11,fontWeight:700},data:[{xAxis:80}]},
         data: pgChartData.map(x => ({ value:x.score, pgId:x.id, itemStyle:{borderRadius:5,color:scColor(x.score)} }))
       }]
-    }, p => { if(p.data && p.data.pgId) jumpTo('page_group', p.data.pgId); });
-    document.querySelectorAll('[data-open-pg]').forEach(el => el.onclick = () => { if(!hasTextSelection()) jumpTo('page_group', el.dataset.openPg); });
+    }, p => {
+      if(p.data && p.data.pgId){ jumpTo('page_group', p.data.pgId); return; }
+      if(p.componentType === 'yAxis' && p.value){
+        const hit = pgChartData.find(x => x.name === p.value);
+        if(hit) jumpTo('page_group', hit.id);
+      }
+    });
 
     const sortedAreas = SEED.areas.map(a => ({ id:a.id, name:`${a.num}. ${AREA_SHORT[a.id]}`, score:tm.byArea[a.id].score!=null?Math.round(tm.byArea[a.id].score):0, b:tm.byArea[a.id] })).sort((x,y)=>y.score-x.score);
     mountChart('ecAreasBar', {
