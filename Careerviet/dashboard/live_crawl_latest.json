@@ -1,18 +1,20 @@
 {
-  "crawled_at": "2026-12-17 21:59:37 ICT",
-  "duration_sec": 2.3,
+  "crawled_at": "2026-12-18 10:04:14 ICT",
+  "duration_sec": 16.0,
   "schedule": "Chủ Nhật 23:59 ICT (00:00 Thứ Hai hằng tuần)",
   "robots": {
     "status": 200,
-    "ms": 73,
+    "ms": 100,
     "bytes": 1373,
+    "sha256": "b2cc135d1411",
     "disallow_count": 23,
     "sitemaps": [
       "https://careerviet.vn/sitemap/sitemap.xml"
     ],
     "blocks_rsc": true,
     "blocks_resume": true,
-    "blocks_ai_all": false
+    "blocks_ai_all": false,
+    "preview": "User-agent: CCBot\nUser-agent: Amazonbot\nUser-agent: Bytespider\nUser-agent: Diffbot\nUser-agent: ia_archiver\nUser-agent: YouBot\nDisallow: /\nUser-agent: *\nDisallow: /qckiemviec/\nDisallow: /vi/jobseekers/jobs/save\nDisallow: /en/jobseekers/jobs/save\nDisallow: /counter/*\nDisallow: /en/jobseekers/jobs/print?id=*\nDisallow: /vi/jobseekers/jobs/print?id=*\nDisallow: /check-matching\nDisallow: /detail-matching\nDisallow: /jobseekers/check-apply-job?lst_id=*\nDisallow: /jobseekers/check-save-job?lst_id=*\nDisallow: /vi/jobseekers/jobs/exportjobpdf*\nDisallow: /vi/employers/popup/resumeinfo*\nDisallow: /en/employers/popup/resumeinfo*\nDisallow: /en/resume-search/*\nDisallow: /vi/tim-ung-vien/*\nDisallow: /en/jobseekers/jobs/logapplyoutsite*\nDisallow: /vi/jobseekers/jobs/logapplyoutsite*\nDisallow: /*_rsc=\nAllow: /api/keyword-display\nAllow: /api/title-keywords\nDisallow: /api/*\nDisallow: /vi/jobs/*"
   },
   "sitemaps": {
     "files": [
@@ -21,118 +23,124 @@
         "status": 404,
         "urls": 0,
         "lastmod": "—",
-        "ms": 149
+        "ms": 144
       },
       {
         "url": "https://careerviet.vn/sitemap/sitemap.xml",
         "status": 200,
         "urls": 13,
-        "lastmod": "2026-12-17",
+        "lastmod": "2026-12-18",
         "ms": 57
       },
       {
         "url": "https://careerviet.vn/sitemap/searchjob.xml",
         "status": 200,
         "urls": 350,
-        "lastmod": "2026-12-17",
-        "ms": 170
+        "lastmod": "2026-12-18",
+        "ms": 270
       },
       {
         "url": "https://careerviet.vn/sitemap/searchjob_custom.xml",
         "status": 200,
         "urls": 602,
-        "lastmod": "2026-12-17",
-        "ms": 105
+        "lastmod": "2026-12-18",
+        "ms": 279
       },
       {
         "url": "https://careerviet.vn/sitemap/searchresume.xml",
         "status": 200,
         "urls": 228,
-        "lastmod": "2026-12-17",
-        "ms": 174
+        "lastmod": "2026-12-18",
+        "ms": 284
       },
       {
         "url": "https://careerviet.vn/sitemap/employer.xml",
         "status": 200,
         "urls": 1000,
-        "lastmod": "2026-12-17",
-        "ms": 230
+        "lastmod": "2026-12-18",
+        "ms": 126
       },
       {
         "url": "https://careerviet.vn/sitemap/taletcommunity.xml",
         "status": 200,
         "urls": 2026,
-        "lastmod": "2026-12-17",
-        "ms": 254
+        "lastmod": "2026-12-18",
+        "ms": 508
       },
       {
         "url": "https://careerviet.vn/sitemap/thehiringsite.xml",
         "status": 200,
         "urls": 2008,
-        "lastmod": "2026-12-17",
-        "ms": 301
+        "lastmod": "2026-12-18",
+        "ms": 1200
       },
       {
         "url": "https://careerviet.vn/sitemap/job_vi_0.xml",
         "status": 200,
-        "urls": 5267,
-        "lastmod": "2026-12-17",
-        "ms": 192
+        "urls": 5198,
+        "lastmod": "2026-12-18",
+        "ms": 340
       },
       {
         "url": "https://careerviet.vn/sitemap/job_en_0.xml",
         "status": 200,
-        "urls": 5267,
-        "lastmod": "2026-12-17",
-        "ms": 276
+        "urls": 5198,
+        "lastmod": "2026-12-18",
+        "ms": 400
       },
       {
         "url": "https://careerviet.vn/sitemap/job_vi_1.xml",
         "status": 200,
-        "urls": 5267,
-        "lastmod": "2026-12-17",
-        "ms": 177
+        "urls": 5197,
+        "lastmod": "2026-12-18",
+        "ms": 237
       },
       {
         "url": "https://careerviet.vn/sitemap/job_en_1.xml",
         "status": 200,
-        "urls": 5267,
-        "lastmod": "2026-12-17",
-        "ms": 179
+        "urls": 5197,
+        "lastmod": "2026-12-18",
+        "ms": 432
       },
       {
         "url": "https://careerviet.vn/sitemap/job_vi_2.xml",
         "status": 200,
-        "urls": 5260,
-        "lastmod": "2026-12-17",
-        "ms": 210
+        "urls": 5190,
+        "lastmod": "2026-12-18",
+        "ms": 254
       },
       {
         "url": "https://careerviet.vn/sitemap/job_en_2.xml",
         "status": 200,
-        "urls": 5260,
-        "lastmod": "2026-12-17",
-        "ms": 230
+        "urls": 5190,
+        "lastmod": "2026-12-18",
+        "ms": 251
       },
       {
         "url": "https://careerviet.vn/sitemap/job_current_date.xml",
         "status": 200,
-        "urls": 628,
-        "lastmod": "2026-12-17",
-        "ms": 121
+        "urls": 120,
+        "lastmod": "2026-12-18",
+        "ms": 306
       }
     ],
     "total_files": 15,
-    "total_urls": 38430,
+    "total_urls": 37504,
     "blog_sample_checked": 10,
-    "blog_sample_non200": []
+    "blog_sample_non200": [
+      {
+        "url": "https://careerviet.vn/vi/talentcommunity/thang-tien-su-nghiep/phu-nu",
+        "status": 0,
+        "location": ""
+      }
+    ]
   },
   "pages_summary": {
     "total": 21,
     "ok_200": 20,
-    "avg_ms": 121,
-    "avg_html_kb": 961.0,
-    "max_html_kb": 1150.5
+    "avg_ms": 382,
+    "avg_html_kb": 962.5,
+    "max_html_kb": 1151.7
   },
   "pages": [
     {
@@ -142,8 +150,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/",
-      "ms": 75,
-      "html_kb": 843.6,
+      "ms": 120,
+      "html_kb": 843.5,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/",
@@ -165,8 +173,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html",
-      "ms": 79,
-      "html_kb": 1031.3,
+      "ms": 147,
+      "html_kb": 1038.5,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html",
@@ -188,7 +196,7 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/vi/talentcommunity",
-      "ms": 64,
+      "ms": 167,
       "html_kb": 1006.3,
       "meta_robots": "index, follow",
       "is_noindex": false,
@@ -210,7 +218,7 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/tinh-luong-gross-net",
-      "ms": 111,
+      "ms": 202,
       "html_kb": 752.6,
       "meta_robots": "index, follow",
       "is_noindex": false,
@@ -232,7 +240,7 @@
       "initial_status": 308,
       "final_status": 200,
       "final_url": "https://careerviet.vn/nha-tuyen-dung",
-      "ms": 157,
+      "ms": 215,
       "html_kb": 678.9,
       "meta_robots": "noindex, nofollow",
       "is_noindex": true,
@@ -254,8 +262,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
-      "ms": 91,
-      "html_kb": 1030.4,
+      "ms": 155,
+      "html_kb": 1037.2,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
@@ -277,8 +285,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ha-noi-l4-vi.html",
-      "ms": 91,
-      "html_kb": 1067.4,
+      "ms": 474,
+      "html_kb": 1079.4,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/ha-noi-l4-vi.html",
@@ -300,8 +308,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/hai-duong-l320-vi.html",
-      "ms": 96,
-      "html_kb": 1054.9,
+      "ms": 104,
+      "html_kb": 1053.4,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/hai-duong-l320-vi.html",
@@ -323,8 +331,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-c2-vi.html",
-      "ms": 71,
-      "html_kb": 1082.7,
+      "ms": 117,
+      "html_kb": 1082.4,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-c2-vi.html",
@@ -346,13 +354,13 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-c31-vi.html",
-      "ms": 99,
-      "html_kb": 1150.5,
+      "ms": 572,
+      "html_kb": 1151.7,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-c31-vi.html",
       "h1_count": 2,
-      "h1_kb": 73.8,
+      "h1_kb": 73.3,
       "schema_types": [
         "BreadcrumbList",
         "WebSite"
@@ -369,8 +377,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html",
-      "ms": 95,
-      "html_kb": 1053.1,
+      "ms": 666,
+      "html_kb": 1053.6,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html",
@@ -382,7 +390,7 @@
       ],
       "bc_missing_last_url": true,
       "jp_missing_street": false,
-      "ssr_links": 305,
+      "ssr_links": 303,
       "has_gross_net_link": true
     },
     {
@@ -392,8 +400,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/san-xuat-van-hanh-san-xuat-tai-binh-duong-c25l61-vi.html",
-      "ms": 95,
-      "html_kb": 965.0,
+      "ms": 428,
+      "html_kb": 962.6,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/san-xuat-van-hanh-san-xuat-tai-binh-duong-c25l61-vi.html",
@@ -415,8 +423,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/nhan-vien-kinh-doanh-k-vi.html",
-      "ms": 78,
-      "html_kb": 991.8,
+      "ms": 93,
+      "html_kb": 992.1,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/nhan-vien-kinh-doanh-k-vi.html",
@@ -438,8 +446,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ke-toan-tong-hop-k-vi.html",
-      "ms": 83,
-      "html_kb": 992.6,
+      "ms": 597,
+      "html_kb": 993.8,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/ke-toan-tong-hop-k-vi.html",
@@ -461,8 +469,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/masan-consumer-k-vi.html",
-      "ms": 77,
-      "html_kb": 865.8,
+      "ms": 450,
+      "html_kb": 866.5,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/masan-consumer-k-vi.html",
@@ -484,7 +492,7 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/sabeco-k-vi.html",
-      "ms": 76,
+      "ms": 634,
       "html_kb": 828.9,
       "meta_robots": "index, follow",
       "is_noindex": false,
@@ -507,8 +515,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/thuc-tap-sinh-k-vi.html",
-      "ms": 72,
-      "html_kb": 1043.2,
+      "ms": 635,
+      "html_kb": 1042.0,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/thuc-tap-sinh-k-vi.html",
@@ -530,7 +538,7 @@
       "initial_status": 404,
       "final_status": 404,
       "final_url": "https://careerviet.vn/sitemap.xml",
-      "ms": 194,
+      "ms": 162,
       "html_kb": 0.0,
       "meta_robots": "",
       "is_noindex": false,
@@ -550,8 +558,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-trang-2-vi.html",
-      "ms": 58,
-      "html_kb": 967.7,
+      "ms": 791,
+      "html_kb": 970.4,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
@@ -563,7 +571,7 @@
       ],
       "bc_missing_last_url": true,
       "jp_missing_street": false,
-      "ssr_links": 269,
+      "ssr_links": 267,
       "has_gross_net_link": true
     },
     {
@@ -573,8 +581,8 @@
       "initial_status": 200,
       "final_status": 200,
       "final_url": "https://careerviet.vn/jobs/ho-chi-minh-l8-en.html",
-      "ms": 64,
-      "html_kb": 806.7,
+      "ms": 389,
+      "html_kb": 809.6,
       "meta_robots": "index, follow",
       "is_noindex": false,
       "canonical": "https://careerviet.vn/jobs/ho-chi-minh-l8-en.html",
@@ -596,7 +604,7 @@
       "initial_status": 307,
       "final_status": 200,
       "final_url": "https://careerviet.vn/vi/talentcommunity",
-      "ms": 787,
+      "ms": 685,
       "html_kb": 1006.3,
       "meta_robots": "index, follow",
       "is_noindex": false,
@@ -622,7 +630,17 @@
       "severity": "High",
       "title": "Đường dẫn gốc /sitemap.xml vẫn trả HTTP 404",
       "impact": "Crawler mặc định truy cập /sitemap.xml nhận 404 thay vì chuyển hướng sang /sitemap/sitemap.xml",
-      "evidence": "Live check: https://careerviet.vn/sitemap.xml → HTTP 404 (149 ms)"
+      "evidence": "Live check: https://careerviet.vn/sitemap.xml → HTTP 404 (144 ms)"
+    },
+    {
+      "id": "AUTO-SM-BLOG307",
+      "category": "sitemaps",
+      "area": "sitemap",
+      "prio": "P0",
+      "severity": "Critical",
+      "title": "Sitemap Blog (taletcommunity.xml) lẫn 1/10 URL mẫu trả 0 (không phải 200)",
+      "impact": "Lãng phí crawl budget vào URL chuyển hướng 307/308 ngay trong Sitemap gửi Google",
+      "evidence": "Mẫu lỗi: https://careerviet.vn/vi/talentcommunity/thang-tien-su-nghiep/phu-nu → HTTP 0 (Location: —)"
     },
     {
       "id": "AUTO-RB-CONFLICT",

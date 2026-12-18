@@ -1,0 +1,29 @@
+[
+  {
+    "run_num": 1,
+    "crawled_at": "2026-12-18 10:04:14 ICT",
+    "duration_sec": 16.0,
+    "robots_sha256": "b2cc135d1411",
+    "robots_status": 200,
+    "robots_disallows": 23,
+    "sitemap_files": 15,
+    "sitemap_urls": 37504,
+    "pages_ok": 20,
+    "pages_total": 21,
+    "avg_ms": 382,
+    "avg_html_kb": 962.5,
+    "finding_ids": [
+      "AUTO-SM-404",
+      "AUTO-SM-BLOG307",
+      "AUTO-RB-CONFLICT",
+      "AUTO-IDX-SOFT404",
+      "AUTO-CR-PAGCAN",
+      "AUTO-IDX-NOINDEX",
+      "AUTO-SCH-H1",
+      "AUTO-SCH-BC",
+      "AUTO-PSI-LOW"
+    ],
+    "p0_count": 7,
+    "p1_count": 2
+  }
+]

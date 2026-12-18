@@ -10,6 +10,7 @@ Zero external dependencies required (uses Python stdlib only for ultra-fast CI r
 import concurrent.futures
 import datetime
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -24,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_JSON = ROOT / "Careerviet" / "dashboard" / "live_crawl_latest.json"
+OUT_HIST = ROOT / "Careerviet" / "dashboard" / "live_crawl_history.json"
 UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
 CTX = ssl.create_default_context()
 
@@ -113,15 +115,18 @@ def audit_robots():
     blocks_rsc = any("_rsc" in d for d in disallows)
     blocks_resume = any("/tim-ung-vien" in d for d in disallows)
     blocks_ai = any(bot in r["text"].lower() and "disallow: /" in r["text"].lower() for bot in ["gptbot", "claudebot"])
+    sha = hashlib.sha256((r["text"] or "").encode("utf-8")).hexdigest()[:12]
     return {
         "status": r["status"],
         "ms": r["ms"],
         "bytes": r["bytes"],
+        "sha256": sha,
         "disallow_count": len(disallows),
         "sitemaps": sitemaps,
         "blocks_rsc": blocks_rsc,
         "blocks_resume": blocks_resume,
         "blocks_ai_all": blocks_ai,
+        "preview": "\n".join(lines[:30]),
     }
 
 
@@ -533,6 +538,38 @@ def main():
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote {OUT_JSON} ({OUT_JSON.stat().st_size:,} bytes)")
+
+    # Maintain rolling 12-run history for Crawl Diff & Regression tracking
+    hist = []
+    if OUT_HIST.exists():
+        try:
+            hist = json.loads(OUT_HIST.read_text(encoding="utf-8"))
+            if not isinstance(hist, list):
+                hist = []
+        except Exception:
+            hist = []
+    run_num = (hist[-1].get("run_num", 0) + 1) if hist else 1
+    run_entry = {
+        "run_num": run_num,
+        "crawled_at": ict_now,
+        "duration_sec": payload["duration_sec"],
+        "robots_sha256": robots["sha256"],
+        "robots_status": robots["status"],
+        "robots_disallows": robots["disallow_count"],
+        "sitemap_files": sitemaps["total_files"],
+        "sitemap_urls": sitemaps["total_urls"],
+        "pages_ok": payload["pages_summary"]["ok_200"],
+        "pages_total": payload["pages_summary"]["total"],
+        "avg_ms": payload["pages_summary"]["avg_ms"],
+        "avg_html_kb": payload["pages_summary"]["avg_html_kb"],
+        "finding_ids": [f["id"] for f in findings],
+        "p0_count": sum(1 for f in findings if f["prio"] == "P0"),
+        "p1_count": sum(1 for f in findings if f["prio"] == "P1"),
+    }
+    hist.append(run_entry)
+    hist = hist[-12:]
+    OUT_HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Updated {OUT_HIST} (total runs: {len(hist)}, latest: Run #{run_num})")
 
 
 if __name__ == "__main__":
