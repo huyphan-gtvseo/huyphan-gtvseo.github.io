@@ -965,6 +965,96 @@
     border-color:#E6EBF2;
   }
 
+
+  /* ── COMPREHENSIVE MOBILE & TABLET RESPONSIVE POLISH (360px · 390px · 768px) ── */
+  .tw{-webkit-overflow-scrolling:touch}
+  @media(max-width:768px){
+    .content,.page-body,#viewRoot{max-width:100%}
+    .topbar{padding:0 12px;gap:8px;height:54px}
+    #tbBreadcrumb,.topbar .breadcrumb,.topbar .spacer{display:none !important}
+    #btnMenu,.btn-top-scan,.topbar .dd{flex-shrink:0}
+    .topbar .search-wrap{flex:1;min-width:0;width:auto !important;max-width:none}
+    .topbar .search-in{width:100% !important;min-width:0;font-size:12.5px;padding:6px 8px 6px 28px}
+    .btn-top-scan{padding:6px 10px;font-size:12px;white-space:nowrap}
+    #btnTools{padding:6px 9px;font-size:12px;white-space:nowrap}
+    .card-hd{padding:12px 14px;flex-wrap:wrap;gap:8px}
+    .card-hd h2{font-size:14px}
+    .card-body{padding:12px 14px !important}
+    .card-foot-bar{padding:10px 14px;flex-wrap:wrap;gap:8px}
+    .drawer{width:100vw !important;max-width:100vw !important}
+    .mod-bd{padding:10px}
+    .mod-card,.mod-card.wide{max-width:100%;max-height:92vh;display:flex;flex-direction:column}
+    .mod-body{overflow-y:auto;padding:12px 14px}
+    .mod-ft{padding:10px 14px;flex-wrap:wrap}
+    .cr-shot-row{flex-direction:column;align-items:stretch;gap:8px}
+    .cr-shot-thumb{width:100%;height:140px}
+    .cr-meta-bar{flex-direction:column;align-items:flex-start;gap:8px}
+    .cr-item{grid-template-columns:20px minmax(0,1fr);gap:8px;padding:10px}
+    .cr-item-top{flex-direction:column;align-items:flex-start;gap:6px}
+  }
+  @media(max-width:640px){
+    .main{padding:0}
+    .wrap,.page,#viewRoot{padding:12px 10px 28px}
+    .ov-fbar-top{justify-content:stretch;margin-bottom:10px}
+    .gsc-fbar{width:100%;justify-content:flex-start;padding:8px 10px;gap:6px;margin-bottom:10px}
+    .gsc-dgrp{max-width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .gsc-dgrp::-webkit-scrollbar{display:none}
+    .gsc-dbtn{padding:5px 8px;font-size:11.5px;flex-shrink:0}
+    .gsc-fsep{display:none}
+    .gsc-fbtn{padding:5px 9px;font-size:11.5px}
+    .gsc-fpop,.gsc-fpop.right{position:fixed;left:12px;right:12px;top:auto;bottom:16px;min-width:0;max-width:calc(100vw - 24px);z-index:240;box-shadow:0 16px 40px rgba(15,23,42,.28)}
+    .ov-hero-v23{padding:14px 12px;gap:14px;margin-bottom:12px}
+    .ov-hero-v23 .exec-gauge{padding:2px 0 12px}
+    .ov-hero-v23 .exec-gauge .eg-chart{width:180px;height:152px}
+    .ov-tech-title{font-size:14.5px}
+    /* Keep 4 KPI boxes in crisp 2x2 grid on phones instead of 4 tall stacked rows */
+    .ov-tech-4{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px}
+    .ov-tcard{padding:11px 12px;gap:6px}
+    .ov-tcard-top{font-size:11.5px}
+    .ov-tcard-val{font-size:23px}
+    .sig-grid-6{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+    .sig-grid-6 .ov-r1-card{padding:11px 12px;gap:6px}
+    .sig-grid-6 .ov-r1-val{font-size:20px}
+    .ov-r1-d{font-size:11px}
+    .grid2,.grid2-w,.grid3,.grid4{grid-template-columns:1fr;gap:12px}
+    .ec-box{height:230px}
+    .ec-box.sm{height:215px}
+    /* CRV Backlog Hub cards stack cleanly on mobile */
+    .bl-hub-sum{padding:14px 12px;gap:12px}
+    .bl-hub-sum-hd h2{font-size:14.5px}
+    .bl-hub-card{flex-direction:column;align-items:stretch;gap:10px;padding:14px 12px}
+    .bl-hub-left{gap:10px;align-items:flex-start}
+    .bl-hub-ico{width:34px;height:34px;font-size:15px}
+    .bl-hub-title{font-size:14px}
+    .bl-hub-meta{font-size:12px}
+    .bl-hub-right{justify-content:space-between;border-top:1px solid #EDF1F6;padding-top:9px;width:100%}
+    .bl-back-bar{padding:10px 12px;gap:8px}
+    .sm-filter-bar{padding:10px 12px}
+    .sm-filter-bar .search-in{width:100% !important}
+    .pg-hero{padding:14px 12px;gap:14px}
+    .pg-pills{gap:5px}
+    .pg-pill{padding:4px 9px;font-size:11.5px}
+    /* GSC scorecards & PSI panels */
+    .gsc-scores{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+    .gsc-sc{padding:12px 10px}
+    .gsc-sc .gs-val{font-size:22px}
+    .subtabs{gap:2px;padding:0 4px}
+    .subtab{padding:8px 10px;font-size:12.5px}
+    .toolbar,.filter-bar{padding:10px 12px;gap:8px;flex-wrap:wrap}
+    .seg-tabs,.tab-strip{flex-wrap:wrap}
+    .psi-row-hd{padding:10px 12px;flex-wrap:wrap;gap:8px}
+    .psi-panel{padding:12px}
+    .robots-bar{padding:10px 12px}
+    .pager{padding:10px 12px;font-size:12px}
+  }
+  @media(max-width:380px){
+    .topbar{padding:0 8px;gap:5px}
+    .btn-top-scan{padding:5px 8px;font-size:11.5px}
+    #btnTools{padding:5px 7px;font-size:11.5px}
+    .ov-tcard-val{font-size:21px}
+    .sig-grid-6 .ov-r1-val{font-size:19px}
+  }
+
 </style>
 </head>
 <body>
@@ -1102,6 +1192,12 @@
     disposeChartEl(elId);
     const inst = echarts.init(el, null, { renderer: 'svg' });
     const merged = Object.assign({ textStyle: { fontFamily: FONT_FAMILY } }, option);
+    const patchAxis = ax => {
+      if(!ax || typeof ax !== 'object') return ax;
+      return Object.assign({}, ax, { axisLabel: Object.assign({ hideOverlap: true }, ax.axisLabel || {}) });
+    };
+    if(Array.isArray(merged.xAxis)) merged.xAxis = merged.xAxis.map(patchAxis);
+    else if(merged.xAxis) merged.xAxis = patchAxis(merged.xAxis);
     if(_sameRouteRender){
       merged.animation = false;
       if(Array.isArray(merged.series)){
