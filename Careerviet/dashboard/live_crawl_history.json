@@ -25,5 +25,58 @@
     ],
     "p0_count": 7,
     "p1_count": 2
+  },
+  {
+    "run_num": 2,
+    "crawled_at": "2026-12-18 10:54:26 ICT",
+    "duration_sec": 6.5,
+    "robots_sha256": "b2cc135d1411",
+    "robots_status": 200,
+    "robots_disallows": 23,
+    "sitemap_files": 15,
+    "sitemap_urls": 37536,
+    "pages_ok": 20,
+    "pages_total": 21,
+    "avg_ms": 425,
+    "avg_html_kb": 961.5,
+    "finding_ids": [
+      "AUTO-SM-404",
+      "AUTO-RB-CONFLICT",
+      "AUTO-CR-TTFB",
+      "AUTO-IDX-SOFT404",
+      "AUTO-CR-PAGCAN",
+      "AUTO-IDX-NOINDEX",
+      "AUTO-SCH-H1",
+      "AUTO-SCH-BC",
+      "AUTO-PSI-LOW"
+    ],
+    "p0_count": 6,
+    "p1_count": 3
+  },
+  {
+    "run_num": 3,
+    "crawled_at": "2026-12-18 10:56:28 ICT",
+    "duration_sec": 3.5,
+    "robots_sha256": "b2cc135d1411",
+    "robots_status": 200,
+    "robots_disallows": 23,
+    "sitemap_files": 15,
+    "sitemap_urls": 37536,
+    "pages_ok": 20,
+    "pages_total": 21,
+    "avg_ms": 120,
+    "avg_html_kb": 961.5,
+    "finding_ids": [
+      "AUTO-SM-404",
+      "AUTO-RB-CONFLICT",
+      "AUTO-IDX-SOFT404",
+      "AUTO-CR-PAGCAN",
+      "AUTO-IDX-NOINDEX",
+      "AUTO-SCH-H1",
+      "AUTO-SCH-BC",
+      "AUTO-PSI-LOW"
+    ],
+    "p0_count": 6,
+    "p1_count": 2
   }
 ]

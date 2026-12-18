@@ -130,13 +130,56 @@ def audit_robots():
     }
 
 
+def classify_url_intent(url: str, sm_url: str = "") -> str:
+    u = url.lower()
+    sm = sm_url.lower()
+    if "/tim-ung-vien" in u or "searchresume" in sm:
+        if "/noi-lam-viec/" in u: return "Resume × Location"
+        if "/nganh-nghe/" in u: return "Resume × Industry"
+        return "Resume Search"
+    if "/hiringsite" in u or "/thehiringsite" in u or "hiringsite" in sm:
+        if u.endswith(".html"): return "Hiring Site — Article"
+        return "Hiring Site — Category"
+    if "/talentcommunity" in u or "taletcommunity" in sm:
+        if "/tag/" in u: return "Blog — Tag"
+        if u.endswith(".html"): return "Blog — Article"
+        return "Blog — Category"
+    if "/nha-tuyen-dung" in u or "employer.xml" in sm:
+        return "Company / Recruiter"
+    if "/en/search-job/" in u:
+        return "Job Detail (EN)"
+    if "/vi/tim-viec-lam/" in u:
+        return "Job Detail (VI)"
+    if "/jobs/" in u or "job_en_" in sm:
+        if re.search(r"\.[a-z0-9]{6,}\.html$", u): return "Job Detail (EN)"
+        if re.search(r"-c\d+l\d+-en\.html", u): return "Job × Industry × Location (EN)"
+        if re.search(r"-c\d+-en\.html", u): return "Job × Industry (EN)"
+        if re.search(r"-l\d+-en\.html", u): return "Job × Location (EN)"
+        if re.search(r"-k-en\.html", u): return "Job × Title / Company (EN)"
+        return "Job Listing (EN)"
+    if "/viec-lam/" in u:
+        if re.search(r"\.[a-z0-9]{6,}\.html$", u): return "Job Detail (VI)"
+        if re.search(r"-c\d+l\d+-vi\.html", u): return "Job × Industry × Location"
+        if re.search(r"-c\d+-vi\.html", u): return "Job × Industry"
+        if re.search(r"-kl\d+-vi\.html", u): return "Job × Title × Location"
+        if re.search(r"-l\d+-vi\.html", u): return "Job × Location"
+        if re.search(r"(thuc-tap|part-time|remote|ban-thoi-gian|online|freelance|tai-nha|thoi-vu)", u): return "Job × Work mode"
+        if re.search(r"-k-vi\.html", u): return "Job × Title / Company"
+        return "Job Listing — Hub"
+    if "job_vi_" in sm:
+        return "Job Detail (VI)"
+    if "job_en_" in sm:
+        return "Job Detail (EN)"
+    return "Core / Other"
+
+
 def audit_sitemaps(robots_info):
     idx_url = "https://careerviet.vn/sitemap/sitemap.xml"
     r_idx = fetch_raw(idx_url, follow=True)
     results = []
     # Check legacy /sitemap.xml
     r_leg = fetch_raw("https://careerviet.vn/sitemap.xml", follow=False)
-    results.append({"url": "https://careerviet.vn/sitemap.xml", "status": r_leg["status"], "urls": 0, "lastmod": "—", "ms": r_leg["ms"]})
+    results.append({"url": "https://careerviet.vn/sitemap.xml", "status": r_leg["status"], "urls": 0, "lastmod": "—", "ms": r_leg["ms"], "intent_counts": {}, "sample_urls": []})
 
     child_urls = []
     if r_idx["status"] == 200 and r_idx["text"]:
@@ -150,7 +193,7 @@ def audit_sitemaps(robots_info):
                     child_urls.append((loc, lm))
         except Exception:
             pass
-    results.append({"url": idx_url, "status": r_idx["status"], "urls": len(child_urls), "lastmod": datetime.date.today().isoformat(), "ms": r_idx["ms"]})
+    results.append({"url": idx_url, "status": r_idx["status"], "urls": len(child_urls), "lastmod": datetime.date.today().isoformat(), "ms": r_idx["ms"], "intent_counts": {"Sitemap Index": len(child_urls)}, "sample_urls": [{"url": u, "lastmod": lm or "—", "intent": "Sitemap Child"} for u, lm in child_urls]})
 
     blog_sample_urls = []
 
@@ -159,12 +202,43 @@ def audit_sitemaps(robots_info):
         rc = fetch_raw(loc, follow=True, timeout=20)
         cnt = 0
         sample = []
+        sample_urls = []
+        intent_counts = {}
         if rc["status"] == 200 and rc["text"]:
-            locs = re.findall(r"<loc>([^<]+)</loc>", rc["text"])
-            cnt = len(locs)
+            url_blocks = re.findall(r"<url>(.*?)</url>", rc["text"], re.S)
+            all_entries = []
+            if url_blocks:
+                cnt = len(url_blocks)
+                for blk in url_blocks:
+                    ml = re.search(r"<loc>([^<]+)</loc>", blk)
+                    if not ml: continue
+                    u = ml.group(1).strip()
+                    md = re.search(r"<lastmod>([^<]+)</lastmod>", blk)
+                    ulm = md.group(1).strip()[:10] if md else (lm or "—")
+                    it = classify_url_intent(u, loc)
+                    intent_counts[it] = intent_counts.get(it, 0) + 1
+                    all_entries.append({"url": u, "lastmod": ulm, "intent": it})
+            else:
+                locs = re.findall(r"<loc>([^<]+)</loc>", rc["text"])
+                cnt = len(locs)
+                for u in locs:
+                    it = classify_url_intent(u, loc)
+                    intent_counts[it] = intent_counts.get(it, 0) + 1
+                    all_entries.append({"url": u, "lastmod": lm or "—", "intent": it})
+            # Stratified sample up to 60 URLs so every Intent group has real examples
+            if len(all_entries) <= 60:
+                sample_urls = all_entries
+            else:
+                by_it = {}
+                for e in all_entries:
+                    by_it.setdefault(e["intent"], []).append(e)
+                per_it = max(8, 60 // max(1, len(by_it)))
+                for it_name, arr in by_it.items():
+                    sample_urls.extend(arr[:per_it])
+                sample_urls = sample_urls[:60]
             if "taletcommunity" in loc or "blog" in loc:
-                sample = locs[:12]
-        return {"url": loc, "status": rc["status"], "urls": cnt, "lastmod": lm or "—", "ms": rc["ms"], "sample": sample}
+                sample = [x["url"] for x in all_entries[:12]]
+        return {"url": loc, "status": rc["status"], "urls": cnt, "lastmod": lm or "—", "ms": rc["ms"], "intent_counts": intent_counts, "sample_urls": sample_urls, "sample": sample}
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
         for res in ex.map(check_child, child_urls):
