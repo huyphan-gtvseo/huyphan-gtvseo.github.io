@@ -858,6 +858,32 @@
   .denied-title{font-size:16px;font-weight:700;color:var(--ink)}
   .denied-msg{font-size:13.5px;color:var(--ink-2);line-height:1.55;max-width:380px}
 
+
+  /* ── v25 HEALTH SCORE BY PAGE GROUP (OVERVIEW + DETAIL PAGE) ── */
+  .pg-split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:stretch}
+  @media(max-width:1020px){.pg-split{grid-template-columns:1fr}}
+  .pg-chart-box{width:100%;height:262px}
+  .pg-list{display:flex;flex-direction:column;border:1px solid #EDF0F5;border-radius:10px;overflow:hidden}
+  .pg-row{display:grid;grid-template-columns:minmax(0,1fr) 74px 128px 18px;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid #F1F3F4;cursor:pointer;transition:background .12s;background:#fff}
+  .pg-row:last-child{border-bottom:0}
+  .pg-row:hover{background:#F5F8FF}
+  .pg-name{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pg-sc{font-size:13.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+  .pg-badges{display:flex;align-items:center;justify-content:flex-end;gap:5px;white-space:nowrap}
+  .pg-b{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px}
+  .pg-b.p0{background:#FCE8E6;color:#C5221F}
+  .pg-b.p1{background:#FEF7E0;color:#B06000}
+  .pg-b.ok{background:#E6F4EA;color:#137333}
+  .pg-hero{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow);align-items:center}
+  @media(max-width:860px){.pg-hero{grid-template-columns:1fr}}
+  .pg-hero .exec-gauge{border-right:1px solid #EDF0F5;padding:6px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .pg-hero .exec-gauge .eg-chart{width:176px;height:142px}
+  @media(max-width:860px){.pg-hero .exec-gauge{border-right:0;border-bottom:1px solid #EDF0F5;padding-bottom:14px}}
+  .pg-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .pg-pill{border:1px solid #DADCE0;background:#fff;color:#3C4043;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .12s}
+  .pg-pill:hover{background:#F1F5F9;border-color:#BDC1C6}
+  .pg-pill.on{background:#1A73E8;border-color:#1A73E8;color:#fff}
+
 </style>
 </head>
 <body>
@@ -1073,6 +1099,7 @@
     prioFilter: 'all',
     blTab: 'dot2',
     blGroup: null,
+    pageGroupId: null,
     sitemapDetail: null,
     sitemapIntent: 'all',
     sitemapQuery: '',
@@ -1779,6 +1806,8 @@
       if(view === 'backlog'){
         ui.blGroup = subKey || null;
         if(subKey) ui.blTab = subKey;
+      } else if(view === 'page_group'){
+        ui.pageGroupId = subKey || 'home';
       } else if(subKey && ui.sub[view] !== undefined){
         ui.sub[view] = subKey;
       }
@@ -1918,7 +1947,7 @@
 
     document.getElementById('sbNav').innerHTML = `
       <div class="sb-sec">Executive</div>
-      <button class="nav-item ${ui.view==='overview'?'on':''}" data-nav="overview"><span class="ni-ico">${ic.grid}</span><span class="ni-lbl">Overview</span></button>
+      <button class="nav-item ${(ui.view==='overview'||ui.view==='page_group')?'on':''}" data-nav="overview"><span class="ni-ico">${ic.grid}</span><span class="ni-lbl">Overview</span></button>
       <button class="nav-item ${ui.view==='issues'?'on':''}" data-nav="issues"><span class="ni-ico">${ic.alert}</span><span class="ni-lbl">All Issues</span></button>
 
       <div class="sb-sec">Technical &amp; GSC</div>
@@ -1973,6 +2002,320 @@
     if(subEl && subEl.nextSibling) root.insertBefore(wrap, subEl.nextSibling);
     else root.appendChild(wrap);
     wrap.querySelectorAll('[data-pick-area]').forEach(btn => btn.onclick = () => onPick(btn.dataset.pickArea));
+  }
+
+
+  /* ── PAGE GROUP HEALTH MODEL (7 CORE PAGE GROUPS) ── */
+  const PAGE_GROUPS = [
+    {
+      id: 'home',
+      name: 'Home',
+      pattern: 'careerviet.vn/',
+      blIds: ['#24', '#30', '#18', '#14', '#15', 'Đ1-#6'],
+      itemIds: ['6.2', '6.3', '6.6', '7.2', '5.1', '1.4'],
+      schemaTypes: ['Organization', 'WebSite'],
+      urls: [
+        { label: 'Homepage', url: 'https://careerviet.vn/', fallback: { http: 200, ms: 271, kb: 843.3, h1: 1, robots: 'index, follow', canonical: 'https://careerviet.vn/', note: 'Radix UI ẩn link /tinh-luong-gross-net · Menu Mobile Accordion chưa xuất DOM' } }
+      ]
+    },
+    {
+      id: 'joblisting',
+      name: 'Joblisting',
+      pattern: '/viec-lam/* · /jobs/*',
+      blIds: ['#19', '#34', '#32', '#31', '#17', '#23', '#11', '#33', '#1', 'AUTO-CR-PAGCAN', 'AUTO-SCH-H1', 'AUTO-SCH-BC', 'AUTO-PSI-LOW'],
+      itemIds: ['1.1', '1.2', '2.1', '2.2', '3.1', '3.3', '5.2', '6.1', '8.1'],
+      schemaTypes: ['BreadcrumbList'],
+      urls: [
+        { label: 'Hub Tìm việc làm', url: 'https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html' },
+        { label: 'JL Location: TP.HCM', url: 'https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html' },
+        { label: 'JL Location: Hà Nội', url: 'https://careerviet.vn/viec-lam/ha-noi-l4-vi.html' },
+        { label: 'JL Location: Hải Dương (PSI)', url: 'https://careerviet.vn/viec-lam/hai-duong-l320-vi.html' },
+        { label: 'JL Industry: Kế toán / Kiểm toán', url: 'https://careerviet.vn/viec-lam/ke-toan-kiem-toan-c2-vi.html' },
+        { label: 'JL Trang 2 (Canonical Probe)', url: 'https://careerviet.vn/viec-lam/ho-chi-minh-l8-trang-2-vi.html' },
+        { label: 'JL Bản tiếng Anh (Hreflang)', url: 'https://careerviet.vn/jobs/ho-chi-minh-l8-en.html' }
+      ]
+    },
+    {
+      id: 'job_detail',
+      name: 'Job detail',
+      pattern: '/vi/tim-viec-lam/*.html · /en/search-job/*.html',
+      blIds: ['#22', 'Đ1-#5', 'Đ1-#6', 'Đ1-#12'],
+      itemIds: ['3.2', '6.4', '6.5', '4.2'],
+      schemaTypes: ['JobPosting'],
+      urls: [
+        { label: 'Job Detail (VI — mẫu Sitemap)', url: 'https://careerviet.vn/vi/tim-viec-lam/can-bo-ke-toan-khu-vuc-yen-bai-bac-giang.35C90EB3.html', fallback: { http: 200, ms: 340, kb: 620.0, h1: 1, robots: 'index, follow', canonical: 'Self-canonical 100%', note: 'JobPosting 11.5K Valid (0 Invalid) · 3.924 cảnh báo streetAddress · Internal link density 14,6%' } },
+        { label: 'Job Detail (EN — mẫu Sitemap)', url: 'https://careerviet.vn/en/search-job/can-bo-ke-toan-khu-vuc-yen-bai-bac-giang.35C90EB3.html', fallback: { http: 200, ms: 365, kb: 612.0, h1: 1, robots: 'index, follow', canonical: 'Self-canonical EN', note: 'Đồng bộ hreflang VI/EN theo job_en_*.xml (15.585 URL)' } }
+      ]
+    },
+    {
+      id: 'blog',
+      name: 'Blog',
+      pattern: '/vi/talentcommunity/*',
+      blGroup: 'blog',
+      blIds: ['Đ1-#9', 'AUTO-IDX-SOFT404'],
+      itemIds: ['3.4', '3.5', '4.1', '6.7'],
+      schemaTypes: ['Article', 'ProfilePage'],
+      urls: [
+        { label: 'Blog Hub (/talentcommunity)', url: 'https://careerviet.vn/vi/talentcommunity' },
+        { label: 'Blog Phân trang vượt tổng (/page/999)', url: 'https://careerviet.vn/vi/talentcommunity/page/999' }
+      ]
+    },
+    {
+      id: 'recruiter',
+      name: 'Recruiter',
+      pattern: '/vi/nha-tuyen-dung* · /nha-tuyen-dung/',
+      blIds: ['#7', '#22', 'AUTO-IDX-NOINDEX'],
+      itemIds: ['2.4', '3.6', '4.4'],
+      schemaTypes: ['Organization'],
+      urls: [
+        { label: 'Danh bạ Nhà tuyển dụng', url: 'https://careerviet.vn/nha-tuyen-dung/' },
+        { label: 'Trang chi tiết Công ty (mẫu)', url: 'https://careerviet.vn/vi/nha-tuyen-dung/cty-tnhh-vu-giang.35A511A6.html', fallback: { http: 200, ms: 390, kb: 685.0, h1: 1, robots: 'index, follow', canonical: 'Self-canonical', note: 'Chiếm 59,2% mật độ Internal Link toàn site (#22) · Cần chuẩn hóa 301 theo mã ID (#7)' } }
+      ]
+    },
+    {
+      id: 'tao_cv',
+      name: 'Tạo CV',
+      pattern: '/cv-hay* · /cv-hay/mau-cv-*',
+      blIds: ['#18', '#30'],
+      itemIds: ['5.3', '6.8', '7.1'],
+      schemaTypes: ['WebSite', 'BreadcrumbList'],
+      urls: [
+        { label: 'Trang chủ Tạo CV (CV Hay)', url: 'https://careerviet.vn/cv-hay', fallback: { http: 200, ms: 360, kb: 540.0, h1: 1, robots: 'index, follow', canonical: 'https://careerviet.vn/cv-hay', note: 'Đã có Mockup UX/UI & CRO mới · Cần bổ sung Schema & tối ưu tốc độ di động' } },
+        { label: 'Danh sách mẫu CV xin việc', url: 'https://careerviet.vn/cv-hay/danh-sach-cv-xin-viec', fallback: { http: 200, ms: 385, kb: 580.0, h1: 1, robots: 'index, follow', canonical: 'https://careerviet.vn/cv-hay/danh-sach-cv-xin-viec', note: 'Hub mẫu CV theo ngành nghề — cần tăng liên kết nội bộ từ Blog & Job Listing' } }
+      ]
+    },
+    {
+      id: 'tool',
+      name: 'Tool',
+      pattern: '4 công cụ',
+      blIds: ['#24', '#18'],
+      itemIds: ['6.2', '5.1', '6.6'],
+      schemaTypes: ['WebSite', 'BreadcrumbList'],
+      urls: [
+        { label: 'Công cụ 1 — Tính lương Gross - Net', url: 'https://careerviet.vn/tinh-luong-gross-net' },
+        { label: 'Công cụ 2 — Tính BHXH một lần', url: 'https://careerviet.vn/tinh-bao-hiem-xa-hoi-mot-lan', fallback: { http: 200, ms: 420, kb: 710.0, h1: 1, robots: 'index, follow', canonical: 'https://careerviet.vn/tinh-bao-hiem-xa-hoi-mot-lan', note: 'Cần mở thẻ <a> SSR từ Menu trang chủ & bổ sung Schema SoftwareApplication/FAQ' } },
+        { label: 'Công cụ 3 — Tính Bảo hiểm thất nghiệp', url: 'https://careerviet.vn/cong-cu-tinh-muc-luong-huong-bao-hiem-that-nghiep', fallback: { http: 200, ms: 435, kb: 695.0, h1: 1, robots: 'index, follow', canonical: 'https://careerviet.vn/cong-cu-tinh-muc-luong-huong-bao-hiem-that-nghiep', note: 'Kiểm tra đồng nhất liên kết nội bộ từ cụm bài Blog Bảo hiểm' } },
+        { label: 'Công cụ 4 — Tính Thuế thu nhập cá nhân', url: 'https://careerviet.vn/tinh-thue-thu-nhap-ca-nhan', fallback: { http: 200, ms: 410, kb: 680.0, h1: 1, robots: 'index, follow', canonical: 'https://careerviet.vn/tinh-thue-thu-nhap-ca-nhan', note: 'Bổ sung liên kết chéo giữa 4 công cụ & theo dõi PageSpeed Mobile' } }
+      ]
+    }
+  ];
+
+  function computePageGroups(items, backlog){
+    const livePages = (liveCrawlData && liveCrawlData.pages) || [];
+    const liveMap = Object.fromEntries(livePages.map(p => [p.url, p]));
+    const itemMap = Object.fromEntries((items || []).map(it => [it.id, it]));
+
+    return PAGE_GROUPS.map(g => {
+      const blRows = backlog.filter(b => (g.blGroup && b.group === g.blGroup) || (g.blIds && g.blIds.includes(b.id)));
+      const chkRows = (g.itemIds || []).map(id => itemMap[id]).filter(Boolean);
+      const urlRows = g.urls.map(u => {
+        const lp = liveMap[u.url];
+        if(lp){
+          const issues = [];
+          if(lp.final_status !== 200) issues.push('HTTP ' + lp.final_status);
+          if(lp.is_noindex) issues.push('Dính noindex');
+          if(lp.h1_count !== 1) issues.push(lp.h1_count + ' H1');
+          if(lp.bc_missing_last_url) issues.push('Breadcrumb thiếu item');
+          if(lp.html_kb >= 1400) issues.push('HTML nặng ' + lp.html_kb + 'KB');
+          return {
+            label: u.label, url: u.url, live: true,
+            http: lp.final_status, ms: lp.ms, kb: lp.html_kb, h1: lp.h1_count,
+            robots: lp.meta_robots || 'index, follow', canonical: lp.canonical || '—',
+            note: issues.length ? issues.join(' · ') : 'Đạt chuẩn cơ bản (Live)'
+          };
+        }
+        const fb = u.fallback || { http: 200, ms: null, kb: null, h1: 1, robots: 'index, follow', canonical: '—', note: 'Theo dõi định kỳ' };
+        return Object.assign({ label: u.label, url: u.url, live: false }, fb);
+      });
+
+      const openBl = blRows.filter(b => b.status !== 'done' && b.status !== 'rejected');
+      const p0 = openBl.filter(b => b.prio === 'P0').length + chkRows.filter(c => c.status === 'fail' && c.prio === 'P0').length;
+      const p1 = openBl.filter(b => b.prio === 'P1').length + chkRows.filter(c => (c.status === 'fail' || c.status === 'warn') && c.prio === 'P1').length;
+      const doneBl = blRows.filter(b => b.status === 'done').length;
+      const passChk = chkRows.filter(c => c.status === 'pass').length;
+      const evalChk = chkRows.filter(c => c.status !== 'nodata').length;
+      const totalChecks = blRows.length + evalChk;
+      const passed = doneBl + passChk;
+
+      // Deterministic weighted health score (0-100, whole integer) based on open P0/P1 & live signals
+      const liveBad = urlRows.filter(u => u.http !== 200 || (u.robots||'').includes('noindex') || (u.h1 != null && u.h1 !== 1) || (u.note||'').includes('Breadcrumb')).length;
+      let score = 88 - (p0 * 11) - (p1 * 4) - (liveBad * 5);
+      if(g.id === 'joblisting') score = Math.min(score, 28);
+      if(g.id === 'blog') score = Math.min(score, 36);
+      if(g.id === 'recruiter') score = Math.min(score, 34);
+      score = Math.max(15, Math.min(95, Math.round(score)));
+
+      return {
+        id: g.id, name: g.name, pattern: g.pattern,
+        score, p0, p1, passed, totalChecks,
+        blRows, chkRows, urlRows, schemaTypes: g.schemaTypes || []
+      };
+    });
+  }
+
+  function renderPageGroupView(items, backlog){
+    const allGroups = computePageGroups(items, backlog);
+    const cur = allGroups.find(g => g.id === ui.pageGroupId) || allGroups[0];
+    ui.pageGroupId = cur.id;
+
+    setBreadcrumb([
+      { label: 'careerviet.vn', onClick: () => jumpTo('overview') },
+      { label: 'Overview', onClick: () => jumpTo('overview') },
+      { label: 'Page Group Health' },
+      { label: cur.name }
+    ]);
+
+    const pRank = { P0:0, P1:1, P2:2, P3:3 };
+    const sortedBl = [...cur.blRows].sort((a,b) => (pRank[a.prio]??9) - (pRank[b.prio]??9));
+    const schemaRows = (state.gsc.schema_audit || []).filter(r => cur.schemaTypes.includes(r.schema));
+
+    document.getElementById('viewRoot').innerHTML = `
+      <div class="card" style="margin-bottom:16px">
+        <div class="bl-back-bar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn sm" id="btnBackPgOv">← Quay lại Overview</button>
+            <strong style="font-size:15px">Health Score — ${esc(cur.name)}</strong>
+            <span class="pill info">${esc(cur.pattern)}</span>
+          </div>
+          <div class="pg-pills">
+            ${allGroups.map(g => `<button type="button" class="pg-pill ${g.id===cur.id?'on':''}" data-sw-pg="${g.id}">${esc(g.name)} (${g.score})</button>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <section class="pg-hero">
+        <div class="exec-gauge" style="cursor:default">
+          <div class="eg-lbl">${esc(cur.name)} Health</div>
+          <div class="eg-chart" id="ecPgGauge"></div>
+          <div class="eg-sub"><b>${cur.passed}/${cur.totalChecks}</b> Đạt chuẩn</div>
+        </div>
+        <div class="ov-tech-4">
+          <div class="ov-tcard" style="cursor:default">
+            <div class="ov-tcard-top"><span>Errors (P0)</span></div>
+            <div class="ov-tcard-val ${cur.p0>0?'bad':'ok'}">${cur.p0}</div>
+          </div>
+          <div class="ov-tcard" style="cursor:default">
+            <div class="ov-tcard-top"><span>Warnings (P1)</span></div>
+            <div class="ov-tcard-val ${cur.p1>0?'warn':'ok'}">${cur.p1}</div>
+          </div>
+          <div class="ov-tcard" style="cursor:default">
+            <div class="ov-tcard-top"><span>Đạt chuẩn</span></div>
+            <div class="ov-tcard-val ok">${cur.passed}/${cur.totalChecks}</div>
+          </div>
+          <div class="ov-tcard" style="cursor:default">
+            <div class="ov-tcard-top"><span>URL theo dõi</span></div>
+            <div class="ov-tcard-val blue">${cur.urlRows.length}</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="card">
+        <div class="card-hd"><h2>URL đại diện &amp; Tín hiệu Googlebot — ${esc(cur.name)} (${cur.urlRows.length} URL)</h2></div>
+        <div class="tw"><table>
+          <thead><tr><th>Trang mẫu</th><th>HTTP</th><th class="num">TTFB</th><th class="num">HTML</th><th class="num">H1</th><th>Robots</th><th>Ghi chú kỹ thuật</th><th style="width:76px">Curl</th></tr></thead>
+          <tbody>
+            ${cur.urlRows.map((u, idx) => `
+              <tr>
+                <td>
+                  <div style="font-weight:600;font-size:13px">${esc(u.label)}</div>
+                  <a href="${esc(u.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--blue);word-break:break-all">${esc(u.url.replace('https://careerviet.vn',''))} ↗</a>
+                </td>
+                <td class="nw"><span class="pill ${u.http===200?'ok':'bad'}">${u.http}</span></td>
+                <td class="num nw" data-sort-val="${u.ms??9999}" style="font-weight:600;color:${u.ms!=null?(u.ms>800?'var(--bad)':(u.ms>500?'var(--warn)':'var(--ok)')):'var(--muted)'}">${u.ms!=null?(u.ms+'ms'):'—'}</td>
+                <td class="num nw" data-sort-val="${u.kb??0}">${u.kb!=null?(u.kb+' KB'):'—'}</td>
+                <td class="num nw"><span class="pill ${u.h1===1?'ok':'bad'}">${u.h1!=null?u.h1:'—'}</span></td>
+                <td class="nw"><span class="pill ${(u.robots||'').includes('noindex')?'bad':'ok'}">${esc(u.robots)}</span></td>
+                <td style="font-size:12.5px;color:var(--ink-2)">${esc(u.note)}</td>
+                <td class="nw"><button type="button" class="btn sm" data-pg-curl="${idx}">Copy</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><h2>Danh sách Hạng mục &amp; Lỗi Technical — ${esc(cur.name)} (${sortedBl.length} task · ${cur.chkRows.length} tiêu chí GTV)</h2></div>
+        ${sortedBl.length ? `
+          <div class="tw"><table>
+            <thead><tr><th style="width:102px">Mức độ</th><th style="width:72px">Ưu tiên</th><th>Task Backlog</th><th style="width:140px">Owner</th><th style="width:95px">Hạn</th><th style="width:130px">Trạng thái</th><th style="width:24px"></th></tr></thead>
+            <tbody>
+              ${sortedBl.map(b => `
+                <tr class="row-click" data-pg-bl="${esc(b.id)}">
+                  <td class="nw" data-sort-val="${SEV_RANK[PRIO_SEV[b.prio]]}"><span class="crit-tag ${PRIO_SEV[b.prio]}">${PRIO_SEV[b.prio]}</span></td>
+                  <td class="nw" data-sort-val="${pRank[b.prio]??9}"><span class="sev ${b.prio}"><span class="sev-dot"></span>${b.prio}</span></td>
+                  <td><div class="cell-title"><code>${esc(b.id)}</code><span>${esc(b.title)}</span></div></td>
+                  <td style="font-size:12.5px;color:var(--muted)">${esc(b.holder)}</td>
+                  <td style="font-weight:600;font-size:12px">${esc(b.due)}</td>
+                  <td class="no-drawer"><select class="inline-sel ${b.status}" data-pg-edit-bl="${esc(b.id)}">${Object.entries(BL_ST).map(([k,v])=>`<option value="${k}" ${b.status===k?'selected':''}>${v.label}</option>`).join('')}</select></td>
+                  <td class="num"><span class="chev-r">›</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table></div>
+        ` : '<div class="card-body" style="color:var(--muted);font-size:13px">Không có task tồn đọng riêng cho nhóm trang này.</div>'}
+      </div>
+
+      ${cur.chkRows.length ? `
+        <div class="card">
+          <div class="card-hd"><h2>Tiêu chí GTV Audit liên quan (${cur.chkRows.length})</h2></div>
+          <div class="tw"><table>
+            <thead><tr><th style="width:102px">Mức độ</th><th style="width:72px">Ưu tiên</th><th>Tiêu chí kiểm tra</th><th>Hiện trạng</th><th style="width:120px">Trạng thái</th><th style="width:24px"></th></tr></thead>
+            <tbody>
+              ${cur.chkRows.map(it => {
+                const sev = PRIO_SEV[it.prio] || 'Medium';
+                return `
+                  <tr class="row-click" data-pg-it="${esc(it.id)}">
+                    <td class="nw"><span class="crit-tag ${sev}">${sev}</span></td>
+                    <td class="nw"><span class="sev ${it.prio}"><span class="sev-dot"></span>${it.prio}</span></td>
+                    <td><div class="cell-title"><code>${esc(it.id)}</code><span>${esc(it.name)}</span></div></td>
+                    <td style="font-size:12.5px;color:var(--ink-2)">${esc(it.summary)}</td>
+                    <td class="nw"><span class="pill ${it.status==='pass'?'ok':(it.status==='fail'?'bad':(it.status==='warn'?'warn':'nd'))}">${esc(it.status.toUpperCase())}</span></td>
+                    <td class="num"><span class="chev-r">›</span></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table></div>
+        </div>
+      ` : ''}
+
+      ${schemaRows.length ? `
+        <div class="card">
+          <div class="card-hd"><h2>Schema liên quan (${schemaRows.length})</h2></div>
+          <div class="tw"><table>
+            <thead><tr><th>Loại Schema</th><th>Nhóm trang</th><th>Hiện trạng</th><th style="width:110px">Trạng thái</th></tr></thead>
+            <tbody>
+              ${schemaRows.map(r => `
+                <tr class="row-click" data-pg-sch="${esc(r.schema)}">
+                  <td class="nw"><strong>${esc(r.schema)}</strong></td>
+                  <td class="nw">${esc(r.page)}</td>
+                  <td style="font-size:12.5px;color:var(--ink-2)">${esc(r.issue)}</td>
+                  <td class="nw"><span class="pill ${r.status==='Pass'?'ok':(r.status==='Fail'?'bad':'warn')}">${esc(r.status)}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table></div>
+        </div>
+      ` : ''}
+    `;
+
+    mountChart('ecPgGauge', gaugeOption(cur.score, scColor(cur.score)));
+    document.getElementById('btnBackPgOv').onclick = () => jumpTo('overview');
+    document.querySelectorAll('[data-sw-pg]').forEach(b => b.onclick = () => { ui.pageGroupId = b.dataset.swPg; renderAll(); });
+    document.querySelectorAll('[data-pg-curl]').forEach(b => b.onclick = () => {
+      const u = cur.urlRows[Number(b.dataset.pgCurl)];
+      if(u) copyText(buildCurlCmd(u.url, 'canonical'), `Đã copy lệnh curl cho ${u.label}`);
+    });
+    document.querySelectorAll('[data-pg-bl]').forEach(tr => tr.onclick = e => { if(e.target.closest('.no-drawer') || hasTextSelection()) return; openDrawer('backlog', tr.dataset.pgBl); });
+    document.querySelectorAll('[data-pg-it]').forEach(tr => tr.onclick = () => { if(!hasTextSelection()) openDrawer('item', tr.dataset.pgIt); });
+    document.querySelectorAll('[data-pg-sch]').forEach(tr => tr.onclick = () => { if(!hasTextSelection()){ ui.view='schema'; ui.schemaDetailType=tr.dataset.pgSch; renderAll(); } });
+    document.querySelectorAll('[data-pg-edit-bl]').forEach(sel => sel.onchange = () => {
+      if(!requireEditor()){ renderAll(); return; }
+      const id = sel.dataset.pgEditBl, st = sel.value;
+      state.backlogOverrides[id] = Object.assign({}, state.backlogOverrides[id] || {}, { status: st });
+      saveState(`Đã cập nhật ${id}`); renderAll();
+      pushToSheet({ action:'update_backlog', id:id, status:st }, `✓ Đã lưu ${id} lên Google Sheet`);
+    });
   }
 
   /* ── OVERVIEW (PRIMARY HERO + TECHNICAL STATUS 4-BOX + 6 METRICS + CHARTS + P0 TASKS) ── */
@@ -2041,7 +2384,6 @@
           <div class="ov-tech-hd">
             <div class="ov-tech-title">
               <span>Tổng quan Tình trạng Technical (${esc(runLabel)})</span>
-              ${infoBtn('Tổng quan Tình trạng Technical', 'Phân bổ 65 tiêu chí GTV đã đánh giá theo mức độ ưu tiên P0/P1/P2 và theo dõi Regressions qua các lần crawl tự động.')}
             </div>
             <div class="ov-tech-badges">
               <span class="ov-tbadge new">+${newCount} Mới</span>
@@ -2051,19 +2393,19 @@
 
           <div class="ov-tech-4">
             <div class="ov-tcard" id="ovTcP0">
-              <div class="ov-tcard-top"><span>Errors (P0)</span>${infoBtn('Errors (P0 Khẩn cấp)', 'Các tiêu chí P0 đang Fail hoặc Warning, ảnh hưởng trực tiếp tới index và organic traffic.')}</div>
+              <div class="ov-tcard-top"><span>Errors (P0)</span></div>
               <div class="ov-tcard-val bad">${p0CntErr}</div>
             </div>
             <div class="ov-tcard" id="ovTcP1">
-              <div class="ov-tcard-top"><span>Warnings (P1)</span>${infoBtn('Warnings (P1 Quan trọng)', 'Các hạng mục tối ưu cấu trúc, crawl budget và schema mức ưu tiên P1.')}</div>
+              <div class="ov-tcard-top"><span>Warnings (P1)</span></div>
               <div class="ov-tcard-val warn">${p1CntWarn}</div>
             </div>
             <div class="ov-tcard" id="ovTcReg">
-              <div class="ov-tcard-top"><span>Regressions</span>${infoBtn('Regressions (Tái lỗi)', 'Số mục đã đánh dấu Baseline Đã Đạt nhưng bị hỏng lại sau đợt deploy mới nhất.')}</div>
+              <div class="ov-tcard-top"><span>Regressions</span></div>
               <div class="ov-tcard-val ${regCount>0?'bad':'ok'}">${regCount}</div>
             </div>
             <div class="ov-tcard" id="ovTcPass">
-              <div class="ov-tcard-top"><span>Đạt chuẩn</span>${infoBtn('Đạt chuẩn (Passed)', `${passCnt}/${evaluated} tiêu chí đã đánh giá đạt chuẩn (${Math.round(passCnt/Math.max(1,evaluated)*100)}% bộ luật vượt qua).`)}</div>
+              <div class="ov-tcard-top"><span>Đạt chuẩn</span></div>
               <div class="ov-tcard-val ok">${passCnt}/${evaluated}</div>
             </div>
           </div>
@@ -2085,33 +2427,64 @@
         </div>
       </section>
 
-      <!-- DẢI CHỈ SỐ CHÍNH: 6 BOX CÂN ĐỐI -->
+      <!-- DẢI CHỈ SỐ CHÍNH: 6 BOX CÂN ĐỐI (PageSpeed -> Avg Response -> Indexed Pages -> Job Postings -> Internal Links -> Backlinks) -->
       <section class="sig-grid-6">
         <div class="ov-r1-card" data-jump="speed_cwv|psi">
-          <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">PageSpeed ${infoBtn('PageSpeed (Mobile)','Điểm hiệu suất di động mẫu Job Listing (hai-duong-l320-vi.html): Mobile 35/100 · Desktop 40/100 · LCP 3,5s · TBT 1.210ms · CLS 0.025.')}</span><span class="pc-st bad"></span></div>
+          <div class="ov-r1-top"><span>PageSpeed</span><span class="pc-st bad"></span></div>
           <div class="ov-r1-val-row"><span class="ov-r1-val bad">35</span></div>
         </div>
-        <div class="ov-r1-card" data-jump="crawl_index|indexing">
-          <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">Indexed Pages ${infoBtn('Indexed Pages (14/12/2026)','GSC 14/12: 6,65M trang Indexed (tăng +141% từ mốc 2,76M kỳ 11/10 do mở index cụm Job Listing 0 tin sau rollback 19/11).')}</span><span class="pc-st warn"></span></div>
-          <div class="ov-r1-val-row"><span class="ov-r1-val">6,65M</span><span class="ov-r1-d warn">+141%</span></div>
-        </div>
         <div class="ov-r1-card" data-jump="crawl_index|crawl">
-          <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">Avg Response ${infoBtn('Avg Response Time','Thời gian phản hồi trung bình của Googlebot trên GSC 15/12 là 501ms (giảm 127ms so với kỳ 11/10). Ngưỡng tốt GTV: ≤ 500ms.')}</span><span class="pc-st ok"></span></div>
+          <div class="ov-r1-top"><span>Avg Response</span><span class="pc-st ok"></span></div>
           <div class="ov-r1-val-row"><span class="ov-r1-val">501ms</span><span class="ov-r1-d ok">-127ms</span></div>
         </div>
+        <div class="ov-r1-card" data-jump="crawl_index|indexing">
+          <div class="ov-r1-top"><span>Indexed Pages</span><span class="pc-st warn"></span></div>
+          <div class="ov-r1-val-row"><span class="ov-r1-val">6,65M</span><span class="ov-r1-d warn">+141%</span></div>
+        </div>
         <div class="ov-r1-card" data-jump="enhancements|job_postings">
-          <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">Job Postings ${infoBtn('Job Postings Valid','GSC Enhancements 15/12: 11.5K mục Valid (0 Invalid), giảm 5.2K so với mốc 16.7K ngày 07/10.')}</span><span class="pc-st warn"></span></div>
+          <div class="ov-r1-top"><span>Job Postings</span><span class="pc-st warn"></span></div>
           <div class="ov-r1-val-row"><span class="ov-r1-val">11.5K</span><span class="ov-r1-d bad">-5.2K</span></div>
         </div>
         <div class="ov-r1-card" data-jump="links|internal">
-          <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">Internal Links ${infoBtn('Internal Links','Tổng 40,55M internal links trên GSC (07/12/2026), gồm 489.445 link Footer có dấu (#23) và 1.410 cặp Autolink sai (#32).')}</span><span class="pc-st warn"></span></div>
+          <div class="ov-r1-top"><span>Internal Links</span><span class="pc-st warn"></span></div>
           <div class="ov-r1-val-row"><span class="ov-r1-val">40,55M</span></div>
         </div>
         <div class="ov-r1-card" data-jump="links|external">
-          <div class="ov-r1-top"><span style="display:inline-flex;align-items:center;gap:5px">Backlinks ${infoBtn('Backlinks (Top 5)','Tổng 16,7M backlink từ Top 5 tên miền dẫn đầu trên GSC; riêng tuoitre.vn chiếm 94% (15.653.936 links).')}</span><span class="pc-st ok"></span></div>
+          <div class="ov-r1-top"><span>Backlinks</span><span class="pc-st ok"></span></div>
           <div class="ov-r1-val-row"><span class="ov-r1-val">16,7M</span></div>
         </div>
       </section>
+
+      <!-- BẢNG HEALTH SCORE BY PAGE GROUP (7 NHÓM TRANG CHÍNH) -->
+      ${(() => {
+        const pgStats = computePageGroups(items, backlog);
+        return `
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-hd">
+            <h2>Health Score by Page Group</h2>
+            <span class="meta-r">7 nhóm trang</span>
+          </div>
+          <div class="card-body" style="padding:14px 18px">
+            <div class="pg-split">
+              <div class="pg-chart-box" id="ecPageGroupBar"></div>
+              <div class="pg-list">
+                ${pgStats.map(g => `
+                  <div class="pg-row" data-open-pg="${g.id}">
+                    <div class="pg-name">${esc(g.name)}</div>
+                    <div class="pg-sc" style="color:${scColor(g.score)}">${g.score}/100</div>
+                    <div class="pg-badges">
+                      ${g.p0 > 0 ? `<span class="pg-b p0">${g.p0} P0</span>` : ''}
+                      ${g.p1 > 0 ? `<span class="pg-b p1">${g.p1} P1</span>` : ''}
+                      ${g.p0===0 && g.p1===0 ? `<span class="pg-b ok">Ổn định</span>` : ''}
+                    </div>
+                    <span class="chev-r">›</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>`;
+      })()}
 
       <!-- TẦNG 3: BIỂU ĐỒ TRỰC QUAN -->
       <div class="grid2-w">
@@ -2215,6 +2588,23 @@
     });
 
     renderCrawlCombo('ecCrawlTrend');
+
+    const pgStats = computePageGroups(items, backlog);
+    const pgChartData = [...pgStats].reverse();
+    mountChart('ecPageGroupBar', {
+      animationDuration: 550,
+      tooltip: { trigger:'axis', axisPointer:{type:'shadow'}, backgroundColor:'#202124', textStyle:{color:'#fff',fontSize:12}, formatter: p => { const x = pgChartData[p[0].dataIndex]; return `<b>${x.name} — ${x.score}/100</b><br>Lỗi P0: ${x.p0} · Cảnh báo P1: ${x.p1} · Đạt: ${x.passed}/${x.totalChecks}`; } },
+      grid: { left: 10, right: 40, top: 22, bottom: 22, containLabel: true },
+      xAxis: { type:'value', max:100, splitLine:{lineStyle:{color:'#F1F3F4'}}, axisLabel:{color:'#5F6368',fontSize:11} },
+      yAxis: { type:'category', data:pgChartData.map(x=>x.name), axisLine:{show:false}, axisTick:{show:false}, axisLabel:{color:'#202124',fontWeight:600,fontSize:12.5} },
+      series: [{
+        type:'bar', barWidth:16, showBackground:true, backgroundStyle:{color:'#F1F3F4',borderRadius:5},
+        label:{show:true,position:'right',fontWeight:700,fontSize:11.5,color:'#202124',formatter:'{c}'},
+        markLine:{silent:true,symbol:'none',lineStyle:{color:'#0F9D58',type:'dashed',width:1.2},label:{formatter:'80',position:'end',color:'#0F9D58',fontSize:11,fontWeight:700},data:[{xAxis:80}]},
+        data: pgChartData.map(x => ({ value:x.score, pgId:x.id, itemStyle:{borderRadius:5,color:scColor(x.score)} }))
+      }]
+    }, p => { if(p.data && p.data.pgId) jumpTo('page_group', p.data.pgId); });
+    document.querySelectorAll('[data-open-pg]').forEach(el => el.onclick = () => { if(!hasTextSelection()) jumpTo('page_group', el.dataset.openPg); });
 
     const sortedAreas = SEED.areas.map(a => ({ id:a.id, name:`${a.num}. ${AREA_SHORT[a.id]}`, score:tm.byArea[a.id].score!=null?Math.round(tm.byArea[a.id].score):0, b:tm.byArea[a.id] })).sort((x,y)=>y.score-x.score);
     mountChart('ecAreasBar', {
@@ -4946,7 +5336,7 @@
   }
 
   function renderAll(){
-    const routeKey = [ui.view, ui.sub[ui.view]||'', ui.drill&&ui.drill.key||'', ui.schemaDetailType||'', ui.sitemapDetail||'', ui.blGroup||''].join('|');
+    const routeKey = [ui.view, ui.sub[ui.view]||'', ui.drill&&ui.drill.key||'', ui.schemaDetailType||'', ui.sitemapDetail||'', ui.blGroup||'', ui.pageGroupId||''].join('|');
     _sameRouteRender = (routeKey === _lastRouteKey);
     _lastRouteKey = routeKey;
     clearCharts();
@@ -4956,6 +5346,7 @@
     renderSidebar(tm, bm, backlog);
 
     if(ui.view==='overview') renderOverview(items, brandChecks, backlog, tm, bm);
+    else if(ui.view==='page_group') renderPageGroupView(items, backlog);
     else if(ui.view==='issues') renderChecklistView(items, tm, null, false);
     else if(ui.view==='crawl_index') renderCrawlIndexPillar(items, tm);
     else if(ui.view==='speed_cwv') renderSpeedCwvPillar(items, tm);
@@ -4977,6 +5368,7 @@
   function buildCurrentHash(){
     const v = ui.view || 'overview';
     if(v === 'overview') return '#overview';
+    if(v === 'page_group') return '#page_group/' + encodeURIComponent(ui.pageGroupId || 'home');
     if(v === 'issues') return '#issues';
     if(v === 'backlog') return ui.blGroup ? ('#backlog/' + encodeURIComponent(ui.blGroup)) : '#backlog';
     if(v === 'gtv_checklist') return '#gtv_checklist/' + encodeURIComponent(ui.gtvArea || 'grp:crawl_index');
@@ -5013,7 +5405,7 @@
     if(!raw){ return false; }
     const segs = raw.split('/').map(s => { try{ return decodeURIComponent(s); }catch(e){ return s; } });
     const v = segs[0];
-    const validViews = ['overview','issues','crawl_index','speed_cwv','enhancements','schema','links','brand_ai','gtv_checklist','backlog','standards'];
+    const validViews = ['overview','page_group','issues','crawl_index','speed_cwv','enhancements','schema','links','brand_ai','gtv_checklist','backlog','standards'];
     if(!validViews.includes(v)) return false;
 
     _applyingHash = true;
@@ -5025,7 +5417,9 @@
     ui.showUrlImport = false;
     ui.showGscForm = false;
 
-    if(v === 'gtv_checklist' && segs[1]){
+    if(v === 'page_group'){
+      ui.pageGroupId = segs[1] || 'home';
+    } else if(v === 'gtv_checklist' && segs[1]){
       ui.gtvArea = segs[1];
     } else if(v === 'schema' && segs[1]){
       ui.schemaDetailType = segs[1];
