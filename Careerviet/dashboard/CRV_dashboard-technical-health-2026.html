@@ -1055,6 +1055,22 @@
     .sig-grid-6 .ov-r1-val{font-size:19px}
   }
 
+
+  /* ── SCAN CONFIRMATION PROMPT & SCAN QUEUE (HANG CHO DUYET) ── */
+  .sq-prompt{display:flex;flex-direction:column;gap:12px;padding:6px 2px}
+  .sq-prompt-msg{font-size:14px;color:var(--ink);line-height:1.55}
+  .sq-prompt-sub{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .sq-prompt-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sq-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#FAFBFD;border-bottom:1px solid #E6EBF2}
+  .sq-card-list{display:flex;flex-direction:column;gap:12px;padding:14px 16px}
+  .sq-item-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed #E2E8F0}
+  .sb-badge-red{background:#D93025;color:#fff;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:auto;line-height:1.4}
+  @media(max-width:640px){
+    .sq-bar{padding:10px 12px}
+    .sq-card-list{padding:10px 12px;gap:10px}
+    .sq-item-acts{justify-content:flex-start}
+  }
+
 </style>
 </head>
 <body>
@@ -1272,8 +1288,10 @@
       enhancements: 'job_postings',
       links: 'internal',
       brand_ai: 'ai',
+      scan_queue: 'pending',
       standards: 'releases',
     },
+    scanPrio: 'all',
     drill: null, // { type: 'crawl'|'indexing'|'enh_issue'|'enh_valid'|'link_sites'|'link_text', key, title, parentView, parentSub, meta }
     crawlToggles: { req: true, size: true, ms: true },
     enhToggles: { invalid: true, valid: true },
@@ -1593,167 +1611,313 @@
     document.getElementById('btnDeniedClose').onclick = closeCloudModal;
   }
 
+  function fmtCrawlDateVN(rawStr){
+    const m = String(rawStr || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(m) return `${m[3]}/${m[2]}/${m[1]}`;
+    return '18/12/2026';
+  }
+
+  function getScanBuckets(){
+    const prioOrder = { P0: 0, P1: 1, P2: 2, P3: 3 };
+    const all = ((liveCrawlData && liveCrawlData.findings) ? liveCrawlData.findings.slice() : [])
+      .sort((a, b) => (prioOrder[a.prio] ?? 9) - (prioOrder[b.prio] ?? 9));
+    const existingIds = new Set(getBacklog().map(b => b.id));
+    const dismissedMap = state.dismissedFindings || {};
+    const hist = liveCrawlHistory || [];
+    const prevRun = hist.length >= 2 ? hist[hist.length - 2] : null;
+    const prevIds = new Set((prevRun && prevRun.finding_ids) || []);
+
+    const pending = all.filter(f => !existingIds.has(f.id) && !dismissedMap[f.id]);
+    const freshNew = prevRun ? pending.filter(f => !prevIds.has(f.id)) : [];
+    const approved = all.filter(f => existingIds.has(f.id));
+    const dismissed = all.filter(f => !existingIds.has(f.id) && dismissedMap[f.id]);
+    const crawlDateVN = fmtCrawlDateVN(liveCrawlData && liveCrawlData.crawled_at);
+    return { all, pending, freshNew, approved, dismissed, crawlDateVN, existingIds, dismissedMap };
+  }
+
+  async function approveFindingsToDb(itemsWithPrio){
+    if(!isEditorUnlocked()){ openScanDeniedModal(); return 0; }
+    if(!itemsWithPrio.length) return 0;
+    if(!state.extraBacklog) state.extraBacklog = [];
+    if(!state.dismissedFindings) state.dismissedFindings = {};
+    const existingIds = new Set(getBacklog().map(b => b.id));
+    const dueDt = new Date(Date.now() + 7*86400000);
+    const dueStr = `${String(dueDt.getDate()).padStart(2,'0')}/${String(dueDt.getMonth()+1).padStart(2,'0')}/${dueDt.getFullYear()}`;
+    const added = [];
+    itemsWithPrio.forEach(({ f, prio }) => {
+      if(!f || existingIds.has(f.id)) return;
+      delete state.dismissedFindings[f.id];
+      const newTask = {
+        id: f.id,
+        group: 'dot2',
+        prio: prio || f.prio || 'P1',
+        title: f.title,
+        area: f.area || 'crawl',
+        holder: 'CRV – Dev',
+        status: 'todo',
+        due: dueStr,
+        detail: `${f.impact}${f.code_detail ? ' | Code: ' + f.code_detail : ''} | Bằng chứng crawl live (${liveCrawlData.crawled_at}): ${f.evidence}`
+      };
+      state.extraBacklog.unshift(newTask);
+      existingIds.add(f.id);
+      added.push(newTask);
+    });
+    if(added.length){
+      saveState(`Đã cập nhật ${added.length} lỗi vào CRV Backlog`);
+      renderAll();
+      for(const item of added){
+        await pushToSheet({ action:'add_backlog', item: item }, `✓ Đã duyệt & lưu ${item.id} vào Google Sheet`);
+      }
+    }
+    return added.length;
+  }
+
   function openCrawlReviewModal(cat, catLabel){
     if(!isEditorUnlocked()){
-      openScanDeniedModal(cat, catLabel);
+      openScanDeniedModal();
       return;
     }
-    const prioOrder = { P0: 0, P1: 1, P2: 2, P3: 3 };
-    const getSortedFindings = () => {
-      const raw = (liveCrawlData && liveCrawlData.findings) ? liveCrawlData.findings.slice() : [];
-      return raw.sort((a, b) => (prioOrder[a.prio] ?? 9) - (prioOrder[b.prio] ?? 9));
+    const bk = getScanBuckets();
+    if(bk.pending.length === 0){
+      refreshLiveCrawlJson(false).then(ok => {
+        toast(ok ? 'Đã tải kết quả quét mới nhất' : `Không còn lỗi tồn đọng (${bk.crawlDateVN})`);
+        jumpTo('scan_queue', 'new');
+      });
+      return;
+    }
+
+    const p0Cnt = bk.pending.filter(x => x.prio === 'P0').length;
+    const p1Cnt = bk.pending.filter(x => x.prio === 'P1').length;
+
+    document.querySelector('#cloudMod .mod-card').classList.remove('wide');
+    document.getElementById('cloudModTitle').textContent = 'Quét lỗi & Hàng chờ cập nhật DB';
+    document.getElementById('cloudModBody').innerHTML = `
+      <div class="sq-prompt">
+        <div class="sq-prompt-msg">
+          Bạn có <strong>${bk.pending.length} hạng mục</strong> đã quét ngày <strong>${esc(bk.crawlDateVN)}</strong> chưa được cập nhật vào DB.
+        </div>
+        <div class="sq-prompt-sub">
+          Xác nhận duyệt lại / cập nhật vào DB hay quét lại đợt mới?
+        </div>
+        <div class="sq-prompt-pills">
+          <span class="crit-tag Critical">P0 — Critical: ${p0Cnt}</span>
+          <span class="crit-tag High">P1 — High: ${p1Cnt}</span>
+          <span class="pill nd">Lịch cố định: 23:59 Chủ Nhật</span>
+        </div>
+      </div>
+    `;
+    document.getElementById('cloudModFt').innerHTML = `
+      <button type="button" class="btn sm" id="btnPromptRescan">↻ Quét lại</button>
+      <button type="button" class="btn pri sm" id="btnPromptUpdateDb">✓ Cập nhật ${bk.pending.length} lỗi vào DB</button>
+    `;
+    document.getElementById('cloudMod').classList.add('open');
+
+    document.getElementById('btnPromptRescan').onclick = async () => {
+      const btn = document.getElementById('btnPromptRescan');
+      btn.disabled = true; btn.textContent = 'Đang kiểm tra...';
+      const ok = await refreshLiveCrawlJson(false);
+      closeCloudModal();
+      toast(ok ? 'Đã nạp kết quả quét mới nhất' : 'Mở trang Quét mới — bấm "Chạy bot trên GitHub" nếu cần quét ngay');
+      jumpTo('scan_queue', 'new');
     };
-    const existingIds = new Set(getBacklog().map(b => b.id));
-    let activePrio = 'all';
+    document.getElementById('btnPromptUpdateDb').onclick = () => {
+      closeCloudModal();
+      jumpTo('scan_queue', 'pending');
+    };
+  }
 
-    const renderModalContent = () => {
-      const allF = getSortedFindings();
-      const shown = activePrio === 'all' ? allF : allF.filter(f => f.prio === activePrio);
-      const p0Cnt = allF.filter(x => x.prio === 'P0').length;
-      const p1Cnt = allF.filter(x => x.prio === 'P1').length;
-      const p2Cnt = allF.filter(x => x.prio === 'P2' || x.prio === 'P3').length;
-      const prioTabs = [
-        ['all', `Tất cả (${allF.length})`],
-        ['P0', `P0 — Critical (${p0Cnt})`],
-        ['P1', `P1 — High (${p1Cnt})`],
-      ];
-      if(p2Cnt > 0) prioTabs.push(['P2', `P2 — Medium (${p2Cnt})`]);
-
-      document.querySelector('#cloudMod .mod-card').classList.add('wide');
-      document.getElementById('cloudModTitle').textContent = `Quét lỗi & Duyệt vào DB — ${catLabel || 'Toàn site'}`;
-      document.getElementById('cloudModBody').innerHTML = `
-        <div class="cr-meta-bar">
-          <div><strong>Lần crawl gần nhất:</strong> ${esc(liveCrawlData.crawled_at || '—')} · <strong>Lịch cố định:</strong> 23:59 Chủ Nhật (00:00 Thứ 2)</div>
-          <div style="display:flex;gap:6px">
-            <button type="button" class="btn sm" id="btnReloadCrawlJson">↻ Tải kết quả mới nhất</button>
-            <a class="btn sm" href="${GH_ACTIONS_URL}" target="_blank" rel="noopener">▶ Chạy bot trên GitHub ↗</a>
+  function renderScanQueueView(){
+    if(!isEditorUnlocked()){
+      setBreadcrumb([{ label:'careerviet.vn', onClick:()=>jumpTo('overview') }, { label:'Hàng chờ duyệt' }]);
+      document.getElementById('viewRoot').innerHTML = `
+        <div class="card"><div class="card-body">
+          <div class="denied-box">
+            <div class="denied-ico">🔒</div>
+            <div class="denied-title">Bạn chưa có quyền xem Hàng chờ duyệt lỗi</div>
+            <div class="denied-msg">Khu vực này chỉ dành cho <strong>chủ sở hữu file</strong> để rà soát và duyệt lỗi mới vào Dashboard.</div>
           </div>
-        </div>
-        <div class="seg-tabs" style="flex-wrap:wrap">
-          ${prioTabs.map(([k, lbl]) => `<button type="button" class="seg-tab ${activePrio===k?'on':''}" data-cr-p="${k}">${lbl}</button>`).join('')}
-        </div>
-        <div class="cr-list" id="crListWrap">
-          ${shown.length ? shown.map(f => {
-            const added = existingIds.has(f.id);
-            const demos = Array.isArray(f.demo_urls) ? f.demo_urls.slice(0, 2) : [];
-            const shortPath = u => String(u||'').replace(/^https?:\/\/careerviet\.vn/i, '') || u;
-            return `
-              <div class="cr-item ${!added?'sel':''}" data-cr-row="${esc(f.id)}">
-                <input type="checkbox" class="cr-chk" data-cr-id="${esc(f.id)}" ${added?'disabled':'checked'}>
-                <div style="min-width:0">
-                  <div class="cr-item-top">
-                    <div class="cr-item-title">${esc(f.title)} ${added?'<span class="pill ok" style="margin-left:4px">Đã thêm vào DB</span>':''}</div>
-                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
-                      <span class="crit-tag ${f.severity}" data-cr-sev-for="${esc(f.id)}">${esc(f.severity)}</span>
-                      <select class="cr-prio-sel" data-cr-prio="${esc(f.id)}" ${added?'disabled':''}>
+        </div></div>`;
+      return;
+    }
+
+    const bk = getScanBuckets();
+    const sub = ui.sub.scan_queue || 'pending';
+    const subLabels = { pending: `Chờ duyệt (${bk.pending.length})`, new: `Mới quét (${bk.freshNew.length})`, processed: `Đã duyệt & Bỏ qua (${bk.approved.length + bk.dismissed.length})` };
+    setBreadcrumb([
+      { label:'careerviet.vn', onClick:()=>jumpTo('overview') },
+      { label:'Hàng chờ duyệt', onClick:()=>jumpTo('scan_queue', 'pending') },
+      { label: subLabels[sub] || 'Chờ duyệt' }
+    ]);
+
+    const shortPath = u => String(u||'').replace(/^https?:\/\/careerviet\.vn/i, '') || u;
+
+    const renderFindingCards = (list, mode) => {
+      const filtered = ui.scanPrio === 'all' ? list : list.filter(f => f.prio === ui.scanPrio);
+      if(!filtered.length){
+        const emptyMsg = mode === 'new'
+          ? `Không có lỗi mới phát sinh ở lần quét gần nhất (${bk.crawlDateVN}). Nếu cần chạy bot quét ngay ngoài lịch 23:59 Chủ Nhật, bấm "Chạy bot trên GitHub ↗".`
+          : (mode === 'pending' ? 'Toàn bộ lỗi quét trước đó đã được xử lý sạch sẽ!' : 'Chưa có hạng mục nào được duyệt hoặc bỏ qua.');
+        return `<div style="padding:36px 20px;text-align:center;color:var(--muted);font-size:13.5px">${emptyMsg}</div>`;
+      }
+      return `<div class="sq-card-list" id="sqListWrap">
+        ${filtered.map(f => {
+          const demos = Array.isArray(f.demo_urls) ? f.demo_urls.slice(0, 2) : [];
+          const isApproved = bk.existingIds.has(f.id);
+          const isDismissed = !isApproved && bk.dismissedMap[f.id];
+          return `
+            <div class="cr-item ${mode!=='processed'?'sel':''}" data-sq-row="${esc(f.id)}">
+              ${mode !== 'processed' ? `<input type="checkbox" class="cr-chk" data-sq-chk="${esc(f.id)}" checked>` : `<span style="font-size:16px">${isApproved?'✅':'🚫'}</span>`}
+              <div style="min-width:0">
+                <div class="cr-item-top">
+                  <div class="cr-item-title">
+                    ${esc(f.title)}
+                    ${isApproved ? '<span class="pill ok" style="margin-left:6px">Đã cập nhật vào DB</span>' : ''}
+                    ${isDismissed ? '<span class="pill nd" style="margin-left:6px">Đã bỏ qua</span>' : ''}
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+                    <span class="crit-tag ${f.severity}" data-sq-sev="${esc(f.id)}">${esc(f.severity)}</span>
+                    ${mode !== 'processed' ? `
+                      <select class="cr-prio-sel" data-sq-prio="${esc(f.id)}">
                         <option value="P0" ${f.prio==='P0'?'selected':''}>P0</option>
                         <option value="P1" ${f.prio==='P1'?'selected':''}>P1</option>
                         <option value="P2" ${f.prio==='P2'?'selected':''}>P2</option>
                       </select>
+                    ` : `<span class="sev ${f.prio}"><span class="sev-dot"></span>${f.prio}</span>`}
+                  </div>
+                </div>
+                <div class="cr-item-imp"><strong>Ảnh hưởng:</strong> ${esc(f.impact)}</div>
+                ${(f.code_tag || f.code_detail) ? `
+                  <div class="cr-code-box">
+                    ${f.code_tag ? `<div class="cr-code-tag">${esc(f.code_tag)}</div>` : ''}
+                    ${f.code_detail ? `<div>${esc(f.code_detail)}</div>` : ''}
+                  </div>
+                ` : `<div class="cr-item-ev">${esc(f.evidence)}</div>`}
+                ${demos.length ? `
+                  <div class="cr-demo-urls">
+                    <span class="cr-demo-lbl">URL demo:</span>
+                    ${demos.map(u => `<a class="cr-demo-a" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(u)}">${esc(shortPath(u))} ↗</a>`).join('')}
+                  </div>
+                ` : ''}
+                ${f.screenshot ? `
+                  <div class="cr-shot-row" data-cr-zoom="${esc(f.screenshot)}" data-cr-cap="${esc(f.screenshot_cap || f.title)}">
+                    <img class="cr-shot-thumb" src="${esc(f.screenshot)}" alt="${esc(f.title)}" loading="lazy">
+                    <div class="cr-shot-info">
+                      <div class="cr-shot-cap">${esc(f.screenshot_cap || f.title)}</div>
+                      <div class="cr-shot-hint">🔍 Bấm để phóng to ảnh chụp chỉ rõ vị trí lỗi</div>
                     </div>
                   </div>
-                  <div class="cr-item-imp"><strong>Ảnh hưởng:</strong> ${esc(f.impact)}</div>
-                  ${(f.code_tag || f.code_detail) ? `
-                    <div class="cr-code-box">
-                      ${f.code_tag ? `<div class="cr-code-tag">${esc(f.code_tag)}</div>` : ''}
-                      ${f.code_detail ? `<div>${esc(f.code_detail)}</div>` : ''}
-                    </div>
-                  ` : `<div class="cr-item-ev">${esc(f.evidence)}</div>`}
-                  ${demos.length ? `
-                    <div class="cr-demo-urls">
-                      <span class="cr-demo-lbl">URL demo:</span>
-                      ${demos.map(u => `<a class="cr-demo-a" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(u)}">${esc(shortPath(u))} ↗</a>`).join('')}
-                    </div>
-                  ` : ''}
-                  ${f.screenshot ? `
-                    <div class="cr-shot-row" data-cr-zoom="${esc(f.screenshot)}" data-cr-cap="${esc(f.screenshot_cap || f.title)}">
-                      <img class="cr-shot-thumb" src="${esc(f.screenshot)}" alt="${esc(f.title)}" loading="lazy">
-                      <div class="cr-shot-info">
-                        <div class="cr-shot-cap">${esc(f.screenshot_cap || f.title)}</div>
-                        <div class="cr-shot-hint">🔍 Bấm để phóng to ảnh chụp chỉ rõ vị trí lỗi</div>
-                      </div>
-                    </div>
-                  ` : ''}
+                ` : ''}
+                <div class="sq-item-acts">
+                  ${mode !== 'processed' ? `
+                    <button type="button" class="btn pri sm" data-sq-one-ok="${esc(f.id)}">✓ Duyệt vào DB</button>
+                    <button type="button" class="btn sm" data-sq-one-ign="${esc(f.id)}">✕ Bỏ qua</button>
+                  ` : (isApproved ? `
+                    <button type="button" class="btn sm" data-sq-go-bl="${esc(f.id)}">Mở trong CRV Backlog ›</button>
+                  ` : `
+                    <button type="button" class="btn sm" data-sq-undo="${esc(f.id)}">↺ Hoàn tác về Chờ duyệt</button>
+                  `)}
                 </div>
               </div>
-            `;
-          }).join('') : '<div style="padding:26px;text-align:center;color:var(--muted)">Không có lỗi ở mức ưu tiên này trong lần crawl gần nhất.</div>'}
-        </div>
-      `;
-      document.getElementById('cloudModFt').innerHTML = `
-        <span style="margin-right:auto;font-size:12px;color:var(--muted)" id="crSelCount">Chỉ lỗi được tick duyệt mới được thêm vào DB</span>
-        <button type="button" class="btn sm" id="btnCrCancel">Đóng</button>
-        <button type="button" class="btn pri sm" id="btnCrApprove">✓ Duyệt &amp; Thêm vào DB</button>
-      `;
-
-      const updateCount = () => {
-        const n = document.querySelectorAll('#crListWrap .cr-chk:checked:not(:disabled)').length;
-        const btn = document.getElementById('btnCrApprove');
-        if(btn){ btn.disabled = (n === 0); btn.textContent = n > 0 ? `✓ Duyệt & Thêm ${n} lỗi vào DB` : '✓ Chọn lỗi để duyệt'; }
-      };
-      updateCount();
-
-      document.querySelectorAll('[data-cr-p]').forEach(b => b.onclick = () => { activePrio = b.dataset.crP; renderModalContent(); });
-      document.querySelectorAll('#crListWrap .cr-chk').forEach(chk => chk.onchange = () => {
-        chk.closest('.cr-item').classList.toggle('sel', chk.checked);
-        updateCount();
-      });
-      document.querySelectorAll('[data-cr-prio]').forEach(sel => sel.onchange = () => {
-        const sev = PRIO_SEV[sel.value] || 'Medium';
-        const tag = document.querySelector(`[data-cr-sev-for="${sel.dataset.crPrio}"]`);
-        if(tag){ tag.className = 'crit-tag ' + sev; tag.textContent = sev; }
-      });
-      document.querySelectorAll('[data-cr-zoom]').forEach(el => el.onclick = e => {
-        e.stopPropagation();
-        const lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lb = document.getElementById('lbBd');
-        if(lbImg && lb){ lbImg.src = el.dataset.crZoom; if(lbCap) lbCap.textContent = el.dataset.crCap || ''; lb.classList.add('open'); }
-      });
-      document.getElementById('btnReloadCrawlJson').onclick = async () => {
-        const ok = await refreshLiveCrawlJson(false);
-        toast(ok ? 'Đã nạp kết quả crawl mới nhất' : 'Đang hiển thị bản crawl gần nhất (' + (liveCrawlData.crawled_at || '18/12') + ')');
-        renderModalContent();
-      };
-      document.getElementById('btnCrCancel').onclick = closeCloudModal;
-      document.getElementById('btnCrApprove').onclick = async () => {
-        if(!isEditorUnlocked()){ openScanDeniedModal(cat, catLabel); return; }
-        const picked = [...document.querySelectorAll('#crListWrap .cr-chk:checked:not(:disabled)')];
-        if(!picked.length) return;
-        if(!state.extraBacklog) state.extraBacklog = [];
-        const dueDt = new Date(Date.now() + 7*86400000);
-        const dueStr = `${String(dueDt.getDate()).padStart(2,'0')}/${String(dueDt.getMonth()+1).padStart(2,'0')}/${dueDt.getFullYear()}`;
-        const addedItems = [];
-        picked.forEach(chk => {
-          const fid = chk.dataset.crId;
-          const f = allF.find(x => x.id === fid);
-          if(!f || existingIds.has(f.id)) return;
-          const prio = (document.querySelector(`[data-cr-prio="${fid}"]`) || {}).value || f.prio;
-          const newTask = {
-            id: f.id,
-            group: 'dot2',
-            prio: prio,
-            title: f.title,
-            area: f.area || 'crawl',
-            holder: 'CRV – Dev',
-            status: 'todo',
-            due: dueStr,
-            detail: `${f.impact}${f.code_detail ? ' | Code: ' + f.code_detail : ''} | Bằng chứng crawl live (${liveCrawlData.crawled_at}): ${f.evidence}`
-          };
-          state.extraBacklog.unshift(newTask);
-          existingIds.add(f.id);
-          addedItems.push(newTask);
-        });
-        saveState(`Đã duyệt thêm ${addedItems.length} lỗi vào CRV Backlog`);
-        closeCloudModal();
-        renderAll();
-        for(const item of addedItems){
-          await pushToSheet({ action:'add_backlog', item: item }, `✓ Đã duyệt & lưu ${item.id} vào Google Sheet`);
-        }
-      };
+            </div>
+          `;
+        }).join('')}
+      </div>`;
     };
 
-    document.getElementById('cloudMod').classList.add('open');
-    refreshLiveCrawlJson(true).then(() => { if(document.getElementById('cloudMod').classList.contains('open')) renderModalContent(); });
-    renderModalContent();
+    const curList = sub === 'new' ? bk.freshNew : (sub === 'processed' ? [...bk.approved, ...bk.dismissed] : bk.pending);
+    const p0Cnt = curList.filter(x => x.prio === 'P0').length;
+    const p1Cnt = curList.filter(x => x.prio === 'P1').length;
+
+    document.getElementById('viewRoot').innerHTML = `
+      <div class="card">
+        <div class="cr-meta-bar" style="margin:14px 16px 0">
+          <div><strong>Lần quét gần nhất:</strong> ${esc(liveCrawlData.crawled_at || '—')} (${esc(bk.crawlDateVN)}) · <strong>Lịch cố định:</strong> 23:59 Chủ Nhật (00:00 Thứ 2)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn sm" id="btnSqReload">↻ Tải kết quả mới nhất</button>
+            <a class="btn sm" href="${GH_ACTIONS_URL}" target="_blank" rel="noopener">▶ Chạy bot trên GitHub ↗</a>
+          </div>
+        </div>
+        <div class="sq-bar" style="margin-top:12px;border-top:1px solid #E6EBF2">
+          <div class="seg-tabs" style="flex-wrap:wrap">
+            <button type="button" class="seg-tab ${ui.scanPrio==='all'?'on':''}" data-sq-p="all">Tất cả (${curList.length})</button>
+            <button type="button" class="seg-tab ${ui.scanPrio==='P0'?'on':''}" data-sq-p="P0">P0 — Critical (${p0Cnt})</button>
+            <button type="button" class="seg-tab ${ui.scanPrio==='P1'?'on':''}" data-sq-p="P1">P1 — High (${p1Cnt})</button>
+          </div>
+          ${sub !== 'processed' && curList.length ? `
+            <button type="button" class="btn pri sm" id="btnSqBulkApprove">✓ Cập nhật ${curList.length} lỗi vào DB</button>
+          ` : ''}
+        </div>
+        ${renderFindingCards(curList, sub)}
+      </div>
+    `;
+
+    mountSubtabs('scan_queue', [
+      { id:'pending', label:`Chờ duyệt (${bk.pending.length})` },
+      { id:'new', label:`Mới quét (${bk.freshNew.length})` },
+      { id:'processed', label:`Đã duyệt & Bỏ qua (${bk.approved.length + bk.dismissed.length})` },
+    ], sub);
+
+    const updateBulkBtn = () => {
+      const btn = document.getElementById('btnSqBulkApprove');
+      if(!btn) return;
+      const n = document.querySelectorAll('#sqListWrap [data-sq-chk]:checked').length;
+      btn.disabled = (n === 0);
+      btn.textContent = n > 0 ? `✓ Cập nhật ${n} lỗi vào DB` : 'Chọn lỗi để cập nhật DB';
+    };
+    updateBulkBtn();
+
+    document.querySelectorAll('[data-sq-p]').forEach(b => b.onclick = () => { ui.scanPrio = b.dataset.sqP; renderAll(); });
+    document.querySelectorAll('[data-sq-chk]').forEach(chk => chk.onchange = () => {
+      chk.closest('.cr-item').classList.toggle('sel', chk.checked);
+      updateBulkBtn();
+    });
+    document.querySelectorAll('[data-sq-prio]').forEach(sel => sel.onchange = () => {
+      const sev = PRIO_SEV[sel.value] || 'Medium';
+      const tag = document.querySelector(`[data-sq-sev="${sel.dataset.sqPrio}"]`);
+      if(tag){ tag.className = 'crit-tag ' + sev; tag.textContent = sev; }
+    });
+    document.querySelectorAll('[data-cr-zoom]').forEach(el => el.onclick = e => {
+      e.stopPropagation();
+      const lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lb = document.getElementById('lbBd');
+      if(lbImg && lb){ lbImg.src = el.dataset.crZoom; if(lbCap) lbCap.textContent = el.dataset.crCap || ''; lb.classList.add('open'); }
+    });
+    document.getElementById('btnSqReload').onclick = async () => {
+      const ok = await refreshLiveCrawlJson(false);
+      toast(ok ? 'Đã nạp kết quả quét mới nhất' : 'Đang hiển thị bản quét gần nhất (' + bk.crawlDateVN + ')');
+      renderAll();
+    };
+    const bulkBtn = document.getElementById('btnSqBulkApprove');
+    if(bulkBtn) bulkBtn.onclick = async () => {
+      const picked = [...document.querySelectorAll('#sqListWrap [data-sq-chk]:checked')].map(chk => {
+        const fid = chk.dataset.sqChk;
+        const f = bk.all.find(x => x.id === fid);
+        const prio = (document.querySelector(`[data-sq-prio="${fid}"]`) || {}).value || (f && f.prio);
+        return { f, prio };
+      }).filter(x => x.f);
+      await approveFindingsToDb(picked);
+    };
+    document.querySelectorAll('[data-sq-one-ok]').forEach(b => b.onclick = async () => {
+      const fid = b.dataset.sqOneOk;
+      const f = bk.all.find(x => x.id === fid);
+      const prio = (document.querySelector(`[data-sq-prio="${fid}"]`) || {}).value || (f && f.prio);
+      if(f) await approveFindingsToDb([{ f, prio }]);
+    });
+    document.querySelectorAll('[data-sq-one-ign]').forEach(b => b.onclick = () => {
+      const fid = b.dataset.sqOneIgn;
+      if(!state.dismissedFindings) state.dismissedFindings = {};
+      state.dismissedFindings[fid] = new Date().toISOString().slice(0,10);
+      saveState(`Đã bỏ qua ${fid} (chuyển sang tab Đã duyệt & Bỏ qua)`);
+      renderAll();
+    });
+    document.querySelectorAll('[data-sq-undo]').forEach(b => b.onclick = () => {
+      const fid = b.dataset.sqUndo;
+      if(state.dismissedFindings) delete state.dismissedFindings[fid];
+      saveState(`Đã khôi phục ${fid} về Chờ duyệt`);
+      renderAll();
+    });
+    document.querySelectorAll('[data-sq-go-bl]').forEach(b => b.onclick = () => {
+      jumpTo('backlog', 'dot2');
+    });
   }
 
 
@@ -2127,6 +2291,10 @@
       <button class="nav-item ${ui.view==='brand_ai'?'on':''}" data-nav="brand_ai"><span class="ni-ico">${ic.spark}</span><span class="ni-lbl">Google AI &amp; Brand SOV</span></button>
 
       <div class="sb-sec">Operations</div>
+      ${isEditorUnlocked() ? (() => {
+        const pCnt = getScanBuckets().pending.length;
+        return `<button class="nav-item ${ui.view==='scan_queue'?'on':''}" data-nav="scan_queue"><span class="ni-ico">${ic.alert}</span><span class="ni-lbl">Hàng chờ duyệt</span>${pCnt>0?`<span class="sb-badge-red">${pCnt}</span>`:''}</button>`;
+      })() : ''}
       <button class="nav-item ${ui.view==='gtv_checklist'?'on':''}" data-nav="gtv_checklist"><span class="ni-ico">${ic.list}</span><span class="ni-lbl">GTV Checklist</span></button>
       <button class="nav-item ${ui.view==='backlog'?'on':''}" data-nav="backlog"><span class="ni-ico">${ic.list}</span><span class="ni-lbl">CRV Backlog</span></button>
       <button class="nav-item ${ui.view==='standards'?'on':''}" data-nav="standards"><span class="ni-ico">${ic.clock}</span><span class="ni-lbl">Release &amp; Impact</span></button>
@@ -5481,6 +5649,7 @@
     else if(ui.view==='links') renderLinksPillar(backlog);
     else if(ui.view==='brand_ai') renderBrandAiPillar(brandChecks, bm);
     else if(ui.view==='gtv_checklist') renderGtvChecklistMasterDetail(items, tm);
+    else if(ui.view==='scan_queue') renderScanQueueView();
     else if(ui.view==='backlog') renderBacklogView(backlog);
     else if(ui.view==='standards') renderStandardsView();
 
@@ -5531,7 +5700,7 @@
     if(!raw){ return false; }
     const segs = raw.split('/').map(s => { try{ return decodeURIComponent(s); }catch(e){ return s; } });
     const v = segs[0];
-    const validViews = ['overview','page_group','issues','crawl_index','speed_cwv','enhancements','schema','links','brand_ai','gtv_checklist','backlog','standards'];
+    const validViews = ['overview','page_group','issues','crawl_index','speed_cwv','enhancements','schema','links','brand_ai','scan_queue','gtv_checklist','backlog','standards'];
     if(!validViews.includes(v)) return false;
 
     _applyingHash = true;
