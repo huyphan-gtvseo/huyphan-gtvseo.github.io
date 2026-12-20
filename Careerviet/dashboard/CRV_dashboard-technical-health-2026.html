@@ -1631,11 +1631,20 @@
       if(!resp.ok) return false;
       const data = await resp.json();
       if(data && data.findings){
-        liveCrawlData = data;
+        const prevSig = JSON.stringify((liveCrawlData && liveCrawlData.findings || []).map(x => x.id));
+        const nextSig = JSON.stringify(data.findings.map(x => x.id));
+        const prevAt = (liveCrawlData && liveCrawlData.crawled_at) || '';
+        // Chỉ ghi đè nếu không có phiên quét live mới hơn lưu trong state
+        if(!state.liveScanAt || String(data.crawled_at || '') >= String(state.liveScanAt || '')){
+          liveCrawlData = data;
+        }
         try{
           const hr = await fetch('./live_crawl_history.json?_t=' + Date.now());
           if(hr.ok){ const hd = await hr.json(); if(Array.isArray(hd) && hd.length) liveCrawlHistory = hd; }
         }catch(e){}
+        if(prevSig !== nextSig || prevAt !== (liveCrawlData.crawled_at || '')){
+          renderAll();
+        }
         return true;
       }
     }catch(e){}
@@ -1670,14 +1679,51 @@
   function getMainSheetUrl(){ return (state && state.mainSheetUrl) || MAIN_SHEET_URL; }
   function getScanSheetUrl(){ return (state && state.scanSheetUrl) || SCAN_SHEET_URL; }
 
+  /* ── ĐỒNG BỘ 100% NGUỒN DỮ LIỆU GIỮA POPUP QUÉT & TRANG HÀNG CHỜ DUYỆT ── */
+  function commitScanResultsToQueue(findings, scanAtStr){
+    const nowStr = scanAtStr || (new Date().toISOString().replace('T',' ').slice(0,19) + ' ICT');
+    const baseMap = new Map((liveCrawlData && liveCrawlData.findings || []).map(x => [x.id, x]));
+    const freshList = (findings || []).map(f => {
+      const prev = baseMap.get(f.id) || {};
+      return Object.assign({}, prev, f, {
+        screenshot: f.screenshot || prev.screenshot || '',
+        screenshot_cap: f.screenshot_cap || prev.screenshot_cap || f.title || '',
+        demo_urls: (Array.isArray(f.demo_urls) && f.demo_urls.length) ? f.demo_urls : (prev.demo_urls || []),
+        severity: f.severity || PRIO_SEV[f.prio] || 'High'
+      });
+    });
+
+    // Lưu bền vào state để F5 / chuyển tab không mất Hàng chờ duyệt
+    state.liveScanFindings = freshList;
+    state.liveScanAt = nowStr;
+    if(!state.dismissedFindings) state.dismissedFindings = {};
+    // Lỗi vừa quét ra ở đợt mới -> đưa thẳng vào Hàng chờ duyệt (gỡ bỏ qua cũ nếu tái phát)
+    freshList.forEach(f => {
+      if(state.dismissedFindings[f.id]) delete state.dismissedFindings[f.id];
+    });
+
+    // Cập nhật ngay vào liveCrawlData trong bộ nhớ
+    const mergedMap = new Map(baseMap);
+    freshList.forEach(f => mergedMap.set(f.id, f));
+    liveCrawlData = Object.assign({}, liveCrawlData || {}, {
+      crawled_at: nowStr,
+      findings: [...mergedMap.values()]
+    });
+
+    saveState(`Đã cập nhật ${freshList.length} lỗi mới quét vào Hàng chờ duyệt`);
+    renderAll();
+    return getScanBuckets();
+  }
+
   function getScanBuckets(){
     const prioOrder = { P0: 0, P1: 1, P2: 2, P3: 3 };
     const rawLive = (liveCrawlData && liveCrawlData.findings) ? liveCrawlData.findings.slice() : [];
+    const localScanned = Array.isArray(state.liveScanFindings) ? state.liveScanFindings : [];
     const sheetRows = Array.isArray(state.scanQueueRows) ? state.scanQueueRows : [];
     const sheetById = {};
     sheetRows.forEach(r => { if(r && r.id) sheetById[r.id] = r; });
 
-    // Hợp nhất lỗi từ liveCrawlData + các dòng trên tab "Checklist technical Dashboard"
+    // Hợp nhất: liveCrawlData + phiên quét live vừa chạy (localScanned) + trạng thái duyệt trên Sheet
     const mergedMap = new Map();
     rawLive.forEach(f => {
       const sr = sheetById[f.id] || null;
@@ -1691,6 +1737,14 @@
         action_desc: sr.action_desc || f.action_desc || ''
       } : {}));
     });
+    localScanned.forEach(f => {
+      if(!f || !f.id) return;
+      const prev = mergedMap.get(f.id) || {};
+      mergedMap.set(f.id, Object.assign({}, prev, f, {
+        // Phiên quét mới trên máy ưu tiên giữ trạng thái chờ duyệt trừ khi đã có trong CRV Backlog
+        review_state_sheet: prev.review_state_sheet === 'approved' ? 'approved' : ''
+      }));
+    });
     sheetRows.forEach(sr => {
       if(!sr || !sr.id || mergedMap.has(sr.id)) return;
       mergedMap.set(sr.id, {
@@ -1699,7 +1753,7 @@
         severity: PRIO_SEV[sr.prio] || 'High',
         area: 'crawl',
         title: sr.title || sr.id,
-        impact: sr.action_desc || sr.affected_group || 'Phát hiện từ tab Checklist technical Dashboard',
+        impact: sr.action_desc || sr.affected_group || 'Phát hiện từ đợt quét trước',
         code_tag: '',
         code_detail: sr.evidence || '',
         evidence: sr.evidence || '',
@@ -1727,13 +1781,15 @@
     const isDismissedFn = f => !isApprovedFn(f) && (!!dismissedMap[f.id] || f.review_state_sheet === 'dismissed');
 
     const pending = all.filter(f => !isApprovedFn(f) && !isDismissedFn(f));
-    const freshNew = prevRun ? pending.filter(f => !prevIds.has(f.id)) : [];
+    const freshNew = prevRun ? pending.filter(f => !prevIds.has(f.id)) : pending.slice();
     const approved = all.filter(f => isApprovedFn(f));
     const dismissed = all.filter(f => isDismissedFn(f));
-    const crawlDateVN = fmtCrawlDateVN(liveCrawlData && liveCrawlData.crawled_at);
-    return { all, pending, freshNew, approved, dismissed, crawlDateVN, existingIds, dismissedMap, isApprovedFn, isDismissedFn };
+    const latestTs = state.liveScanAt || (liveCrawlData && liveCrawlData.crawled_at) || '';
+    const crawlDateVN = fmtCrawlDateVN(latestTs);
+    return { all, pending, freshNew, approved, dismissed, crawlDateVN, latestTs, existingIds, dismissedMap, isApprovedFn, isDismissedFn };
   }
 
+  /* ── DUYỆT TỪ HÀNG CHỜ -> CẬP NHẬT TRỰC TIẾP VÀO DB -> RỒI GHI LÊN GOOGLE SHEET ── */
   async function approveFindingsToDb(itemsWithPrio){
     if(!isEditorUnlocked()){ openScanDeniedModal(); return 0; }
     if(!itemsWithPrio.length) return 0;
@@ -1761,7 +1817,7 @@
         action_desc: f.action_desc || f.impact || '',
         evidence: f.code_detail || f.evidence || '',
         demo_urls: f.demo_urls || [],
-        detail: `${f.impact}${f.code_detail ? ' | Code: ' + f.code_detail : ''} | Bằng chứng crawl live (${liveCrawlData.crawled_at}): ${f.evidence}`
+        detail: `${f.impact}${f.code_detail ? ' | Code: ' + f.code_detail : ''} | Bằng chứng quét (${state.liveScanAt || liveCrawlData.crawled_at}): ${f.evidence}`
       };
       state.extraBacklog.unshift(newTask);
       existingIds.add(f.id);
@@ -1772,12 +1828,12 @@
       }
     });
     if(added.length){
-      saveState(`Đã duyệt ${added.length} lỗi & đẩy sang Sheet chính`);
+      saveState(`Đã duyệt ${added.length} lỗi vào DB — đang đồng bộ lên Google Sheet...`);
       renderAll();
       for(const item of added){
         const res = await pushToSheet(
           { action:'approve_scan_item', item: item },
-          `✓ Đã duyệt ${item.id} → cập nhật vào Sheet chính "Checklist technical (27/11)"`
+          `✓ Đã ghi ${item.id} vào DB & Google Sheet`
         );
         if(res && res.main_sheet_row && Array.isArray(state.scanQueueRows)){
           const sr = state.scanQueueRows.find(x => x.id === item.id);
@@ -1789,7 +1845,7 @@
     return added.length;
   }
 
-  /* ── LIVE 10-STEP SCAN WITH REAL PROGRESS BAR (% / 10 BƯỚC) ── */
+  /* ── QUÉT LIVE 10 BƯỚC CÓ THANH TIẾN TRÌNH % -> CẬP NHẬT NGAY VÀO HÀNG CHỜ DUYỆT ── */
   const LIVE_SCAN_STEPS = [
     { step: 1,  name: 'Kiểm tra robots.txt',                            sub: 'HTTP status, Disallow /*_rsc=, Disallow /tim-ung-vien/' },
     { step: 2,  name: 'Kiểm tra /sitemap.xml & Sitemap Index',          sub: 'Phát hiện 404 gốc & số lượng sitemap con' },
@@ -1800,7 +1856,7 @@
     { step: 7,  name: 'Kiểm tra dung lượng HTML & thẻ H1',              sub: 'Kiểm HTML SSR KB & số lượng thẻ <h1> trên Job Listing' },
     { step: 8,  name: 'Kiểm tra Schema BreadcrumbList (JSON-LD)',       sub: 'Xác minh BreadcrumbList & trường item tầng cuối' },
     { step: 9,  name: 'Đo tốc độ phản hồi máy chủ (TTFB 4 nhóm trang)', sub: 'Đo TTFB Homepage, Job Listing, Blog, Tool' },
-    { step: 10, name: 'Ghi lỗi vào tab "Checklist technical Dashboard"', sub: 'Cập nhật Google Sheet Chờ duyệt (chưa đẩy Sheet chính)' },
+    { step: 10, name: 'Tổng hợp & cập nhật Hàng chờ duyệt trên DB',     sub: 'Đưa lỗi phát hiện vào Hàng chờ duyệt (chỉ ghi Sheet khi duyệt)' },
   ];
 
   let _scanAbortFlag = false;
@@ -1825,6 +1881,8 @@
       const pct = Math.round((doneCount / total) * 100);
       const isDone = !!finishInfo && finishInfo.ok;
       const isErr = !!finishInfo && !finishInfo.ok;
+      const pendingNow = getScanBuckets().pending.length;
+
       document.getElementById('cloudModBody').innerHTML = `
         <div class="scan-prog-wrap">
           <div class="scan-prog-top">
@@ -1834,8 +1892,6 @@
             </div>
             <div class="scan-prog-meta">
               <span>Thời gian: <strong id="scanElapsedLbl">${fmtElapsed()}</strong></span>
-              <span>·</span>
-              <span>Đích ghi: <strong>Checklist technical Dashboard</strong></span>
             </div>
           </div>
           <div class="scan-prog-bar-bg">
@@ -1847,13 +1903,14 @@
           </div>
           ${finishInfo ? (finishInfo.ok ? `
             <div class="scan-prog-done-box">
-              <strong>Hoàn tất quét ${total}/${total} bước (100%)!</strong> Phát hiện <strong>${finishInfo.foundCount} lỗi</strong>
-              (${finishInfo.added} mới · ${finishInfo.updated} cập nhật vào tab <strong>Checklist technical Dashboard</strong> · đang chờ duyệt: <strong>${finishInfo.pending}</strong>).
-              <div style="margin-top:4px;font-size:12px;opacity:.9">Các lỗi mới đang giữ ở trạng thái <strong>Chờ duyệt</strong> — chỉ khi anh duyệt mới tự động đẩy sang Sheet chính <code>Checklist technical (27/11)</code>.</div>
+              <strong>Hoàn tất quét ${total}/${total} bước (100%)!</strong>
+              Đã cập nhật <strong>${finishInfo.foundCount} lỗi</strong> vào <strong>Hàng chờ duyệt</strong>
+              (P0: <strong>${finishInfo.p0}</strong> · P1: <strong>${finishInfo.p1}</strong>).
+              Bấm <strong>Xem &amp; Duyệt ngay</strong> để xác nhận ghi vào DB &amp; Google Sheet.
             </div>
           ` : `
             <div class="scan-prog-warn-box">
-              <strong>${esc(finishInfo.title || 'Chưa hoàn tất quét trực tiếp')}</strong>
+              <strong>${esc(finishInfo.title || 'Quét chưa hoàn tất 100%')}</strong>
               <div style="margin-top:4px">${esc(finishInfo.message || '')}</div>
             </div>
           `) : ''}
@@ -1877,16 +1934,18 @@
 
       if(!finishInfo){
         document.getElementById('cloudModFt').innerHTML = `
-          <span style="margin-right:auto;font-size:12px;color:var(--muted)">Đang chạy từng bước thực từ server Google...</span>
+          <span style="margin-right:auto;font-size:12px;color:var(--muted)">Đang kiểm tra trực tiếp từng hạng mục...</span>
           <button type="button" class="btn sm" id="btnAbortScan">⏹ Dừng quét</button>
         `;
         const ab = document.getElementById('btnAbortScan');
         if(ab) ab.onclick = () => { _scanAbortFlag = true; ab.disabled = true; ab.textContent = 'Đang dừng...'; };
       } else {
         document.getElementById('cloudModFt').innerHTML = `
-          <a class="btn-sheet" href="${esc(getScanSheetUrl())}" target="_blank" rel="noopener">📊 Mở tab Checklist technical Dashboard ↗</a>
-          <button type="button" class="btn pri sm" id="btnScanDoneView">Xem &amp; Duyệt ngay</button>
+          <button type="button" class="btn sm" id="btnScanRetry">↻ Quét lại</button>
+          <button type="button" class="btn pri sm" id="btnScanDoneView">Xem &amp; Duyệt ngay${pendingNow > 0 ? ` (${pendingNow})` : ''}</button>
         `;
+        const bRetry = document.getElementById('btnScanRetry');
+        if(bRetry) bRetry.onclick = () => runLiveScanWithProgress();
         const bDone = document.getElementById('btnScanDoneView');
         if(bDone) bDone.onclick = () => { closeCloudModal(); jumpTo('scan_queue', 'pending'); };
       }
@@ -1903,7 +1962,7 @@
     const auth = getEditorAuth();
     if(!apiUrl || !auth || !auth.pin){
       clearInterval(timerId);
-      renderProgUI(0, 'Thiếu kết nối Google Apps Script hoặc quyền chủ sở hữu.', {
+      renderProgUI(0, 'Thiếu kết nối máy chủ quét hoặc quyền chủ sở hữu.', {
         ok: false,
         title: 'Chưa kết nối được API quét live',
         message: 'Vui lòng mở bằng link chủ sở hữu để chạy đợt quét trực tiếp.'
@@ -1913,12 +1972,11 @@
 
     const collectedFindings = [];
     let completed = 0;
-    let v2Outdated = false;
     let errText = '';
 
     for(let idx = 0; idx < total; idx++){
       if(_scanAbortFlag){
-        errText = `Đã dừng thủ công ở bước ${completed}/${total} (${Math.round(completed/total*100)}%).`;
+        errText = `Đã dừng ở bước ${completed}/${total} (${Math.round(completed/total*100)}%).`;
         break;
       }
       const stObj = stepStates[idx];
@@ -1926,26 +1984,40 @@
       stObj.msg = 'Đang quét...';
       renderProgUI(completed, `Đang chạy bước ${stObj.step}/${total}: ${stObj.name}...`, null);
 
+      // Bước 10/10: Tổng hợp & cập nhật ngay vào Hàng chờ duyệt trên DB (CHƯA ghi Google Sheet cho đến khi duyệt)
+      if(stObj.step === 10){
+        const bkAfter = commitScanResultsToQueue(collectedFindings);
+        const p0Cnt = collectedFindings.filter(x => x.prio === 'P0').length;
+        const p1Cnt = collectedFindings.filter(x => x.prio === 'P1').length;
+        stObj.st = 'ok';
+        stObj.msg = `Đã đưa ${collectedFindings.length} lỗi vào Hàng chờ (${bkAfter.pending.length} chờ duyệt)`;
+        completed = total;
+        clearInterval(timerId);
+        renderProgUI(total, 'Hoàn tất 10/10 bước — Đã cập nhật Hàng chờ duyệt!', {
+          ok: true,
+          foundCount: collectedFindings.length,
+          p0: p0Cnt,
+          p1: p1Cnt,
+          pending: bkAfter.pending.length
+        });
+        return;
+      }
+
       try{
-        const payload = { action: 'scan_step', step: stObj.step, pin: auth.pin, editor: auth.editor };
-        if(stObj.step === 10) payload.findings = collectedFindings;
         const resp = await fetch(apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({ action: 'scan_step', step: stObj.step, pin: auth.pin, editor: auth.editor })
         });
         const data = await resp.json();
         if(!resp.ok || !data || data.ok === false){
           const msg = (data && data.error) || ('HTTP ' + resp.status);
-          if(/không hỗ trợ:\s*scan_step/i.test(msg)){
-            v2Outdated = true;
-            stObj.st = 'warn';
-            stObj.msg = 'Cần bản Web App v3';
-            errText = 'Google Apps Script Web App hiện đang chạy bản v2 cũ (chưa có hàm scan_step). Sau khi cập nhật Code.gs v3 lên Web App, nút Quét lại sẽ chạy đủ 10/10 bước và tự ghi vào tab "Checklist technical Dashboard".';
-            break;
-          }
           stObj.st = 'warn';
           stObj.msg = 'Lỗi: ' + msg;
+          if(/không hỗ trợ:\s*scan_step/i.test(msg)){
+            errText = 'Web App chưa ở bản v3 — vui lòng kiểm tra lại phiên bản triển khai.';
+            break;
+          }
         } else {
           if(Array.isArray(data.findings) && data.findings.length){
             data.findings.forEach(f => {
@@ -1955,48 +2027,32 @@
             stObj.msg = data.status_text || (`Phát hiện ${data.findings.length} lỗi`);
           } else {
             stObj.st = 'ok';
-            stObj.msg = data.status_text || data.summary || 'Đạt';
-          }
-          if(stObj.step === 10){
-            completed = total;
-            clearInterval(timerId);
-            // Cập nhật dữ liệu live ngay trên Dashboard
-            const nowStr = new Date().toISOString().replace('T',' ').slice(0,19) + ' ICT';
-            if(collectedFindings.length){
-              const existMap = new Map((liveCrawlData.findings || []).map(x => [x.id, x]));
-              collectedFindings.forEach(f => existMap.set(f.id, Object.assign({}, existMap.get(f.id) || {}, f)));
-              liveCrawlData.findings = [...existMap.values()];
-              liveCrawlData.crawled_at = nowStr;
-            }
-            await pullFromSheet(true);
-            renderProgUI(total, 'Hoàn tất 10/10 bước quét & đã ghi tab "Checklist technical Dashboard"!', {
-              ok: true,
-              foundCount: collectedFindings.length,
-              added: data.added || 0,
-              updated: data.updated || 0,
-              pending: data.pending_count != null ? data.pending_count : getScanBuckets().pending.length
-            });
-            renderAll();
-            return;
+            stObj.msg = data.status_text || 'Đạt';
           }
         }
         completed = idx + 1;
       }catch(e){
         stObj.st = 'warn';
         stObj.msg = 'Lỗi mạng';
-        errText = 'Mất kết nối trong lúc quét bước ' + stObj.step + ': ' + e.message;
+        errText = 'Mất kết nối ở bước ' + stObj.step + ': ' + e.message;
         break;
       }
     }
 
     clearInterval(timerId);
-    renderProgUI(completed, v2Outdated ? 'Web App cần cập nhật bản v3 để chạy quét trực tiếp' : (errText || 'Đã dừng quét'), {
+    // Nếu dừng giữa chừng nhưng đã phát hiện lỗi -> vẫn đưa số lỗi đã tìm thấy vào Hàng chờ duyệt để không mất công quét
+    if(collectedFindings.length > 0){
+      commitScanResultsToQueue(collectedFindings);
+      errText += ` Đã tạm lưu ${collectedFindings.length} lỗi vừa phát hiện vào Hàng chờ duyệt.`;
+    }
+    renderProgUI(completed, errText || 'Đã dừng quét', {
       ok: false,
-      title: v2Outdated ? 'Chờ hoàn tất triển khai Apps Script v3' : 'Quét chưa hoàn tất 100%',
-      message: errText || 'Vui lòng thử bấm Quét lại sau khi cập nhật xong Web App v3.'
+      title: 'Quét chưa hoàn tất 100%',
+      message: errText || 'Bấm "↻ Quét lại" để chạy đủ 10/10 bước.'
     });
   }
 
+  /* ── CỔNG XÁC NHẬN CHUNG CHO MỌI NÚT QUÉT (CHỐNG QUÉT LẠI KHI CÒN LỖI CHƯA DUYỆT) ── */
   function openCrawlReviewModal(cat, catLabel){
     if(!isEditorUnlocked()){
       openScanDeniedModal();
@@ -2012,19 +2068,19 @@
     const p1Cnt = bk.pending.filter(x => x.prio === 'P1').length;
 
     document.querySelector('#cloudMod .mod-card').classList.remove('wide');
-    document.getElementById('cloudModTitle').textContent = 'Quét lỗi & Hàng chờ cập nhật DB';
+    document.getElementById('cloudModTitle').textContent = 'Xác nhận Quét lỗi & Hàng chờ duyệt';
     document.getElementById('cloudModBody').innerHTML = `
       <div class="sq-prompt">
         <div class="sq-prompt-msg">
-          Bạn có <strong>${bk.pending.length} hạng mục</strong> đã quét ngày <strong>${esc(bk.crawlDateVN)}</strong> chưa được cập nhật vào DB.
+          Bạn đã có <strong>${bk.pending.length} hạng mục</strong> quét ngày <strong>${esc(bk.crawlDateVN)}</strong> chưa được duyệt &amp; cập nhật vào DB.
         </div>
         <div class="sq-prompt-sub">
-          Xác nhận duyệt lại / cập nhật vào DB (Sheet chính) hay quét lại đợt mới?
+          Xác nhận duyệt để ghi vào DB (và Google Sheet), hay muốn quét lại đợt mới?
         </div>
         <div class="sq-prompt-pills">
           <span class="crit-tag Critical">P0 — Critical: ${p0Cnt}</span>
           <span class="crit-tag High">P1 — High: ${p1Cnt}</span>
-          <span class="pill nd">Lịch cố định: 23:59 Chủ Nhật</span>
+          <span class="pill nd">Lịch tự động: 23:59 Chủ Nhật</span>
         </div>
       </div>
     `;
@@ -2034,15 +2090,14 @@
     `;
     document.getElementById('cloudMod').classList.add('open');
 
-    document.getElementById('btnPromptRescan').onclick = () => {
-      runLiveScanWithProgress();
-    };
+    document.getElementById('btnPromptRescan').onclick = () => runLiveScanWithProgress();
     document.getElementById('btnPromptUpdateDb').onclick = () => {
       closeCloudModal();
       jumpTo('scan_queue', 'pending');
     };
   }
 
+  /* ── TRANG HÀNG CHỜ DUYỆT — ĐỒNG NHẤT BỐ CỤC VỚI CRV BACKLOG & OVERVIEW ── */
   function renderScanQueueView(){
     if(!isEditorUnlocked()){
       setBreadcrumb([{ label:'careerviet.vn', onClick:()=>jumpTo('overview') }, { label:'Hàng chờ duyệt' }]);
@@ -2051,7 +2106,7 @@
           <div class="denied-box">
             <div class="denied-ico">🔒</div>
             <div class="denied-title">Bạn chưa có quyền xem Hàng chờ duyệt lỗi</div>
-            <div class="denied-msg">Khu vực này chỉ dành cho <strong>chủ sở hữu file</strong> để rà soát và duyệt lỗi mới đẩy sang Sheet chính.</div>
+            <div class="denied-msg">Khu vực này chỉ dành cho <strong>chủ sở hữu file</strong> để rà soát và duyệt lỗi mới vào DB.</div>
           </div>
         </div></div>`;
       return;
@@ -2067,13 +2122,17 @@
     ]);
 
     const shortPath = u => String(u||'').replace(/^https?:\/\/careerviet\.vn/i, '') || u;
+    const pendP0 = bk.pending.filter(x => x.prio === 'P0').length;
+    const pendP1 = bk.pending.filter(x => x.prio === 'P1').length;
 
     const renderFindingCards = (list, mode) => {
       const filtered = ui.scanPrio === 'all' ? list : list.filter(f => f.prio === ui.scanPrio);
       if(!filtered.length){
         const emptyMsg = mode === 'new'
-          ? `Không có lỗi mới phát sinh ở lần quét gần nhất (${bk.crawlDateVN}). Bấm "↻ Quét lại" để kiểm tra trực tiếp 10 bước có thanh tiến trình %.`
-          : (mode === 'pending' ? 'Toàn bộ lỗi quét trong tab Checklist technical Dashboard đã được xử lý!' : 'Chưa có hạng mục nào được duyệt hoặc bỏ qua.');
+          ? `Chưa có lỗi mới phát sinh thêm từ đợt quét gần nhất (${bk.crawlDateVN}).`
+          : (mode === 'pending'
+            ? 'Không có lỗi nào đang chờ duyệt. Bấm "▶ Quét lỗi" để chạy đợt kiểm tra mới.'
+            : 'Chưa có hạng mục nào được duyệt vào DB hoặc bỏ qua.');
         return `<div style="padding:36px 20px;text-align:center;color:var(--muted);font-size:13.5px">${emptyMsg}</div>`;
       }
       return `<div class="sq-card-list" id="sqListWrap">
@@ -2089,8 +2148,8 @@
                 <div class="cr-item-top">
                   <div class="cr-item-title">
                     ${esc(f.title)}
-                    ${isApproved ? `<span class="pill ok" style="margin-left:6px">Đã đẩy Sheet chính${f.main_sheet_row ? ' (' + esc(f.main_sheet_row) + ')' : ''}</span>` : ''}
-                    ${isDismissed ? '<span class="pill nd" style="margin-left:6px">Từ chối / Không làm</span>' : ''}
+                    ${isApproved ? `<span class="pill ok" style="margin-left:6px">Đã ghi vào DB &amp; Sheet${f.main_sheet_row ? ' (' + esc(f.main_sheet_row) + ')' : ''}</span>` : ''}
+                    ${isDismissed ? '<span class="pill nd" style="margin-left:6px">Đã bỏ qua</span>' : ''}
                   </div>
                   <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
                     <span class="crit-tag ${f.severity}" data-sq-sev="${esc(f.id)}">${esc(f.severity)}</span>
@@ -2104,7 +2163,7 @@
                   </div>
                 </div>
                 <div class="cr-item-imp"><strong>Ảnh hưởng:</strong> ${esc(f.impact)}</div>
-                ${disReason && isDismissed ? `<div class="rej-reason-inline"><strong>Lý do từ chối:</strong> ${esc(disReason)}</div>` : ''}
+                ${disReason && isDismissed ? `<div class="rej-reason-inline"><strong>Lý do bỏ qua:</strong> ${esc(disReason)}</div>` : ''}
                 ${(f.code_tag || f.code_detail) ? `
                   <div class="cr-code-box">
                     ${f.code_tag ? `<div class="cr-code-tag">${esc(f.code_tag)}</div>` : ''}
@@ -2128,11 +2187,10 @@
                 ` : ''}
                 <div class="sq-item-acts">
                   ${mode !== 'processed' ? `
-                    <button type="button" class="btn pri sm" data-sq-one-ok="${esc(f.id)}">✓ Duyệt → Đẩy Sheet chính</button>
+                    <button type="button" class="btn pri sm" data-sq-one-ok="${esc(f.id)}">✓ Duyệt vào DB</button>
                     <button type="button" class="btn sm" data-sq-one-ign="${esc(f.id)}">✕ Bỏ qua</button>
                   ` : (isApproved ? `
-                    <a class="btn-sheet" href="${esc(getMainSheetUrl())}" target="_blank" rel="noopener">📊 Mở trên Sheet chính ↗</a>
-                    <button type="button" class="btn sm" data-sq-go-bl="${esc(f.id)}">Xem trong CRV Backlog ›</button>
+                    <button type="button" class="btn sm" data-sq-go-bl="${esc(f.id)}">Mở trong CRV Backlog ›</button>
                   ` : `
                     <button type="button" class="btn sm" data-sq-undo="${esc(f.id)}">↺ Hoàn tác về Chờ duyệt</button>
                   `)}
@@ -2149,17 +2207,36 @@
     const p1Cnt = curList.filter(x => x.prio === 'P1').length;
 
     document.getElementById('viewRoot').innerHTML = `
-      <div class="card">
-        <div class="cr-meta-bar" style="margin:14px 16px 0">
-          <div>
-            <strong>Lần quét gần nhất:</strong> ${esc(liveCrawlData.crawled_at || '—')} (${esc(bk.crawlDateVN)}) · <strong>Lịch cố định:</strong> 23:59 Chủ Nhật
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="btn pri sm" id="btnSqRescanLive">↻ Quét lại</button>
-            <a class="btn-sheet" href="${esc(getScanSheetUrl())}" target="_blank" rel="noopener">📊 Tab Checklist technical Dashboard ↗</a>
+      <section class="bl-hub-sum">
+        <div class="bl-hub-sum-hd">
+          <h2>Hàng chờ duyệt lỗi quét (Quét gần nhất: ${esc(bk.crawlDateVN)})</h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="pill nd">Lịch tự động: 23:59 Chủ Nhật</span>
+            <button type="button" class="btn pri sm" id="btnSqTriggerScan">▶ Quét lỗi</button>
           </div>
         </div>
-        <div class="sq-bar" style="margin-top:12px;border-top:1px solid #E6EBF2">
+        <div class="ov-tech-4">
+          <div class="ov-tcard" data-sq-kpi="pending">
+            <div class="ov-tcard-top"><span>Chờ duyệt</span></div>
+            <div class="ov-tcard-val blue">${bk.pending.length}</div>
+          </div>
+          <div class="ov-tcard" data-sq-kpi="P0">
+            <div class="ov-tcard-top"><span>P0 — Critical</span></div>
+            <div class="ov-tcard-val bad">${pendP0}</div>
+          </div>
+          <div class="ov-tcard" data-sq-kpi="P1">
+            <div class="ov-tcard-top"><span>P1 — High</span></div>
+            <div class="ov-tcard-val warn">${pendP1}</div>
+          </div>
+          <div class="ov-tcard" data-sq-kpi="processed">
+            <div class="ov-tcard-top"><span>Đã duyệt vào DB</span></div>
+            <div class="ov-tcard-val ok">${bk.approved.length}</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="card">
+        <div class="sq-bar">
           <div class="seg-tabs" style="flex-wrap:wrap">
             <button type="button" class="seg-tab ${ui.scanPrio==='all'?'on':''}" data-sq-p="all">Tất cả (${curList.length})</button>
             <button type="button" class="seg-tab ${ui.scanPrio==='P0'?'on':''}" data-sq-p="P0">P0 — Critical (${p0Cnt})</button>
@@ -2188,6 +2265,13 @@
     };
     updateBulkBtn();
 
+    document.querySelectorAll('[data-sq-kpi]').forEach(el => el.onclick = () => {
+      const k = el.dataset.sqKpi;
+      if(k === 'pending'){ ui.sub.scan_queue = 'pending'; ui.scanPrio = 'all'; }
+      else if(k === 'processed'){ ui.sub.scan_queue = 'processed'; ui.scanPrio = 'all'; }
+      else { ui.sub.scan_queue = 'pending'; ui.scanPrio = k; }
+      renderAll();
+    });
     document.querySelectorAll('[data-sq-p]').forEach(b => b.onclick = () => { ui.scanPrio = b.dataset.sqP; renderAll(); });
     document.querySelectorAll('[data-sq-chk]').forEach(chk => chk.onchange = () => {
       chk.closest('.cr-item').classList.toggle('sel', chk.checked);
@@ -2203,7 +2287,9 @@
       const lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lb = document.getElementById('lbBd');
       if(lbImg && lb){ lbImg.src = el.dataset.crZoom; if(lbCap) lbCap.textContent = el.dataset.crCap || ''; lb.classList.add('open'); }
     });
-    document.getElementById('btnSqRescanLive').onclick = () => runLiveScanWithProgress();
+    // CÙNG CỔNG XÁC NHẬN VỚI TOPBAR (nếu đang có lỗi chờ duyệt thì hỏi xác nhận trước, không tự quét đè!)
+    document.getElementById('btnSqTriggerScan').onclick = () => openCrawlReviewModal();
+
     const bulkBtn = document.getElementById('btnSqBulkApprove');
     if(bulkBtn) bulkBtn.onclick = async () => {
       const picked = [...document.querySelectorAll('#sqListWrap [data-sq-chk]:checked')].map(chk => {
@@ -2228,9 +2314,9 @@
         const sr = state.scanQueueRows.find(x => x.id === fid);
         if(sr){ sr.review_state = 'dismissed'; sr.review_status_raw = 'Từ chối / Không làm'; }
       }
-      saveState(`Đã bỏ qua ${fid} (đồng bộ tab Checklist technical Dashboard)`);
+      saveState(`Đã bỏ qua ${fid} (chuyển sang Đã duyệt & Bỏ qua)`);
       renderAll();
-      await pushToSheet({ action:'reject_scan_item', id: fid, reason: 'Bỏ qua từ Hàng chờ duyệt' }, `✓ Đã đánh dấu Từ chối ${fid} trên tab Checklist technical Dashboard`);
+      await pushToSheet({ action:'reject_scan_item', id: fid, reason: 'Bỏ qua từ Hàng chờ duyệt' }, `✓ Đã lưu trạng thái Bỏ qua ${fid}`);
     });
     document.querySelectorAll('[data-sq-undo]').forEach(b => b.onclick = async () => {
       const fid = b.dataset.sqUndo;
@@ -2241,7 +2327,7 @@
       }
       saveState(`Đã khôi phục ${fid} về Chờ duyệt`);
       renderAll();
-      await pushToSheet({ action:'restore_scan_item', id: fid }, `✓ Đã khôi phục ${fid} về Chờ duyệt trên Sheet`);
+      await pushToSheet({ action:'restore_scan_item', id: fid }, `✓ Đã khôi phục ${fid} về Chờ duyệt`);
     });
     document.querySelectorAll('[data-sq-go-bl]').forEach(b => b.onclick = () => {
       jumpTo('backlog', 'dot2');
