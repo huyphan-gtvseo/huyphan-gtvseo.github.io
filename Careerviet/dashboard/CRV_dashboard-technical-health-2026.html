@@ -2710,6 +2710,75 @@
   }
 
   /* ── SIDEBAR (9 CLEAN PILLARS) ── */
+  /* ── SINGLE SOURCE OF TRUTH (ĐỒNG NHẤT DỮ LIỆU CHÉO TOÀN BỘ DASHBOARD) ── */
+  function computeCrawlDiffStats(){
+    const hist = liveCrawlHistory || [];
+    const curRun = hist.length ? hist[hist.length - 1] : null;
+    const prevRun = hist.length >= 2 ? hist[hist.length - 2] : null;
+    const curIds = new Set((curRun && curRun.finding_ids) || (liveCrawlData && liveCrawlData.findings || []).map(f => f.id));
+    const prevIds = new Set((prevRun && prevRun.finding_ids) || []);
+    const baselines = state.devBaselines || {};
+    const regressed = [...curIds].filter(id => baselines[id]);
+    const newIssues = prevRun ? [...curIds].filter(id => !prevIds.has(id)) : [];
+    const fixedIssues = prevRun ? [...prevIds].filter(id => !curIds.has(id)) : [];
+    const persisting = prevRun ? [...curIds].filter(id => prevIds.has(id)) : [...curIds];
+    return { hist, curRun, prevRun, curIds, prevIds, regressed, newIssues, fixedIssues, persisting };
+  }
+
+  function getUnifiedSiteMetrics(items, backlog, tm){
+    const gc = (state.gsc && state.gsc.crawl_live) || {};
+    const gi = (state.gsc && state.gsc.indexing) || {};
+    const gl = (state.gsc && state.gsc.links) || {};
+    const ge = (state.gsc && state.gsc.enhancements) || {};
+    const jp = ge.job_postings || {};
+    const psiList = (state.gsc && state.gsc.experience && state.gsc.experience.psi_urls) || [];
+
+    // PageSpeed: trung bình điểm Mobile các URL đã đo (đồng bộ trực tiếp tab Speed & PageSpeed)
+    const mobScores = psiList.map(u => u && u.mobile && u.mobile.perf).filter(v => v != null && !isNaN(Number(v))).map(Number);
+    const psiMob = mobScores.length ? Math.round(mobScores.reduce((a,b)=>a+b,0) / mobScores.length) : 35;
+    const psiCls = psiMob >= 70 ? 'ok' : (psiMob >= 50 ? 'warn' : 'bad');
+
+    // Avg Response Time (đồng bộ trực tiếp tab Crawl Stats)
+    const avgMs = gc.avg_response_ms != null ? Number(gc.avg_response_ms) : 501;
+    const prevMs = gc.prev_response_ms != null ? Number(gc.prev_response_ms) : 628;
+    const msDelta = avgMs - prevMs;
+    const msDeltaStr = (msDelta > 0 ? '+' : '') + msDelta + 'ms';
+    const msCls = avgMs <= 500 ? 'ok' : (avgMs <= 600 ? 'warn' : 'bad');
+
+    // Indexed Pages (đồng bộ trực tiếp tab Page Indexing)
+    const indexedVal = Number(gi.indexed || 6650000);
+    const ds = gi.daily_series || [];
+    const baseIdxM = (ds.length && ds[0].idx) ? Number(ds[0].idx) : 2.76;
+    const curIdxM = indexedVal / 1e6;
+    const idxPctDelta = baseIdxM > 0 ? Math.round(((curIdxM - baseIdxM) / baseIdxM) * 100) : 141;
+    const idxDeltaStr = (idxPctDelta >= 0 ? '+' : '') + idxPctDelta + '%';
+
+    // Job Postings Valid (đồng bộ trực tiếp tab Enhancements › Job Postings)
+    const jpValid = Number(jp.valid || 11500);
+    const jpLabel = jpValid >= 1000 ? (jpValid / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fmt(jpValid);
+    const jpBaseline = 16700;
+    const jpDiffK = ((jpValid - jpBaseline) / 1000).toFixed(1);
+    const jpDeltaStr = (Number(jpDiffK) >= 0 ? '+' : '') + jpDiffK + 'K';
+
+    // Internal Links & Backlinks (đồng bộ trực tiếp tab Internal link & Backlink)
+    const ilTotal = Number(gl.internal_total || (gl.top_linked_internal || []).reduce((s,x)=>s+(x.links||0), 0) || 40550000);
+    const blTotal = Number(gl.external_total || (gl.top_linking_sites || []).reduce((s,x)=>s+(x.links||0), 0) || 16691676);
+
+    // Latest unified audit/scan date
+    const latestDateVN = fmtCrawlDateVN(state.liveScanAt || (liveCrawlData && liveCrawlData.crawled_at));
+    const idxDateShort = String(gi.date || '14/12/2026').split(' ')[0];
+
+    return {
+      psiMob, psiCls,
+      avgMs, msDelta, msDeltaStr, msCls,
+      indexedVal, indexedLabel: fmtM(indexedVal), idxDeltaStr, idxDateShort,
+      jpValid, jpLabel, jpDeltaStr,
+      ilTotal, ilLabel: fmtM(ilTotal),
+      blTotal, blLabel: fmtM(blTotal),
+      latestDateVN
+    };
+  }
+
   function renderSidebar(tm, bm, backlog){
     const issuesCnt = tm.totals.fail + tm.totals.warn;
     const blOpen = backlog.filter(b => b.status!=='done' && b.status!=='rejected').length;
@@ -2754,6 +2823,11 @@
 
 
 
+    const dSub = document.querySelector('.sidebar .d-sub');
+    if(dSub){
+      const dt = fmtCrawlDateVN(state.liveScanAt || (liveCrawlData && liveCrawlData.crawled_at));
+      dSub.innerHTML = `<span class="live-dot"></span>GTV Audit · ${esc(dt)}`;
+    }
     document.querySelectorAll('[data-nav]').forEach(btn => btn.onclick = () => jumpTo(btn.dataset.nav));
   }
 
@@ -3115,17 +3189,11 @@
     const p1CntWarn = items.filter(x => (x.status==='fail' || x.status==='warn') && x.prio==='P1').length;
     const p2CntNot = items.filter(x => (x.status==='fail' || x.status==='warn') && (x.prio==='P2' || x.prio==='P3')).length;
     const passCnt = tm.totals.pass;
-    const hist = liveCrawlHistory || [];
-    const curRun = hist.length ? hist[hist.length - 1] : null;
-    const prevRun = hist.length >= 2 ? hist[hist.length - 2] : null;
-    const curIds = new Set((curRun && curRun.finding_ids) || (liveCrawlData.findings||[]).map(f=>f.id));
-    const prevIds = new Set((prevRun && prevRun.finding_ids) || []);
-    const baselines = state.devBaselines || {};
-    const regCount = [...curIds].filter(id => baselines[id]).length;
-    const newCount = prevRun ? [...curIds].filter(id => !prevIds.has(id)).length : 0;
-    const fixCount = prevRun ? [...prevIds].filter(id => !curIds.has(id)).length : 0;
-    const runLabel = curRun ? `Run #${curRun.run_id || curRun.run_no || hist.length}` : 'Baseline';
-    const pctW = n => evaluated ? ((n / evaluated) * 100).toFixed(2) : 0;
+    const diffSt = computeCrawlDiffStats();
+    const regCount = diffSt.regressed.length;
+    const newCount = diffSt.newIssues.length;
+    const fixCount = diffSt.fixedIssues.length;
+    const um = getUnifiedSiteMetrics(items, backlog, tm);
 
     const pRank = { P0:0, P1:1, P2:2, P3:3 };
     const areaMap = Object.fromEntries(SEED.areas.map(a => [a.id, a]));
@@ -3166,8 +3234,8 @@
               <span>Tổng quan Tình trạng Technical</span>
             </div>
             <div class="ov-tech-badges">
-              <span class="ov-tbadge new">+${newCount} Mới</span>
-              <span class="ov-tbadge fix">✓ ${fixCount} Đã fix</span>
+              <span class="ov-tbadge new" id="ovBadgeNew" style="cursor:pointer" title="Xem chi tiết trong Crawl Diff & Regression">+${newCount} Mới</span>
+              <span class="ov-tbadge fix" id="ovBadgeFix" style="cursor:pointer" title="Xem chi tiết trong Crawl Diff & Regression">✓ ${fixCount} Đã fix</span>
             </div>
           </div>
 
@@ -3197,28 +3265,28 @@
       <!-- DẢI CHỈ SỐ CHÍNH: 6 BOX CÂN ĐỐI (PageSpeed -> Avg Response -> Indexed Pages -> Job Postings -> Internal Links -> Backlinks) -->
       <section class="sig-grid-6">
         <div class="ov-r1-card" data-jump="speed_cwv|psi">
-          <div class="ov-r1-top"><span>PageSpeed</span><span class="pc-st bad"></span></div>
-          <div class="ov-r1-val-row"><span class="ov-r1-val bad">35</span></div>
+          <div class="ov-r1-top"><span>PageSpeed</span><span class="pc-st ${um.psiCls}"></span></div>
+          <div class="ov-r1-val-row"><span class="ov-r1-val ${um.psiCls}">${um.psiMob}</span></div>
         </div>
         <div class="ov-r1-card" data-jump="crawl_index|crawl">
-          <div class="ov-r1-top"><span>Avg Response</span><span class="pc-st ok"></span></div>
-          <div class="ov-r1-val-row"><span class="ov-r1-val">501ms</span><span class="ov-r1-d ok">-127ms</span></div>
+          <div class="ov-r1-top"><span>Avg Response</span><span class="pc-st ${um.msDelta<=0?'ok':um.msCls}"></span></div>
+          <div class="ov-r1-val-row"><span class="ov-r1-val">${um.avgMs}ms</span><span class="ov-r1-d ${um.msDelta<=0?'ok':'bad'}">${um.msDeltaStr}</span></div>
         </div>
         <div class="ov-r1-card" data-jump="crawl_index|indexing">
           <div class="ov-r1-top"><span>Indexed Pages</span><span class="pc-st warn"></span></div>
-          <div class="ov-r1-val-row"><span class="ov-r1-val">6,65M</span><span class="ov-r1-d warn">+141%</span></div>
+          <div class="ov-r1-val-row"><span class="ov-r1-val">${esc(um.indexedLabel)}</span><span class="ov-r1-d warn">${esc(um.idxDeltaStr)}</span></div>
         </div>
         <div class="ov-r1-card" data-jump="enhancements|job_postings">
           <div class="ov-r1-top"><span>Job Postings</span><span class="pc-st warn"></span></div>
-          <div class="ov-r1-val-row"><span class="ov-r1-val">11.5K</span><span class="ov-r1-d bad">-5.2K</span></div>
+          <div class="ov-r1-val-row"><span class="ov-r1-val">${esc(um.jpLabel)}</span><span class="ov-r1-d ${um.jpValid>=16700?'ok':'bad'}">${esc(um.jpDeltaStr)}</span></div>
         </div>
         <div class="ov-r1-card" data-jump="links|internal">
           <div class="ov-r1-top"><span>Internal Links</span><span class="pc-st warn"></span></div>
-          <div class="ov-r1-val-row"><span class="ov-r1-val">40,55M</span></div>
+          <div class="ov-r1-val-row"><span class="ov-r1-val">${esc(um.ilLabel)}</span></div>
         </div>
         <div class="ov-r1-card" data-jump="links|external">
           <div class="ov-r1-top"><span>Backlinks</span><span class="pc-st ok"></span></div>
-          <div class="ov-r1-val-row"><span class="ov-r1-val">16,7M</span></div>
+          <div class="ov-r1-val-row"><span class="ov-r1-val">${esc(um.blLabel)}</span></div>
         </div>
       </section>
 
@@ -3247,7 +3315,7 @@
         </div>
         <div class="card" style="margin-bottom:0">
           <div class="card-hd">
-            <h2 id="ovRightTitle">${ui.ovRightMode==='index'?'GSC Page Indexing (15/12/2026)':'CRV Execution Backlog ('+backlog.length+' tasks)'}</h2>
+            <h2 id="ovRightTitle">${ui.ovRightMode==='index'?('GSC Page Indexing ('+esc(um.idxDateShort)+')'):('CRV Execution Backlog ('+backlog.length+' tasks)')}</h2>
             <div class="seg-tabs">
               <button class="seg-tab ${ui.ovRightMode==='index'?'on':''}" id="ovSwIdx">Page Indexing</button>
               <button class="seg-tab ${ui.ovRightMode==='backlog'?'on':''}" id="ovSwBl">CRV Backlog</button>
@@ -3295,6 +3363,8 @@
     document.getElementById('ovTcP0').onclick = () => { if(hasTextSelection()) return; ui.view='issues'; ui.statusFilter='all'; ui.prioFilter='P0'; renderAll(); };
     document.getElementById('ovTcP1').onclick = () => { if(hasTextSelection()) return; ui.view='issues'; ui.statusFilter='all'; ui.prioFilter='P1'; renderAll(); };
     document.getElementById('ovTcReg').onclick = () => { if(hasTextSelection()) return; jumpTo('standards','diff'); };
+    document.getElementById('ovBadgeNew').onclick = () => jumpTo('standards','diff');
+    document.getElementById('ovBadgeFix').onclick = () => jumpTo('standards','diff');
     document.getElementById('ovTcPass').onclick = () => { if(hasTextSelection()) return; ui.view='issues'; ui.statusFilter='pass'; ui.prioFilter='all'; renderAll(); };
 
     const bindOvCritRows = () => {
@@ -3387,25 +3457,33 @@
 
     const renderOvRightChart = () => {
       const tEl = document.getElementById('ovRightTitle');
-      if(tEl) tEl.textContent = ui.ovRightMode==='index' ? 'GSC Page Indexing (15/12/2026)' : `CRV Execution Backlog (${backlog.length} tasks)`;
+      if(tEl) tEl.textContent = ui.ovRightMode==='index' ? `GSC Page Indexing (${um.idxDateShort})` : `CRV Execution Backlog (${backlog.length} tasks)`;
       const bIdx = document.getElementById('ovSwIdx'), bBl = document.getElementById('ovSwBl');
       if(bIdx) bIdx.classList.toggle('on', ui.ovRightMode==='index');
       if(bBl) bBl.classList.toggle('on', ui.ovRightMode==='backlog');
       if(ui.ovRightMode === 'index') renderIndexingBar('ecRightDist');
       else {
-        const groups = [{k:'html5',n:'HTML5 & GTM'},{k:'blog',n:'Blog'},{k:'dot2',n:'Đợt 2 Chung'},{k:'dot1',n:'Đợt 1 Đạt'}];
-        const cnt = (k, fn) => backlog.filter(b => b.group===k && fn(b.status)).length;
+        const groups = [
+          {k:'rejected', n:'Không làm / Reject'},
+          {k:'html5',    n:'HTML5 & GTM'},
+          {k:'blog',     n:'Blog'},
+          {k:'dot2',     n:'Đợt 2 Chung'},
+          {k:'dot1',     n:'Đợt 1 Đạt'}
+        ];
+        const inGrp = (b, k) => k === 'rejected' ? (b.status === 'rejected' || b.group === 'rejected') : (b.group === k && b.status !== 'rejected');
+        const cnt = (k, fn) => backlog.filter(b => inGrp(b, k) && fn(b.status)).length;
         mountChart('ecRightDist', {
           tooltip:{ trigger:'axis', axisPointer:{type:'shadow'}, backgroundColor:'#202124', textStyle:{color:'#fff',fontSize:12} },
-          legend:{ top:0, right:0, textStyle:{color:'#5F6368',fontSize:11}, itemWidth:10, icon:'circle' },
-          grid:{ left:12, right:20, top:32, bottom:20, containLabel:true },
+          legend:{ top:0, right:0, textStyle:{color:'#5F6368',fontSize:10.5}, itemWidth:9, icon:'circle' },
+          grid:{ left:12, right:20, top:32, bottom:16, containLabel:true },
           xAxis:{ type:'value', splitLine:{lineStyle:{color:'#F1F3F4'}}, axisLabel:{color:'#5F6368',fontSize:10.5} },
-          yAxis:{ type:'category', data:groups.map(g=>g.n), axisLine:{show:false}, axisTick:{show:false}, axisLabel:{color:'#202124',fontSize:12} },
+          yAxis:{ type:'category', data:groups.map(g=>g.n), axisLine:{show:false}, axisTick:{show:false}, axisLabel:{color:'#202124',fontSize:11.5} },
           series:[
-            { name:'Done', type:'bar', stack:'t', barWidth:17, itemStyle:{color:'#0F9D58'}, data:groups.map(g=>cnt(g.k,s=>s==='done')) },
-            { name:'In Progress', type:'bar', stack:'t', itemStyle:{color:'#4285F4'}, data:groups.map(g=>cnt(g.k,s=>s==='in_progress')) },
-            { name:'Waiting', type:'bar', stack:'t', itemStyle:{color:'#F9AB00'}, data:groups.map(g=>cnt(g.k,s=>s==='wait_gtv'||s==='wait_crv')) },
-            { name:'To Do', type:'bar', stack:'t', itemStyle:{color:'#D93025',borderRadius:[0,4,4,0]}, data:groups.map(g=>cnt(g.k,s=>s==='todo')) },
+            { name:'Đạt', type:'bar', stack:'t', barWidth:15, itemStyle:{color:'#0F9D58'}, data:groups.map(g=>cnt(g.k,s=>s==='done')) },
+            { name:'Đang làm', type:'bar', stack:'t', itemStyle:{color:'#4285F4'}, data:groups.map(g=>cnt(g.k,s=>s==='in_progress')) },
+            { name:'Chờ kiểm', type:'bar', stack:'t', itemStyle:{color:'#F9AB00'}, data:groups.map(g=>cnt(g.k,s=>s==='wait_gtv'||s==='wait_crv')) },
+            { name:'Chưa làm', type:'bar', stack:'t', itemStyle:{color:'#D93025'}, data:groups.map(g=>cnt(g.k,s=>s==='todo')) },
+            { name:'Không làm', type:'bar', stack:'t', itemStyle:{color:'#94A3B8',borderRadius:[0,4,4,0]}, data:groups.map(g=>cnt(g.k,s=>s==='rejected')) },
           ]
         }, p => { const g = groups[p.dataIndex]; if(g) jumpTo('backlog', g.k); });
       }
@@ -3438,13 +3516,15 @@
   }
 
   function renderIndexingBar(elId){
+    const reasons = (state.gsc && state.gsc.indexing && state.gsc.indexing.reasons) || [];
+    const sumBy = rx => reasons.filter(r => rx.test(String(r.reason || ''))).reduce((s, r) => s + Number(r.pages || 0), 0);
     const idxData = [
-      { name:'404/5xx/Soft404', val:106613, col:'#D93025' },
-      { name:'Page with redirect', val:425570, col:'#E65100' },
-      { name:'Duplicate/Canonical', val:673842, col:'#F9AB00' },
-      { name:'Indexed', val:state.gsc.indexing.indexed, col:'#0F9D58' },
-      { name:'Crawled not indexed', val:6515232, col:'#5F6368' },
-      { name:'Excluded by noindex', val:16055479, col:'#80868B' },
+      { name:'404/5xx/Soft404',    val: sumBy(/404|5xx|4xx|403|forbidden/i) || 106613, col:'#D93025' },
+      { name:'Page with redirect', val: sumBy(/redirect/i) || 425570, col:'#E65100' },
+      { name:'Duplicate/Canonical',val: sumBy(/duplicate|canonical/i) || 673842, col:'#F9AB00' },
+      { name:'Indexed',            val: Number(state.gsc.indexing.indexed || 6650000), col:'#0F9D58' },
+      { name:'Crawled not indexed',val: sumBy(/crawled - currently not indexed/i) || 6515232, col:'#5F6368' },
+      { name:'Excluded by noindex',val: sumBy(/noindex/i) || 16055479, col:'#80868B' },
     ];
     mountChart(elId, {
       tooltip:{ trigger:'axis', axisPointer:{type:'shadow'}, backgroundColor:'#0F1B2D', textStyle:{color:'#F8FAFC',fontSize:12}, formatter: p => `<b>${p[0].name}</b>: ${fmt(p[0].value)} URL` },
@@ -3643,7 +3723,7 @@
           </button>
           <div class="gsc-scores-meta">
             <span>Last updated: ${esc(gc.last_updated || '12/15/26')}</span>
-            <button type="button" class="btn sm btn-crawl" id="btnCrawlCs">⚡ Crawl kiểm tra</button><button class="btn sm" id="btnEditCrawl">↻ Đồng bộ API</button>
+            <button class="btn sm" id="btnEditCrawl">↻ Đồng bộ API</button>
           </div>
         </div>
         ${ui.showGscForm ? `
@@ -3698,7 +3778,7 @@
     document.getElementById('tgSize').onclick = () => { ui.crawlToggles.size = !ui.crawlToggles.size; renderAll(); };
     document.getElementById('tgMs').onclick = () => { ui.crawlToggles.ms = !ui.crawlToggles.ms; renderAll(); };
     document.getElementById('btnEditCrawl').onclick = e => syncPlatformApi('GSC Crawl Stats', e.currentTarget);
-    document.getElementById('btnCrawlCs').onclick = () => openCrawlReviewModal('crawl', 'Crawl Stats');
+    
     if(ui.showGscForm){
       document.getElementById('btnSaveCrawl').onclick = () => {
         gc.total_requests = Number(document.getElementById('gc_req').value)||gc.total_requests;
@@ -3748,7 +3828,7 @@
           </button>
           <div class="gsc-scores-meta">
             <span>Last updated: ${esc(gi.date)}</span>
-            <button type="button" class="btn sm btn-crawl" id="btnCrawlIdx">⚡ Crawl kiểm tra</button>
+            
           </div>
         </div>
         <div class="gsc-chart-wrap"><div class="ec-box sm" id="ecIdxMain" style="height:260px"></div></div>
@@ -3792,7 +3872,7 @@
 
     document.getElementById('tgNotIdx').onclick = () => { ui.idxToggles.not_indexed=!ui.idxToggles.not_indexed; renderAll(); };
     document.getElementById('tgIdx').onclick = () => { ui.idxToggles.indexed=!ui.idxToggles.indexed; renderAll(); };
-    document.getElementById('btnCrawlIdx').onclick = () => openCrawlReviewModal('index', 'Page Indexing');
+    
     document.getElementById('btnViewIndexedUrls').onclick = () => openDrill({
       key: 'idx_valid_pages', title: 'Indexed pages', parentLabel: 'Crawl & Index', parentView: 'crawl_index', parentSub: 'indexing', subLabel: 'Page Indexing',
       is_indexed_view: true,
@@ -3945,7 +4025,7 @@
     }, 0);
     document.getElementById('viewRoot').innerHTML = `
       <div class="card">
-        <div class="card-hd"><h2>Danh sách Sitemaps đầy đủ (${gi.sitemaps.length} file · ${fmt(totalUrls)} URL)</h2><button type="button" class="btn sm btn-crawl" id="btnCrawlSm">⚡ Crawl kiểm tra</button></div>
+        <div class="card-hd"><h2>Danh sách Sitemaps đầy đủ (${gi.sitemaps.length} file · ${fmt(totalUrls)} URL)</h2></div>
         <div class="tw"><table>
           <thead><tr><th>Sitemap URL</th><th>Nhóm trang</th><th>Phân loại Intent</th><th>Trạng thái</th><th class="num">Số URL</th><th>Lastmod</th><th style="width:26px"></th></tr></thead>
           <tbody>
@@ -3974,7 +4054,7 @@
         </table></div>
       </div>
     `;
-    document.getElementById('btnCrawlSm').onclick = () => openCrawlReviewModal('sitemaps', 'Sitemaps');
+    
     document.querySelectorAll('[data-open-sm]').forEach(tr => tr.onclick = e => {
       if(e.target.closest('.no-drawer') || hasTextSelection()) return;
       ui.sitemapDetail = tr.dataset.openSm;
@@ -4007,7 +4087,7 @@
       </div>
 
       <div class="card">
-        <div class="card-hd"><h2>Danh sách hạng mục &amp; Quy tắc Robots.txt (${rbTasks.length})</h2><button type="button" class="btn sm btn-crawl" id="btnCrawlRb">⚡ Crawl kiểm tra</button></div>
+        <div class="card-hd"><h2>Danh sách hạng mục &amp; Quy tắc Robots.txt (${rbTasks.length})</h2></div>
         <div class="tw"><table>
           <thead>
             <tr>
@@ -4037,7 +4117,7 @@
         </table></div>
       </div>
     `;
-    document.getElementById('btnCrawlRb').onclick = () => openCrawlReviewModal('robots', 'Robots.txt');
+    
     document.querySelectorAll('[data-rb-rel]').forEach(tr => tr.onclick = () => { if(!hasTextSelection()) openDrawer('release', tr.dataset.rbRel); });
     document.querySelectorAll('[data-rb-item]').forEach(tr => tr.onclick = () => { if(!hasTextSelection()) openDrawer('item', tr.dataset.rbItem); });
   }
@@ -4287,7 +4367,7 @@
           <strong style="font-size:13.5px;display:inline-flex;align-items:center;gap:6px">Theo dõi tốc độ theo nhóm trang (${urls.length} URL) ${infoBtn('PageSpeed Insights API v5','Bấm vào từng thanh URL để xem đủ điểm Mobile & Desktop chuẩn pagespeed.web.dev. Khi cần đo trực tiếp mới, cấu hình API Key trong menu Dữ liệu ▾.')}</strong>
           <div style="display:flex;gap:6px;align-items:center">
             <input class="psi-input" id="inCustomUrl" style="width:240px;padding-right:10px" placeholder="https://careerviet.vn/...">
-            <button class="btn sm" id="btnAddCustomUrl">+ Thêm URL</button><button type="button" class="btn sm btn-crawl" id="btnCrawlPsi">⚡ Crawl kiểm tra</button>
+            <button class="btn sm" id="btnAddCustomUrl">+ Thêm URL</button>
           </div>
         </div>
         <div class="area-pills" style="margin-bottom:0">
@@ -4346,7 +4426,7 @@
     `;
 
 
-    document.getElementById('btnCrawlPsi').onclick = () => openCrawlReviewModal('pagespeed', 'PageSpeed Insights');
+    
     document.getElementById('btnAddCustomUrl').onclick = () => {
       const u = document.getElementById('inCustomUrl').value.trim();
       if(!u || !u.startsWith('http')){ toast('Nhập URL đầy đủ (https://...)'); return; }
@@ -4816,7 +4896,7 @@
       </div>
 
       <div class="card">
-        <div class="card-hd"><h2>Tổng hợp Schema theo Loại</h2><button type="button" class="btn sm btn-crawl" id="btnCrawlSch">⚡ Crawl kiểm tra</button></div>
+        <div class="card-hd"><h2>Tổng hợp Schema theo Loại</h2></div>
         <div class="tw"><table>
           <thead><tr><th>Loại Schema</th><th>Nhóm trang</th><th style="width:105px">Mức độ</th><th style="width:76px">Ưu tiên</th><th class="num">Số vấn đề đang bị</th><th class="num">Phạm vi lỗi</th><th style="width:110px">Trạng thái</th><th style="width:24px"></th></tr></thead>
           <tbody>
@@ -4836,7 +4916,7 @@
         </table></div>
       </div>
     `;
-    document.getElementById('btnCrawlSch').onclick = () => openCrawlReviewModal('schema', 'Schema Audit');
+    
     document.querySelectorAll('[data-sch-type]').forEach(tr => tr.onclick = () => {
       if(hasTextSelection()) return; ui.schemaDetailType = tr.dataset.schType; renderAll(); });
   }
@@ -4844,20 +4924,29 @@
   /* ── PILLAR 4: LINKS & BACKLINKS (WITH % SHARE + TYPE LINK) ── */
   function renderInternalLinksTab(){
     const gl = state.gsc.links;
+    const ilTotal = Number(gl.internal_total || (gl.top_linked_internal||[]).reduce((s,x)=>s+(x.links||0), 0) || 40550000);
+    const ilLbl = fmtM(ilTotal);
+    const blById = Object.fromEntries(getBacklog().map(b => [b.id, b]));
+    const liveIssueStatus = x => {
+      const m = String(x.item || '').match(/#\d+/);
+      const b = m ? blById[m[0]] : null;
+      if(b){ const meta = BL_ST[b.status] || BL_ST.todo; return `<span class="pill ${meta.cls}">${meta.label}</span>`; }
+      return esc(x.status);
+    };
     document.getElementById('viewRoot').innerHTML = `
       <div class="grid3">
-        <div class="kpi-box"><div class="kl"><span>Total Internal Links</span>${infoBtn('Total Internal Links', `Tổng số liên kết nội bộ ghi nhận trong GSC (${gl.internal_date}).`)}</div><div class="kv">40,55M</div></div>
+        <div class="kpi-box"><div class="kl"><span>Total Internal Links</span>${infoBtn('Total Internal Links', `Tổng số liên kết nội bộ ghi nhận trong GSC (${gl.internal_date}).`)}</div><div class="kv">${esc(ilLbl)}</div></div>
         <div class="kpi-box"><div class="kl"><span>Footer -k có dấu</span>${infoBtn('Footer -k có dấu','Chiếm 1% tổng internal links, gắn cứng 12 URL có dấu tại Footer (#23 P0).')}</div><div class="kv" style="color:var(--bad)">489.445</div></div>
         <div class="kpi-box"><div class="kl"><span>CMS Autolink sai</span>${infoBtn('CMS Autolink sai','1.410 cặp anchor → URL đích sai trên 5.041 bài Job Listing (#32 P0).')}</div><div class="kv" style="color:var(--warn)">1.410</div></div>
       </div>
 
       <div class="grid2" style="margin-bottom:18px">
         <div class="card" style="margin-bottom:0">
-          <div class="card-hd"><h2>Internal Link Density by Page Group</h2><span class="meta-r">40,55M links</span></div>
+          <div class="card-hd"><h2>Internal Link Density by Page Group</h2><span class="meta-r">${esc(ilLbl)} links</span></div>
           <div class="card-body" style="padding:14px 18px"><div class="ec-box sm" id="ecIlDensity"></div></div>
         </div>
         <div class="card" style="margin-bottom:0">
-          <div class="card-hd"><h2>Phân bổ Internal Link theo nhóm trang</h2><span class="meta-r">Tỉ trọng trên tổng 40,55M</span></div>
+          <div class="card-hd"><h2>Phân bổ Internal Link theo nhóm trang</h2><span class="meta-r">Tỉ trọng trên tổng ${esc(ilLbl)}</span></div>
           <div class="tw"><table>
             <thead><tr><th>Nhóm trang</th><th class="num">Số Internal Links</th><th class="num">Tỉ trọng (%)</th></tr></thead>
             <tbody>
@@ -4883,7 +4972,7 @@
         </div>
         <div class="tw" id="ilIssBody" style="display:${ui.openDrop.ilIssues?'block':'none'}"><table>
           <thead><tr><th style="width:108px">Mức độ</th><th style="width:78px">Ưu tiên</th><th>Issue</th><th>Volume</th><th>Status</th><th style="width:24px"></th></tr></thead>
-          <tbody>${gl.internal_issues.map(x=>`<tr class="row-click" data-il-iss="1"><td data-sort-val="${SEV_RANK[x.sev]??2}"><span class="crit-tag ${esc(x.sev||'High')}">${esc(x.sev||'High')}</span></td><td data-sort-val="${{P0:0,P1:1,P2:2,P3:3}[x.prio]??2}"><span class="sev ${esc(x.prio||'P1')}"><span class="sev-dot"></span>${esc(x.prio||'P1')}</span></td><td><strong>${esc(x.item)}</strong></td><td style="font-weight:600">${esc(x.volume)}</td><td style="color:var(--muted)">${esc(x.status)}</td><td class="num"><span class="chev-r">›</span></td></tr>`).join('')}</tbody>
+          <tbody>${gl.internal_issues.map(x=>`<tr class="row-click" data-il-iss="1"><td data-sort-val="${SEV_RANK[x.sev]??2}"><span class="crit-tag ${esc(x.sev||'High')}">${esc(x.sev||'High')}</span></td><td data-sort-val="${{P0:0,P1:1,P2:2,P3:3}[x.prio]??2}"><span class="sev ${esc(x.prio||'P1')}"><span class="sev-dot"></span>${esc(x.prio||'P1')}</span></td><td><strong>${esc(x.item)}</strong></td><td style="font-weight:600">${esc(x.volume)}</td><td>${liveIssueStatus(x)}</td><td class="num"><span class="chev-r">›</span></td></tr>`).join('')}</tbody>
         </table></div>
       </div>
     `;
@@ -4893,7 +4982,7 @@
     mountChart('ecIlDensity', {
       tooltip:{ trigger:'item', backgroundColor:'#202124', textStyle:{color:'#fff',fontSize:12}, formatter:p=>`<b>${p.name}</b>: ${fmtPct(p.value)}` },
       legend:{ orient:'vertical', right:6, top:'middle', itemGap:12, icon:'circle', itemWidth:9, textStyle:{color:'#202124',fontSize:11.5}, formatter:n=>`${n.split(' (')[0]}  ${ilMap[n]||''}` },
-      title:{ text:'40,55M', subtext:'Internal', left:'28%', top:'40%', textAlign:'center', textStyle:{fontSize:19,fontWeight:700,color:'#202124'}, subtextStyle:{fontSize:11,color:'#5F6368'} },
+      title:{ text:ilLbl, subtext:'Internal', left:'28%', top:'40%', textAlign:'center', textStyle:{fontSize:19,fontWeight:700,color:'#202124'}, subtextStyle:{fontSize:11,color:'#5F6368'} },
       series:[{ type:'pie', radius:['55%','78%'], center:['28.5%','50%'], itemStyle:{borderRadius:5,borderColor:'#fff',borderWidth:2}, label:{show:false}, data:il.map((x,i)=>({value:x.pct,name:x.group,itemStyle:{color:ilCols[i%ilCols.length]}})) }]
     });
     document.getElementById('hdIlIssues').onclick = () => { ui.openDrop.ilIssues = !ui.openDrop.ilIssues; const b=document.getElementById('ilIssBody'), c=document.getElementById('ilIssChev'); if(b) b.style.display=ui.openDrop.ilIssues?'block':'none'; if(c){ c.classList.toggle('open',ui.openDrop.ilIssues); c.innerHTML=(ui.openDrop.ilIssues?'Thu gọn':'Mở danh sách lỗi')+' <i>▾</i>'; } };
@@ -4902,7 +4991,7 @@
       const r = gl.top_linked_internal[Number(row.dataset.ilGroup)];
       openDrill({
         key: 'il_grp_' + row.dataset.ilGroup, title: r.url,
-        parentLabel: 'Links & Backlinks', parentView: 'links', parentSub: 'internal', subLabel: 'Internal Links',
+        parentLabel: 'Internal link & Backlink', parentView: 'links', parentSub: 'internal', subLabel: 'Internal Links',
         scorecards: [{ label:'Internal links', val:fmt(r.links), sub:`Tỉ trọng: ${r.share}%`, cls:'c-blue', on:true }],
         note: r.note, examples: []
       });
@@ -5009,14 +5098,14 @@
       const s = gl.top_linking_sites[Number(r.dataset.siteDrill)];
       openDrill({
         key: 'bk_site_' + s.domain, title: `Linking site: ${s.domain}`,
-        parentLabel: 'Links & Backlinks', parentView: 'links', parentSub: 'external', subLabel: 'Backlinks (External)',
+        parentLabel: 'Internal link & Backlink', parentView: 'links', parentSub: 'external', subLabel: 'Backlinks (External)',
         scorecards: [{ label:'Links from ' + s.domain, val:fmt(s.links), sub:`Type: ${s.type} · Tỉ trọng: ${s.share}%`, cls:'c-blue', on:true }],
         examples: []
       });
     });
     document.getElementById('btnMoreSites').onclick = () => openDrill({
       key: 'bk_all_sites', title: 'Top linking sites (All)',
-      parentLabel: 'Links & Backlinks', parentView: 'links', parentSub: 'external', subLabel: 'Backlinks (External)',
+      parentLabel: 'Internal link & Backlink', parentView: 'links', parentSub: 'external', subLabel: 'Backlinks (External)',
       tableTitle: 'Top linking sites',
       cols: [{ k:'domain', label:'Domain' }, { k:'type', label:'Type Link' }, { k:'links', label:'Linking pages', num:true, fmt:fmt }, { k:'share', label:'Tỉ trọng (%)', num:true, fmt:v=>fmtPct(v) }],
       examples: gl.top_linking_sites
@@ -5025,14 +5114,14 @@
       const a = gl.top_linking_text[Number(r.dataset.anchorDrill)];
       openDrill({
         key: 'bk_anchor_' + a.text.replace(/\s+/g,'_'), title: `Linking text: "${a.text}"`,
-        parentLabel: 'Links & Backlinks', parentView: 'links', parentSub: 'external', subLabel: 'Backlinks (External)',
+        parentLabel: 'Internal link & Backlink', parentView: 'links', parentSub: 'external', subLabel: 'Backlinks (External)',
         scorecards: [{ label:'Nhóm Anchor', val:a.type, cls:'c-purple', on:true }],
         examples: []
       });
     });
     document.getElementById('btnMoreText').onclick = () => openDrill({
       key: 'bk_all_text', title: 'Top linking text (All)',
-      parentLabel: 'Links & Backlinks', parentView: 'links', parentSub: 'external', subLabel: 'Backlinks (External)',
+      parentLabel: 'Internal link & Backlink', parentView: 'links', parentSub: 'external', subLabel: 'Backlinks (External)',
       tableTitle: 'Top linking text',
       cols: [{ k:'text', label:'Linking text' }, { k:'type', label:'Nhóm Anchor' }, { k:'count', label:'Số lượng', num:true, fmt:v=>v!=null?fmt(v):'—' }],
       examples: gl.top_linking_text
@@ -5712,18 +5801,8 @@
         };
       }
     } else if(sub === 'diff'){
-      const hist = liveCrawlHistory || [];
-      const curRun = hist.length ? hist[hist.length - 1] : null;
-      const prevRun = hist.length >= 2 ? hist[hist.length - 2] : null;
-      const curIds = new Set((curRun && curRun.finding_ids) || (liveCrawlData.findings||[]).map(f=>f.id));
-      const prevIds = new Set((prevRun && prevRun.finding_ids) || []);
-      const baselines = state.devBaselines || {};
-      const baselineIds = Object.keys(baselines).filter(k => baselines[k]);
-
-      const regressed = [...curIds].filter(id => baselines[id]);
-      const newIssues = prevRun ? [...curIds].filter(id => !prevIds.has(id)) : [];
-      const fixedIssues = prevRun ? [...prevIds].filter(id => !curIds.has(id)) : [];
-      const persisting = prevRun ? [...curIds].filter(id => prevIds.has(id)) : [...curIds];
+      const diffSt = computeCrawlDiffStats();
+      const { hist, curRun, prevRun, regressed, newIssues, fixedIssues, persisting } = diffSt;
       const rb = (liveCrawlData && liveCrawlData.robots) || {};
       const rbChanged = prevRun && curRun && prevRun.robots_sha256 && curRun.robots_sha256 && prevRun.robots_sha256 !== curRun.robots_sha256;
 
@@ -5752,7 +5831,7 @@
         <div class="card">
           <div class="card-hd">
             <h2>Lịch sử các đợt quét tự động (${hist.length} Run · Lịch 23:59 Chủ Nhật)</h2>
-            <button type="button" class="btn pri sm" id="btnDiffScan">▶ Quét &amp; Duyệt lỗi</button>
+            
           </div>
           <div class="tw"><table>
             <thead>
@@ -5787,7 +5866,7 @@
         </div>
       `;
       document.getElementById('btnToggleRbPre').onclick = () => { ui.showRbPreview = !ui.showRbPreview; renderAll(); };
-      document.getElementById('btnDiffScan').onclick = () => openCrawlReviewModal('all', 'Toàn site');
+      
     } else {
       const snaps = state.snapshots;
       document.getElementById('viewRoot').innerHTML = `
