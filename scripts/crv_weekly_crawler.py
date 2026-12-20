@@ -745,6 +745,30 @@ def main():
     OUT_HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Updated {OUT_HIST} (total runs: {len(hist)}, latest: Run #{run_num})")
 
+    # Optional: Push findings directly into Google Sheet tab "Checklist technical Dashboard" via Apps Script v3
+    gas_url = os.environ.get("DASHBOARD_GAS_URL", "").strip()
+    gas_pin = os.environ.get("DASHBOARD_GAS_PIN", "").strip()
+    if gas_url and gas_pin and findings:
+        try:
+            req_body = json.dumps({
+                "action": "scan_step",
+                "step": 10,
+                "pin": gas_pin,
+                "editor": "Weekly Bot (GitHub Actions)",
+                "findings": findings,
+            }, ensure_ascii=False).encode("utf-8")
+            req = urllib.request.Request(
+                gas_url,
+                data=req_body,
+                headers={"Content-Type": "text/plain;charset=utf-8"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=30, context=CTX) as resp:
+                body_txt = resp.read().decode("utf-8", errors="ignore")
+                print(f"Synced findings to Checklist technical Dashboard: HTTP {resp.status} -> {body_txt[:180]}")
+        except Exception as e:
+            print(f"Warning: could not sync findings to Google Sheet tab: {e}")
+
 
 if __name__ == "__main__":
     main()

@@ -29,6 +29,8 @@ jobs:
       - name: Run CareerViet live technical crawler
         env:
           PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+          DASHBOARD_GAS_URL: ${{ secrets.DASHBOARD_GAS_URL }}
+          DASHBOARD_GAS_PIN: ${{ secrets.DASHBOARD_GAS_PIN }}
         run: python3 scripts/crv_weekly_crawler.py
 
       - name: Commit & publish live_crawl_latest.json
