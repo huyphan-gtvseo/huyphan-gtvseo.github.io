@@ -1904,9 +1904,9 @@
           ${finishInfo ? (finishInfo.ok ? `
             <div class="scan-prog-done-box">
               <strong>Hoàn tất quét ${total}/${total} bước (100%)!</strong>
-              Đã cập nhật <strong>${finishInfo.foundCount} lỗi</strong> vào <strong>Hàng chờ duyệt</strong>
+              Phát hiện <strong>${finishInfo.foundCount} lỗi</strong>
               (P0: <strong>${finishInfo.p0}</strong> · P1: <strong>${finishInfo.p1}</strong>).
-              Bấm <strong>Xem &amp; Duyệt ngay</strong> để xác nhận ghi vào DB &amp; Google Sheet.
+              Chọn <strong>Duyệt vào hàng chờ</strong> để rà chi tiết hoặc <strong>Duyệt - Ghi vào DB</strong> để cập nhật ngay.
             </div>
           ` : `
             <div class="scan-prog-warn-box">
@@ -1940,14 +1940,39 @@
         const ab = document.getElementById('btnAbortScan');
         if(ab) ab.onclick = () => { _scanAbortFlag = true; ab.disabled = true; ab.textContent = 'Đang dừng...'; };
       } else {
-        document.getElementById('cloudModFt').innerHTML = `
-          <button type="button" class="btn sm" id="btnScanRetry">↻ Quét lại</button>
-          <button type="button" class="btn pri sm" id="btnScanDoneView">Xem &amp; Duyệt ngay${pendingNow > 0 ? ` (${pendingNow})` : ''}</button>
-        `;
-        const bRetry = document.getElementById('btnScanRetry');
-        if(bRetry) bRetry.onclick = () => runLiveScanWithProgress();
-        const bDone = document.getElementById('btnScanDoneView');
-        if(bDone) bDone.onclick = () => { closeCloudModal(); jumpTo('scan_queue', 'pending'); };
+        const scanned = Array.isArray(finishInfo.findings) ? finishInfo.findings : [];
+        if(scanned.length > 0){
+          document.getElementById('cloudModFt').innerHTML = `
+            <button type="button" class="btn sm" id="btnScanToQueue">Duyệt vào hàng chờ (${scanned.length})</button>
+            <button type="button" class="btn pri sm" id="btnScanToDb">✓ Duyệt - Ghi vào DB (${scanned.length})</button>
+          `;
+          const bQ = document.getElementById('btnScanToQueue');
+          if(bQ) bQ.onclick = () => {
+            commitScanResultsToQueue(scanned);
+            closeCloudModal();
+            jumpTo('scan_queue', 'pending');
+          };
+          const bDb = document.getElementById('btnScanToDb');
+          if(bDb) bDb.onclick = async () => {
+            bDb.disabled = true;
+            bDb.textContent = 'Đang ghi vào DB...';
+            commitScanResultsToQueue(scanned);
+            const bkMap = new Map(getScanBuckets().all.map(x => [x.id, x]));
+            const itemsToApprove = scanned.map(f => ({ f: bkMap.get(f.id) || f, prio: f.prio || 'P1' }));
+            await approveFindingsToDb(itemsToApprove);
+            closeCloudModal();
+            jumpTo('backlog', 'dot2');
+          };
+        } else {
+          document.getElementById('cloudModFt').innerHTML = `
+            <button type="button" class="btn sm" id="btnScanRetry">↻ Quét lại</button>
+            <button type="button" class="btn pri sm" id="btnScanCloseEmpty">Đóng</button>
+          `;
+          const bRetry = document.getElementById('btnScanRetry');
+          if(bRetry) bRetry.onclick = () => runLiveScanWithProgress();
+          const bClose = document.getElementById('btnScanCloseEmpty');
+          if(bClose) bClose.onclick = () => closeCloudModal();
+        }
       }
     };
 
@@ -1965,7 +1990,8 @@
       renderProgUI(0, 'Thiếu kết nối máy chủ quét hoặc quyền chủ sở hữu.', {
         ok: false,
         title: 'Chưa kết nối được API quét live',
-        message: 'Vui lòng mở bằng link chủ sở hữu để chạy đợt quét trực tiếp.'
+        message: 'Vui lòng mở bằng link chủ sở hữu để chạy đợt quét trực tiếp.',
+        findings: []
       });
       return;
     }
@@ -1984,21 +2010,20 @@
       stObj.msg = 'Đang quét...';
       renderProgUI(completed, `Đang chạy bước ${stObj.step}/${total}: ${stObj.name}...`, null);
 
-      // Bước 10/10: Tổng hợp & cập nhật ngay vào Hàng chờ duyệt trên DB (CHƯA ghi Google Sheet cho đến khi duyệt)
+      // Bước 10/10: Tổng hợp kết quả quét để người dùng chọn "Duyệt vào hàng chờ" hoặc "Duyệt - Ghi vào DB"
       if(stObj.step === 10){
-        const bkAfter = commitScanResultsToQueue(collectedFindings);
         const p0Cnt = collectedFindings.filter(x => x.prio === 'P0').length;
         const p1Cnt = collectedFindings.filter(x => x.prio === 'P1').length;
         stObj.st = 'ok';
-        stObj.msg = `Đã đưa ${collectedFindings.length} lỗi vào Hàng chờ (${bkAfter.pending.length} chờ duyệt)`;
+        stObj.msg = `Tổng hợp xong ${collectedFindings.length} lỗi (P0: ${p0Cnt} · P1: ${p1Cnt})`;
         completed = total;
         clearInterval(timerId);
-        renderProgUI(total, 'Hoàn tất 10/10 bước — Đã cập nhật Hàng chờ duyệt!', {
+        renderProgUI(total, 'Hoàn tất 10/10 bước — Chọn hành động xử lý bên dưới:', {
           ok: true,
           foundCount: collectedFindings.length,
           p0: p0Cnt,
           p1: p1Cnt,
-          pending: bkAfter.pending.length
+          findings: collectedFindings.slice()
         });
         return;
       }
@@ -2040,15 +2065,14 @@
     }
 
     clearInterval(timerId);
-    // Nếu dừng giữa chừng nhưng đã phát hiện lỗi -> vẫn đưa số lỗi đã tìm thấy vào Hàng chờ duyệt để không mất công quét
     if(collectedFindings.length > 0){
-      commitScanResultsToQueue(collectedFindings);
-      errText += ` Đã tạm lưu ${collectedFindings.length} lỗi vừa phát hiện vào Hàng chờ duyệt.`;
+      errText += ` Đã tìm thấy ${collectedFindings.length} lỗi — chọn "Duyệt vào hàng chờ" hoặc "Duyệt - Ghi vào DB".`;
     }
     renderProgUI(completed, errText || 'Đã dừng quét', {
       ok: false,
       title: 'Quét chưa hoàn tất 100%',
-      message: errText || 'Bấm "↻ Quét lại" để chạy đủ 10/10 bước.'
+      message: errText || 'Bấm "↻ Quét lại" để chạy đủ 10/10 bước.',
+      findings: collectedFindings.slice()
     });
   }
 
