@@ -105,5 +105,32 @@
     ],
     "p0_count": 6,
     "p1_count": 3
+  },
+  {
+    "run_num": 5,
+    "crawled_at": "2026-12-21 03:21:24 ICT",
+    "duration_sec": 19.9,
+    "robots_sha256": "b2cc135d1411",
+    "robots_status": 200,
+    "robots_disallows": 23,
+    "sitemap_files": 15,
+    "sitemap_urls": 37134,
+    "pages_ok": 20,
+    "pages_total": 21,
+    "avg_ms": 2090,
+    "avg_html_kb": 959.1,
+    "finding_ids": [
+      "AUTO-IDX-SOFT404",
+      "AUTO-CR-PAGCAN",
+      "AUTO-IDX-NOINDEX",
+      "AUTO-SCH-H1",
+      "AUTO-SCH-BC",
+      "AUTO-PSI-LOW",
+      "AUTO-SM-404",
+      "AUTO-RB-CONFLICT",
+      "AUTO-CR-TTFB"
+    ],
+    "p0_count": 6,
+    "p1_count": 3
   }
 ]
