@@ -1,6 +1,6 @@
 {
-  "crawled_at": "2026-12-21 03:21:24 ICT",
-  "duration_sec": 19.9,
+  "crawled_at": "2026-12-21 09:50:00 ICT",
+  "duration_sec": 5.8,
   "schedule": "Chủ Nhật 23:59 ICT (00:00 Thứ Hai hằng tuần)",
   "robots": {
     "status": 200,
@@ -4158,6 +4158,54 @@
   "psi_live": null,
   "findings": [
     {
+      "id": "NEON-DISC-SOFT404-200",
+      "lane": "neon_discovery",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Phát hiện mới ngoài checklist khi quét sâu 7 nhóm trang (21/12/2026): kiểm chứng trên 3 route không tồn tại đều trả HTTP 200 nặng ~697 KB thay vì HTTP 404.",
+      "category": "index",
+      "area": "index",
+      "prio": "P0",
+      "severity": "Critical",
+      "title": "Toàn site Soft 404: URL không tồn tại trả HTTP 200 (697 KB) + noindex + canonical=\"/\"",
+      "impact": "Đốt crawl budget nghiêm trọng (~700 KB/URL lỗi), làm phình nhóm Excluded by noindex (16M) & Soft 404 trong GSC; ảnh hưởng trực tiếp cả /nha-tuyen-dung/ và /vi/tao-cv-online",
+      "evidence": "GET /trang-khong-ton-tai-test-404-2026 -> HTTP 200 (697 KB, 0 H1, robots=noindex, canonical=/)",
+      "code_tag": "HTTP 200 OK (697 KB) + <meta name=\"robots\" content=\"noindex, nofollow\"> + canonical=\"/\"",
+      "code_detail": "Trang \"Rất tiếc, không tìm thấy trang\" của Next.js đang trả mã trạng thái HTTP 200 thay vì HTTP 404 Not Found chuẩn (tái diễn trên /trang-khong-ton-tai-test-404-2026, /vi/tao-cv-online, /nha-tuyen-dung).",
+      "demo_urls": [
+        "https://careerviet.vn/trang-khong-ton-tai-test-404-2026",
+        "https://careerviet.vn/vi/tao-cv-online"
+      ],
+      "screenshot": "assets/crawl-evidence/NEON-DISC-SOFT404-200.jpg",
+      "screenshot_cap": "Trang lỗi \"Không tìm thấy trang\" đang trả HTTP 200 (697 KB) + noindex + canonical=\"/\"",
+      "affected_group": "Toàn site (Next.js Catch-all 404 Route)",
+      "action_desc": "Cấu hình Next.js not-found.tsx / route fallback trả đúng mã HTTP 404 Not Found (thân gọn, bỏ canonical trỏ về trang chủ /). Riêng /nha-tuyen-dung/ và /vi/tao-cv-online cần 301 về đúng trang đích thật."
+    },
+    {
+      "id": "NEON-DISC-JDEN-CANON",
+      "lane": "neon_discovery",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Phát hiện mới ngoài checklist khi quét sâu cụm Job Detail EN (job_en_0.xml, 21/12/2026): 2/3 mẫu EN trỏ canonical ngược về VI + thiếu hreflang=\"en-vn\", mẫu còn lại trong sitemap trả 307.",
+      "category": "crawl",
+      "area": "hreflang",
+      "prio": "P0",
+      "severity": "Critical",
+      "title": "Job Detail EN đặt canonical trỏ ngược về bản VI & thiếu hreflang=\"en-vn\" tự tham chiếu",
+      "impact": "Đứt vòng return-tag hreflang VI↔EN trên toàn cụm Job Detail tiếng Anh (job_en_0/1/2.xml), khiến Google loại hàng loạt trang EN khỏi chỉ mục; nhiều URL trong job_en_0.xml còn trả HTTP 307",
+      "evidence": "EN Job Detail -> canonical=/vi/tim-viec-lam/... | Hreflang chỉ có vi-vn & x-default (thiếu en-vn)",
+      "code_tag": "<link rel=\"canonical\" href=\".../vi/tim-viec-lam/...\"> · Thiếu <link rel=\"alternate\" hreflang=\"en-vn\">",
+      "code_detail": "Trang /en/search-job/nhan-vien-qc.35C91087.html và 136043-sales-executive... đặt canonical ngược sang /vi/tim-viec-lam/... (lệch og:url bản EN) và thiếu thẻ hreflang=\"en-vn\" tự tham chiếu. Ngoài ra URL r-000335-... trong job_en_0.xml trả HTTP 307 đổi dấu \"-\" sang \"_\".",
+      "demo_urls": [
+        "https://careerviet.vn/en/search-job/nhan-vien-qc.35C91087.html",
+        "https://careerviet.vn/en/search-job/136043-sales-executive-construction-m-e-mep.35C90EF7.html"
+      ],
+      "screenshot": "assets/crawl-evidence/NEON-DISC-JDEN-CANON.jpg",
+      "screenshot_cap": "Job Detail EN đặt canonical trỏ về bản VI và thiếu hreflang=\"en-vn\" tự tham chiếu",
+      "affected_group": "Job Detail EN (/en/search-job/)",
+      "action_desc": "Đặt self-canonical cho toàn bộ trang Job Detail EN và xuất đủ 3 thẻ hreflang (vi-vn, en-vn, x-default) đối xứng hai chiều; chuẩn hóa slug trong job_en_*.xml để không còn HTTP 307."
+    },
+    {
       "id": "AUTO-IDX-SOFT404",
       "category": "index",
       "area": "index",
@@ -4173,7 +4221,11 @@
       "code_tag": "HTTP/2 307 Temporary Redirect → Location: /vi/talentcommunity",
       "code_detail": "Route phân trang vượt tổng số trang đang trả HTTP 307 redirect tạm về trang chủ Blog thay vì trả mã HTTP 404/410 chuẩn.",
       "screenshot": "./assets/crawl-evidence/AUTO-IDX-SOFT404.jpg",
-      "screenshot_cap": "Truy cập /vi/talentcommunity/page/999 bị redirect 307 về /vi/talentcommunity (Soft 404)"
+      "screenshot_cap": "Truy cập /vi/talentcommunity/page/999 bị redirect 307 về /vi/talentcommunity (Soft 404)",
+      "lane": "checklist_verified",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Kiểm chứng live 21/12 (Gemini Neon High): Xác nhận True Positive — /vi/talentcommunity/page/999 vẫn trả HTTP 307 (1.042ms) redirect về /vi/talentcommunity; cả /tag/tim-viec-lam và /page/1 cũng trả 307."
     },
     {
       "id": "AUTO-CR-PAGCAN",
@@ -4191,7 +4243,11 @@
       "code_tag": "<link rel=\"canonical\" href=\".../ho-chi-minh-l8-vi.html\">",
       "code_detail": "Trên trang 2 (https://careerviet.vn/viec-lam/ho-chi-minh-l8-trang-2-vi.html), thẻ <link rel=\"canonical\"> đang trỏ ngược về trang 1 (https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html) thay vì tự trỏ chính URL trang 2 (self-canonical).",
       "screenshot": "./assets/crawl-evidence/AUTO-CR-PAGCAN.jpg",
-      "screenshot_cap": "Trang 2 (-trang-2-vi.html) xuất thẻ <link rel=\"canonical\"> trỏ nhầm về trang 1"
+      "screenshot_cap": "Trang 2 (-trang-2-vi.html) xuất thẻ <link rel=\"canonical\"> trỏ nhầm về trang 1",
+      "lane": "checklist_verified",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Kiểm chứng live 21/12 (Gemini Neon High): Xác nhận True Positive — 2/2 mẫu trang 2 (HCM & HN) vẫn đặt canonical về trang 1, lệch og:url trang 2."
     },
     {
       "id": "AUTO-IDX-NOINDEX",
@@ -4208,7 +4264,11 @@
       "code_tag": "<meta name=\"robots\" content=\"noindex, nofollow\">",
       "code_detail": "Thẻ <meta name=\"robots\"> trong <head> của trang Nhà tuyển dụng đang xuất \"noindex, nofollow\" khiến Googlebot loại trang khỏi chỉ mục. Cần đổi về \"index, follow\".",
       "screenshot": "./assets/crawl-evidence/AUTO-IDX-NOINDEX.jpg",
-      "screenshot_cap": "Trang Nhà tuyển dụng đang xuất thẻ <meta name=\"robots\" content=\"noindex, nofollow\"> trong DOM"
+      "screenshot_cap": "Trang Nhà tuyển dụng đang xuất thẻ <meta name=\"robots\" content=\"noindex, nofollow\"> trong DOM",
+      "lane": "checklist_verified",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Kiểm chứng live 21/12 (Gemini Neon High): Xác nhận True Positive & tìm ra nguyên nhân gốc — /nha-tuyen-dung/ (308 -> /nha-tuyen-dung) đang rơi vào lỗi route 404 vỏ rỗng trả HTTP 200 kèm noindex, nofollow + canonical=\"/\"."
     },
     {
       "id": "AUTO-SCH-H1",
@@ -4226,7 +4286,11 @@
       "code_tag": "<h1> (Trùng 2 thẻ <h1> hoặc 0 thẻ <h1> trên DOM)",
       "code_detail": "Trang Job Listing xuất 2 thẻ <h1> song song (1 thẻ ẩn/banner + 1 thẻ tiêu đề danh sách) hoặc trang Nhà tuyển dụng có 0 thẻ <h1>. Cần giữ duy nhất 1 thẻ <h1> chính xác cho mỗi URL.",
       "screenshot": "./assets/crawl-evidence/AUTO-SCH-H1.jpg",
-      "screenshot_cap": "Phát hiện 2 thẻ <h1> xuất hiện cùng lúc trong DOM trang Job Listing TP.HCM"
+      "screenshot_cap": "Phát hiện 2 thẻ <h1> xuất hiện cùng lúc trong DOM trang Job Listing TP.HCM",
+      "lane": "checklist_verified",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Kiểm chứng live 21/12 (Gemini Neon High): Xác nhận True Positive — 5/5 mẫu Job Listing (Hub, HCM, Ind×Loc, EN, -k) đều xuất đúng 2 thẻ <h1> giống hệt nhau trong HTML SSR."
     },
     {
       "id": "AUTO-SCH-BC",
@@ -4244,7 +4308,11 @@
       "code_tag": "<script type=\"application/ld+json\"> (@type: BreadcrumbList)",
       "code_detail": "Phần tử ListItem cuối cùng trong mảng \"itemListElement\" bị thiếu thuộc tính \"item\" (URL đầy đủ) hoặc \"item.@id\" rỗng, dẫn tới cảnh báo Breadcrumb trên GSC.",
       "screenshot": "./assets/crawl-evidence/AUTO-SCH-BC.jpg",
-      "screenshot_cap": "Khối JSON-LD BreadcrumbList tầng cuối thiếu thuộc tính item/URL trên trang Job Listing"
+      "screenshot_cap": "Khối JSON-LD BreadcrumbList tầng cuối thiếu thuộc tính item/URL trên trang Job Listing",
+      "lane": "checklist_verified",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Kiểm chứng live 21/12 (Gemini Neon High): Xác nhận True Positive — 5/5 Job Listing + 2/2 Job Detail (VI & EN) đều thiếu trường item/URL ở phần tử BreadcrumbList cuối cùng."
     },
     {
       "id": "AUTO-PSI-LOW",
@@ -4262,7 +4330,83 @@
       "code_tag": "CWV Mobile: LCP 3,5s · TBT 1.210ms · <script> JS Hydration",
       "code_detail": "JS bundle Next.js + script quảng cáo/tracking gây Total Blocking Time 1.210ms (ngưỡng tốt ≤ 200ms) và kéo LCP lên 3,5s (ngưỡng tốt ≤ 2,5s).",
       "screenshot": "./assets/crawl-evidence/AUTO-PSI-LOW.jpg",
-      "screenshot_cap": "Ảnh đo PageSpeed Insights mẫu Job Listing Hải Dương (Mobile 35/100 · Desktop 40/100)"
+      "screenshot_cap": "Ảnh đo PageSpeed Insights mẫu Job Listing Hải Dương (Mobile 35/100 · Desktop 40/100)",
+      "lane": "checklist_verified",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Kiểm chứng 21/12 (Gemini Neon High): Giữ theo dõi — HTML SSR nhóm Job Listing vẫn 992–1.053 KB, TTFB 663–1.758ms (cần bật PageSpeed API key để re-test điểm Mobile/Desktop)."
+    },
+    {
+      "id": "NEON-DISC-BLOG-LANG",
+      "lane": "neon_discovery",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Phát hiện mới ngoài checklist khi soi chi tiết bài Blog mới nhất trên /vi/talentcommunity (21/12/2026).",
+      "category": "schema",
+      "area": "js",
+      "prio": "P1",
+      "severity": "High",
+      "title": "Bài Blog chi tiết rỗng <html lang=\"\">, Author cứng \"Admin\", thiếu BreadcrumbList & hreflang EN lệch canonical",
+      "impact": "Giảm tín hiệu E-E-A-T của bài viết trên Google & AI Search; bản /en/talentcommunity/... được hreflang trỏ tới lại đặt canonical ngược về bản VI gây lãng phí crawl",
+      "evidence": "Blog detail: <html lang=\"\"> · NewsArticle author=\"Admin\" · 0 BreadcrumbList · EN canonical->VI",
+      "code_tag": "<html lang=\"\"> · \"author\": {\"@type\":\"Person\",\"name\":\"Admin\"} · 0 BreadcrumbList",
+      "code_detail": "Trên trang bài viết Blog chi tiết, thẻ <html> thiếu thuộc tính lang=\"vi\", Schema NewsArticle ghi tác giả mặc định \"Admin\", thiếu Schema BreadcrumbList và vẫn xuất hreflang=\"en-vn\" trỏ sang URL EN bị canonical ngược về VI.",
+      "demo_urls": [
+        "https://careerviet.vn/vi/talentcommunity/truong-dai-hoc-mo-tp-hcm-ket-noi-hon-2-500-co-hoi-viec-lam-va-thuc-tap-dip-tet-2027-ngay-hoi-viec-lam-ban-thoi-gian-lan-thu-9-khep-lai-tron-ven.35A5375B.html",
+        "https://careerviet.vn/en/talentcommunity/truong-dai-hoc-mo-tp-hcm-ket-noi-hon-2-500-co-hoi-viec-lam-va-thuc-tap-dip-tet-2027-ngay-hoi-viec-lam-ban-thoi-gian-lan-thu-9-khep-lai-tron-ven.35A5375B.html"
+      ],
+      "screenshot": "assets/crawl-evidence/NEON-DISC-BLOG-LANG.jpg",
+      "screenshot_cap": "Bài Blog chi tiết rỗng <html lang=\"\">, tác giả \"Admin\", thiếu BreadcrumbList & hreflang EN lỗi",
+      "affected_group": "Blog Detail (/vi/talentcommunity/*.html)",
+      "action_desc": "Gán đúng <html lang=\"vi\"> cho template Blog detail, bổ sung Schema BreadcrumbList + tác giả thật (không dùng \"Admin\"), và gỡ hreflang=\"en-vn\" cho các bài viết chỉ có bản tiếng Việt."
+    },
+    {
+      "id": "NEON-DISC-JL-EMPTY-HREF",
+      "lane": "neon_discovery",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Phát hiện mới ngoài checklist khi kiểm tra toàn bộ thẻ <a> trong HTML SSR của 5 mẫu Job Listing (21/12/2026).",
+      "category": "links",
+      "area": "crawl",
+      "prio": "P1",
+      "severity": "High",
+      "title": "65–72 thẻ <a> rỗng href (~20% link/trang) + còn link có dấu tiếng Việt trong HTML SSR Job Listing",
+      "impact": "Loãng phân bổ link nội bộ & phát sinh crawl trùng lặp sang các URL có dấu viết hoa dù đã có quy tắc 301",
+      "evidence": "HCM: 65/375 empty href · Kế toán HCM: 68/372 · NVKD -k: 72/348 · Còn link /viec-lam/Kế-toán-tổng-hợp-k-vi.html",
+      "code_tag": "<a href=\"\"> (65–72/trang) · href=\".../viec-lam/Kế-toán-tổng-hợp-k-vi.html\"",
+      "code_detail": "Mỗi trang Job Listing đang xuất 65–72 thẻ <a> rỗng (href=\"\" hoặc #) không mang giá trị điều hướng, đồng thời trong HTML SSR vẫn tồn tại link nội bộ chứa dấu tiếng Việt & chữ hoa như Kế-toán-tổng-hợp-k-vi.html, Nhân-viên-kinh-doanh-k-vi.html.",
+      "demo_urls": [
+        "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
+        "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html"
+      ],
+      "screenshot": "assets/crawl-evidence/NEON-DISC-JL-EMPTY-HREF.jpg",
+      "screenshot_cap": "65–72 thẻ <a> rỗng href + link nội bộ có dấu tiếng Việt trong HTML SSR Job Listing",
+      "affected_group": "Job Listing (/viec-lam/*)",
+      "action_desc": "Chuyển các thẻ <a> tương tác không điều hướng sang thẻ <button type=\"button\">; chuẩn hóa toàn bộ link nội bộ trong HTML SSR Job Listing sang slug chữ thường không dấu."
+    },
+    {
+      "id": "NEON-DISC-TOOL-SCHEMA",
+      "lane": "neon_discovery",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Phát hiện mới ngoài checklist khi rà trọn bộ 4 trang Công cụ + CV Hay + redirect www (21/12/2026).",
+      "category": "schema",
+      "area": "js",
+      "prio": "P1",
+      "severity": "High",
+      "title": "4 trang Công cụ thiếu Schema WebApplication & BreadcrumbList (+ www 301 thừa dấu \"?\")",
+      "impact": "Cụm 4 trang Công cụ mang traffic cao mất tín hiệu Rich Result / Entity WebApplication; redirect www.careerviet.vn/? thừa dấu \"?\" và H1 /cv-hay dùng Unicode tách dấu NFD",
+      "evidence": "4/4 Tool chỉ có Schema WebSite (0 BreadcrumbList, 0 WebApplication) · www 301 -> https://careerviet.vn/?",
+      "code_tag": "Schemas: [\"WebSite\"] (Thiếu WebApplication & BreadcrumbList) · 301 -> https://careerviet.vn/?",
+      "code_detail": "Cả 4 trang Tool (Gross-Net, BHXH 1 lần, BHTN, Thuế TNCN) chỉ khai báo duy nhất Schema WebSite. Ngoài ra https://www.careerviet.vn/ redirect 301 kèm dấu \"?\" thừa ở cuối URL gốc, và H1 trang /cv-hay đang dùng ký tự Unicode tổ hợp NFD (\"tạo ấn tượng\").",
+      "demo_urls": [
+        "https://careerviet.vn/tinh-luong-gross-net",
+        "https://www.careerviet.vn/"
+      ],
+      "screenshot": "assets/crawl-evidence/NEON-DISC-TOOL-SCHEMA.jpg",
+      "screenshot_cap": "4 trang Công cụ thiếu Schema WebApplication & BreadcrumbList + www redirect thừa dấu \"?\"",
+      "affected_group": "Tool (4 công cụ) · Tạo CV (/cv-hay) · Root www",
+      "action_desc": "Bổ sung Schema WebApplication/SoftwareApplication + BreadcrumbList cho cả 4 trang Tool; sửa rule redirect www bỏ dấu \"?\" thừa; chuẩn hóa H1 trang /cv-hay về Unicode NFC."
     },
     {
       "id": "AUTO-SM-404",
@@ -4280,7 +4424,11 @@
       "code_tag": "HTTP 404 Not Found (GET /sitemap.xml)",
       "code_detail": "Server/Nginx chưa cấu hình chuyển hướng HTTP 301 từ đường dẫn gốc /sitemap.xml sang /sitemap/sitemap.xml (Sitemap Index đang sống).",
       "screenshot": "./assets/crawl-evidence/AUTO-SM-404.jpg",
-      "screenshot_cap": "Truy cập trực tiếp /sitemap.xml trả HTTP 404 thay vì 301 sang /sitemap/sitemap.xml"
+      "screenshot_cap": "Truy cập trực tiếp /sitemap.xml trả HTTP 404 thay vì 301 sang /sitemap/sitemap.xml",
+      "lane": "checklist_verified",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Kiểm chứng live 21/12 (Gemini Neon High): Xác nhận True Positive — GET https://careerviet.vn/sitemap.xml vẫn trả HTTP 404 (301ms)."
     },
     {
       "id": "AUTO-RB-CONFLICT",
@@ -4298,7 +4446,11 @@
       "code_tag": "Disallow: /tim-ung-vien/ ↔ <sitemap>/sitemap/searchresume.xml",
       "code_detail": "Trong robots.txt đang đặt Disallow: /tim-ung-vien/, nhưng Sitemap Index vẫn khai báo /sitemap/searchresume.xml chứa 228 URL /vi/tim-ung-vien/*.",
       "screenshot": "./assets/crawl-evidence/AUTO-RB-CONFLICT.jpg",
-      "screenshot_cap": "Dòng Disallow: /tim-ung-vien/ trong robots.txt xung đột trực tiếp với /sitemap/searchresume.xml"
+      "screenshot_cap": "Dòng Disallow: /tim-ung-vien/ trong robots.txt xung đột trực tiếp với /sitemap/searchresume.xml",
+      "lane": "checklist_verified",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Kiểm chứng live 21/12 (Gemini Neon High): Xác nhận True Positive — robots.txt Disallow /vi/tim-ung-vien/* trong khi /sitemap/searchresume.xml vẫn trả HTTP 200 với 234 URL."
     },
     {
       "id": "AUTO-CR-TTFB",
@@ -4306,17 +4458,22 @@
       "area": "crawl",
       "prio": "P1",
       "severity": "High",
-      "title": "20 trang mẫu phản hồi chậm ≥ 1.200 ms (chậm nhất 4105 ms)",
+      "title": "9/29 trang mẫu phản hồi chậm ≥ 1.200 ms (chậm nhất 1.758 ms)",
       "impact": "Vượt xa ngưỡng tốt 500 ms, ảnh hưởng tốc độ thu thập dữ liệu Googlebot",
       "evidence": "Chậm nhất: Probe: Blog Pagination /999 (https://careerviet.vn/vi/talentcommunity/page/999) = 4105 ms",
       "demo_urls": [
-        "https://careerviet.vn/vi/talentcommunity/page/999",
-        "https://careerviet.vn/nha-tuyen-dung/"
+        "https://careerviet.vn/viec-lam/nhan-vien-kinh-doanh-k-vi.html",
+        "https://careerviet.vn/vi/tim-viec-lam/136043-sales-executive-construction-m-e-mep.35C90EF7.html"
       ],
-      "code_tag": "HTTP TTFB ≥ 1.200 ms (ngưỡng tốt ≤ 500 ms)",
-      "code_detail": "Thời gian phản hồi máy chủ (TTFB) đạt 4105 ms trên trang Probe: Blog Pagination /999, cần kiểm tra cache SSR/API.",
+      "code_tag": "TTFB max 1.758 ms (9/29 URL ≥ 1.200 ms)",
+      "code_detail": "Đo live 21/12/2026: /viec-lam/nhan-vien-kinh-doanh-k-vi.html (1.758 ms), Job Detail VI (1.678 ms), Job Detail EN (1.550 ms), JL trang 2 HCM (1.452 ms).",
       "screenshot": "./assets/crawl-evidence/AUTO-PSI-LOW.jpg",
-      "screenshot_cap": "Thời gian phản hồi server vượt ngưỡng 500 ms"
+      "screenshot_cap": "Thời gian phản hồi server vượt ngưỡng 500 ms",
+      "lane": "checklist_verified",
+      "verified_by": "Gemini Neon (High)",
+      "verified_at": "21/12/2026",
+      "verify_note": "Kiểm chứng live 21/12 (Gemini Neon High): Xác nhận True Positive (tăng mức cảnh báo) — 9/29 URL mẫu vượt >= 1.200ms; chậm nhất /viec-lam/nhan-vien-kinh-doanh-k-vi.html (1.758ms) và Job Detail VI (1.678ms)."
     }
-  ]
+  ],
+  "audit_engine": "2-Lane Hybrid: Code Crawl + Gemini Neon (High)"
 }
