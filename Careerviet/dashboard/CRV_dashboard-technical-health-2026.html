@@ -1447,6 +1447,23 @@
     document.body.classList.toggle('mode-viewer', !isEditorUnlocked());
   }
 
+  function fmtCleanDate(raw){
+    const s = String(raw || '').trim();
+    if(!s) return '';
+    // Giữ nguyên định dạng ngắn dd/MM/yyyy hoặc dd/MM
+    if(/^\d{1,2}\/\d{1,2}(\/\d{2,4})?$/.test(s)) return s;
+    // ISO yyyy-MM-dd
+    const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
+    // Chuỗi Date JS từ Google Sheets (VD: "Mon Oct 12 2026 14:00:00 GMT+0700 (Giờ Đông Dương)")
+    const cleaned = s.replace(/\s*GMT[+-]\d{4}.*$/i, '').trim();
+    const dt = new Date(cleaned);
+    if(!isNaN(dt.getTime())){
+      return `${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}/${dt.getFullYear()}`;
+    }
+    return cleaned;
+  }
+
   function mergeSheetReleases(remoteRels){
     if(!Array.isArray(remoteRels) || !remoteRels.length) return;
     const localMap = Object.fromEntries((state.releases || []).map(r => [r.id, r]));
@@ -1456,12 +1473,14 @@
       const extraImgs = Array.isArray(rr.extra_images) ? rr.extra_images : [];
       const seen = new Set(baseImgs.map(x => x.src));
       const allImgs = [...baseImgs, ...extraImgs.filter(x => x.src && !seen.has(x.src))];
+      const rawDate = String(rr.release_date || '').trim();
+      const cleanDate = (/GMT[+-]\d{4}/i.test(rawDate) && base.release_date) ? fmtCleanDate(base.release_date) : fmtCleanDate(rawDate || base.release_date || '');
       return Object.assign({}, base, {
         id: rr.id,
         code: rr.code || base.code || '',
         title: rr.title || base.title || '',
         group: rr.group || base.group || '',
-        release_date: rr.release_date || base.release_date || '',
+        release_date: cleanDate,
         before: rr.before || base.before || '',
         after: rr.after || base.after || '',
         verdict: rr.verdict || base.verdict || 'follow',
@@ -2639,13 +2658,13 @@
         ...b,
         status: st,
         holder: ov.holder || b.holder,
-        due: ov.due !== undefined && ov.due !== '' ? ov.due : b.due,
+        due: fmtCleanDate(ov.due !== undefined && ov.due !== '' ? ov.due : b.due),
         detail: ov.detail || b.detail,
         sheet_status_raw: ov.sheet_status_raw || b.sheet_status_raw || '',
         reject_reason: ov.reject_reason !== undefined ? ov.reject_reason : (b.reject_reason || ''),
         latest_check: ov.latest_check || b.latest_check || '',
         ticket_url: ov.ticket_url || b.ticket_url || '',
-        deploy_date: ov.deploy_date || b.deploy_date || '',
+        deploy_date: fmtCleanDate(ov.deploy_date || b.deploy_date || ''),
         rowNum: ov.rowNum || b.rowNum || null
       };
     };
@@ -5824,7 +5843,7 @@
                     <td><code>${esc(r.code)}</code></td>
                     <td><div class="clamp2"><strong>${esc(r.title)}</strong></div></td>
                     <td style="color:var(--muted)">${esc(r.group)}</td>
-                    <td style="font-weight:600">${esc(r.release_date)}</td>
+                    <td class="nw" style="font-weight:600">${esc(fmtCleanDate(r.release_date))}</td>
                     <td style="color:var(--muted);font-size:12.5px">${fmtNumbered(r.before)}</td>
                     <td style="font-weight:600;font-size:12.5px">${fmtNumbered(r.after)}</td>
                     <td><span class="pill ${vm.cls}">${vm.label}</span></td>
@@ -6112,7 +6131,7 @@
       if(!r.images) r.images = [];
       const vMeta = { good:{label:'Good (Cải thiện)',cls:'ok'}, follow:{label:'Follow-up (Theo dõi)',cls:'warn'}, bad:{label:'Bad (Chưa đạt)',cls:'bad'} };
       const vm = vMeta[r.verdict] || vMeta.follow;
-      document.getElementById('drMeta').innerHTML = `<code>${esc(r.code)}</code><span class="pill ${vm.cls}">${vm.label}</span><span style="font-size:12px;color:var(--muted)">Release: ${esc(r.release_date)}</span>`;
+      document.getElementById('drMeta').innerHTML = `<code>${esc(r.code)}</code><span class="pill ${vm.cls}">${vm.label}</span><span style="font-size:12px;color:var(--muted)">Release: ${esc(fmtCleanDate(r.release_date))}</span>`;
       document.getElementById('drTitle').textContent = r.title;
       document.getElementById('drBody').innerHTML = `
         <div class="dr-sec">
