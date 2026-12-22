@@ -53,13 +53,34 @@ PER_SITEMAP_SAMPLE = int(os.environ.get("CRV_PER_SM_SAMPLE", "16"))
 MAX_WORKERS = int(os.environ.get("CRV_MAX_WORKERS", "18"))
 MAX_TOTAL_URLS = int(os.environ.get("CRV_MAX_TOTAL", "380"))
 
+# Tầng 1: Nhóm URL trọng điểm (Money Pages trên đủ 7 nhóm trang — luôn kiểm tra 100% mỗi đợt)
 SEED_ENTRY_URLS = [
+    # 1. Home (VI & EN)
     "https://careerviet.vn/",
     "https://careerviet.vn/en",
+    # 2. Job Listing trọng điểm (Hub, Location lớn, Industry lớn, EN, Phân trang)
     "https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html",
+    "https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html",
+    "https://careerviet.vn/viec-lam/ha-noi-l4-vi.html",
+    "https://careerviet.vn/viec-lam/ke-toan-kiem-toan-c2-vi.html",
+    "https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-c31-vi.html",
+    "https://careerviet.vn/viec-lam/cntt-phan-mem-c1-vi.html",
+    "https://careerviet.vn/jobs/ho-chi-minh-l8-en.html",
+    "https://careerviet.vn/viec-lam/ho-chi-minh-l8-trang-2-vi.html",
+    # 3. Blog trọng điểm (Hub + Chuyên mục lớn)
     "https://careerviet.vn/vi/talentcommunity",
+    "https://careerviet.vn/vi/talentcommunity/bi-quyet-tim-viec",
+    # 4. Recruiter / Employer
+    "https://careerviet.vn/vi/nha-tuyen-dung",
+    "https://careerviet.vn/vi/hiringsite",
+    # 5. Tạo CV
     "https://careerviet.vn/cv-hay",
+    "https://careerviet.vn/cv-hay/danh-sach-cv-xin-viec",
+    # 6. Bộ 4 Công cụ trọng điểm
     "https://careerviet.vn/tinh-luong-gross-net",
+    "https://careerviet.vn/tinh-thue-thu-nhap-ca-nhan",
+    "https://careerviet.vn/tinh-bao-hiem-xa-hoi-mot-lan",
+    "https://careerviet.vn/cong-cu-tinh-muc-luong-huong-bao-hiem-that-nghiep",
 ]
 
 SKIP_PATH_RX = re.compile(

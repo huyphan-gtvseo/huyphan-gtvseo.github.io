@@ -1108,7 +1108,11 @@
 .crawl-lkpi-val.ok{color:#15803D}.crawl-lkpi-val.warn{color:#B45309}.crawl-lkpi-val.bad{color:#DC2626}.crawl-lkpi-val.blue{color:#1D4ED8}
 .crawl-console{border:1px solid #DCE2EB;border-radius:10px;background:#F8FAFC;overflow:hidden}
 .crawl-console-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;background:#EEF2F7;border-bottom:1px solid #DCE2EB;font-size:11.5px;font-weight:700;color:#334155}
-.crawl-console-body{max-height:265px;overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:4px}
+.crawl-console-body{max-height:380px;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:8px}
+.crawl-console-body .cr-item{padding:11px 12px;margin:0}
+.crawl-console-body .cr-shot-thumb{width:108px;height:66px}
+.crawl-grp-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:#EFF6FF;color:#1E40AF;border:1px solid #BFDBFE;margin-right:6px}
+.crawl-act-line{margin-top:5px;font-size:12px;color:#0F5132;background:#F0FDF4;border-left:3px solid #16A34A;padding:4px 8px;border-radius:0 6px 6px 0;line-height:1.45}
 .crawl-log-row{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:6px;background:#FFFFFF;border:1px solid #E6EBF2;font-size:12px;line-height:1.35}
 .crawl-log-row.has-flag{border-color:#FECACA;background:#FFFBFB}
 .crawl-log-st{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;white-space:nowrap;flex-shrink:0}
@@ -1920,17 +1924,46 @@
     return added.length;
   }
 
-  /* ── CRAWL LIVE TRỰC TIẾP (LIVE SITE CRAWLER CONSOLE — KHÔNG LIỆT KÊ CHECKLIST TĨNH) ── */
+  /* ── BẢN ĐỒ ẢNH CHỤP BẰNG CHỨNG CHO MỌI MÃ LỖI (ĐỒNG BỘ GIỮA POPUP QUÉT & HÀNG CHỜ DUYỆT) ── */
+  const EVIDENCE_SHOT_MAP = {
+    'CRAWL-SOFT404-200': ['assets/crawl-evidence/NEON-DISC-SOFT404-200.jpg', 'Trang không tồn tại trên site đang trả HTTP 200 (Soft 404) + noindex + canonical="/"'],
+    'CRAWL-REDIR-307': ['assets/crawl-evidence/AUTO-IDX-SOFT404.jpg', 'URL trả HTTP 307 chuyển hướng tạm (Soft 404 / redirect tạm trên sitemap & nội bộ)'],
+    'CAN-MISMATCH-CROSS-LANG': ['assets/crawl-evidence/NEON-DISC-JDEN-CANON.jpg', 'Trang bản EN đặt canonical trỏ ngược về bản VI & đứt vòng hreflang'],
+    'HL-MISSING-SELF': ['assets/crawl-evidence/NEON-DISC-JDEN-CANON.jpg', 'Trang bản EN thiếu self-referencing hreflang & lệch canonical về bản VI'],
+    'HL-NO-RETURN-TAG': ['assets/crawl-evidence/NEON-DISC-JDEN-CANON.jpg', 'Đứt liên kết đối xứng Hreflang 2 chiều giữa bản VI và EN'],
+    'CAN-NON-SELF': ['assets/crawl-evidence/AUTO-CR-PAGCAN.jpg', 'Trang indexable đặt thẻ canonical trỏ sang URL khác (vd: phân trang trỏ về trang 1)'],
+    'IDX-INTERNAL-NOINDEX': ['assets/crawl-evidence/AUTO-IDX-NOINDEX.jpg', 'Trang nội bộ / trang đích đang gắn meta robots noindex'],
+    'ONP-MULTI-H1': ['assets/crawl-evidence/AUTO-SCH-H1.jpg', 'Trang HTML SSR xuất lặp >1 thẻ <h1> trên cùng URL'],
+    'SCH-BC-MISSING-ITEM': ['assets/crawl-evidence/AUTO-SCH-BC.jpg', 'Schema BreadcrumbList thiếu trường item/URL ở tầng cuối'],
+    'CRAWL-LEGACY-SITEMAP-404': ['assets/crawl-evidence/AUTO-SM-404.jpg', 'Đường dẫn gốc https://careerviet.vn/sitemap.xml trả HTTP 404'],
+    'CRAWL-ROBOTS-SITEMAP-CONFLICT': ['assets/crawl-evidence/AUTO-RB-CONFLICT.jpg', 'URL nằm trong Sitemap nhưng bị chặn bởi quy tắc Disallow trong robots.txt'],
+    'HTML-LANG-MISSING': ['assets/crawl-evidence/NEON-DISC-BLOG-LANG.jpg', 'Trang bài viết Blog chi tiết bị rỗng <html lang="">, tác giả cứng "Admin" & thiếu BreadcrumbList'],
+    'SCH-ARTICLE-WEAK': ['assets/crawl-evidence/NEON-DISC-BLOG-LANG.jpg', 'Bài viết Blog dùng tác giả cứng "Admin" hoặc thiếu dateModified trong NewsArticle'],
+    'LINK-EMPTY-HREF': ['assets/crawl-evidence/NEON-DISC-JL-EMPTY-HREF.jpg', 'Mật độ cao thẻ <a> rỗng href & link nội bộ chứa ký tự có dấu trong HTML SSR'],
+    'LINK-ACCENTED-OR-HTTP': ['assets/crawl-evidence/NEON-DISC-JL-EMPTY-HREF.jpg', 'HTML SSR vẫn xuất link nội bộ có dấu tiếng Việt hoặc http://'],
+    'SCH-TOOL-MISSING': ['assets/crawl-evidence/NEON-DISC-TOOL-SCHEMA.jpg', 'Nhóm trang Công cụ thiếu Schema WebApplication & BreadcrumbList']
+  };
+  function enrichFindingVisuals(f){
+    if(!f) return f;
+    const mapped = EVIDENCE_SHOT_MAP[f.id];
+    return Object.assign({}, f, {
+      screenshot: f.screenshot || (mapped ? mapped[0] : ''),
+      screenshot_cap: f.screenshot_cap || (mapped ? mapped[1] : (f.title || '')),
+      severity: f.severity || PRIO_SEV[f.prio] || 'High'
+    });
+  }
+
+  /* ── CRAWL LIVE TRỰC TIẾP (7 NHÓM URL TRỌNG ĐIỂM + SPIDER + SITEMAPS) ── */
   const LIVE_CRAWL_PHASES = [
     { step: 1,  phase: 'Đọc robots.txt & trích xuất luật Disallow động...' },
     { step: 2,  phase: 'Đọc Sitemap Index (13 sitemap con) & đối chiếu robots.txt...' },
-    { step: 3,  phase: 'Spider Trang chủ & trích xuất liên kết nội bộ sống...' },
-    { step: 4,  phase: 'Crawl ngẫu nhiên URL thật từ cụm Job Listing (Sitemap + Spider)...' },
-    { step: 5,  phase: 'Crawl mẫu tin tuyển dụng Job Detail VI & EN sống...' },
-    { step: 6,  phase: 'Crawl mẫu bài viết Blog & kiểm route phân trang...' },
-    { step: 7,  phase: 'Crawl mẫu Recruiter, Tạo CV & các trang Công cụ...' },
-    { step: 8,  phase: 'Kiểm chứng Soft 404 toàn site & phân trang thực tế...' },
-    { step: 9,  phase: 'Đang đối chiếu chéo toàn tập URL vừa crawl theo 35 luật Technical SEO...' },
+    { step: 3,  phase: 'Test nhóm trọng điểm: Home VI/EN & Spider internal links...' },
+    { step: 4,  phase: 'Test nhóm trọng điểm: Money Pages Job Listing VI/EN...' },
+    { step: 5,  phase: 'Test nhóm trọng điểm: Job Detail VI & EN sống từ Sitemap...' },
+    { step: 6,  phase: 'Test nhóm trọng điểm: Blog Hub & Bài viết sống...' },
+    { step: 7,  phase: 'Test nhóm trọng điểm: Recruiter, Tạo CV & Bộ Công cụ...' },
+    { step: 8,  phase: 'Kiểm chứng Soft 404 toàn site & phân trang Job Listing...' },
+    { step: 9,  phase: 'Đối chiếu chéo toàn tập URL vừa crawl theo 35 luật Technical SEO...' },
     { step: 10, phase: 'Hoàn tất tổng hợp lỗi phát hiện thực tế trên website' },
   ];
 
@@ -1955,6 +1988,9 @@
     let crawledCount = 0, ok200Count = 0, redirErrCount = 0, foundIssues = [];
     let consoleTab = 'stream'; // 'stream' | 'issues'
     let autoSwitchedToIssues = false;
+    const modSelMap = {}; // id -> boolean (checked state inside popup)
+    const modPrioMap = {}; // id -> 'P0'|'P1'|'P2'
+    const modExpUrls = {}; // id -> boolean (expanded URL list inside popup)
 
     const shortU = u => String(u || '').replace(/^https?:\/\/careerviet\.vn/i, '') || '/';
     const pageToLogRow = pg => {
@@ -1988,13 +2024,71 @@
       if(isDone && foundIssues.length > 0 && !autoSwitchedToIssues){ consoleTab = 'issues'; autoSwitchedToIssues = true; }
 
       const bodyRowsHtml = (consoleTab === 'issues' && foundIssues.length > 0)
-        ? foundIssues.map(f => `
-            <div class="crawl-found-row">
-              <span class="sev ${f.prio}"><span class="sev-dot"></span>${f.prio}</span>
-              ${f.affected_count ? `<span class="sq-aff-badge ${f.affected_pct>=20?'high':''}">${f.affected_count}/${f.crawled_total || Math.max(1,crawledCount)} (${Math.round(f.affected_pct||0)}%)</span>` : ''}
-              <span class="crawl-found-title">${esc(f.title)}</span>
-            </div>
-          `).join('')
+        ? foundIssues.map(rawF => {
+            const f = enrichFindingVisuals(rawF);
+            if(modSelMap[f.id] === undefined) modSelMap[f.id] = true;
+            if(!modPrioMap[f.id]) modPrioMap[f.id] = f.prio || 'P1';
+            const checked = !!modSelMap[f.id];
+            const prioCur = modPrioMap[f.id];
+            const sevCur = PRIO_SEV[prioCur] || f.severity || 'High';
+            const allUrls = (Array.isArray(f.affected_urls) && f.affected_urls.length) ? f.affected_urls : (Array.isArray(f.demo_urls) ? f.demo_urls : []);
+            const demos = allUrls.slice(0, 2);
+            const affCnt = f.affected_count || allUrls.length || 0;
+            const crTot = f.crawled_total || Math.max(1, crawledCount);
+            const affPct = (typeof f.affected_pct === 'number') ? Math.round(f.affected_pct) : Math.round((affCnt / crTot) * 100);
+            const isExp = !!modExpUrls[f.id];
+            return `
+              <div class="cr-item ${checked ? 'sel' : ''}">
+                <input type="checkbox" class="cr-chk" data-mod-chk="${esc(f.id)}" ${checked ? 'checked' : ''}>
+                <div style="min-width:0">
+                  <div class="cr-item-top">
+                    <div class="cr-item-title">
+                      ${affCnt > 0 ? `<span class="sq-aff-badge ${affPct>=20?'high':''}" style="margin-right:6px">${affCnt}/${crTot} URL (${affPct}%)</span>` : ''}
+                      ${f.affected_group ? `<span class="crawl-grp-pill">${esc(f.affected_group)}</span>` : ''}
+                      <span>${esc(f.title)}</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+                      <span class="crit-tag ${sevCur}">${esc(sevCur)}</span>
+                      <select class="cr-prio-sel" data-mod-prio="${esc(f.id)}">
+                        <option value="P0" ${prioCur==='P0'?'selected':''}>P0</option>
+                        <option value="P1" ${prioCur==='P1'?'selected':''}>P1</option>
+                        <option value="P2" ${prioCur==='P2'?'selected':''}>P2</option>
+                      </select>
+                    </div>
+                  </div>
+                  ${f.impact ? `<div class="cr-item-imp"><strong>Bị gì / Ảnh hưởng:</strong> ${esc(f.impact)}</div>` : ''}
+                  ${(f.code_tag || f.code_detail) ? `
+                    <div class="cr-code-box">
+                      ${f.code_tag ? `<div class="cr-code-tag">${esc(f.code_tag)}</div>` : ''}
+                      ${f.code_detail ? `<div>${esc(f.code_detail)}</div>` : ''}
+                    </div>
+                  ` : (f.evidence ? `<div class="cr-item-ev">${esc(f.evidence)}</div>` : '')}
+                  ${f.action_desc ? `<div class="crawl-act-line"><strong>Cách xử lý đề xuất:</strong> ${esc(f.action_desc)}</div>` : ''}
+                  ${demos.length ? `
+                    <div class="cr-demo-urls">
+                      <span class="cr-demo-lbl">URL mẫu:</span>
+                      ${demos.map(u => `<a class="cr-demo-a" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(u)}">${esc(shortU(u))} ↗</a>`).join('')}
+                      ${allUrls.length > 2 ? `<button type="button" class="sq-aff-toggle" data-mod-exp="${esc(f.id)}">${isExp ? 'Thu gọn ▴' : `Xem toàn bộ ${allUrls.length} URL ▾`}</button>` : ''}
+                    </div>
+                  ` : ''}
+                  ${isExp && allUrls.length > 2 ? `
+                    <div class="sq-aff-list">
+                      ${allUrls.map((u, i) => `<div class="sq-aff-row"><span class="sq-aff-num">${i+1}.</span><a class="sq-aff-link" href="${esc(u)}" target="_blank" rel="noopener">${esc(u)} ↗</a></div>`).join('')}
+                    </div>
+                  ` : ''}
+                  ${f.screenshot ? `
+                    <div class="cr-shot-row" data-cr-zoom="${esc(f.screenshot)}" data-cr-cap="${esc(f.screenshot_cap || f.title)}">
+                      <img class="cr-shot-thumb" src="${esc(f.screenshot)}" alt="${esc(f.title)}" loading="lazy">
+                      <div class="cr-shot-info">
+                        <div class="cr-shot-cap">${esc(f.screenshot_cap || f.title)}</div>
+                        <div class="cr-shot-hint">🔍 Bấm để phóng to ảnh chụp chỉ rõ vị trí lỗi</div>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')
         : (crawlLog.length ? crawlLog.slice().reverse().map(row => `
             <div class="crawl-log-row ${row.flags.length ? 'has-flag' : ''}">
               <span class="crawl-log-st ${row.stCls}">${esc(row.st)}</span>
@@ -2062,23 +2156,44 @@
       const bTL = document.getElementById('btnCTabLog');
       if(bTL) bTL.onclick = () => { consoleTab = 'stream'; renderProgUI(doneCount, curLabel, finishInfo); };
 
+      // Bind interactive controls inside rich finding cards in Scan Popup
+      document.querySelectorAll('#cloudModBody [data-mod-chk]').forEach(ch => ch.onchange = () => {
+        modSelMap[ch.dataset.modChk] = ch.checked;
+        renderProgUI(doneCount, curLabel, finishInfo);
+      });
+      document.querySelectorAll('#cloudModBody [data-mod-prio]').forEach(sel => sel.onchange = () => {
+        modPrioMap[sel.dataset.modPrio] = sel.value;
+        renderProgUI(doneCount, curLabel, finishInfo);
+      });
+      document.querySelectorAll('#cloudModBody [data-mod-exp]').forEach(btn => btn.onclick = () => {
+        const id = btn.dataset.modExp;
+        modExpUrls[id] = !modExpUrls[id];
+        renderProgUI(doneCount, curLabel, finishInfo);
+      });
+      document.querySelectorAll('#cloudModBody [data-cr-zoom]').forEach(el => el.onclick = () => {
+        openLightbox(el.dataset.crZoom, el.dataset.crCap || 'Ảnh chụp bằng chứng lỗi');
+      });
+
       if(!finishInfo){
         document.getElementById('cloudModFt').innerHTML = `
-          <span style="margin-right:auto;font-size:12px;color:var(--muted)">Đang spider &amp; thu thập tín hiệu HTML thật...</span>
+          <span style="margin-right:auto;font-size:12px;color:var(--muted)">Đang test 7 nhóm URL trọng điểm &amp; spider liên kết sống...</span>
           <button type="button" class="btn sm" id="btnAbortScan">⏹ Dừng quét</button>
         `;
         const ab = document.getElementById('btnAbortScan');
         if(ab) ab.onclick = () => { _scanAbortFlag = true; ab.disabled = true; ab.textContent = 'Đang dừng...'; };
       } else {
-        const scanned = Array.isArray(finishInfo.findings) ? finishInfo.findings : [];
-        if(scanned.length > 0){
+        const scannedAll = Array.isArray(finishInfo.findings) ? finishInfo.findings.map(enrichFindingVisuals) : [];
+        const selectedFindings = scannedAll
+          .filter(f => modSelMap[f.id] !== false)
+          .map(f => Object.assign({}, f, { prio: modPrioMap[f.id] || f.prio || 'P1', severity: PRIO_SEV[modPrioMap[f.id] || f.prio] || f.severity || 'High' }));
+        if(scannedAll.length > 0){
           document.getElementById('cloudModFt').innerHTML = `
-            <button type="button" class="btn sm" id="btnScanToQueue">Duyệt vào hàng chờ (${scanned.length})</button>
-            <button type="button" class="btn pri sm" id="btnScanToDb">✓ Duyệt - Ghi vào DB (${scanned.length})</button>
+            <button type="button" class="btn sm" id="btnScanToQueue" ${selectedFindings.length===0?'disabled':''}>Duyệt vào hàng chờ (${selectedFindings.length})</button>
+            <button type="button" class="btn pri sm" id="btnScanToDb" ${selectedFindings.length===0?'disabled':''}>✓ Duyệt - Ghi vào DB (${selectedFindings.length})</button>
           `;
           const bQ = document.getElementById('btnScanToQueue');
           if(bQ) bQ.onclick = () => {
-            commitScanResultsToQueue(scanned);
+            commitScanResultsToQueue(selectedFindings);
             closeCloudModal();
             jumpTo('scan_queue', 'pending');
           };
@@ -2086,9 +2201,9 @@
           if(bDb) bDb.onclick = async () => {
             bDb.disabled = true;
             bDb.textContent = 'Đang ghi vào DB...';
-            commitScanResultsToQueue(scanned);
+            commitScanResultsToQueue(selectedFindings);
             const bkMap = new Map(getScanBuckets().all.map(x => [x.id, x]));
-            const itemsToApprove = scanned.map(f => ({ f: bkMap.get(f.id) || f, prio: f.prio || 'P1' }));
+            const itemsToApprove = selectedFindings.map(f => ({ f: bkMap.get(f.id) || f, prio: f.prio || 'P1' }));
             await approveFindingsToDb(itemsToApprove);
             closeCloudModal();
             jumpTo('backlog', 'dot2');
@@ -2329,7 +2444,8 @@
         return `<div style="padding:36px 20px;text-align:center;color:var(--muted);font-size:13.5px">${emptyMsg}</div>`;
       }
       return `<div class="sq-card-list" id="sqListWrap">
-        ${filtered.map(f => {
+        ${filtered.map(rawF => {
+          const f = enrichFindingVisuals(rawF);
           const allUrls = Array.isArray(f.affected_urls) && f.affected_urls.length ? f.affected_urls : (Array.isArray(f.demo_urls) ? f.demo_urls : []);
           const demos = allUrls.slice(0, 2);
           const affCount = f.affected_count || allUrls.length || 0;
