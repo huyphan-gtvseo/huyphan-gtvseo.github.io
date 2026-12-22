@@ -1100,6 +1100,27 @@
 .scan-step-row.run .scan-step-st{color:#1D4ED8}
 .scan-prog-done-box{padding:12px 14px;border-radius:10px;border:1px solid #BBF7D0;background:#F0FDF4;color:#14532D;font-size:13px;line-height:1.5}
 .scan-prog-warn-box{padding:12px 14px;border-radius:10px;border:1px solid #FDE68A;background:#FFFBEB;color:#78350F;font-size:12.5px;line-height:1.55}
+/* Live Crawler Console (Ahrefs / Screaming Frog style — replaces static checklist rows) */
+.crawl-live-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.crawl-lkpi{padding:9px 11px;border-radius:9px;border:1px solid #DCE2EB;background:#F8FAFC}
+.crawl-lkpi-lbl{font-size:11px;color:var(--muted);font-weight:600}
+.crawl-lkpi-val{font-size:20px;font-weight:800;color:var(--ink);margin-top:2px;line-height:1.15}
+.crawl-lkpi-val.ok{color:#15803D}.crawl-lkpi-val.warn{color:#B45309}.crawl-lkpi-val.bad{color:#DC2626}.crawl-lkpi-val.blue{color:#1D4ED8}
+.crawl-console{border:1px solid #DCE2EB;border-radius:10px;background:#F8FAFC;overflow:hidden}
+.crawl-console-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;background:#EEF2F7;border-bottom:1px solid #DCE2EB;font-size:11.5px;font-weight:700;color:#334155}
+.crawl-console-body{max-height:265px;overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:4px}
+.crawl-log-row{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:6px;background:#FFFFFF;border:1px solid #E6EBF2;font-size:12px;line-height:1.35}
+.crawl-log-row.has-flag{border-color:#FECACA;background:#FFFBFB}
+.crawl-log-st{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;white-space:nowrap;flex-shrink:0}
+.crawl-log-st.s2{background:#DCFCE7;color:#166534}.crawl-log-st.s3{background:#FEF3C7;color:#92400E}.crawl-log-st.s4{background:#FEE2E2;color:#B91C1C}.crawl-log-st.si{background:#DBEAFE;color:#1E40AF}
+.crawl-log-url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0F172A;text-decoration:none;font-weight:500}
+.crawl-log-url:hover{text-decoration:underline;color:#1D4ED8}
+.crawl-log-meta{font-size:11px;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.crawl-flag{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#FEE2E2;color:#B91C1C;white-space:nowrap;flex-shrink:0}
+.crawl-flag.w{background:#FEF3C7;color:#92400E}
+.crawl-found-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:7px;background:#FFFFFF;border:1px solid #E2E8F0;font-size:12.5px}
+.crawl-found-title{flex:1;min-width:0;font-weight:600;color:var(--ink)}
+@media (max-width:640px){.crawl-live-kpis{grid-template-columns:repeat(2,1fr)}.crawl-log-meta{display:none}}
 .rej-reason-inline{margin-top:4px;font-size:11.5px;color:#64748B;background:#F1F5F9;border-left:3px solid #94A3B8;padding:3px 8px;border-radius:0 5px 5px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rej-reason-box{background:#F8FAFC;border:1px solid #CBD5E1;border-left:3px solid #64748B;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#334155;line-height:1.55;white-space:pre-line}
 .btn-sheet{display:inline-flex;align-items:center;gap:6px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;font-weight:600;border-radius:8px;padding:6px 11px;font-size:12px;text-decoration:none;cursor:pointer;white-space:nowrap}
@@ -1334,7 +1355,16 @@
       }
       if(raw){
         const p = JSON.parse(raw);
-        if(p && p.itemOverrides && p.gsc){ if(!p.releases) p.releases = clone(SEED.releases); else restoreSeedImages(p); return p; }
+        if(p && p.itemOverrides && p.gsc){
+          if(!p.releases) p.releases = clone(SEED.releases); else restoreSeedImages(p);
+          // Tự động xóa cache phiên quét checklist v3 cũ khi nâng cấp lên Crawl-First v4
+          if(p.crawlEngineVer !== 'v4_crawl_first'){
+            delete p.liveScanFindings;
+            delete p.liveScanAt;
+            p.crawlEngineVer = 'v4_crawl_first';
+          }
+          return p;
+        }
       }
     }catch(e){}
     return {
@@ -1890,26 +1920,25 @@
     return added.length;
   }
 
-  /* ── QUÉT LIVE 10 BƯỚC CRAWL-FIRST (SPIDER + SITEMAPS + CROSS-PAGE AUDIT) ── */
-  const LIVE_SCAN_STEPS = [
-    { step: 1,  name: 'Đọc robots.txt & trích xuất quy tắc crawl động',     sub: 'Tải live robots.txt, lấy toàn bộ luật Disallow & Sitemap' },
-    { step: 2,  name: 'Quét Sitemap Index & đối chiếu robots.txt',          sub: 'Kiểm /sitemap.xml, đọc 13 sitemap con & phát hiện xung đột' },
-    { step: 3,  name: 'Spider Trang chủ & trích xuất liên kết nội bộ',      sub: 'Crawl Homepage + trích danh sách internal links sống' },
-    { step: 4,  name: 'Crawl ngẫu nhiên cụm Job Listing',                   sub: 'Lấy mẫu động từ searchjob.xml + link Spider phát hiện' },
-    { step: 5,  name: 'Crawl mẫu Job Detail VI & EN từ Sitemap',            sub: 'Lấy mẫu sống từ job_vi_0.xml & job_en_0.xml (Canonical, Hreflang, Schema)' },
-    { step: 6,  name: 'Crawl mẫu bài viết Blog & phân trang',               sub: 'Lấy mẫu sống từ talentcommunity.xml & kiểm route phân trang' },
-    { step: 7,  name: 'Crawl mẫu Recruiter, Tạo CV & Công cụ',              sub: 'Lấy mẫu từ employer.xml + các hub Spider phát hiện' },
-    { step: 8,  name: 'Kiểm chứng Soft 404 toàn site & phân trang thật',    sub: 'Kiểm phản hồi HTTP trên route không tồn tại & trang 2+' },
-    { step: 9,  name: 'Phân tích & đối chiếu chéo toàn tập URL vừa crawl',  sub: 'Chạy bộ luật tổng quát: HTTP, Soft 404, Canonical, Hreflang, H1, Duplicate, Schema, Link' },
-    { step: 10, name: 'Tổng hợp kết quả lên Hàng chờ duyệt',                sub: 'Hiển thị lỗi thật tìm thấy để chủ sở hữu quyết định duyệt vào DB' },
+  /* ── CRAWL LIVE TRỰC TIẾP (LIVE SITE CRAWLER CONSOLE — KHÔNG LIỆT KÊ CHECKLIST TĨNH) ── */
+  const LIVE_CRAWL_PHASES = [
+    { step: 1,  phase: 'Đọc robots.txt & trích xuất luật Disallow động...' },
+    { step: 2,  phase: 'Đọc Sitemap Index (13 sitemap con) & đối chiếu robots.txt...' },
+    { step: 3,  phase: 'Spider Trang chủ & trích xuất liên kết nội bộ sống...' },
+    { step: 4,  phase: 'Crawl ngẫu nhiên URL thật từ cụm Job Listing (Sitemap + Spider)...' },
+    { step: 5,  phase: 'Crawl mẫu tin tuyển dụng Job Detail VI & EN sống...' },
+    { step: 6,  phase: 'Crawl mẫu bài viết Blog & kiểm route phân trang...' },
+    { step: 7,  phase: 'Crawl mẫu Recruiter, Tạo CV & các trang Công cụ...' },
+    { step: 8,  phase: 'Kiểm chứng Soft 404 toàn site & phân trang thực tế...' },
+    { step: 9,  phase: 'Đang đối chiếu chéo toàn tập URL vừa crawl theo 35 luật Technical SEO...' },
+    { step: 10, phase: 'Hoàn tất tổng hợp lỗi phát hiện thực tế trên website' },
   ];
 
   let _scanAbortFlag = false;
   async function runLiveScanWithProgress(){
     if(!isEditorUnlocked()){ openScanDeniedModal(); return; }
     _scanAbortFlag = false;
-    const total = LIVE_SCAN_STEPS.length;
-    const stepStates = LIVE_SCAN_STEPS.map(s => ({ ...s, st: 'wait', msg: 'Đang chờ' }));
+    const total = LIVE_CRAWL_PHASES.length;
     const startedAt = Date.now();
     let timerId = null;
 
@@ -1920,20 +1949,68 @@
 
     const card = document.querySelector('#cloudMod .mod-card');
     card.classList.add('wide');
-    document.getElementById('cloudModTitle').textContent = 'Quét lỗi trực tiếp — careerviet.vn';
+    document.getElementById('cloudModTitle').textContent = 'Crawler trực tiếp — careerviet.vn';
+
+    const crawlLog = []; // { st, stCls, url, path, meta, flags[] }
+    let crawledCount = 0, ok200Count = 0, redirErrCount = 0, foundIssues = [];
+    let consoleTab = 'stream'; // 'stream' | 'issues'
+    let autoSwitchedToIssues = false;
+
+    const shortU = u => String(u || '').replace(/^https?:\/\/careerviet\.vn/i, '') || '/';
+    const pageToLogRow = pg => {
+      const st = pg.initial_status || pg.final_status || 0;
+      const stTxt = (pg.initial_status && pg.final_status && pg.initial_status !== pg.final_status)
+        ? `${pg.initial_status}→${pg.final_status}` : String(st);
+      const stCls = st === 200 ? 's2' : (st >= 300 && st < 400 ? 's3' : 's4');
+      const flags = [];
+      if(pg.source === 'probe:soft404' && pg.final_status === 200) flags.push({ t:'Soft 404 (200)', w:false });
+      else {
+        if(st === 307 || st === 302) flags.push({ t:`HTTP ${st}`, w:false });
+        if(pg.final_status === 200 && !pg.is_noindex && pg.h1_count > 1) flags.push({ t:`${pg.h1_count} H1`, w:false });
+        if(pg.final_status === 200 && !pg.is_noindex && pg.h1_count === 0) flags.push({ t:'0 H1', w:false });
+        if(pg.canonical && pg.final_url && pg.canonical.replace(/\/+$/,'').toLowerCase() !== pg.final_url.replace(/\/+$/,'').toLowerCase()) flags.push({ t:'Canonical≠URL', w:false });
+        if(pg.bc_missing) flags.push({ t:'Breadcrumb lỗi', w:true });
+        if(pg.final_status === 200 && !pg.html_lang) flags.push({ t:'lang=""', w:true });
+        if(pg.is_noindex && pg.source !== 'probe:soft404') flags.push({ t:'Noindex', w:true });
+        if(pg.html_kb >= 1200) flags.push({ t:`${pg.html_kb} KB`, w:true });
+      }
+      return {
+        st: stTxt, stCls, url: pg.url, path: shortU(pg.url),
+        meta: `${pg.html_kb || 0} KB · ${pg.ms || 0}ms`,
+        flags: flags.slice(0, 3)
+      };
+    };
 
     const renderProgUI = (doneCount, curLabel, finishInfo) => {
       const pct = Math.round((doneCount / total) * 100);
       const isDone = !!finishInfo && finishInfo.ok;
       const isErr = !!finishInfo && !finishInfo.ok;
-      const pendingNow = getScanBuckets().pending.length;
+      if(isDone && foundIssues.length > 0 && !autoSwitchedToIssues){ consoleTab = 'issues'; autoSwitchedToIssues = true; }
+
+      const bodyRowsHtml = (consoleTab === 'issues' && foundIssues.length > 0)
+        ? foundIssues.map(f => `
+            <div class="crawl-found-row">
+              <span class="sev ${f.prio}"><span class="sev-dot"></span>${f.prio}</span>
+              ${f.affected_count ? `<span class="sq-aff-badge ${f.affected_pct>=20?'high':''}">${f.affected_count}/${f.crawled_total || Math.max(1,crawledCount)} (${Math.round(f.affected_pct||0)}%)</span>` : ''}
+              <span class="crawl-found-title">${esc(f.title)}</span>
+            </div>
+          `).join('')
+        : (crawlLog.length ? crawlLog.slice().reverse().map(row => `
+            <div class="crawl-log-row ${row.flags.length ? 'has-flag' : ''}">
+              <span class="crawl-log-st ${row.stCls}">${esc(row.st)}</span>
+              ${row.url ? `<a class="crawl-log-url" href="${esc(row.url)}" target="_blank" rel="noopener" title="${esc(row.url)}">${esc(row.path)}</a>`
+                        : `<span class="crawl-log-url">${esc(row.path)}</span>`}
+              ${row.flags.map(fl => `<span class="crawl-flag ${fl.w?'w':''}">${esc(fl.t)}</span>`).join('')}
+              <span class="crawl-log-meta">${esc(row.meta)}</span>
+            </div>
+          `).join('') : `<div style="padding:18px;text-align:center;color:var(--muted);font-size:12.5px">Đang kết nối máy chủ crawl và đọc robots.txt / Sitemap...</div>`);
 
       document.getElementById('cloudModBody').innerHTML = `
         <div class="scan-prog-wrap">
           <div class="scan-prog-top">
             <div>
               <div class="scan-prog-pct ${isDone?'done':''}">${pct}%</div>
-              <div style="font-size:12px;color:var(--muted);margin-top:3px">Tiến độ: <strong>${doneCount} / ${total} bước</strong></div>
+              <div style="font-size:12px;color:var(--muted);margin-top:3px">Crawler tự động · <strong>${crawledCount} URL sống</strong> đã phân tích</div>
             </div>
             <div class="scan-prog-meta">
               <span>Thời gian: <strong id="scanElapsedLbl">${fmtElapsed()}</strong></span>
@@ -1943,43 +2020,51 @@
             <div class="scan-prog-bar-fill ${isDone?'done':(isErr?'err':'')}" style="width:${pct}%"></div>
           </div>
           <div class="scan-prog-cur">
-            <span>${isDone ? '✅' : (isErr ? '⚠️' : '⏳')}</span>
+            <span>${isDone ? '✅' : (isErr ? '⚠️' : '🕷️')}</span>
             <span>${esc(curLabel)}</span>
+          </div>
+          <div class="crawl-live-kpis">
+            <div class="crawl-lkpi"><div class="crawl-lkpi-lbl">URL đã crawl thật</div><div class="crawl-lkpi-val blue">${crawledCount}</div></div>
+            <div class="crawl-lkpi"><div class="crawl-lkpi-lbl">HTTP 200 OK</div><div class="crawl-lkpi-val ok">${ok200Count}</div></div>
+            <div class="crawl-lkpi"><div class="crawl-lkpi-lbl">3xx / 4xx / 5xx</div><div class="crawl-lkpi-val ${redirErrCount>0?'warn':'ok'}">${redirErrCount}</div></div>
+            <div class="crawl-lkpi"><div class="crawl-lkpi-lbl">Lỗi phát hiện</div><div class="crawl-lkpi-val ${foundIssues.length>0?'bad':'ok'}">${foundIssues.length}</div></div>
           </div>
           ${finishInfo ? (finishInfo.ok ? `
             <div class="scan-prog-done-box">
-              <strong>Hoàn tất quét ${total}/${total} bước (100%)!</strong>
-              Phát hiện <strong>${finishInfo.foundCount} lỗi</strong>
+              <strong>Hoàn tất crawl trực tiếp ${crawledCount} URL sống!</strong>
+              Phát hiện <strong>${finishInfo.foundCount} lỗi thực tế</strong>
               (P0: <strong>${finishInfo.p0}</strong> · P1: <strong>${finishInfo.p1}</strong>).
               Chọn <strong>Duyệt vào hàng chờ</strong> để rà chi tiết hoặc <strong>Duyệt - Ghi vào DB</strong> để cập nhật ngay.
             </div>
           ` : `
             <div class="scan-prog-warn-box">
-              <strong>${esc(finishInfo.title || 'Quét chưa hoàn tất 100%')}</strong>
+              <strong>${esc(finishInfo.title || 'Quá trình crawl chưa hoàn tất 100%')}</strong>
               <div style="margin-top:4px">${esc(finishInfo.message || '')}</div>
             </div>
           `) : ''}
-          <div class="scan-prog-steps">
-            ${stepStates.map(s => {
-              const ico = s.st === 'ok' ? '✓' : (s.st === 'warn' ? '!' : (s.st === 'run' ? '↻' : s.step));
-              return `
-                <div class="scan-step-row ${s.st}">
-                  <div class="scan-step-ico">${ico}</div>
-                  <div style="min-width:0">
-                    <div class="scan-step-name">${s.step}/${total}. ${esc(s.name)}</div>
-                    <div class="scan-step-sub">${esc(s.sub)}</div>
-                  </div>
-                  <div class="scan-step-st">${esc(s.msg)}</div>
+          <div class="crawl-console">
+            <div class="crawl-console-hd">
+              <span>${consoleTab === 'issues' ? `Lỗi Technical phát hiện thực tế (${foundIssues.length})` : `Nhật ký crawl URL trực tiếp (${crawlLog.length})`}</span>
+              ${foundIssues.length > 0 ? `
+                <div style="display:flex;gap:6px">
+                  <button type="button" class="sq-aff-toggle" id="btnCTabIss" style="${consoleTab==='issues'?'background:#1D4ED8;color:#fff;border-color:#1D4ED8':''}">Lỗi (${foundIssues.length})</button>
+                  <button type="button" class="sq-aff-toggle" id="btnCTabLog" style="${consoleTab==='stream'?'background:#1D4ED8;color:#fff;border-color:#1D4ED8':''}">URL log (${crawlLog.length})</button>
                 </div>
-              `;
-            }).join('')}
+              ` : `<span>Live Stream · Googlebot UA</span>`}
+            </div>
+            <div class="crawl-console-body">${bodyRowsHtml}</div>
           </div>
         </div>
       `;
 
+      const bTI = document.getElementById('btnCTabIss');
+      if(bTI) bTI.onclick = () => { consoleTab = 'issues'; renderProgUI(doneCount, curLabel, finishInfo); };
+      const bTL = document.getElementById('btnCTabLog');
+      if(bTL) bTL.onclick = () => { consoleTab = 'stream'; renderProgUI(doneCount, curLabel, finishInfo); };
+
       if(!finishInfo){
         document.getElementById('cloudModFt').innerHTML = `
-          <span style="margin-right:auto;font-size:12px;color:var(--muted)">Đang kiểm tra trực tiếp từng hạng mục...</span>
+          <span style="margin-right:auto;font-size:12px;color:var(--muted)">Đang spider &amp; thu thập tín hiệu HTML thật...</span>
           <button type="button" class="btn sm" id="btnAbortScan">⏹ Dừng quét</button>
         `;
         const ab = document.getElementById('btnAbortScan');
@@ -2022,7 +2107,7 @@
     };
 
     document.getElementById('cloudMod').classList.add('open');
-    renderProgUI(0, 'Đang khởi tạo phiên quét live 10 bước...', null);
+    renderProgUI(0, 'Đang khởi động Crawler trực tiếp cho careerviet.vn...', null);
     timerId = setInterval(() => {
       const el = document.getElementById('scanElapsedLbl');
       if(el) el.textContent = fmtElapsed();
@@ -2032,10 +2117,10 @@
     const auth = getEditorAuth();
     if(!apiUrl || !auth || !auth.pin){
       clearInterval(timerId);
-      renderProgUI(0, 'Thiếu kết nối máy chủ quét hoặc quyền chủ sở hữu.', {
+      renderProgUI(0, 'Thiếu kết nối máy chủ crawl hoặc quyền chủ sở hữu.', {
         ok: false,
-        title: 'Chưa kết nối được API quét live',
-        message: 'Vui lòng mở bằng link chủ sở hữu để chạy đợt quét trực tiếp.',
+        title: 'Chưa kết nối được máy chủ Crawl',
+        message: 'Vui lòng mở bằng link chủ sở hữu để chạy đợt crawl trực tiếp.',
         findings: []
       });
       return;
@@ -2048,36 +2133,31 @@
 
     for(let idx = 0; idx < total; idx++){
       if(_scanAbortFlag){
-        errText = `Đã dừng ở bước ${completed}/${total} (${Math.round(completed/total*100)}%).`;
+        errText = `Đã dừng thủ công tại ${Math.round(completed/total*100)}% (${crawledCount} URL đã crawl).`;
         break;
       }
-      const stObj = stepStates[idx];
-      stObj.st = 'run';
-      stObj.msg = 'Đang quét...';
-      renderProgUI(completed, `Đang chạy bước ${stObj.step}/${total}: ${stObj.name}...`, null);
+      const ph = LIVE_CRAWL_PHASES[idx];
+      renderProgUI(completed, ph.phase, null);
 
-      // Bước 10/10: Tổng hợp kết quả quét để người dùng chọn "Duyệt vào hàng chờ" hoặc "Duyệt - Ghi vào DB"
-      if(stObj.step === 10){
-        const p0Cnt = collectedFindings.filter(x => x.prio === 'P0').length;
-        const p1Cnt = collectedFindings.filter(x => x.prio === 'P1').length;
-        stObj.st = 'ok';
-        stObj.msg = `Tổng hợp xong ${collectedFindings.length} lỗi (P0: ${p0Cnt} · P1: ${p1Cnt})`;
+      if(ph.step === 10){
+        foundIssues = collectedFindings.slice();
+        const p0Cnt = foundIssues.filter(x => x.prio === 'P0').length;
+        const p1Cnt = foundIssues.filter(x => x.prio === 'P1').length;
         completed = total;
         clearInterval(timerId);
-        renderProgUI(total, 'Hoàn tất 10/10 bước — Chọn hành động xử lý bên dưới:', {
+        renderProgUI(total, 'Hoàn tất crawl trực tiếp & phân tích chéo toàn tập URL:', {
           ok: true,
-          foundCount: collectedFindings.length,
+          foundCount: foundIssues.length,
           p0: p0Cnt,
           p1: p1Cnt,
-          findings: collectedFindings.slice()
+          findings: foundIssues.slice()
         });
         return;
       }
 
       try{
-        const payload = { action: 'scan_step', step: stObj.step, pin: auth.pin, editor: auth.editor };
-        // Gửi ngữ cảnh gọn (chỉ gửi toàn bộ pages ở bước 9 để chạy cross-page audit)
-        if(stObj.step === 9){
+        const payload = { action: 'scan_step', step: ph.step, pin: auth.pin, editor: auth.editor };
+        if(ph.step === 9){
           payload.context = scanContext;
         } else {
           const lightCtx = Object.assign({}, scanContext);
@@ -2092,10 +2172,9 @@
         const data = await resp.json();
         if(!resp.ok || !data || data.ok === false){
           const msg = (data && data.error) || ('HTTP ' + resp.status);
-          stObj.st = 'warn';
-          stObj.msg = 'Lỗi: ' + msg;
+          crawlLog.push({ st:'ERR', stCls:'s4', url:'', path: msg, meta:'', flags:[] });
           if(/không hỗ trợ:\s*scan_step/i.test(msg)){
-            errText = 'Web App chưa hỗ trợ scan_step — vui lòng kiểm tra lại phiên bản triển khai.';
+            errText = 'Web App chưa hỗ trợ scan_step.';
             break;
           }
         } else {
@@ -2103,37 +2182,51 @@
             Object.assign(scanContext, data.context_patch);
           }
           if(Array.isArray(data.pages) && data.pages.length){
-            data.pages.forEach(pg => scanContext.pages.push(pg));
+            data.pages.forEach(pg => {
+              scanContext.pages.push(pg);
+              if(String(pg.source || '').indexOf('probe:') !== 0){
+                crawledCount++;
+                if(pg.final_status === 200 && pg.initial_status === 200) ok200Count++;
+                else redirErrCount++;
+              }
+              crawlLog.push(pageToLogRow(pg));
+            });
+          } else if(data.status_text){
+            crawlLog.push({
+              st: ph.step === 9 ? 'AUDIT' : 'INFO',
+              stCls: 'si',
+              url: ph.step === 1 ? 'https://careerviet.vn/robots.txt' : (ph.step === 2 ? 'https://careerviet.vn/sitemap/sitemap.xml' : ''),
+              path: (data.label ? (data.label + ' — ') : '') + data.status_text,
+              meta: '',
+              flags: []
+            });
           }
           if(Array.isArray(data.findings) && data.findings.length){
             data.findings.forEach(f => {
               if(!collectedFindings.some(x => x.id === f.id)) collectedFindings.push(f);
             });
-            stObj.st = 'warn';
-            stObj.msg = data.status_text || (`Phát hiện ${data.findings.length} lỗi`);
-          } else {
-            stObj.st = 'ok';
-            stObj.msg = data.status_text || 'Đạt';
+            foundIssues = collectedFindings.slice();
           }
         }
         completed = idx + 1;
+        renderProgUI(completed, ph.phase, null);
       }catch(e){
-        stObj.st = 'warn';
-        stObj.msg = 'Lỗi mạng';
-        errText = 'Mất kết nối ở bước ' + stObj.step + ': ' + e.message;
+        crawlLog.push({ st:'ERR', stCls:'s4', url:'', path:'Mất kết nối ở bước ' + ph.step + ': ' + e.message, meta:'', flags:[] });
+        errText = 'Mất kết nối ở bước ' + ph.step + ': ' + e.message;
         break;
       }
     }
 
     clearInterval(timerId);
-    if(collectedFindings.length > 0){
-      errText += ` Đã tìm thấy ${collectedFindings.length} lỗi — chọn "Duyệt vào hàng chờ" hoặc "Duyệt - Ghi vào DB".`;
+    foundIssues = collectedFindings.slice();
+    if(foundIssues.length > 0){
+      errText += ` Đã tìm thấy ${foundIssues.length} lỗi — chọn "Duyệt vào hàng chờ" hoặc "Duyệt - Ghi vào DB".`;
     }
     renderProgUI(completed, errText || 'Đã dừng quét', {
       ok: false,
-      title: 'Quét chưa hoàn tất 100%',
-      message: errText || 'Bấm "↻ Quét lại" để chạy đủ 10/10 bước.',
-      findings: collectedFindings.slice()
+      title: 'Quá trình crawl chưa hoàn tất 100%',
+      message: errText || 'Bấm "↻ Quét lại" để chạy đủ quy trình crawl.',
+      findings: foundIssues.slice()
     });
   }
 
