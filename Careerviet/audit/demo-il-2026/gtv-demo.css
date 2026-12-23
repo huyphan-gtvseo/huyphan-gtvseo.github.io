@@ -10,12 +10,13 @@ body.gtv-off .gtv-lbl,body.gtv-off .gtv-pop{display:none!important}
 .gtv-pop{position:absolute;z-index:2147483002;width:340px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px 14px;font:13px/1.5 Arial,sans-serif;color:#1e293b}
 .gtv-pop b{display:block;color:#172642;margin-bottom:6px;font-size:14px}.gtv-pop ul{margin:0;padding-left:18px}.gtv-pop li{margin:2px 0}
 .gtv-pop .x{position:absolute;right:8px;top:4px;border:0;background:none;font-size:18px;cursor:pointer;color:#64748b}
-.gtv-posrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 6px;font-size:14px}
-.gtv-posrow .gtv-pl{background:#172642;color:#fff;font-weight:700;border-radius:20px;padding:5px 14px;letter-spacing:.01em}.gtv-posrow .gtv-pl:before{content:'\2605';color:#ffc53d;margin-right:6px}
-.gtv-posrow .gtv-pi{border:1px solid #dfe3ea;border-radius:20px;padding:4px 12px;color:#2f4ba0;background:#fff;text-decoration:none}
-.gtv-posrow .gtv-pi:hover{border-color:#2f4ba0}
+.gtv-posrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 8px;padding:10px 14px;font-size:14px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 4px 16px rgba(27,37,89,.08)}
+.gtv-posrow .gtv-pl{background:#1b2559;color:#fff;font-weight:700;border-radius:20px;padding:5px 14px}
+.gtv-posrow .gtv-pl:before{content:'\2605';color:#ff2458;margin-right:6px}
+.gtv-posrow .gtv-pi{border:1px solid #e2e8f0;border-radius:20px;padding:4px 12px;color:#2f4ba0;background:#fff;text-decoration:none}
+.gtv-posrow .gtv-pi:hover{border-color:#2f4ba0;background:#f5f8ff}
 .gtv-posrow .gtv-hide{display:none}.gtv-posrow.open .gtv-hide{display:inline-block}
-.gtv-posrow .gtv-pm{border:0;background:none;color:#00786e;font-weight:600;cursor:pointer;padding:4px 6px;font-size:14px}
+.gtv-posrow .gtv-pm{border:0;background:none;color:#2f4ba0;font-weight:700;cursor:pointer;padding:4px 6px;font-size:14px}.gtv-posrow .gtv-pm:hover{color:#ff2458}
 .gtv-posrow.open .gtv-pm i{display:inline-block;transform:rotate(180deg)}
 .gtv-iblock{background:#f3f5f5;padding:30px 0}
 .gtv-iblock-in{font-size:15px;line-height:2.2;color:#2d3648}
