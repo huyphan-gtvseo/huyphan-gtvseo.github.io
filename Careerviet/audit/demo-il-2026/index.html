@@ -13,9 +13,9 @@ iframe{position:fixed;top:48px;left:0;width:100%;height:calc(100% - 48px);border
 iframe.on{display:block}
 @media(max-width:700px){#bar .lg{display:none}#bar b{display:none}#bar a{padding:6px 10px}}
 </style></head><body>
-<div id="bar"><b>Mockup đề xuất</b><a href="#job-listing" data-k="job-listing">Job Listing</a><a href="#job-detail" data-k="job-detail">Job Detail</a><a href="#company" data-k="company">Company</a><a href="#blog" data-k="blog">Blog</a><a href="#tool" data-k="tool">Tool</a><span class="sp"></span><span class="lg"><i style="background:#16a34a"></i>Thêm mới<i style="background:#c2410c"></i>Điều chỉnh<i style="background:#dcf5e6"></i>Link mới</span><button type="button" id="tog">Ẩn nhãn</button></div>
+<div id="bar"><b>Mockup đề xuất</b><a href="#job-listing" data-k="job-listing">Job Listing</a><a href="#job-listing-search" data-k="job-listing-search">Job Listing có search</a><a href="#job-detail" data-k="job-detail">Job Detail</a><a href="#company" data-k="company">Company</a><a href="#blog" data-k="blog">Blog</a><a href="#tool" data-k="tool">Tool</a><span class="sp"></span><span class="lg"><i style="background:#16a34a"></i>Thêm mới<i style="background:#c2410c"></i>Điều chỉnh<i style="background:#dcf5e6"></i>Link mới</span><button type="button" id="tog">Ẩn nhãn</button></div>
 <script>
-(function(){var K=['job-listing','job-detail','company','blog','tool'],F={},off=false,tog=document.getElementById('tog');
+(function(){var K=['job-listing','job-listing-search','job-detail','company','blog','tool'],F={},off=false,tog=document.getElementById('tog');
 function apply(f){try{f.contentDocument.body.classList.toggle('gtv-off',off);}catch(e){}}
 function show(k){if(K.indexOf(k)<0)k=K[0];K.forEach(function(x){if(F[x])F[x].classList.toggle('on',x===k);});
 if(!F[k]){var f=document.createElement('iframe');f.src='./'+k+'.html';f.title=k;f.addEventListener('load',function(){apply(f);});document.body.appendChild(f);F[k]=f;f.classList.add('on');}
