@@ -22,4 +22,10 @@
   document.querySelectorAll('.gtv-pm').forEach(function(b){var t=b.innerHTML;b.addEventListener('click',function(){var r=b.closest('.gtv-posrow');r.classList.toggle('open');b.innerHTML=r.classList.contains('open')?'Thu gọn <i>▾</i>':t;place();});});
   document.querySelectorAll('.job-list-seo-footer__toggle button').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.job-list-seo-footer__card');c.classList.toggle('is-collapsed');var op=!c.classList.contains('is-collapsed');c.classList.toggle('is-expanded',op);var ct=c.querySelector('.job-list-seo-footer__content');if(ct)ct.style.maxHeight=op?'none':'250px';b.textContent=c.classList.contains('is-collapsed')?'Xem thêm':'Thu gọn';setTimeout(place,50);});});
   var tog=document.getElementById('gtv-tog');tog.addEventListener('click',function(){document.body.classList.toggle('gtv-off');tog.textContent=document.body.classList.contains('gtv-off')?'Hiện nhãn':'Ẩn nhãn';closePop();});
+
+  window.gtvGo=function(n){var p=null;L.forEach(function(x){if(!p&&JSON.parse(x[0].getAttribute('data-gtv')).n===n)p=x;});if(!p)return;closePop();
+    if(n==='1.1'&&mn){mn.style.display='block';}
+    var el=p[0],r=el.getBoundingClientRect(),y=n==='1.1'?0:Math.max(0,r.top+scrollY-170);scrollTo(0,y);
+    document.querySelectorAll('.gtv-flash').forEach(function(e){e.classList.remove('gtv-flash');});el.classList.add('gtv-flash');setTimeout(function(){el.classList.remove('gtv-flash');},3200);
+    setTimeout(place,250);};
 })();

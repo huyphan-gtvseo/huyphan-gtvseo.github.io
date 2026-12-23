@@ -17,9 +17,10 @@ iframe.on{display:block}
 <script>
 (function(){var K=['job-listing','job-listing-search','job-detail','company','blog','tool'],F={},off=false,tog=document.getElementById('tog');
 function apply(f){try{f.contentDocument.body.classList.toggle('gtv-off',off);}catch(e){}}
-function show(k){if(K.indexOf(k)<0)k=K[0];K.forEach(function(x){if(F[x])F[x].classList.toggle('on',x===k);});
-if(!F[k]){var f=document.createElement('iframe');f.src='./'+k+'.html';f.title=k;f.addEventListener('load',function(){apply(f);});document.body.appendChild(f);F[k]=f;f.classList.add('on');}
-document.querySelectorAll('#bar a').forEach(function(a){a.classList.toggle('on',a.dataset.k===k);});}
+function go(f,n){if(!n)return;if(f._ok&&f.contentWindow.gtvGo){setTimeout(function(){f.contentWindow.gtvGo(n);},f._fresh?700:50);f._fresh=false;}else f._pend=n;}
+function show(h){h=(h||'').split('/');var k=h[0],n=h[1]||'';if(K.indexOf(k)<0)k=K[0];K.forEach(function(x){if(F[x])F[x].classList.toggle('on',x===k);});
+if(!F[k]){var f=document.createElement('iframe');f.src='./'+k+'.html';f.title=k;f.addEventListener('load',function(){apply(f);f._ok=true;f._fresh=true;if(f._pend){var p=f._pend;f._pend=null;go(f,p);}});document.body.appendChild(f);F[k]=f;f.classList.add('on');}
+go(F[k],n);document.querySelectorAll('#bar a').forEach(function(a){a.classList.toggle('on',a.dataset.k===k);});}
 addEventListener('hashchange',function(){show(location.hash.slice(1));});show(location.hash.slice(1));
 tog.addEventListener('click',function(){off=!off;tog.textContent=off?'Hiện nhãn':'Ẩn nhãn';K.forEach(function(x){if(F[x])apply(F[x]);});});})();
 </script></body></html>

@@ -32,3 +32,5 @@ body.gtv-off .gtv-lbl,body.gtv-off .gtv-pop{display:none!important}
 html.gtv-inframe #gtv-bar{display:none}
 
 .footer-links ul a.gtv-add{white-space:nowrap}
+
+.gtv-flash{outline:3px solid #ff2458 !important;outline-offset:4px;border-radius:6px;animation:gtvfl 1s ease-in-out 3}@keyframes gtvfl{50%{outline-color:rgba(255,36,88,.25)}}
