@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate"><meta name="googlebot" content="noindex, nofollow"><meta name="googlebot-news" content="noindex, nofollow"><meta name="bingbot" content="noindex, nofollow"><meta name="robots" content="noai, noimageai">
+<title>Mockup đề xuất</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font:14px Arial,sans-serif;background:#f1f5f9}
+#bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;align-items:center;gap:4px;padding:0 12px;background:#172642;color:#fff;z-index:9;overflow-x:auto;white-space:nowrap}
+#bar b{margin-right:10px;font-size:14px}
+#bar a{color:#dbe6ff;text-decoration:none;padding:7px 14px;border-radius:16px;font-weight:600}
+#bar a.on{background:#fff;color:#172642}
+#bar .sp{flex:1}
+#bar button{background:#00b2a3;color:#fff;border:0;border-radius:16px;padding:7px 14px;cursor:pointer;font:600 13px Arial,sans-serif}
+#bar .lg{font-size:12px;color:#cbd5e1;margin-right:8px}#bar .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}
+iframe{position:fixed;top:48px;left:0;width:100%;height:calc(100% - 48px);border:0;background:#fff;display:none}
+iframe.on{display:block}
+@media(max-width:700px){#bar .lg{display:none}#bar b{display:none}#bar a{padding:6px 10px}}
+</style></head><body>
+<div id="bar"><b>Mockup đề xuất</b><a href="#job-listing" data-k="job-listing">Job Listing</a><a href="#job-detail" data-k="job-detail">Job Detail</a><a href="#company" data-k="company">Company</a><a href="#blog" data-k="blog">Blog</a><a href="#tool" data-k="tool">Tool</a><span class="sp"></span><span class="lg"><i style="background:#16a34a"></i>Thêm mới<i style="background:#c2410c"></i>Điều chỉnh<i style="background:#dcf5e6"></i>Link mới</span><button type="button" id="tog">Ẩn nhãn</button></div>
+<script>
+(function(){var K=['job-listing','job-detail','company','blog','tool'],F={},off=false,tog=document.getElementById('tog');
+function apply(f){try{f.contentDocument.body.classList.toggle('gtv-off',off);}catch(e){}}
+function show(k){if(K.indexOf(k)<0)k=K[0];K.forEach(function(x){if(F[x])F[x].classList.toggle('on',x===k);});
+if(!F[k]){var f=document.createElement('iframe');f.src='./'+k+'.html';f.title=k;f.addEventListener('load',function(){apply(f);});document.body.appendChild(f);F[k]=f;f.classList.add('on');}
+document.querySelectorAll('#bar a').forEach(function(a){a.classList.toggle('on',a.dataset.k===k);});}
+addEventListener('hashchange',function(){show(location.hash.slice(1));});show(location.hash.slice(1));
+tog.addEventListener('click',function(){off=!off;tog.textContent=off?'Hiện nhãn':'Ẩn nhãn';K.forEach(function(x){if(F[x])apply(F[x]);});});})();
+</script></body></html>

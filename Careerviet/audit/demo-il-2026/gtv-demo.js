@@ -1,4 +1,6 @@
 (function(){
+  if(window.top!==window){document.documentElement.classList.add('gtv-inframe');}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#"]');if(a)e.preventDefault();},true);
   var KN={tm:'Thêm mới',dc:'Điều chỉnh'},L=[],pop=null;
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   function closePop(){if(pop){pop.remove();pop=null;}}

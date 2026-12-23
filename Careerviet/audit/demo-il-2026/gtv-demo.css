@@ -27,3 +27,5 @@ body.gtv-off .gtv-lbl,body.gtv-off .gtv-pop{display:none!important}
 #gtv-bar a.on{background:#fff;color:#172642;font-weight:700}
 #gtv-bar button{background:#00b2a3;color:#fff;border:0;border-radius:14px;padding:5px 12px;cursor:pointer;font:600 12px Arial,sans-serif;margin-left:4px}
 @media (max-width:700px){#gtv-bar{border-radius:12px;font-size:12px;bottom:6px}#gtv-bar a{padding:3px 6px}}
+
+html.gtv-inframe #gtv-bar{display:none}
