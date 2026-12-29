@@ -995,6 +995,133 @@
     color: #5b21b6;
   }
 
+
+  .tt-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+  }
+  .tt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font: 700 11.2px/1.25 inherit;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #eef4ff;
+    color: var(--blue-dark);
+    border: 1px dashed #93b4f5;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .tt-chip::after {
+    content: "?";
+    display: inline-grid;
+    place-items: center;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+  }
+  .tt-chip.tt-has-img::after {
+    content: "👁";
+    background: #0f766e;
+    font-size: 8.5px;
+  }
+  .tt-chip:hover, .tt-chip.tt-on {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+  .tt-chip:hover::after, .tt-chip.tt-on::after {
+    background: #fff;
+    color: var(--blue);
+  }
+  .mx-mini {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 11.5px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .mx-mini th, .mx-mini td {
+    padding: 5px 7px;
+    border: 1px solid var(--line);
+    line-height: 1.38;
+  }
+  .mx-mini th {
+    background: #f1f5f9;
+    font-size: 11px;
+    color: var(--blue-dark);
+    text-align: center;
+  }
+  .mx-mini td b { color: var(--ink); }
+  #gl-tip {
+    position: fixed;
+    z-index: 1200;
+    width: min(390px, calc(100vw - 24px));
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 11px 13px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.42);
+    font-size: 12.4px;
+    line-height: 1.5;
+    display: none;
+    pointer-events: auto;
+  }
+  #gl-tip .gt-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 13px;
+    color: #93c5fd;
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #1e293b;
+  }
+  #gl-tip .gt-x {
+    background: transparent;
+    border: 0;
+    color: #94a3b8;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 3px;
+  }
+  #gl-tip .gt-x:hover { color: #fff; }
+  #gl-tip .gt-img-wrap {
+    margin-top: 8px;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid #334155;
+    background: #1e293b;
+  }
+  #gl-tip .gt-img-wrap img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    cursor: zoom-in;
+  }
+  #gl-tip .gt-img-hint {
+    font-size: 10.8px;
+    color: #94a3b8;
+    padding: 4px 8px;
+    background: #0b1220;
+    text-align: center;
+  }
+
 </style>
 </head>
 <body>
@@ -4268,6 +4395,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Visualization, Verbalization, Contextualization, Commercialization — bốn câu hỏi để chấm một khối.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="Visualization" data-tt-body="Biến thuộc tính so sánh thành khối nhìn 1 giây là hiểu (bảng, thẻ, biểu đồ, ảnh) thay vì giấu trong đoạn văn dài. Ảnh dưới khoanh đỏ bảng lương SEO Footer trên CRV bị fade cắt ngang." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-04a-salary-table-seo-footer_desktop.png">Visualization</button><button type="button" class="tt-chip tt-has-img" data-tt-title="Verbalization" data-tt-body="Gắn lời giải thích cho thứ nhìn thấy (logo, icon, con số, nút): đơn vị, nguồn, lý do có mặt. Ảnh dưới là mẫu bảng Top Công ty Cần Thơ 3 cột đạt chuẩn Verbalization." data-tt-img="assets/vs-jl-20261229/20261216_tech_h31-crv-top-company-cantho.jpg">Verbalization</button><button type="button" class="tt-chip tt-has-img" data-tt-title="Contextualization" data-tt-body="Heading, chữ, ảnh, nhãn và link trong khối phải cùng chủ đề với trang đang mở. Ảnh dưới khoanh đỏ cột phải trang Kế toán dính 9/10 từ khóa trái ngành &amp; 6 box chân trang." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-06a-contextual-bridge_desktop.png">Contextualization</button><button type="button" class="tt-chip tt-has-img" data-tt-title="Commercialization" data-tt-body="Tín hiệu giá trị/giao dịch thật giúp người dùng ra quyết định: mức lương rõ VND, số tin sống, hạn nộp, nút Ứng tuyển. Ảnh dưới khoanh đỏ 3 Job Card &amp; tỷ lệ 50% &#x27;$ Cạnh tranh&#x27;." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-03a-jobcard-grid_desktop.png">Commercialization</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Chấm 1 Job Card CRV bằng 4 trụ: có khung thẻ (Vis), có đơn vị VND/ngày (Verb), đúng ngành (Context), nhưng 50% tin ghi &#x27;$ Cạnh tranh&#x27; (yếu Commercial).</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4276,6 +4404,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Tín hiệu mua bán thật: số mẫu, giá, đơn vị tiền, còn hàng, bảo hành, nút.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem 50% tin &#x27;$ Cạnh tranh&#x27;" data-tt-body="Khung đỏ trên lưới Job Card trang 1: 25/50 tin ghi &#x27;$ Cạnh tranh&#x27;, làm yếu tín hiệu so sánh thu nhập ngay trên thẻ." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-03a-jobcard-grid_desktop.png">📷 Xem 50% tin &#x27;$ Cạnh tranh&#x27;</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> 50% Job Card trang 1 ghi &#x27;$ Cạnh tranh&#x27; làm yếu Commercialization; cần bù khoảng lương thị trường + số tin sống ngay đầu trang.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4284,6 +4413,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Size là to hay nhỏ, order là trước hay sau, priority là mắt chọn cái nào đầu tiên.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="Size (Kích thước)" data-tt-body="Khối to hay nhỏ so với các khối khác (trên CRV Desktop, H1 22px chỉ hơn H2 Job title 19px đúng 3px — thiếu tách bậc)." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-01a-header-atf_desktop.png">Size (Kích thước)</button><button type="button" class="tt-chip tt-has-img" data-tt-title="Order (Thứ tự)" data-tt-body="Khối nào đứng trước, khối nào đứng sau từ trên xuống (ảnh khoanh đỏ Mobile CRV: banner AI đứng sai thứ tự trước H1)." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-02-atf-mobile_390x844.png">Order (Thứ tự)</button><button type="button" class="tt-chip tt-has-img" data-tt-title="Priority (Ưu tiên thị giác)" data-tt-body="Thứ mắt người đọc chọn nhìn đầu tiên khi vừa mở trang nhờ cỡ chữ, tương phản và không bị popup che." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-02-atf-mobile_390x844.png">Priority (Ưu tiên thị giác)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Trên Desktop CRV, H1 cỡ 22px chỉ lớn hơn H2 Job title 19px đúng 3px → thiếu tách bậc priority; banner AI trên Mobile đặt sai order trước H1.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4292,6 +4422,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Heading, chữ, ảnh, nhãn, nút trong khối cùng nói một chủ đề, đúng chủ đề của trang.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem lỗi lệch ngành cột phải" data-tt-body="Khung đỏ trên trang Kế toán TP.HCM: cột phải &#x27;Tìm kiếm nhiều nhất&#x27; liệt kê 9/10 từ khóa trái ngành (Sales, Logistics, Tiếng Trung, Marketing...)." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-06a-contextual-bridge_desktop.png">📷 Xem lỗi lệch ngành cột phải</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Trên trang Kế toán TP.HCM, hộp phải &#x27;Tìm kiếm nhiều nhất&#x27; hiện 9/10 từ khóa trái ngành (Sales, Logistics, Tiếng Trung) → vi phạm Contextualization.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4300,6 +4431,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Công sức để lấy được một thông tin. Với người là cuộn và bấm, với máy là tải và đọc trang.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem điểm nghẽn Mobile CRV" data-tt-body="Ứng viên Mobile phải vượt banner AI + đóng popup Push tiếng Anh mới bấm được nút Ứng tuyển — làm tăng mạnh Cost of retrieval." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-02-atf-mobile_390x844.png">📷 Xem điểm nghẽn Mobile CRV</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Ứng viên Mobile phải vượt banner AI + tắt popup Push mới bấm được &#x27;Ứng tuyển ngay&#x27; → Cost of retrieval cao, giảm tỷ lệ nộp CV.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4308,6 +4440,14 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Hai câu hỏi chia nội dung thành bốn ô: có khung hay đoạn văn × dữ kiện hay ý kiến.</div>
+            <table class="mx-mini" aria-label="Ma trận 2x2">
+              <thead><tr><th>Trục phân loại</th><th>Factual (Dữ kiện)</th><th>Opinionated (Ý kiến)</th></tr></thead>
+              <tbody>
+                <tr><th>Structured<br><small>(Có khung)</small></th><td><b>Bảng lương · 50 Job Card</b><br>Số liệu kiểm được dạng bảng/thẻ</td><td><b>Checklist · Ưu/Nhược điểm</b><br>Đánh giá xếp theo khung dễ quét</td></tr>
+                <tr><th>Unstructured<br><small>(Đoạn văn)</small></th><td><b>Factual Anchor · Số BCTC</b><br>Câu trần thuật dẫn chứng cụ thể</td><td><b>Lời khuyên · Chống lừa đảo</b><br>Kinh nghiệm &amp; góc nhìn thực chiến</td></tr>
+              </tbody>
+            </table>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="Trục 1 · Structured vs Unstructured" data-tt-body="Structured = trình bày có khung (bảng, thẻ, danh sách); Unstructured = đoạn văn xuôi." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-04a-salary-table-seo-footer_desktop.png">Trục 1 · Structured vs Unstructured</button><button type="button" class="tt-chip" data-tt-title="Trục 2 · Factual vs Opinionated" data-tt-body="Factual = dữ kiện kiểm chứng được (số, ngày, quy định); Opinionated = ý kiến, đánh giá, kinh nghiệm.">Trục 2 · Factual vs Opinionated</button><button type="button" class="tt-chip tt-has-img" data-tt-title="Ô 1 · Structured × Factual" data-tt-body="Có khung × Dữ kiện → Dùng cho Bảng lương VietnamSalary, 50 Job Card, Bảng Top Công ty đang tuyển." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-03a-jobcard-grid_desktop.png">Ô 1 · Structured × Factual</button><button type="button" class="tt-chip tt-has-img" data-tt-title="Ô 2 · Structured × Opinionated" data-tt-body="Có khung × Đánh giá → Dùng cho Bảng Ưu/Nhược điểm môi trường làm việc, Checklist kinh nghiệm phỏng vấn, Thẻ review." data-tt-img="assets/vs-jl-20261229/20261216_tech_h31-crv-top-company-cantho.jpg">Ô 2 · Structured × Opinionated</button><button type="button" class="tt-chip" data-tt-title="Ô 3 · Unstructured × Factual" data-tt-body="Đoạn văn × Dữ kiện → Dùng cho Câu mở Factual Anchor, đoạn nêu số liệu BCTC VietABank 2025 hay mốc luật lao động.">Ô 3 · Unstructured × Factual</button><button type="button" class="tt-chip" data-tt-title="Ô 4 · Unstructured × Opinionated" data-tt-body="Đoạn văn × Kinh nghiệm → Dùng cho Lời khuyên đàm phán lương, lưu ý thực tế chống lừa đảo tuyển dụng.">Ô 4 · Unstructured × Opinionated</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Khi thiết kế SEO Footer CRV: bảng lương thuộc ô (Có khung × Dữ kiện); phần nhận xét môi trường công ty thuộc ô (Đoạn văn × Đánh giá).</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4316,6 +4456,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Bốn góc của chữ ghép với bốn trụ của hình, dùng để soát cả trang.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="4 góc Chữ (Letter / AA)" data-tt-body="Chủ ngữ/Salience · Động từ/Predicate · Dữ kiện EAV · Bằng chứng sau Claim.">4 góc Chữ (Letter / AA)</button><button type="button" class="tt-chip tt-has-img" data-tt-title="× 4 trụ Hình (Pixel)" data-tt-body="Ghép chéo 4 góc chữ với Visualization · Verbalization · Contextualization · Commercialization để soát toàn trang không sót lỗi." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-01a-header-atf_desktop.png">× 4 trụ Hình (Pixel)</button></div>
             <div class="gl-ex ex-slide"><span class="gl-ex-lbl">Ví dụ slide:</span> Dùng khi audit tổng thể 1 landing page bán dịch vụ (như gtvseo.com / Hyper Inkers): soi chéo 4 góc chữ (AA) với 4 trụ hình để không sót lỗi nào.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4332,6 +4473,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Gắn lời cho thứ nhìn thấy: logo, icon, con số, nhãn, nút.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem mẫu đạt 3 cột Cần Thơ" data-tt-body="Mẫu Top Công ty Cần Thơ gắn đủ Logo + Tên + Ngành hàng + 2 vị trí đang tuyển cụ thể — đạt chuẩn Verbalization tốt hơn TopCV." data-tt-img="assets/vs-jl-20261229/20261216_tech_h31-crv-top-company-cantho.jpg">📷 Xem mẫu đạt 3 cột Cần Thơ</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Bảng Top Công ty mẫu Cần Thơ ghi kèm Logo + Ngành + 2 vị trí tuyển nhiều (đạt); bảng lương live thiếu &#x27;/tháng&#x27; và Gross/Net (chưa đạt).</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4348,6 +4490,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Biến một thuộc tính thành khối nhìn ra ngay: bảng, thẻ, biểu đồ, ảnh.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem bảng lương CRV live" data-tt-body="Khung đỏ: bảng mức lương SEO Footer trên trang Kế toán TP.HCM đang bị fade mờ và cắt ngang ngay trước nút Xem thêm." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-04a-salary-table-seo-footer_desktop.png">📷 Xem bảng lương CRV live</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Thay vì viết đoạn văn kể mức lương Kế toán, bài T12 CRV dựng bảng 3 cột (Cấp bậc | Tin CRV | VietnamSalary) giúp mắt quét 1 giây ra ngay khoảng lương.</div>
           </div>
           </div>
@@ -4361,6 +4504,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Vùng màn hình thấy được khi chưa cuộn.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem vùng ATF Mobile bị che" data-tt-body="Khung đỏ chỉ vị trí trên Mobile 390×844: banner AI Matching chen trên H1 (y=330px), đẩy Job Card 1 xuống y=446px và bị popup Push tiếng Anh (&#x27;lastest&#x27;) che mất nút Ứng tuyển." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-02-atf-mobile_390x844.png">📷 Xem vùng ATF Mobile bị che</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Trên Desktop 1440px, ATF CRV đã ló được ~2,5 tin đầu; nhưng trên Mobile 390px, banner AI đẩy Job Card 1 xuống y=446px và bị popup che CTA.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4369,6 +4513,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Phần nội dung trọng tâm của trang, thường gồm H1, câu trả lời đầu và chức năng chính.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem Centerpiece Desktop CRV" data-tt-body="Centerpiece là vùng H1 + 2–3 Job Card đầu tiên ở giữa màn hình Desktop (khung xanh/đỏ đánh dấu vị trí H1 22px, pill quận A–Z và 4 lớp nổi góc phải)." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-01a-header-atf_desktop.png">📷 Xem Centerpiece Desktop CRV</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Centerpiece trang Job Listing CRV là cụm H1 (&#x27;Tuyển dụng 716 việc làm...&#x27;) + 2–3 Job Card đầu tiên, phải chiếm 65–75% màn hình đầu.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4401,6 +4546,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Macro là phần trên, bám query chính; Micro là phần dưới, bắc cầu sang trang khác.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="Macro Context (Phần trên)" data-tt-body="Nội dung chính bám thẳng query của trang: trên CRV là bộ lọc + danh sách 50 tin tuyển dụng ở phần đầu trang." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-01a-header-atf_desktop.png">Macro Context (Phần trên)</button><button type="button" class="tt-chip tt-has-img" data-tt-title="Micro Context (Phần dưới)" data-tt-body="Nội dung bổ trợ &amp; cầu nối sang trang liên quan: SEO Footer, FAQ, 6 box chân trang ở phần dưới." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-06a-contextual-bridge_desktop.png">Micro Context (Phần dưới)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Macro Context trang CRV là danh sách 50 tin tuyển dụng; Micro Context là SEO Footer + 6 box chân trang bắc cầu sang quận/ngành/lương khác.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4486,6 +4632,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Dải tab ngang gần đầu trang category, mỗi tab cho một biến thể chưa có URL riêng.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem dải Info-tab quận A–Z" data-tt-body="Dải pill quận/huyện nằm ngay trên H1 trang TP.HCM đang xếp A–Z (Bình Chánh 4 tin trước Quận 1 66 tin — cần xếp theo số tin giảm dần)." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-01a-header-atf_desktop.png">📷 Xem dải Info-tab quận A–Z</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Dải pill quận/huyện trên trang TP.HCM là Info-tab; cần xếp theo số tin giảm dần (Quận 1: 66 tin đứng trước Bình Chánh: 4 tin).</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4510,6 +4657,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Information card có bộ nhãn cố định, cùng thứ tự.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem Job Card &amp; HTML thẻ" data-tt-body="Ảnh khoanh đỏ 3 Job Card liên tiếp trên CRV: 50% tin ghi &#x27;$ Cạnh tranh&#x27; và 3 tag đáy lặp tên ngành, thiếu 3 nhãn so nhanh (Kinh nghiệm · Cấp bậc · Hình thức)." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-03a-jobcard-grid_desktop.png">📷 Xem Job Card &amp; HTML thẻ</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Nâng cấp Job Card CRV theo khuôn 5 phần: thay 3 tag ngành lặp bằng 3 nhãn cố định cùng thứ tự (Kinh nghiệm · Cấp bậc · Hình thức).</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4547,6 +4695,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">DOM order là thứ tự trong HTML; Visual order là thứ tự mắt thấy.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem DOM ngược trong View-source" data-tt-body="Khung đỏ View-source: SEO Footer (57 KB) nằm TRƯỚC 50 Job Card thật bị nhốt cuối file trong &lt;div hidden id=&#x27;S:0&#x27;&gt; (773 KB)." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-07a-dup-h1-skeleton_viewsource.png">📷 Xem DOM ngược trong View-source</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Trang Kế toán TP.HCM đang bị ngược: Visual thấy 50 tin ở trên SEO Footer, nhưng DOM in SEO Footer (57 KB) trước 50 tin (773 KB).</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4555,6 +4704,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Factual là dữ kiện kiểm lại được; Opinionated là ý kiến, trải nghiệm.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="Factual (Dữ kiện)" data-tt-body="Thông tin kiểm lại được từ nguồn gốc (số tin 716, lương 20–30 triệu, mã HoSE VAB, ngày 22/7/2025).">Factual (Dữ kiện)</button><button type="button" class="tt-chip" data-tt-title="Opinionated (Nhận định)" data-tt-body="Góc nhìn, trải nghiệm thực tế, lời khuyên chọn nghề hay chuẩn bị CV/phỏng vấn.">Opinionated (Nhận định)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> &#x27;VietABank niêm yết HoSE mã VAB ngày 22/7/2025&#x27; là Factual (kiểm được); lời khuyên chuẩn bị phỏng vấn là Opinionated.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4571,6 +4721,7 @@
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Structured là có khung (bảng, thẻ, danh sách); Unstructured là đoạn văn.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="Structured (Có khung)" data-tt-body="Bảng HTML, lưới thẻ Job Card, danh sách gạch đầu dòng — tối ưu cho dữ liệu cần so sánh nhanh." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-04a-salary-table-seo-footer_desktop.png">Structured (Có khung)</button><button type="button" class="tt-chip" data-tt-title="Unstructured (Đoạn văn)" data-tt-body="Văn xuôi liền mạch — tối ưu cho giải thích bối cảnh, phân tích nguyên nhân, lời khuyên.">Unstructured (Đoạn văn)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Danh sách mức lương &amp; Top doanh nghiệp để dạng Structured (bảng HTML); phần kinh nghiệm ứng tuyển &amp; lưu ý lừa đảo viết Unstructured (đoạn văn ngắn).</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4579,6 +4730,7 @@
               <span class="gl-badge gl-badge-vis">Thực chiến CRV · Pixel</span>
             </div>
             <div class="gl-def">Khung xám giữ chỗ khi chờ tải dữ liệu; nếu để rò vào SSR hoặc thay 50 tin khi tắt JS sẽ gây lỗi P0.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem 44 khung Skeleton khi tắt JS" data-tt-body="Bật Disable JavaScript trên Chrome: toàn bộ 50 tin thật biến mất, màn hình chỉ hiện 44 khung xám Skeleton giữ chỗ." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-07b-js-off-parity_desktop.png">📷 Xem 44 khung Skeleton khi tắt JS</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Trang Job Listing CRV có 136 node SearchJobResultLoading; khi tắt JS toàn màn hình chỉ còn 44 khung xám Skeleton thay vì 50 tin thật.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
@@ -4587,6 +4739,7 @@
               <span class="gl-badge gl-badge-vis">Thực chiến CRV · Pixel</span>
             </div>
             <div class="gl-def">Các nút nổi cố định (Zalo, AI Matching, Popup Push); chồng quá nhiều sẽ che mất CTA ứng tuyển trên màn hình đầu.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem 4 lớp nổi chồng góc phải" data-tt-body="Góc dưới phải Desktop CRV chồng cùng lúc 4 lớp (AI Matching + Gửi việc tương tự + Popup Push + Zalo) che cột phụ &amp; nút Allow." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-01a-header-atf_desktop.png">📷 Xem 4 lớp nổi chồng góc phải</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Góc dưới phải Desktop CRV chồng cùng lúc 4 lớp nổi (AI Matching + Gửi việc tương tự + Popup Push + Zalo) che mất cột phụ &amp; nút Allow.</div>
           </div>
           </div>
@@ -4616,6 +4769,7 @@
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Xếp thứ tự làm ý Outer: Xanh = thuộc tính khách dùng chọn; Vàng = kiến thức nền có câu nối thật; Đỏ = lệch Source Context.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="Đèn Xanh (Làm trước)" data-tt-body="Thuộc tính khách dùng để ra quyết định ngay (vd Bảng lương PHP theo cấp bậc, Yêu cầu tuyển dụng).">Đèn Xanh (Làm trước)</button><button type="button" class="tt-chip" data-tt-title="Đèn Vàng (Làm sau)" data-tt-body="Kiến thức nền nhưng phải có câu nối thật về Core (vd Kỹ năng phỏng vấn PHP → link sang trang tuyển PHP).">Đèn Vàng (Làm sau)</button><button type="button" class="tt-chip" data-tt-title="Đèn Đỏ (Bỏ)" data-tt-body="Chủ đề lệch Source Context của web (vd lao động phổ thông bốc xếp/tài xế trên CareerViet).">Đèn Đỏ (Bỏ)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Đèn xanh: Bảng lương PHP theo cấp bậc; Đèn vàng: Kỹ năng phỏng vấn PHP có cầu nối về trang tuyển; Đèn đỏ: Tin giải trí/lao động phổ thông lệch CRV.</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -4624,6 +4778,7 @@
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">URL, title, meta description, H1, URL ảnh đại diện, alt ảnh đại diện và breadcrumb.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="1–3. URL · Title · Meta" data-tt-body="Ba tín hiệu ngoài SERP (CRV cần giữ URL sạch, Title ≠ H1, sửa lỗi chính tả &#x27;cập nhập&#x27; ở Meta).">1–3. URL · Title · Meta</button><button type="button" class="tt-chip tt-has-img" data-tt-title="4. H1" data-tt-body="Tiêu đề chính duy nhất trong trang (ảnh khoanh đỏ View-source CRV: bị trùng 2 thẻ &lt;h1&gt; &amp; có &lt;h4&gt; đứng trước &lt;h1&gt;)." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-01b-header-h4-no-nav_viewsource.png">4. H1</button><button type="button" class="tt-chip" data-tt-title="5–6. URL ảnh &amp; Alt ảnh" data-tt-body="Tên file ảnh có nghĩa &amp; alt mô tả đúng nội dung ảnh đại diện.">5–6. URL ảnh &amp; Alt ảnh</button><button type="button" class="tt-chip" data-tt-title="7. Breadcrumb" data-tt-body="Đường dẫn phân cấp Trang chủ → Tỉnh/Ngành → Trang hiện tại (kèm BreadcrumbList JSON-LD đủ item).">7. Breadcrumb</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Kiểm 7 tín hiệu trên trang Kế toán TP.HCM: URL sạch, Breadcrumb có, nhưng Title trùng nguyên H1 và Meta sai chính tả &#x27;cập nhập&#x27; → cần vá.</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -4632,6 +4787,7 @@
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Main content, micro-context, site-wide n-gram, phần cuối có cầu nối.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="1. Main Content" data-tt-body="Trả lời trọn câu hỏi chính của bài Cẩm nang.">1. Main Content</button><button type="button" class="tt-chip" data-tt-title="2. Micro-Context" data-tt-body="Mở rộng sang điều kiện, mức lương, yêu cầu liên quan tới nghề.">2. Micro-Context</button><button type="button" class="tt-chip" data-tt-title="3. Site-wide N-gram" data-tt-body="Cụm từ lặp thống nhất toàn site (tuyển dụng, ứng tuyển, mức lương tham khảo).">3. Site-wide N-gram</button><button type="button" class="tt-chip" data-tt-title="4. Contextual Bridge" data-tt-body="Đoạn cầu nối cuối bài kéo người đọc sang trang Job Listing Core tương ứng.">4. Contextual Bridge</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Khi viết bài Blog Cẩm nang CRV: phần chính trả lời câu hỏi nghề → micro-context (yêu cầu/lương) → cụm n-gram tuyển dụng → câu nối về /viec-lam/*.</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -4864,6 +5020,7 @@
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Root là đặc điểm món nào cũng có; Rare chỉ vài món có; Unique chỉ một món có.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="Root (Phổ biến)" data-tt-body="Thuộc tính tin/sản phẩm nào cũng có (Lương, Địa điểm, Hạn nộp).">Root (Phổ biến)</button><button type="button" class="tt-chip" data-tt-title="Rare (Hiếm)" data-tt-body="Chỉ 1 nhóm ngành/đối tượng có (Chứng chỉ hành nghề Dược, chứng chỉ kiểm toán ACCA).">Rare (Hiếm)</button><button type="button" class="tt-chip" data-tt-title="Unique (Độc nhất)" data-tt-body="Chỉ riêng trang/DN đó có (Kỹ sư vận hành PLC Siemens tại nhà máy Masan/Jabil; Sân bay Long Thành ở Đồng Nai).">Unique (Độc nhất)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Root: Lương &amp; Địa điểm (job nào cũng có); Rare: Chứng chỉ hành nghề dược (nhóm y tế); Unique: Tin tuyển kỹ sư PLC Siemens tại nhà máy Masan/Jabil.</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -4872,6 +5029,7 @@
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Ba bậc của trang trong topical map: Root là gốc, Seed là nhánh chính, Node là trang con.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="Root (Gốc)" data-tt-body="Trang hub tổng cấp cao nhất (vd /viec-lam/tat-ca-viec-lam-vi.html).">Root (Gốc)</button><button type="button" class="tt-chip" data-tt-title="Seed (Nhánh chính)" data-tt-body="Trang danh mục ngành/tỉnh lớn (vd /viec-lam/ke-toan-kiem-toan-c2-vi.html).">Seed (Nhánh chính)</button><button type="button" class="tt-chip" data-tt-title="Node (Trang con)" data-tt-body="Trang giao cắt cụ thể (vd /viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html).">Node (Trang con)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Root: /viec-lam/tat-ca-viec-lam-vi.html → Seed: /viec-lam/ke-toan-kiem-toan-c2-vi.html → Node: /viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html.</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -4880,6 +5038,7 @@
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Ba câu hỏi để quyết giữ hay bỏ một attribute.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="Relevance (Liên quan)" data-tt-body="Thuộc tính này có liên quan trực tiếp tới câu hỏi tìm việc của ứng viên không?">Relevance (Liên quan)</button><button type="button" class="tt-chip" data-tt-title="Prominence (Nổi bật)" data-tt-body="Thuộc tính này có quyết định hành động nộp CV không (vd Lương &gt; Lịch sử nghề)?">Prominence (Nổi bật)</button><button type="button" class="tt-chip" data-tt-title="Popularity (Phổ biến)" data-tt-body="Nhiều người dùng thật sự tìm kiếm thuộc tính này trên SERP/GSC không?">Popularity (Phổ biến)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Dùng RPP để bỏ mục &#x27;Lịch sử ngành Kế toán&#x27; khỏi trang Job Listing Kế toán vì Relevance/Prominence thấp với người đang đi tìm việc.</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -4920,6 +5079,7 @@
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Bản kế hoạch gồm 5 thành phần: Source Context, Central Entity, Central Search Intent, Core Section, Outer Section.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="1. Source Context" data-tt-body="Bản sắc &amp; cách kiếm tiền của site (CRV: sàn tuyển dụng chuyên môn/văn phòng kết nối VietnamSalary).">1. Source Context</button><button type="button" class="tt-chip" data-tt-title="2. Central Entity" data-tt-body="Thực thể lõi có mặt mọi trang (Việc làm / Tuyển dụng tại Việt Nam).">2. Central Entity</button><button type="button" class="tt-chip" data-tt-title="3. Central Search Intent" data-tt-body="Hành động chính người dùng đến web để làm (Tìm, so sánh lương và ứng tuyển việc làm).">3. Central Search Intent</button><button type="button" class="tt-chip" data-tt-title="4. Core Section" data-tt-body="Nhóm trang ra chuyển đổi: Job Listing (/viec-lam/*), Job Detail, CVHay.">4. Core Section</button><button type="button" class="tt-chip" data-tt-title="5. Outer Section" data-tt-body="Bài Cẩm nang nghề nghiệp trả lời câu hỏi trước/sau ứng tuyển rồi kéo tín hiệu về Core.">5. Outer Section</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Bản đồ chủ đề CRV gồm Core (/viec-lam/* theo Nghề · Tỉnh · Công ty · WorkMode) và Outer (Cẩm nang nghề nghiệp, VietnamSalary, Mẫu CV).</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -4957,6 +5117,7 @@
               <span class="gl-badge gl-badge-con">Letter · M2</span>
             </div>
             <div class="gl-def">Ba bước trong một mục: mở chạm main attribute, giải thích ý phụ, kéo về.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="Anchor (Mở chạm trục)" data-tt-body="Câu mở chạm thẳng Main Attribute của trang (vd Mức lương &amp; chế độ PHP).">Anchor (Mở chạm trục)</button><button type="button" class="tt-chip" data-tt-title="Bridge (Bắc cầu ý phụ)" data-tt-body="Giải thích ý bổ sung liên quan (vd làm remote/hybrid, thưởng dự án).">Bridge (Bắc cầu ý phụ)</button><button type="button" class="tt-chip" data-tt-title="Return (Kéo về trục)" data-tt-body="Chốt lại lợi ích/hành động ứng tuyển ngay tại trang chính.">Return (Kéo về trục)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Mục &#x27;Chế độ làm việc PHP&#x27;: mở chạm lương/thưởng PHP (Anchor) → giải thích làm remote/hybrid (Bridge) → kéo về lợi ích khi ứng tuyển PHP trên CRV (Return).</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -4989,6 +5150,7 @@
               <span class="gl-badge gl-badge-con">Letter · M2</span>
             </div>
             <div class="gl-def">Vật nào, đặc điểm nào, giá trị bao nhiêu.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="Entity (Thực thể)" data-tt-body="Đối tượng cụ thể đang nói tới (vd Kỹ sư PHP Senior tại Việt Nam).">Entity (Thực thể)</button><button type="button" class="tt-chip" data-tt-title="Attribute (Thuộc tính)" data-tt-body="Đặc điểm được đo (vd mức lương tham khảo theo VietnamSalary).">Attribute (Thuộc tính)</button><button type="button" class="tt-chip" data-tt-title="Value (Giá trị)" data-tt-body="Con số cụ thể kèm đơn vị &amp; mốc thời gian (vd 22–38 triệu đồng/tháng, 12/2026).">Value (Giá trị)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> [E: Kỹ sư PHP Senior] + [A: mức lương tham khảo theo VietnamSalary] + [V: 22–38 triệu đồng/tháng] — đủ số, đơn vị và nguồn.</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -5021,6 +5183,7 @@
               <span class="gl-badge gl-badge-con">Letter · M2</span>
             </div>
             <div class="gl-def">Cấu trúc câu rõ ai làm gì, lên cái gì.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="Subject (Chủ ngữ)" data-tt-body="Thực thể chính làm chủ câu (vd VietABank / Kỹ sư PHP Senior).">Subject (Chủ ngữ)</button><button type="button" class="tt-chip" data-tt-title="Predicate (Vị ngữ/Động từ)" data-tt-body="Hành động hoặc trạng thái rõ nghĩa (vd đạt tổng tài sản / nhận mức lương).">Predicate (Vị ngữ/Động từ)</button><button type="button" class="tt-chip" data-tt-title="Object (Tân ngữ)" data-tt-body="Đối tượng hoặc con số cụ thể (vd 140.486 tỷ đồng năm 2025 / 22–38 triệu/tháng).">Object (Tân ngữ)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Câu chuẩn SPO trong bài VietABank: [S: VietABank] [P: đạt tổng tài sản năm 2025] [O: 140.486 tỷ đồng].</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -5058,6 +5221,7 @@
               <span class="gl-badge gl-badge-con">Letter · M3</span>
             </div>
             <div class="gl-def">Trải nghiệm, chuyên môn, uy tín, độ tin cậy.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="Experience (Trải nghiệm)" data-tt-body="Bằng chứng va chạm thực tế (tổng hợp trực tiếp tin sống &amp; yêu cầu thật từ DN).">Experience (Trải nghiệm)</button><button type="button" class="tt-chip" data-tt-title="Expertise (Chuyên môn)" data-tt-body="Hiểu sâu đặc thù ngành (tách rõ PLC Siemens, chứng chỉ dược sĩ, lộ trình PHP).">Expertise (Chuyên môn)</button><button type="button" class="tt-chip" data-tt-title="Authoritativeness (Thẩm quyền)" data-tt-body="Nguồn trích dẫn uy tín (VietnamSalary, BCTC HoSE, báo chí chính thống).">Authoritativeness (Thẩm quyền)</button><button type="button" class="tt-chip" data-tt-title="Trustworthiness (Tin cậy)" data-tt-body="Minh bạch giới hạn (không tô hồng tin Cạnh tranh, có FAQ cảnh báo lừa đảo).">Trustworthiness (Tin cậy)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> CRV chứng minh E-E-A-T trên trang Listing bằng số liệu tin tuyển dụng thật, minh bạch nguồn VietnamSalary và cảnh báo chống lừa đảo tuyển dụng.</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -5316,6 +5480,7 @@
               <span class="gl-badge gl-badge-con">Production · M6</span>
             </div>
             <div class="gl-def">Bốn mức script báo: LOI = dừng, NHAC = xem lại, BO QUA = chưa kiểm được, PASS = đạt.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="LOI (Chặn dừng)" data-tt-body="Lỗi cứng bắt buộc sửa trước khi đi tiếp (vd dính link Cột 3 Bảng Cty, sai chính tả &#x27;cập nhập&#x27;).">LOI (Chặn dừng)</button><button type="button" class="tt-chip" data-tt-title="NHAC (Cảnh báo)" data-tt-body="Cần người kiểm lại bằng mắt (vd bộ ba liệt kê &#x27;A, B và C&#x27; hơi dày).">NHAC (Cảnh báo)</button><button type="button" class="tt-chip" data-tt-title="BO QUA (Chưa đo được)" data-tt-body="Mục thiếu dữ liệu đầu vào (vd chưa có số CrUX p75 từ GSC).">BO QUA (Chưa đo được)</button><button type="button" class="tt-chip" data-tt-title="PASS (Đạt)" data-tt-body="Đạt ngưỡng chuẩn, cho đi tiếp sang công đoạn sau.">PASS (Đạt)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Áp vào script kiểm lô T12 CRV: dính link Cột 3 Bảng Cty hoặc sai chính tả &#x27;cập nhập&#x27; báo LOI (dừng); liệt kê bộ ba hơi dày báo NHAC.</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -5348,6 +5513,7 @@
               <span class="gl-badge gl-badge-con">Production · M6</span>
             </div>
             <div class="gl-def">Một công đoạn trong đường đi của bài: research, outline AM, draft, verify, brief ảnh, humanize.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="1. Research &amp; QDP" data-tt-body="Kiểm từ khóa, SERP, job count thật trước khi quyết định tạo trang.">1. Research &amp; QDP</button><button type="button" class="tt-chip" data-tt-title="2. Outline AM v4" data-tt-body="Chốt 6 cột dàn ý + Tab Luật chung + 1 trần từ tổng.">2. Outline AM v4</button><button type="button" class="tt-chip" data-tt-title="3. Draft" data-tt-body="Viết theo từng block bám sát cột AM và dữ kiện.">3. Draft</button><button type="button" class="tt-chip" data-tt-title="4. Verify (CP-07)" data-tt-body="Mở phiên độc lập đối chiếu mọi con số/tên DN/ngày tháng.">4. Verify (CP-07)</button><button type="button" class="tt-chip" data-tt-title="5. Brief ảnh / Media" data-tt-body="Chuẩn bị bảng/ảnh (nếu có) trước khi chỉnh câu chữ.">5. Brief ảnh / Media</button><button type="button" class="tt-chip" data-tt-title="6. Humanize &amp; IL" data-tt-body="Sửa 3 loại (De-AI/Clarity/Data fix) + gắn Internal Link v19 + đọc lại 100%.">6. Humanize &amp; IL</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Mỗi lô Job Listing CRV chạy qua đủ phase: Research/QDP → Outline AM v4 → Draft → Verify CP-07 → Humanize → Gắn IL v19 → Onpage CMS.</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -5436,6 +5602,7 @@
               <span class="gl-badge gl-badge-con">Production · M6</span>
             </div>
             <div class="gl-def">Khung chia từ vựng: thực thể, thuộc tính, động từ, mô tả có điều kiện, từ cấm.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="1. Thực thể" data-tt-body="Tên nghề, công cụ, công ty, KCN/phường đúng ngành (PHP, MySQL, KCN Biên Hòa).">1. Thực thể</button><button type="button" class="tt-chip" data-tt-title="2. Thuộc tính" data-tt-body="Mức lương Gross/Net, cấp bậc, hình thức làm việc, phúc lợi.">2. Thuộc tính</button><button type="button" class="tt-chip" data-tt-title="3. Động từ" data-tt-body="Động từ sát ngữ cảnh tuyển dụng (ứng tuyển, lọc tin, đối chiếu, phỏng vấn).">3. Động từ</button><button type="button" class="tt-chip" data-tt-title="4. Mô tả có điều kiện" data-tt-body="Từ đánh giá chỉ dùng khi có số đi kèm (cao hơn trung vị 15%).">4. Mô tả có điều kiện</button><button type="button" class="tt-chip" data-tt-title="5. Từ cấm" data-tt-body="AI clichés, Hán-Việt sáo rỗng, tự phong &#x27;số 1 / hàng đầu&#x27; không chứng cứ.">5. Từ cấm</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Lập 5 ngăn từ vựng theo nhóm nghề CRV (IT, Kế toán, Y tế, Sản xuất): thực thể, thuộc tính, động từ, mô tả có điều kiện và từ cấm.</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -5643,6 +5810,7 @@
               <span class="gl-badge gl-badge-con">Quy trình · M10</span>
             </div>
             <div class="gl-def">P0 = máy không đọc được / sai intent / thông tin hại; P1 = không thấy câu trả lời; P2 = câu chữ, trình bày.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="P0 (Chặn · Sửa ngay)" data-tt-body="Máy không đọc được, sai intent hoặc thông tin gây hại (ảnh khoanh đỏ: tắt JS ra 0/50 tin)." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-07b-js-off-parity_desktop.png">P0 (Chặn · Sửa ngay)</button><button type="button" class="tt-chip tt-has-img" data-tt-title="P1 (Quan trọng)" data-tt-body="Người đọc khó tìm câu trả lời hoặc trải nghiệm kém (ảnh khoanh đỏ: bảng lương thiếu &lt;thead&gt; &amp; lỗi &#x27;tháng tháng&#x27;)." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-04b-salary-table-no-thead_viewsource.png">P1 (Quan trọng)</button><button type="button" class="tt-chip" data-tt-title="P2 (Tối ưu thêm)" data-tt-body="Tinh chỉnh câu chữ, định dạng ảnh, tỉa payload phụ.">P2 (Tối ưu thêm)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> P0: JS-off 0 tin, phân trang SSR sai URL, Meta &#x27;cập nhập&#x27;; P1: Bảng lương thiếu &lt;thead&gt;, TTFB miss-cache; P2: Tỉa từ câu chữ, WebP.</div>
           </div>
           <div class="gl-card" data-gcat="content">
@@ -5736,6 +5904,7 @@
               <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
             <div class="gl-def">Thẻ báo URL nào là bản đại diện khi có nhiều bản giống nhau.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem lỗi phân trang SSR" data-tt-body="View-source phân trang CRV: 0 &lt;nav&gt;, href trỏ nhầm /viec-lam/tat-ca-viec-lam-trang-2-vi.html, còn trang 2 lại canonical về trang 1." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-06b-sidebar-pagination-html_viewsource.png">📷 Xem lỗi phân trang SSR</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Trang 1 JL đặt self-canonical đúng trong &lt;head&gt;, nhưng trang -trang-2-vi.html lại trỏ canonical về Trang 1 (sai chuẩn mới m05-21).</div>
           </div>
           <div class="gl-card" data-gcat="technical">
@@ -5821,6 +5990,7 @@
               <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
             <div class="gl-def">Các thẻ tiêu đề tạo dàn ý của trang.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem lỗi &lt;h4&gt; trước &lt;h1&gt;" data-tt-body="View-source Header CRV: nút &#x27;Dành cho nhà tuyển dụng&#x27; dùng &lt;h4&gt; (byte 32 KB) đứng trước &lt;h1&gt;; 50 Job Card lại dùng &lt;h2&gt;." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-01b-header-h4-no-nav_viewsource.png">📷 Xem lỗi &lt;h4&gt; trước &lt;h1&gt;</button><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem &lt;h2&gt;/&lt;h3&gt; trong Job Card" data-tt-body="Mỗi thẻ tin đang bọc &lt;div class=&#x27;job-item&#x27;&gt; (0 &lt;article&gt;), dùng &lt;h2&gt; cho Job title và &lt;h3&gt; cho tên công ty." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-03b-jobcard-html_viewsource.png">📷 Xem &lt;h2&gt;/&lt;h3&gt; trong Job Card</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> 102/102 trang JL CRV đang có 2 thẻ &lt;h1&gt;, 58 thẻ &lt;h2&gt; ở Job Card và &lt;h4&gt; Header đứng trước &lt;h1&gt; → cần hạ Job title về &lt;h3&gt;.</div>
           </div>
           <div class="gl-card" data-gcat="technical">
@@ -5829,6 +5999,7 @@
               <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
             <div class="gl-def">File HTML máy chủ gửi về trước khi JavaScript chạy.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem View-source HTML gốc" data-tt-body="Ảnh View-source khoanh đỏ: 2 thẻ &lt;h1&gt; trùng, 136 node Skeleton và 50 Job Card bị nhốt trong &lt;div hidden id=&#x27;S:0&#x27;&gt;." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-07a-dup-h1-skeleton_viewsource.png">📷 Xem View-source HTML gốc</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Kiểm Raw HTML bằng curl Googlebot trên CRV: SEO Footer có sẵn, nhưng 50 Job Card bị nhốt trong &lt;div hidden id=&#x27;S:0&#x27;&gt;.</div>
           </div>
           <div class="gl-card" data-gcat="technical">
@@ -5853,6 +6024,7 @@
               <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
             <div class="gl-def">Cách xem trang khi tắt JavaScript để kiểm tra nội dung lõi trong HTML gốc.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem màn hình khi tắt JS" data-tt-body="Bật Disable JavaScript trên Chrome: toàn bộ lưới 50 tin biến thành 44 khung xám Skeleton — đây là cách nhìn thấy ngay lỗi P0 B-10." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-07b-js-off-parity_desktop.png">📷 Xem màn hình khi tắt JS</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Bật Disable JavaScript trên Chrome mở trang Kế toán TP.HCM → thấy 0/50 Job Card (chỉ còn 44 khung xám Skeleton) → Lỗi P0 B-10.</div>
           </div>
           <div class="gl-card" data-gcat="technical">
@@ -5869,6 +6041,7 @@
               <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
             <div class="gl-def">Khối ẩn hiện chữ khi người dùng bấm hoặc rê chuột (hợp lệ nếu có sẵn trong HTML gốc).</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem bảng lương trong View-source" data-tt-body="Chữ bảng lương sau nút &#x27;Xem thêm&#x27; vẫn có sẵn trong View-source (hợp lệ), nhưng thiếu &lt;thead&gt; và bị lỗi &#x27;tháng tháng 12/2026&#x27;." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-04b-salary-table-no-thead_viewsource.png">📷 Xem bảng lương trong View-source</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> SEO Footer bị rút gọn sau nút &#x27;Xem thêm&#x27; vẫn có sẵn chữ trong HTML gốc (hợp lệ), nhưng dropdown Menu &#x27;Tìm Việc Làm&#x27; lại không in sẵn link trong HTML.</div>
           </div>
           <div class="gl-card" data-gcat="technical">
@@ -5877,6 +6050,7 @@
               <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
             <div class="gl-def">Thứ tự các khối trong HTML, tính từ trên xuống (phải khớp Visual order).</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem vị trí DOM bị ngược" data-tt-body="Trong mã HTML gốc CRV, SEO Footer (57 KB) đứng trước 50 Job Card thật (773 KB) trong &lt;div hidden id=&#x27;S:0&#x27;&gt;." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-07a-dup-h1-skeleton_viewsource.png">📷 Xem vị trí DOM bị ngược</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> DOM trang JL CRV đang bị ngược: SEO Footer ở byte 57 KB nằm trước 50 tin thật ở byte 773 KB.</div>
           </div>
           <div class="gl-card" data-gcat="technical">
@@ -5885,6 +6059,7 @@
               <span class="gl-badge gl-badge-tech">Thực chiến CRV · Byte</span>
             </div>
             <div class="gl-def">SSR dựng sẵn HTML trên máy chủ trước khi gửi về trình duyệt/bot; CSR gửi trang trống rồi chờ JS vẽ lại.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem Next.js Streaming S:0" data-tt-body="Server Next.js đã render sẵn 50 tin trong HTML, nhưng bọc &lt;Suspense&gt; nên nhốt vào &lt;div hidden id=&#x27;S:0&#x27;&gt; cuối file." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-07a-dup-h1-skeleton_viewsource.png">📷 Xem Next.js Streaming S:0</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Next.js CRV đang làm SSR nhưng bọc Suspense streaming; chuyển về blocking SSR cho khối 50 tin giúp cả Google Sóng 1 lẫn AI Bot đọc ngay.</div>
           </div>
           <div class="gl-card" data-gcat="technical">
@@ -5893,6 +6068,7 @@
               <span class="gl-badge gl-badge-tech">Thực chiến CRV · Byte</span>
             </div>
             <div class="gl-def">Chuỗi dữ liệu React Server Component nhúng cuối HTML Next.js; quá lớn sẽ đẩy dung lượng HTML tiến sát mốc 2 MB.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="📷 Xem HTML 1,01 MB &amp; S:0" data-tt-body="Trong 1.008 KB HTML gốc trang Kế toán TP.HCM, ~681 KB (66%) là dữ liệu JSON RSC __next_f đẩy ở cuối trang." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-07a-dup-h1-skeleton_viewsource.png">📷 Xem HTML 1,01 MB &amp; S:0</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Chuỗi self.__next_f.push đang chiếm 681 KB / 1.008 KB (~66% dung lượng HTML JL); tỉa field DB thừa sẽ kéo HTML xuống ~400 KB.</div>
           </div>
           </div>
@@ -5922,6 +6098,7 @@
               <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
             <div class="gl-def">Ba số đo trải nghiệm người dùng thật p75: LCP, INP và CLS.</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip tt-has-img" data-tt-title="LCP ≤ 2,5s" data-tt-body="Largest Contentful Paint — tốc độ hiện khối nội dung lớn nhất trên màn hình đầu." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-02-atf-mobile_390x844.png">LCP ≤ 2,5s</button><button type="button" class="tt-chip" data-tt-title="INP ≤ 200ms" data-tt-body="Interaction to Next Paint — độ phản hồi khi người dùng bấm lọc/nút (thay FID từ 03/2024).">INP ≤ 200ms</button><button type="button" class="tt-chip tt-has-img" data-tt-title="CLS ≤ 0,1" data-tt-body="Cumulative Layout Shift — độ ổn định bố cục, không bị nhảy khung khi tải." data-tt-img="assets/vs-jl-20261229/20261229_vs-jl-07b-js-off-parity_desktop.png">CLS ≤ 0,1</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Đọc CWV CRV ưu tiên dữ liệu người dùng thật (CrUX p75) trong GSC: LCP ≤ 2,5s, INP ≤ 200ms, CLS ≤ 0,1.</div>
           </div>
           <div class="gl-card" data-gcat="technical">
@@ -6076,6 +6253,7 @@
               <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
             </div>
             <div class="gl-def">Thang chấm nguồn link tổng 100 điểm: Theme (35) · Traffic (35) · Trust (30).</div>
+            <div class="tt-wrap"><button type="button" class="tt-chip" data-tt-title="Theme (35đ)" data-tt-body="Độ cùng chủ đề giữa bài/site đặt link với CareerViet (nghề nghiệp, kinh doanh, nhân sự).">Theme (35đ)</button><button type="button" class="tt-chip" data-tt-title="Traffic (35đ)" data-tt-body="Lượng truy cập organic thật, ổn định của trang báo/domain đặt link.">Traffic (35đ)</button><button type="button" class="tt-chip" data-tt-title="Trust (30đ)" data-tt-body="Độ uy tín domain, lịch sử sạch, không spam outbound link.">Trust (30đ)</button></div>
             <div class="gl-ex"><span class="gl-ex-lbl">Ví dụ CRV:</span> Khi lọc danh sách báo đặt textlink/PR cho CareerViet, chấm từng domain theo T.T.T: Theme nghề nghiệp/kinh doanh (35) · Traffic thật (35) · Trust (30).</div>
           </div>
           </div>
@@ -6307,6 +6485,15 @@
 <div id="lb" role="dialog" aria-modal="true" aria-label="Phóng to ảnh">
   <img id="lb-img" src="" alt="">
   <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<div id="gl-tip" role="tooltip" aria-live="polite">
+  <div class="gt-hd"><span id="gt-title"></span><button type="button" class="gt-x" aria-label="Đóng">×</button></div>
+  <div id="gt-body"></div>
+  <div class="gt-img-wrap" id="gt-img-wrap" hidden>
+    <img id="gt-img" src="" alt="">
+    <div class="gt-img-hint">🔍 Bấm vào ảnh để phóng to toàn màn hình (Lightbox)</div>
+  </div>
 </div>
 
 <script>
@@ -6596,6 +6783,82 @@
   });
   lb.addEventListener('click', () => { lb.style.display = 'none'; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.style.display = 'none'; });
+
+
+  // Interactive hover + click tooltip (with annotated CareerViet screenshots!)
+  const glTip = document.getElementById('gl-tip');
+  const gtTitle = document.getElementById('gt-title');
+  const gtBody = document.getElementById('gt-body');
+  const gtImgWrap = document.getElementById('gt-img-wrap');
+  const gtImg = document.getElementById('gt-img');
+  let pinnedTipBtn = null;
+  let pinnedScrollY = 0;
+  let hoverCloseTimer = null;
+
+  function positionTip(btn) {
+    const r = btn.getBoundingClientRect();
+    const tw = glTip.offsetWidth || 360;
+    const th = glTip.offsetHeight || 120;
+    let left = r.left;
+    if (left + tw > window.innerWidth - 12) left = Math.max(12, window.innerWidth - tw - 12);
+    let top = r.bottom + 8;
+    if (top + th > window.innerHeight - 12) top = Math.max(12, r.top - th - 8);
+    glTip.style.left = left + 'px';
+    glTip.style.top = top + 'px';
+  }
+  function showTip(btn) {
+    clearTimeout(hoverCloseTimer);
+    gtTitle.textContent = btn.dataset.ttTitle || btn.textContent.trim();
+    gtBody.textContent = btn.dataset.ttBody || '';
+    const imgSrc = btn.dataset.ttImg || '';
+    if (imgSrc) {
+      gtImg.src = imgSrc;
+      gtImg.alt = gtTitle.textContent;
+      gtImgWrap.hidden = false;
+    } else {
+      gtImg.src = '';
+      gtImgWrap.hidden = true;
+    }
+    glTip.style.display = 'block';
+    positionTip(btn);
+    if (imgSrc) gtImg.onload = () => positionTip(btn);
+  }
+  function hideTip() {
+    clearTimeout(hoverCloseTimer);
+    glTip.style.display = 'none';
+    if (pinnedTipBtn) { pinnedTipBtn.classList.remove('tt-on'); pinnedTipBtn = null; }
+  }
+  document.querySelectorAll('.tt-chip').forEach(btn => {
+    btn.addEventListener('mouseenter', () => { if (!pinnedTipBtn) showTip(btn); });
+    btn.addEventListener('mouseleave', () => {
+      if (!pinnedTipBtn) hoverCloseTimer = setTimeout(() => { glTip.style.display = 'none'; }, 180);
+    });
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (pinnedTipBtn === btn) { hideTip(); return; }
+      if (pinnedTipBtn) pinnedTipBtn.classList.remove('tt-on');
+      pinnedTipBtn = btn;
+      pinnedScrollY = window.scrollY;
+      btn.classList.add('tt-on');
+      showTip(btn);
+    });
+  });
+  glTip.addEventListener('mouseenter', () => clearTimeout(hoverCloseTimer));
+  glTip.addEventListener('mouseleave', () => { if (!pinnedTipBtn) glTip.style.display = 'none'; });
+  gtImg.addEventListener('click', e => {
+    e.stopPropagation();
+    if (!gtImg.src) return;
+    lbImg.src = gtImg.src;
+    lbImg.alt = gtTitle.textContent;
+    lbCap.textContent = gtTitle.textContent + ' — ' + gtBody.textContent;
+    lb.style.display = 'flex';
+  });
+  glTip.querySelector('.gt-x').addEventListener('click', e => { e.stopPropagation(); hideTip(); });
+  document.addEventListener('click', e => { if (pinnedTipBtn && !glTip.contains(e.target)) hideTip(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
+  window.addEventListener('scroll', () => {
+    if (pinnedTipBtn && Math.abs(window.scrollY - pinnedScrollY) > 60) hideTip();
+  }, { passive: true });
 
   loadState();
   calcSopScore();
