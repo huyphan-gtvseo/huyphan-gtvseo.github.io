@@ -1358,75 +1358,72 @@
   details.cl-group.cl-sub-details .cl-group-title { font-size: 13.8px; }
 
 
-  /* Tab 5: New Backlog Issues structured 4-field card + official reference dropdown */
+  /* Clean minimal plain-text layout for Tab 5 (no colorful boxes!) */
   .nt-card {
     background: #fff;
     border: 1px solid var(--line);
-    border-radius: 11px;
+    border-radius: 10px;
     padding: 14px 16px;
     margin-bottom: 14px;
-    box-shadow: 0 1px 2px rgba(15,23,42,.04);
   }
   .nt-card:last-child { margin-bottom: 0; }
-  .nt-card.nt-p0 { border-left: 4px solid #dc2626; }
-  .nt-card.nt-p1 { border-left: 4px solid #d97706; }
   .nt-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
-    padding-bottom: 9px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
     border-bottom: 1px solid #f1f5f9;
   }
-  .nt-title-blk { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nt-title-blk { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .nt-title { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
   .nt-pic {
     font-size: 11.2px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: #f1f5f9;
-    color: #334155;
-    border: 1px solid #cbd5e1;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #475569;
+    border: 1px solid #e2e8f0;
     white-space: nowrap;
   }
-  .nt-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 8px;
-  }
-  @media (max-width: 900px) { .nt-grid { grid-template-columns: 1fr; } }
-  .nt-box {
-    padding: 9px 11px;
-    border-radius: 8px;
-    font-size: 12.4px;
-    line-height: 1.54;
-    border: 1px solid #e2e8f0;
+  .nt-bullets { margin: 0 0 8px !important; }
+  .nt-bullets li { margin: 5px 0; font-size: 13px; line-height: 1.58; color: var(--ink); }
+  .nt-url-line {
+    margin: 6px 0 8px;
+    padding: 7px 10px;
     background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--ink-2);
   }
-  .nt-box.nb-what { background: #fff5f5; border-color: #fecaca; }
-  .nt-box.nb-cause { background: #fffbeb; border-color: #fde68a; }
-  .nt-box.nb-impact { background: #eff6ff; border-color: #bfdbfe; }
-  .nt-box.nb-action { background: #f0fdfa; border-color: #99f6e4; }
-  .nt-box-lbl {
-    font-weight: 800;
-    font-size: 11.8px;
-    margin-bottom: 4px;
-    display: block;
+  .nt-url-line .eu-list {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
   }
-  .nb-what .nt-box-lbl { color: #991b1b; }
-  .nb-cause .nt-box-lbl { color: #92400e; }
-  .nb-impact .nt-box-lbl { color: #1e40af; }
-  .nb-action .nt-box-lbl { color: #0f766e; }
-
-  /* Official Trust Docs Dropdown inside each issue card */
+  .nt-url-line code.raw-url {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.2px;
+    color: #1e293b;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    padding: 1px 6px;
+    border-radius: 4px;
+    user-select: all;
+    word-break: break-all;
+  }
+  .nt-url-line .eu-note { font-size: 11.2px; color: #64748b; }
   details.nt-refs {
     margin-top: 8px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
     background: #f8fafc;
     overflow: hidden;
   }
@@ -1435,8 +1432,8 @@
     cursor: pointer;
     padding: 7px 11px;
     font-size: 12px;
-    font-weight: 800;
-    color: var(--blue-dark);
+    font-weight: 700;
+    color: #334155;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1444,17 +1441,13 @@
     user-select: none;
   }
   details.nt-refs > summary::-webkit-details-marker { display: none; }
-  details.nt-refs[open] > summary {
-    background: #eff6ff;
-    border-bottom: 1px solid #cbd5e1;
-  }
-  .nt-refs-body { padding: 8px 12px; font-size: 12px; line-height: 1.5; }
+  details.nt-refs[open] > summary { background: #f1f5f9; border-bottom: 1px solid #e2e8f0; }
+  .nt-refs-body { padding: 8px 12px; font-size: 12px; line-height: 1.5; background: #fff; }
   .nt-refs-body ul { margin: 0; padding-left: 16px; }
   .nt-refs-body li { margin: 5px 0; }
   .nt-refs-body a { color: var(--blue-dark); font-weight: 700; text-decoration: none; }
   .nt-refs-body a:hover { text-decoration: underline; }
   .nt-refs-body .ref-note { display: block; color: var(--ink-2); font-size: 11.6px; }
-
 </style>
 </head>
 <body>
@@ -5198,73 +5191,77 @@
           <span class="sec-pill">1 P0 · 3 P1</span>
         </div>
         <div class="section-body">
-          <div class="nt-card nt-p0" id="new-v1" data-nttags="p0 visual">
+          <div class="nt-card" id="new-v1" data-nttags="p0 visual">
             <div class="nt-head">
               <div class="nt-title-blk">
                 <span class="code-badge">NEW-V1</span>
-                <span class="tag p0">P0 · Làm ngay</span>
+                <span class="tag p0">P0</span>
                 <span class="nt-title">Dọn ATF Mobile (390px): dời banner AI Matching xuống sau Job Card 2–3 · tắt/hoãn popup Web Push tiếng Anh (&#x27;lastest&#x27;) · gộp 4 lớp nổi Desktop</span>
               </div>
-              <span class="nt-pic">👤 Product + Dev Frontend</span>
+              <span class="nt-pic">Product + Dev Frontend</span>
             </div>
-            <div class="nt-grid">
-              <div class="nt-box nb-what"><span class="nt-box-lbl">❌ Là lỗi gì?</span>Trên Mobile 390×844, banner <i>XEM ĐỘ TƯƠNG THÍCH VỚI AI</i> (>100px) chen giữa bộ lọc và <code>&lt;h1&gt;</code>, đẩy <code>&lt;h1&gt;</code> xuống <code>y=330px</code>, đẩy Job Card 1 xuống <code>y=446px</code> (>52% màn đầu) và popup Web Push tiếng Anh sai chính tả (<code>"lastest"</code>) che nút <i>Ứng tuyển ngay</i>. Desktop chồng 4 lớp nổi góc dưới phải.</div>
-              <div class="nt-box nb-cause"><span class="nt-box-lbl">🔎 Nguyên nhân phát sinh</span>Marketing/Product gắn thêm banner AI Matching và thông báo Web Push mới nhưng không test trên màn hình Mobile 390px và chưa có giới hạn số lớp widget nổi hiển thị cùng lúc.</div>
-              <div class="nt-box nb-impact"><span class="nt-box-lbl">📉 Ảnh hưởng gì?</span>Tăng mạnh <i>Cost of retrieval</i> trên Mobile (tệp chiếm đa số ứng viên tìm việc), đánh trực tiếp vào <b>40% KPI Lượt ứng tuyển thành công</b> và chạm ngưỡng <i>Intrusive Interstitials</i> của Google.</div>
-              <div class="nt-box nb-action"><span class="nt-box-lbl">✅ Action xử lý &amp; Nghiệm thu (DoD)</span>Dời banner AI Matching xuống sau Job Card thứ 2–3 trên Mobile; tắt hoặc hoãn hiển thị popup Web Push (sửa lỗi <code>"lastest" → "latest"</code> hoặc đổi sang tiếng Việt); gộp 4 lớp nổi góc phải Desktop còn tối đa 1 nút gọn. <b>DoD:</b> Mobile 390px chưa cuộn thấy rõ <code>&lt;h1&gt;</code> + ≥ 1 Job Card kèm CTA không bị che.</div>
-            </div>
-            <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(mở Mobile 390px &amp; Desktop 1440px)</span></li></ul></div>
-            <details class="nt-refs"><summary><span>📚 Tài liệu chính thức Google / Nguồn trust cao (2 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/appearance/page-experience" target="_blank" rel="noopener">Google Search Central — Page Experience &amp; Avoiding Intrusive Interstitials ↗</a><span class="ref-note">Google khuyến cáo không để banner/popup che nội dung chính ngay khi người dùng vừa vào trang trên Mobile.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing" target="_blank" rel="noopener">Google Search Central — Mobile-first Indexing Best Practices ↗</a><span class="ref-note">Google đánh giá trải nghiệm và nội dung ưu tiên trên bản Mobile trước — yếu tố cản trở trên Mobile tác động trực tiếp đến toàn trang.</span></li></ul></div></details>
-          </div>          <div class="nt-card nt-p1" id="new-v2" data-nttags="p1 visual">
+            <ul class="vs-bullets nt-bullets">
+              <li><b>Là lỗi gì:</b> Trên Mobile 390×844, banner <i>XEM ĐỘ TƯƠNG THÍCH VỚI AI</i> (>100px) chen giữa bộ lọc và <code>&lt;h1&gt;</code>, đẩy <code>&lt;h1&gt;</code> xuống <code>y=330px</code>, đẩy Job Card 1 xuống <code>y=446px</code> (>52% màn đầu) và popup Web Push tiếng Anh sai chính tả (<code>"lastest"</code>) che nút <i>Ứng tuyển ngay</i>. Desktop chồng 4 lớp nổi góc dưới phải.</li>
+              <li><b>Nguyên nhân phát sinh:</b> Marketing/Product gắn thêm banner AI Matching và thông báo Web Push mới nhưng không test trên màn hình Mobile 390px và chưa có giới hạn số lớp widget nổi hiển thị cùng lúc.</li>
+              <li><b>Ảnh hưởng:</b> Tăng mạnh <i>Cost of retrieval</i> trên Mobile (tệp chiếm đa số ứng viên tìm việc), đánh trực tiếp vào <b>40% KPI Lượt ứng tuyển thành công</b> và chạm ngưỡng <i>Intrusive Interstitials</i> của Google.</li>
+              <li><b>Action xử lý &amp; DoD:</b> Dời banner AI Matching xuống sau Job Card thứ 2–3 trên Mobile; tắt hoặc hoãn hiển thị popup Web Push (sửa lỗi <code>"lastest" → "latest"</code> hoặc đổi sang tiếng Việt); gộp 4 lớp nổi góc phải Desktop còn tối đa 1 nút gọn. <b>DoD:</b> Mobile 390px chưa cuộn thấy rõ <code>&lt;h1&gt;</code> + ≥ 1 Job Card kèm CTA không bị che.</li>
+            </ul>
+            <div class="nt-url-line"><b>URL bị lỗi:</b><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code> <span class="eu-note">(mở Mobile 390px &amp; Desktop 1440px)</span></li></ul></div>
+            <div class="fig-grid fig2" style="margin:10px 0 6px"><figure class="fig-card"><img src="assets/vs-jl-20261229/20261229_vs-jl-02-atf-mobile_390x844.png" alt="Mobile 390px: Banner AI đẩy H1 xuống y=330px + popup Push &#x27;lastest&#x27; che nút Ứng tuyển." loading="lazy"><figcaption>Mobile 390px: Banner AI đẩy H1 xuống y=330px + popup Push &#x27;lastest&#x27; che nút Ứng tuyển.</figcaption></figure><figure class="fig-card"><img src="assets/vs-jl-20261229/20261229_vs-jl-01a-header-atf_desktop.png" alt="Desktop 1440px: 4 lớp nổi chồng góc dưới phải che cột phụ &amp; nút Allow." loading="lazy"><figcaption>Desktop 1440px: 4 lớp nổi chồng góc dưới phải che cột phụ &amp; nút Allow.</figcaption></figure></div>
+            <details class="nt-refs"><summary><span>Tài liệu chính thức Google / Nguồn trust cao (2 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/appearance/page-experience" target="_blank" rel="noopener">Google Search Central — Page Experience &amp; Avoiding Intrusive Interstitials ↗</a><span class="ref-note">Google khuyến cáo không để banner/popup che nội dung chính ngay khi người dùng vừa vào trang trên Mobile.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing" target="_blank" rel="noopener">Google Search Central — Mobile-first Indexing Best Practices ↗</a><span class="ref-note">Google đánh giá trải nghiệm và nội dung ưu tiên trên bản Mobile trước — yếu tố cản trở trên Mobile tác động trực tiếp đến toàn trang.</span></li></ul></div></details>
+          </div>          <div class="nt-card" id="new-v2" data-nttags="p1 visual">
             <div class="nt-head">
               <div class="nt-title-blk">
                 <span class="code-badge">NEW-V2</span>
-                <span class="tag p1">P1 · Giá trị cao</span>
+                <span class="tag p1">P1</span>
                 <span class="nt-title">Tạo mới 3 nâng cấp đầu trang &amp; Job Card: tách bậc H1 (28–30px) vs Job title (16–17px) · dòng tóm tắt 400 ký tự dưới H1 · 3 nhãn so nhanh trên Card</span>
               </div>
-              <span class="nt-pic">👤 Product + Dev Frontend</span>
+              <span class="nt-pic">Product + Dev Frontend</span>
             </div>
-            <div class="nt-grid">
-              <div class="nt-box nb-what"><span class="nt-box-lbl">❌ Là lỗi gì?</span>Cỡ chữ <code>&lt;h1&gt;</code> <code>22px</code> chỉ hơn Job title <code>19px</code> đúng 3px (thiếu tách bậc); sau <code>&lt;h1&gt;</code> bị thanh Sắp xếp chen (thiếu câu mở); 50% tin trang 1 ghi <code>"$ Cạnh tranh"</code> và 3 tag đáy lặp tên ngành thay vì thông số so sánh.</div>
-              <div class="nt-box nb-cause"><span class="nt-box-lbl">🔎 Nguyên nhân phát sinh</span>Template Job Card cũ chưa thiết kế theo khuôn <i>Information Card 5 phần</i> và chưa có dòng tóm tắt khoảng lương VietnamSalary tự động ngay đầu trang (<code>#17</code> trước đây chỉ xử lý code HTML/SVG, chưa có phần UX này).</div>
-              <div class="nt-box nb-impact"><span class="nt-box-lbl">📉 Ảnh hưởng gì?</span>Người dùng khó quét nhanh 50 tin và không so được thu nhập ngay trên thẻ (yếu <i>Commercialization</i>); thiếu đoạn mở giàu dữ kiện trong 400 ký tự đầu ngay dưới H1 (<code>B-08</code>).</div>
-              <div class="nt-box nb-action"><span class="nt-box-lbl">✅ Action xử lý &amp; Nghiệm thu (DoD)</span>Desktop tăng <code>&lt;h1&gt;</code> <code>22 → 28–30px</code> (bold) &amp; hạ Job title <code>&lt;h3&gt;</code> <code>19 → 16–17px</code> (Mobile <code>22–24px</code> vs <code>15–16px</code>); thêm 1 dòng tóm tắt dưới H1 (<i>"Đang có {job_count} tin · Lương phổ biến X–Y triệu/tháng — VietnamSalary"</i>); đổi 3 tag đáy thành <code>Kinh nghiệm · Cấp bậc · Hình thức</code>.</div>
-            </div>
-            <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(H1 22px vs Job 19px · 50% &#x27;$ Cạnh tranh&#x27;)</span></li></ul></div>
-            <details class="nt-refs"><summary><span>📚 Tài liệu chính thức Google / Nguồn trust cao (1 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://www.w3.org/WAI/WCAG21/Techniques/css/C27" target="_blank" rel="noopener">W3C WCAG 2.1 — Visual Hierarchy &amp; Headings ↗</a><span class="ref-note">Cấp bậc hiển thị thị giác cần khớp phân cấp nội dung để cả người dùng lẫn máy dễ tách biệt tiêu đề trang và danh sách mục con.</span></li></ul></div></details>
-          </div>          <div class="nt-card nt-p1" id="new-v3" data-nttags="p1 visual">
+            <ul class="vs-bullets nt-bullets">
+              <li><b>Là lỗi gì:</b> Cỡ chữ <code>&lt;h1&gt;</code> <code>22px</code> chỉ hơn Job title <code>19px</code> đúng 3px (thiếu tách bậc); sau <code>&lt;h1&gt;</code> bị thanh Sắp xếp chen (thiếu câu mở); 50% tin trang 1 ghi <code>"$ Cạnh tranh"</code> và 3 tag đáy lặp tên ngành thay vì thông số so sánh.</li>
+              <li><b>Nguyên nhân phát sinh:</b> Template Job Card cũ chưa thiết kế theo khuôn <i>Information Card 5 phần</i> và chưa có dòng tóm tắt khoảng lương VietnamSalary tự động ngay đầu trang (<code>#17</code> trước đây chỉ xử lý code HTML/SVG, chưa có phần UX này).</li>
+              <li><b>Ảnh hưởng:</b> Người dùng khó quét nhanh 50 tin và không so được thu nhập ngay trên thẻ (yếu <i>Commercialization</i>); thiếu đoạn mở giàu dữ kiện trong 400 ký tự đầu ngay dưới H1 (<code>B-08</code>).</li>
+              <li><b>Action xử lý &amp; DoD:</b> Desktop tăng <code>&lt;h1&gt;</code> <code>22 → 28–30px</code> (bold) &amp; hạ Job title <code>&lt;h3&gt;</code> <code>19 → 16–17px</code> (Mobile <code>22–24px</code> vs <code>15–16px</code>); thêm 1 dòng tóm tắt dưới H1 (<i>"Đang có {job_count} tin · Lương phổ biến X–Y triệu/tháng — VietnamSalary"</i>); đổi 3 tag đáy thành <code>Kinh nghiệm · Cấp bậc · Hình thức</code>.</li>
+            </ul>
+            <div class="nt-url-line"><b>URL bị lỗi:</b><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code> <span class="eu-note">(H1 22px vs Job 19px · 50% &#x27;$ Cạnh tranh&#x27;)</span></li></ul></div>
+            <div class="fig-grid" style="margin:10px 0 6px"><figure class="fig-card"><img src="assets/vs-jl-20261229/20261229_vs-jl-03a-jobcard-grid_desktop.png" alt="Lưới Job Card live: 50% tin ghi &#x27;$ Cạnh tranh&#x27;, 3 tag đáy lặp tên ngành, H1 22px vs Job title 19px." loading="lazy"><figcaption>Lưới Job Card live: 50% tin ghi &#x27;$ Cạnh tranh&#x27;, 3 tag đáy lặp tên ngành, H1 22px vs Job title 19px.</figcaption></figure></div>
+            <details class="nt-refs"><summary><span>Tài liệu chính thức Google / Nguồn trust cao (1 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://www.w3.org/WAI/WCAG21/Techniques/css/C27" target="_blank" rel="noopener">W3C WCAG 2.1 — Visual Hierarchy &amp; Headings ↗</a><span class="ref-note">Cấp bậc hiển thị thị giác cần khớp phân cấp nội dung để cả người dùng lẫn máy dễ tách biệt tiêu đề trang và danh sách mục con.</span></li></ul></div></details>
+          </div>          <div class="nt-card" id="new-v3" data-nttags="p1 visual">
             <div class="nt-head">
               <div class="nt-title-blk">
                 <span class="code-badge">NEW-V3</span>
-                <span class="tag p1">P1 · Giá trị cao</span>
+                <span class="tag p1">P1</span>
                 <span class="nt-title">Sửa hiển thị bảng lương SEO Footer: bỏ lớp fade cắt ngang bảng · tách &lt;thead&gt; chuẩn · đủ đơn vị/nguồn tại bảng · sửa bug &#x27;tháng tháng&#x27;</span>
               </div>
-              <span class="nt-pic">👤 Dev Frontend (ghép sprint #31)</span>
+              <span class="nt-pic">Dev Frontend (ghép sprint #31)</span>
             </div>
-            <div class="nt-grid">
-              <div class="nt-box nb-what"><span class="nt-box-lbl">❌ Là lỗi gì?</span>Bảng mức lương trong khối SEO Footer bị lớp gradient fade mờ cắt ngang ngay trước nút <i>Xem thêm</i>; HTML có <code>0 &lt;thead&gt;</code>; thiếu đơn vị <code>/tháng</code>, <code>Gross/Net</code> và nguồn tại bảng; dính lỗi lặp chữ <code>"trong tháng tháng 12/2026"</code>.</div>
-              <div class="nt-box nb-cause"><span class="nt-box-lbl">🔎 Nguyên nhân phát sinh</span>CSS cắt chiều cao cố định (<code>max-height</code>) + lớp mờ đè đúng giữa bảng; trình soạn thảo xuất bảng không tách <code>&lt;thead&gt;</code>; template ghép cứng chữ <code>"tháng "</code> trước biến <code>{updated_month}</code> (bổ sung cho <code>#31</code> Dynamic Footer SEO).</div>
-              <div class="nt-box nb-impact"><span class="nt-box-lbl">📉 Ảnh hưởng gì?</span>Gãy trụ <i>Visualization</i> &amp; <i>Verbalization</i>, làm giảm độ tin cậy số liệu lương với ứng viên và khiến Google/AI khó tách đúng hàng tiêu đề bảng để trích xuất.</div>
-              <div class="nt-box nb-action"><span class="nt-box-lbl">✅ Action xử lý &amp; Nghiệm thu (DoD)</span>Hiển thị trọn bảng đầu tiên không bị fade cắt (chỉ thu gọn phần văn bản dài bên dưới); tách hàng đầu thành <code>&lt;thead&gt;&lt;tr&gt;&lt;th&gt;</code>; bổ sung <code>/tháng · Gross/Net · Nguồn VietnamSalary</code> ngay tại bảng; sửa bug ghép biến <code>"tháng tháng"</code>.</div>
-            </div>
-            <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(bảng lương bị fade · 0 &lt;thead&gt; · &#x27;tháng tháng&#x27;)</span></li></ul></div>
+            <ul class="vs-bullets nt-bullets">
+              <li><b>Là lỗi gì:</b> Bảng mức lương trong khối SEO Footer bị lớp gradient fade mờ cắt ngang ngay trước nút <i>Xem thêm</i>; HTML có <code>0 &lt;thead&gt;</code>; thiếu đơn vị <code>/tháng</code>, <code>Gross/Net</code> và nguồn tại bảng; dính lỗi lặp chữ <code>"trong tháng tháng 12/2026"</code>.</li>
+              <li><b>Nguyên nhân phát sinh:</b> CSS cắt chiều cao cố định (<code>max-height</code>) + lớp mờ đè đúng giữa bảng; trình soạn thảo xuất bảng không tách <code>&lt;thead&gt;</code>; template ghép cứng chữ <code>"tháng "</code> trước biến <code>{updated_month}</code> (bổ sung cho <code>#31</code> Dynamic Footer SEO).</li>
+              <li><b>Ảnh hưởng:</b> Gãy trụ <i>Visualization</i> &amp; <i>Verbalization</i>, làm giảm độ tin cậy số liệu lương với ứng viên và khiến Google/AI khó tách đúng hàng tiêu đề bảng để trích xuất.</li>
+              <li><b>Action xử lý &amp; DoD:</b> Hiển thị trọn bảng đầu tiên không bị fade cắt (chỉ thu gọn phần văn bản dài bên dưới); tách hàng đầu thành <code>&lt;thead&gt;&lt;tr&gt;&lt;th&gt;</code>; bổ sung <code>/tháng · Gross/Net · Nguồn VietnamSalary</code> ngay tại bảng; sửa bug ghép biến <code>"tháng tháng"</code>.</li>
+            </ul>
+            <div class="nt-url-line"><b>URL bị lỗi:</b><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code> <span class="eu-note">(bảng lương bị fade · 0 &lt;thead&gt; · &#x27;tháng tháng&#x27;)</span></li></ul></div>
+            <div class="fig-grid fig2" style="margin:10px 0 6px"><figure class="fig-card"><img src="assets/vs-jl-20261229/20261229_vs-jl-04a-salary-table-seo-footer_desktop.png" alt="Live site: Bảng lương SEO Footer bị lớp fade mờ cắt ngang ngay trước nút Xem thêm." loading="lazy"><figcaption>Live site: Bảng lương SEO Footer bị lớp fade mờ cắt ngang ngay trước nút Xem thêm.</figcaption></figure><figure class="fig-card"><img src="assets/vs-jl-20261229/20261229_vs-jl-04b-salary-table-no-thead_viewsource.png" alt="View-source: 0 thẻ &lt;thead&gt; và lỗi lặp biến &#x27;tháng tháng 12/2026&#x27;." loading="lazy"><figcaption>View-source: 0 thẻ &lt;thead&gt; và lỗi lặp biến &#x27;tháng tháng 12/2026&#x27;.</figcaption></figure></div>
             
-          </div>          <div class="nt-card nt-p1" id="new-v4" data-nttags="p1 visual">
+          </div>          <div class="nt-card" id="new-v4" data-nttags="p1 visual">
             <div class="nt-head">
               <div class="nt-title-blk">
                 <span class="code-badge">NEW-V4</span>
-                <span class="tag p1">P1 · Giá trị cao</span>
+                <span class="tag p1">P1</span>
                 <span class="nt-title">Lọc động Cột phải &#x27;Việc làm được tìm kiếm nhiều nhất&#x27; theo đúng Ngành/Tỉnh của trang đang mở</span>
               </div>
-              <span class="nt-pic">👤 Dev Backend</span>
+              <span class="nt-pic">Dev Backend</span>
             </div>
-            <div class="nt-grid">
-              <div class="nt-box nb-what"><span class="nt-box-lbl">❌ Là lỗi gì?</span>Trên trang <i>Kế toán / Kiểm toán TP.HCM</i>, cột phải <i>"Việc làm được tìm kiếm nhiều nhất"</i> hiển thị <b>9/10 từ khóa trái ngành</b> (<i>Online, Sales Executive, Logistics, Tiếng Trung, Marketing, Purchasing…</i>).</div>
-              <div class="nt-box nb-cause"><span class="nt-box-lbl">🔎 Nguyên nhân phát sinh</span>Widget cột phải đang lấy danh sách top search chung toàn site thay vì truyền tham số <code>industry_id</code> / <code>location_id</code> của trang đang mở (Đề xuất IL 29/12 mới xử lý 6 box chân trang, chưa gồm widget cột phải này).</div>
-              <div class="nt-box nb-impact"><span class="nt-box-lbl">📉 Ảnh hưởng gì?</span>Vi phạm nặng trụ <i>Contextualization</i>, làm loãng tín hiệu chủ đề trang đích và phân tán dòng click / PageRank nội bộ sang các từ khóa lệch ngành.</div>
-              <div class="nt-box nb-action"><span class="nt-box-lbl">✅ Action xử lý &amp; Nghiệm thu (DoD)</span>Query động cột phải theo đúng ngành/tỉnh hiện tại (tối thiểu ≥ 80% link cùng chủ đề). <b>DoD:</b> Trang Kế toán TP.HCM hiển thị ≥ 8/10 link thuộc cụm Kế toán – Kiểm toán – Tài chính – TP.HCM.</div>
-            </div>
-            <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(9/10 từ khóa cột phải lệch ngành)</span></li></ul></div>
+            <ul class="vs-bullets nt-bullets">
+              <li><b>Là lỗi gì:</b> Trên trang <i>Kế toán / Kiểm toán TP.HCM</i>, cột phải <i>"Việc làm được tìm kiếm nhiều nhất"</i> hiển thị <b>9/10 từ khóa trái ngành</b> (<i>Online, Sales Executive, Logistics, Tiếng Trung, Marketing, Purchasing…</i>).</li>
+              <li><b>Nguyên nhân phát sinh:</b> Widget cột phải đang lấy danh sách top search chung toàn site thay vì truyền tham số <code>industry_id</code> / <code>location_id</code> của trang đang mở (Đề xuất IL 29/12 mới xử lý 6 box chân trang, chưa gồm widget cột phải này).</li>
+              <li><b>Ảnh hưởng:</b> Vi phạm nặng trụ <i>Contextualization</i>, làm loãng tín hiệu chủ đề trang đích và phân tán dòng click / PageRank nội bộ sang các từ khóa lệch ngành.</li>
+              <li><b>Action xử lý &amp; DoD:</b> Query động cột phải theo đúng ngành/tỉnh hiện tại (tối thiểu ≥ 80% link cùng chủ đề). <b>DoD:</b> Trang Kế toán TP.HCM hiển thị ≥ 8/10 link thuộc cụm Kế toán – Kiểm toán – Tài chính – TP.HCM.</li>
+            </ul>
+            <div class="nt-url-line"><b>URL bị lỗi:</b><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code> <span class="eu-note">(9/10 từ khóa cột phải lệch ngành)</span></li></ul></div>
+            <div class="fig-grid" style="margin:10px 0 6px"><figure class="fig-card"><img src="assets/vs-jl-20261229/20261229_vs-jl-06a-contextual-bridge_desktop.png" alt="Cột phải trang Kế toán TP.HCM: 9/10 từ khóa trái ngành (Sales, Logistics, Tiếng Trung...)." loading="lazy"><figcaption>Cột phải trang Kế toán TP.HCM: 9/10 từ khóa trái ngành (Sales, Logistics, Tiếng Trung...).</figcaption></figure></div>
             
           </div>
         </div>
@@ -5275,57 +5272,60 @@
           <span class="sec-pill">2 P0 · 1 P1</span>
         </div>
         <div class="section-body">
-          <div class="nt-card nt-p0" id="new-t1" data-nttags="p0 technical">
+          <div class="nt-card" id="new-t1" data-nttags="p0 technical">
             <div class="nt-head">
               <div class="nt-title-blk">
                 <span class="code-badge">NEW-T1</span>
-                <span class="tag p0">P0 · Làm ngay</span>
+                <span class="tag p0">P0</span>
                 <span class="nt-title">Bỏ &lt;Suspense&gt; Streaming (S:0) ở khối H1 + 50 Job Card &amp; vá 2 bug phân trang SSR</span>
               </div>
-              <span class="nt-pic">👤 Dev Next.js (1–2 ngày công)</span>
+              <span class="nt-pic">Dev Next.js (1–2 ngày công)</span>
             </div>
-            <div class="nt-grid">
-              <div class="nt-box nb-what"><span class="nt-box-lbl">❌ Là lỗi gì?</span>Tắt JavaScript chỉ còn <b>44 khung xám Skeleton (0/50 Job Card thật)</b>; <b>102/102 trang JL trùng 2 thẻ <code>&lt;h1&gt;</code></b>; <b>DOM bị đảo ngược</b> (SEO Footer 57 KB đứng trước 50 tin ở byte 773 KB); cộng 2 bug còn sót sau <code>#4</code>: <code>href</code> phân trang SSR trỏ nhầm <code>tat-ca-viec-lam-trang-2-vi.html</code> và trang 2 đặt <code>canonical</code> về Trang 1.</div>
-              <div class="nt-box nb-cause"><span class="nt-box-lbl">🔎 Nguyên nhân phát sinh</span>Server Next.js <b>đã render sẵn 50 Job Card trong HTML đầu tiên</b>, nhưng Dev đang bọc khối danh sách tin bằng <code>&lt;Suspense fallback={SearchJobResultLoading}&gt;</code> (React Streaming SSR) → Next.js xuất Skeleton + H1 tạm ở đầu trang và nhốt 50 tin thật vào <code>&lt;div hidden id="S:0"&gt;</code> ở cuối file để JS tráo sau. (<code>#1</code> Đợt 1 mới giảm dung lượng 4,1 MB → 1 MB, chưa xử lý lỗi gốc này.)</div>
-              <div class="nt-box nb-impact"><span class="nt-box-lbl">📉 Ảnh hưởng gì?</span>(1) Googlebot buộc phải xếp trang vào hàng đợi Render JS (Sóng 2 WRS) → chậm ăn tin mới; (2) <b>AI Crawlers (OAI · GPT · Perplexity · Claude) không chạy JS → mù 50 tin sống</b>; (3) chuỗi JSON <code>__next_f</code> 681 KB đẩy HTML lên 1,01 MB (nguy cơ chạm mốc 2 MB chưa nén); (4) phân trang sai canonical chặn index tin từ trang 2+.</div>
-              <div class="nt-box nb-action"><span class="nt-box-lbl">✅ Action xử lý &amp; Nghiệm thu (DoD)</span><code>await</code> trực tiếp dữ liệu 50 tin trong Server Component (bỏ <code>&lt;Suspense&gt;</code> streaming ở khối H1 + 50 Job Card — giữ nguyên 100% JS cho bộ lọc/sort/apply); sửa <code>href</code> phân trang SSR khớp slug trang hiện tại &amp; đặt <b>self-canonical</b> cho trang 2+. <b>DoD:</b> Tắt JS thấy 50/50 tin · <code>count(&lt;h1&gt;)=1</code> · <code>SearchJobResultLoading=0</code> · DOM Order khớp Visual.</div>
-            </div>
-            <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(S:0 · 2 H1 · tắt JS 0/50 tin)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-trang-2-vi.html</code><span class="eu-note">(canonical sai về Trang 1)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/dong-nai-l61-vi.html</code><span class="eu-note">(cùng lỗi SSR S:0)</span></li></ul></div>
-            <details class="nt-refs"><summary><span>📚 Tài liệu chính thức Google / Nguồn trust cao (6 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" target="_blank" rel="noopener">Google Search Central — JavaScript SEO Basics ↗</a><span class="ref-note">Google xử lý JS qua 3 bước tách rời (Crawling → Render Queue → Indexing); nội dung chờ JS tráo từ &lt;div hidden&gt; không được thấy ở Sóng 1.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/googlebot" target="_blank" rel="noopener">Google Search Central — Googlebot 2 MB Uncompressed Limit ↗</a><span class="ref-note">Googlebot Search chỉ lấy 2 MB đầu chưa nén (không tính gzip); phần đuôi vượt 2 MB bị cắt im lặng — payload __next_f đang chiếm 66% HTML JL.</span></li><li><a href="https://vercel.com/blog/the-rise-of-the-ai-crawler" target="_blank" rel="noopener">Vercel &amp; MERJ — The Rise of the AI Crawler ↗</a><span class="ref-note">Nghiên cứu log của chính cha đẻ Next.js (Vercel) xác nhận OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot KHÔNG chạy JavaScript — chỉ đọc Raw HTML.</span></li><li><a href="https://nextjs.org/docs/app/api-reference/config/next-config-js/htmlLimitedBots" target="_blank" rel="noopener">Next.js Official Docs — htmlLimitedBots (Blocking SSR vs Streaming Suspense) ↗</a><span class="ref-note">Chính Next.js xác nhận Streaming &lt;Suspense&gt; làm các bot chỉ đọc HTML bị hụt dữ liệu stream sau, nên phải dùng chế độ blocking SSR (await xong mới trả HTML).</span></li><li><a href="https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading" target="_blank" rel="noopener">Google Search Central — Pagination Best Practices (Self-Canonical) ↗</a><span class="ref-note">Google quy định KHÔNG đặt canonical trang 2+ về trang 1 — mỗi trang phân trang phải self-canonical và dùng &lt;a href&gt; trỏ đúng slug trang tiếp theo.</span></li><li><a href="https://www.w3.org/WAI/WCAG21/Techniques/css/C27" target="_blank" rel="noopener">W3C WCAG 2.1 — Technique C27 (DOM Order = Visual Order) ↗</a><span class="ref-note">Thứ tự mã nguồn DOM cần khớp thứ tự hiển thị trực quan; bỏ nhịp vẽ 44 Skeleton rồi tráo lại cũng giảm rung khung CLS/LCP trên Mobile.</span></li></ul></div></details>
-          </div>          <div class="nt-card nt-p0" id="new-t2" data-nttags="p0 technical">
+            <ul class="vs-bullets nt-bullets">
+              <li><b>Là lỗi gì:</b> Tắt JavaScript chỉ còn <b>44 khung xám Skeleton (0/50 Job Card thật)</b>; <b>102/102 trang JL trùng 2 thẻ <code>&lt;h1&gt;</code></b>; <b>DOM bị đảo ngược</b> (SEO Footer 57 KB đứng trước 50 tin ở byte 773 KB); cộng 2 bug còn sót sau <code>#4</code>: <code>href</code> phân trang SSR trỏ nhầm <code>tat-ca-viec-lam-trang-2-vi.html</code> và trang 2 đặt <code>canonical</code> về Trang 1.</li>
+              <li><b>Nguyên nhân phát sinh:</b> Server Next.js <b>đã render sẵn 50 Job Card trong HTML đầu tiên</b>, nhưng Dev đang bọc khối danh sách tin bằng <code>&lt;Suspense fallback={SearchJobResultLoading}&gt;</code> (React Streaming SSR) → Next.js xuất Skeleton + H1 tạm ở đầu trang và nhốt 50 tin thật vào <code>&lt;div hidden id="S:0"&gt;</code> ở cuối file để JS tráo sau. (<code>#1</code> Đợt 1 mới giảm dung lượng 4,1 MB → 1 MB, chưa xử lý lỗi gốc này.)</li>
+              <li><b>Ảnh hưởng:</b> (1) Googlebot buộc phải xếp trang vào hàng đợi Render JS (Sóng 2 WRS) → chậm ăn tin mới; (2) <b>AI Crawlers (OAI · GPT · Perplexity · Claude) không chạy JS → mù 50 tin sống</b>; (3) chuỗi JSON <code>__next_f</code> 681 KB đẩy HTML lên 1,01 MB (nguy cơ chạm mốc 2 MB chưa nén); (4) phân trang sai canonical chặn index tin từ trang 2+.</li>
+              <li><b>Action xử lý &amp; DoD:</b> <code>await</code> trực tiếp dữ liệu 50 tin trong Server Component (bỏ <code>&lt;Suspense&gt;</code> streaming ở khối H1 + 50 Job Card — giữ nguyên 100% JS cho bộ lọc/sort/apply); sửa <code>href</code> phân trang SSR khớp slug trang hiện tại &amp; đặt <b>self-canonical</b> cho trang 2+. <b>DoD:</b> Tắt JS thấy 50/50 tin · <code>count(&lt;h1&gt;)=1</code> · <code>SearchJobResultLoading=0</code> · DOM Order khớp Visual.</li>
+            </ul>
+            <div class="nt-url-line"><b>URL bị lỗi:</b><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code> <span class="eu-note">(S:0 · 2 H1 · tắt JS 0/50 tin)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-trang-2-vi.html</code> <span class="eu-note">(canonical sai về Trang 1)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/dong-nai-l61-vi.html</code> <span class="eu-note">(cùng lỗi SSR S:0)</span></li></ul></div>
+            <div class="fig-grid fig2" style="margin:10px 0 6px"><figure class="fig-card"><img src="assets/vs-jl-20261229/20261229_vs-jl-07a-dup-h1-skeleton_viewsource.png" alt="View-source: 2 thẻ &lt;h1&gt; trùng, 136 node Skeleton và 50 tin thật bị nhốt trong &lt;div hidden id=&#x27;S:0&#x27;&gt;." loading="lazy"><figcaption>View-source: 2 thẻ &lt;h1&gt; trùng, 136 node Skeleton và 50 tin thật bị nhốt trong &lt;div hidden id=&#x27;S:0&#x27;&gt;.</figcaption></figure><figure class="fig-card"><img src="assets/vs-jl-20261229/20261229_vs-jl-07b-js-off-parity_desktop.png" alt="Tắt JavaScript trên Chrome: 0/50 Job Card hiển thị, màn hình chỉ còn 44 khung xám Skeleton." loading="lazy"><figcaption>Tắt JavaScript trên Chrome: 0/50 Job Card hiển thị, màn hình chỉ còn 44 khung xám Skeleton.</figcaption></figure></div>
+            <details class="nt-refs"><summary><span>Tài liệu chính thức Google / Nguồn trust cao (6 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics" target="_blank" rel="noopener">Google Search Central — JavaScript SEO Basics ↗</a><span class="ref-note">Google xử lý JS qua 3 bước tách rời (Crawling → Render Queue → Indexing); nội dung chờ JS tráo từ &lt;div hidden&gt; không được thấy ở Sóng 1.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/googlebot" target="_blank" rel="noopener">Google Search Central — Googlebot 2 MB Uncompressed Limit ↗</a><span class="ref-note">Googlebot Search chỉ lấy 2 MB đầu chưa nén (không tính gzip); phần đuôi vượt 2 MB bị cắt im lặng — payload __next_f đang chiếm 66% HTML JL.</span></li><li><a href="https://vercel.com/blog/the-rise-of-the-ai-crawler" target="_blank" rel="noopener">Vercel &amp; MERJ — The Rise of the AI Crawler ↗</a><span class="ref-note">Nghiên cứu log của chính cha đẻ Next.js (Vercel) xác nhận OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot KHÔNG chạy JavaScript — chỉ đọc Raw HTML.</span></li><li><a href="https://nextjs.org/docs/app/api-reference/config/next-config-js/htmlLimitedBots" target="_blank" rel="noopener">Next.js Official Docs — htmlLimitedBots (Blocking SSR vs Streaming Suspense) ↗</a><span class="ref-note">Chính Next.js xác nhận Streaming &lt;Suspense&gt; làm các bot chỉ đọc HTML bị hụt dữ liệu stream sau, nên phải dùng chế độ blocking SSR (await xong mới trả HTML).</span></li><li><a href="https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading" target="_blank" rel="noopener">Google Search Central — Pagination Best Practices (Self-Canonical) ↗</a><span class="ref-note">Google quy định KHÔNG đặt canonical trang 2+ về trang 1 — mỗi trang phân trang phải self-canonical và dùng &lt;a href&gt; trỏ đúng slug trang tiếp theo.</span></li><li><a href="https://www.w3.org/WAI/WCAG21/Techniques/css/C27" target="_blank" rel="noopener">W3C WCAG 2.1 — Technique C27 (DOM Order = Visual Order) ↗</a><span class="ref-note">Thứ tự mã nguồn DOM cần khớp thứ tự hiển thị trực quan; bỏ nhịp vẽ 44 Skeleton rồi tráo lại cũng giảm rung khung CLS/LCP trên Mobile.</span></li></ul></div></details>
+          </div>          <div class="nt-card" id="new-t2" data-nttags="p0 technical">
             <div class="nt-head">
               <div class="nt-title-blk">
                 <span class="code-badge">NEW-T2</span>
-                <span class="tag p0">P0 · Làm ngay</span>
+                <span class="tag p0">P0</span>
                 <span class="nt-title">Vá Soft 404 toàn site trả HTTP 200 (680 KB) + Redirect /sitemap.xml (404) + Sửa 66 thẻ &lt;a&gt; rỗng href</span>
               </div>
-              <span class="nt-pic">👤 Dev Backend + Frontend</span>
+              <span class="nt-pic">Dev Backend + Frontend</span>
             </div>
-            <div class="nt-grid">
-              <div class="nt-box nb-what"><span class="nt-box-lbl">❌ Là lỗi gì?</span>URL không tồn tại trả <b>HTTP 200 (680 KB HTML)</b> + <code>noindex</code> + <code>canonical='/'</code> (Soft 404); đường dẫn gốc <code>/sitemap.xml</code> trả <b>HTTP 404 (726 KB HTML)</b>; <b>225 trang toàn site có ≥ 20 thẻ <code>&lt;a&gt;</code> thiếu/rỗng <code>href</code></b> (trang JL mẫu 66/320 thẻ).</div>
-              <div class="nt-box nb-cause"><span class="nt-box-lbl">🔎 Nguyên nhân phát sinh</span>Catch-all route Next.js không gọi <code>notFound()</code> trả mã 404 thật; khi dời sitemap sang <code>/sitemap/sitemap.xml</code> chưa gắn 301 ở đường dẫn gốc; Frontend dùng thẻ <code>&lt;a&gt;</code> rỗng <code>href</code> thay cho <code>&lt;button&gt;</code> ở các nút UI/dropdown. (Mới phát hiện trong Crawl-First 22/12, chưa có trong Đợt 2 ngày 15/12.)</div>
-              <div class="nt-box nb-impact"><span class="nt-box-lbl">📉 Ảnh hưởng gì?</span>Đốt crawl budget lớn cho các URL không tồn tại (680 KB/request), gây cảnh báo Soft 404 trong GSC và tạo hàng chục nghìn Uncrawlable Links cản trở bot đi sâu vào các trang đích.</div>
-              <div class="nt-box nb-action"><span class="nt-box-lbl">✅ Action xử lý &amp; Nghiệm thu (DoD)</span>Trả đúng HTTP <code>404</code> (hoặc <code>410</code>) với HTML gọn cho URL không tồn tại; <code>301</code> <code>/sitemap.xml → /sitemap/sitemap.xml</code>; đổi thẻ <code>&lt;a&gt;</code> không có đích điều hướng sang <code>&lt;button&gt;</code> hoặc gắn đủ <code>href</code> chuẩn.</div>
-            </div>
-            <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/crv-audit-nonexistent-page-404-check</code><span class="eu-note">(Soft 404 trả HTTP 200 · 680 KB)</span></li><li><code class="raw-url">https://careerviet.vn/sitemap.xml</code><span class="eu-note">(HTTP 404 · 726 KB)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/nhan-vien-ban-hang-k-vi.html</code><span class="eu-note">(nhiều thẻ &lt;a&gt; rỗng href)</span></li></ul></div>
-            <details class="nt-refs"><summary><span>📚 Tài liệu chính thức Google / Nguồn trust cao (3 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/crawling-indexing/http-network-errors" target="_blank" rel="noopener">Google Search Central — HTTP Status Codes &amp; Soft 404 Errors ↗</a><span class="ref-note">URL không tồn tại phải trả mã HTTP 404/410 thật để Googlebot ngừng tốn ngân sách crawl lại.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener">Google Search Central — Make Links Crawlable (&lt;a href&gt;) ↗</a><span class="ref-note">Google chỉ crawl link là thẻ &lt;a&gt; có thuộc tính href hợp lệ; thẻ &lt;a&gt; rỗng hoặc gắn onClick không được tính là liên kết crawl được.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" target="_blank" rel="noopener">Google Search Central — Build &amp; Submit a Sitemap ↗</a><span class="ref-note">Giữ đường dẫn sitemap sạch, trả HTTP 200 trực tiếp và không để đường dẫn cũ trả 404 HTML nặng.</span></li></ul></div></details>
-          </div>          <div class="nt-card nt-p1" id="new-t3" data-nttags="p1 technical">
+            <ul class="vs-bullets nt-bullets">
+              <li><b>Là lỗi gì:</b> URL không tồn tại trả <b>HTTP 200 (680 KB HTML)</b> + <code>noindex</code> + <code>canonical='/'</code> (Soft 404); đường dẫn gốc <code>/sitemap.xml</code> trả <b>HTTP 404 (726 KB HTML)</b>; <b>225 trang toàn site có ≥ 20 thẻ <code>&lt;a&gt;</code> thiếu/rỗng <code>href</code></b> (trang JL mẫu 66/320 thẻ).</li>
+              <li><b>Nguyên nhân phát sinh:</b> Catch-all route Next.js không gọi <code>notFound()</code> trả mã 404 thật; khi dời sitemap sang <code>/sitemap/sitemap.xml</code> chưa gắn 301 ở đường dẫn gốc; Frontend dùng thẻ <code>&lt;a&gt;</code> rỗng <code>href</code> thay cho <code>&lt;button&gt;</code> ở các nút UI/dropdown. (Mới phát hiện trong Crawl-First 22/12, chưa có trong Đợt 2 ngày 15/12.)</li>
+              <li><b>Ảnh hưởng:</b> Đốt crawl budget lớn cho các URL không tồn tại (680 KB/request), gây cảnh báo Soft 404 trong GSC và tạo hàng chục nghìn Uncrawlable Links cản trở bot đi sâu vào các trang đích.</li>
+              <li><b>Action xử lý &amp; DoD:</b> Trả đúng HTTP <code>404</code> (hoặc <code>410</code>) với HTML gọn cho URL không tồn tại; <code>301</code> <code>/sitemap.xml → /sitemap/sitemap.xml</code>; đổi thẻ <code>&lt;a&gt;</code> không có đích điều hướng sang <code>&lt;button&gt;</code> hoặc gắn đủ <code>href</code> chuẩn.</li>
+            </ul>
+            <div class="nt-url-line"><b>URL bị lỗi:</b><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/crv-audit-nonexistent-page-404-check</code> <span class="eu-note">(Soft 404 trả HTTP 200 · 680 KB)</span></li><li><code class="raw-url">https://careerviet.vn/sitemap.xml</code> <span class="eu-note">(HTTP 404 · 726 KB)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/nhan-vien-ban-hang-k-vi.html</code> <span class="eu-note">(nhiều thẻ &lt;a&gt; rỗng href)</span></li></ul></div>
+            <div class="fig-grid fig2" style="margin:10px 0 6px"><figure class="fig-card"><img src="assets/vs-jl-20261229/NEON-DISC-SOFT404-200.jpg" alt="Crawl 22/12: URL không tồn tại vẫn trả HTTP 200 (Soft 404 · 680 KB HTML)." loading="lazy"><figcaption>Crawl 22/12: URL không tồn tại vẫn trả HTTP 200 (Soft 404 · 680 KB HTML).</figcaption></figure><figure class="fig-card"><img src="assets/vs-jl-20261229/NEON-DISC-JL-EMPTY-HREF.jpg" alt="Crawl 22/12: Mật độ cao thẻ &lt;a&gt; rỗng href trên trang Job Listing (66/320 thẻ)." loading="lazy"><figcaption>Crawl 22/12: Mật độ cao thẻ &lt;a&gt; rỗng href trên trang Job Listing (66/320 thẻ).</figcaption></figure></div>
+            <details class="nt-refs"><summary><span>Tài liệu chính thức Google / Nguồn trust cao (3 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/crawling-indexing/http-network-errors" target="_blank" rel="noopener">Google Search Central — HTTP Status Codes &amp; Soft 404 Errors ↗</a><span class="ref-note">URL không tồn tại phải trả mã HTTP 404/410 thật để Googlebot ngừng tốn ngân sách crawl lại.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener">Google Search Central — Make Links Crawlable (&lt;a href&gt;) ↗</a><span class="ref-note">Google chỉ crawl link là thẻ &lt;a&gt; có thuộc tính href hợp lệ; thẻ &lt;a&gt; rỗng hoặc gắn onClick không được tính là liên kết crawl được.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" target="_blank" rel="noopener">Google Search Central — Build &amp; Submit a Sitemap ↗</a><span class="ref-note">Giữ đường dẫn sitemap sạch, trả HTTP 200 trực tiếp và không để đường dẫn cũ trả 404 HTML nặng.</span></li></ul></div></details>
+          </div>          <div class="nt-card" id="new-t3" data-nttags="p1 technical">
             <div class="nt-head">
               <div class="nt-title-blk">
                 <span class="code-badge">NEW-T3</span>
-                <span class="tag p1">P1 · Giá trị cao</span>
+                <span class="tag p1">P1</span>
                 <span class="nt-title">Tạo mới Schema WebApplication + BreadcrumbList cho 5 trang Công cụ KPI &amp; chuẩn hóa Entity Home (Organization + sameAs)</span>
               </div>
-              <span class="nt-pic">👤 Dev + SEO GTV</span>
+              <span class="nt-pic">Dev + SEO GTV</span>
             </div>
-            <div class="nt-grid">
-              <div class="nt-box nb-what"><span class="nt-box-lbl">❌ Là lỗi gì?</span><b>5 trang Công cụ nằm trong cụm 60% KPI Organic Pageview</b> (<i>Tính lương Gross–Net, Tính BHXH 1 lần…</i>) đang thiếu hoàn toàn Schema <code>WebApplication</code> &amp; <code>BreadcrumbList</code>; Schema <code>WebSite</code> toàn site mới khai báo 2 link <code>sameAs</code> (Facebook, LinkedIn), chưa khóa <code>Organization</code> Entity Home đồng bộ tên mới <i>CareerViet</i> thay tên cũ <i>CareerBuilder</i>.</div>
-              <div class="nt-box nb-cause"><span class="nt-box-lbl">🔎 Nguyên nhân phát sinh</span>Các đợt triển khai trước mới tập trung Schema <code>JobPosting</code> &amp; <code>BreadcrumbList</code> cho Job Listing/Job Detail, chưa phủ nhóm trang Công cụ và tầng Entity Home chuẩn GEO.</div>
-              <div class="nt-box nb-impact"><span class="nt-box-lbl">📉 Ảnh hưởng gì?</span>Bỏ lỡ rich snippet &amp; nhận diện cấu trúc cho nhóm trang Công cụ có traffic lớn; AI Search khó gộp trọn tín hiệu thương hiệu giữa tên cũ <i>CareerBuilder Vietnam</i> và tên mới <i>CareerViet</i>.</div>
-              <div class="nt-box nb-action"><span class="nt-box-lbl">✅ Action xử lý &amp; Nghiệm thu (DoD)</span>Cài đặt JSON-LD <code>WebApplication</code> + <code>BreadcrumbList</code> cho 5 trang Công cụ; hoàn thiện <code>Organization</code> + danh sách <code>sameAs</code> đầy đủ (Wikipedia, Wikidata, LinkedIn, Facebook, App Store, Google Play, báo chí lớn) tại Entity Home.</div>
-            </div>
-            <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/tinh-luong-gross-net</code><span class="eu-note">(thiếu WebApplication &amp; BreadcrumbList)</span></li><li><code class="raw-url">https://careerviet.vn/tinh-bao-hiem-xa-hoi-mot-lan</code><span class="eu-note">(thiếu WebApplication &amp; BreadcrumbList)</span></li><li><code class="raw-url">https://careerviet.vn/</code><span class="eu-note">(mới có 2 link sameAs)</span></li></ul></div>
-            <details class="nt-refs"><summary><span>📚 Tài liệu chính thức Google / Nguồn trust cao (2 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/appearance/structured-data/software-app" target="_blank" rel="noopener">Google Search Central — Software App / WebApplication Structured Data ↗</a><span class="ref-note">Khai báo chính thức của Google cho các trang công cụ web trực tuyến (WebApplication).</span></li><li><a href="https://developers.google.com/search/docs/appearance/structured-data/organization" target="_blank" rel="noopener">Google Search Central — Organization Structured Data (sameAs &amp; Brand Identity) ↗</a><span class="ref-note">Giúp Google &amp; Knowledge Graph nhận diện đúng thực thể doanh nghiệp chính thức và gom tín hiệu tên thương hiệu mới.</span></li></ul></div></details>
+            <ul class="vs-bullets nt-bullets">
+              <li><b>Là lỗi gì:</b> <b>5 trang Công cụ nằm trong cụm 60% KPI Organic Pageview</b> (<i>Tính lương Gross–Net, Tính BHXH 1 lần…</i>) đang thiếu hoàn toàn Schema <code>WebApplication</code> &amp; <code>BreadcrumbList</code>; Schema <code>WebSite</code> toàn site mới khai báo 2 link <code>sameAs</code> (Facebook, LinkedIn), chưa khóa <code>Organization</code> Entity Home đồng bộ tên mới <i>CareerViet</i> thay tên cũ <i>CareerBuilder</i>.</li>
+              <li><b>Nguyên nhân phát sinh:</b> Các đợt triển khai trước mới tập trung Schema <code>JobPosting</code> &amp; <code>BreadcrumbList</code> cho Job Listing/Job Detail, chưa phủ nhóm trang Công cụ và tầng Entity Home chuẩn GEO.</li>
+              <li><b>Ảnh hưởng:</b> Bỏ lỡ rich snippet &amp; nhận diện cấu trúc cho nhóm trang Công cụ có traffic lớn; AI Search khó gộp trọn tín hiệu thương hiệu giữa tên cũ <i>CareerBuilder Vietnam</i> và tên mới <i>CareerViet</i>.</li>
+              <li><b>Action xử lý &amp; DoD:</b> Cài đặt JSON-LD <code>WebApplication</code> + <code>BreadcrumbList</code> cho 5 trang Công cụ; hoàn thiện <code>Organization</code> + danh sách <code>sameAs</code> đầy đủ (Wikipedia, Wikidata, LinkedIn, Facebook, App Store, Google Play, báo chí lớn) tại Entity Home.</li>
+            </ul>
+            <div class="nt-url-line"><b>URL bị lỗi:</b><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/tinh-luong-gross-net</code> <span class="eu-note">(thiếu WebApplication &amp; BreadcrumbList)</span></li><li><code class="raw-url">https://careerviet.vn/tinh-bao-hiem-xa-hoi-mot-lan</code> <span class="eu-note">(thiếu WebApplication &amp; BreadcrumbList)</span></li><li><code class="raw-url">https://careerviet.vn/</code> <span class="eu-note">(mới có 2 link sameAs)</span></li></ul></div>
+            <div class="fig-grid" style="margin:10px 0 6px"><figure class="fig-card"><img src="assets/vs-jl-20261229/NEON-DISC-TOOL-SCHEMA.jpg" alt="Crawl 22/12: Nhóm 5 trang Công cụ KPI (/tinh-luong-gross-net...) thiếu Schema WebApplication &amp; BreadcrumbList." loading="lazy"><figcaption>Crawl 22/12: Nhóm 5 trang Công cụ KPI (/tinh-luong-gross-net...) thiếu Schema WebApplication &amp; BreadcrumbList.</figcaption></figure></div>
+            <details class="nt-refs"><summary><span>Tài liệu chính thức Google / Nguồn trust cao (2 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/appearance/structured-data/software-app" target="_blank" rel="noopener">Google Search Central — Software App / WebApplication Structured Data ↗</a><span class="ref-note">Khai báo chính thức của Google cho các trang công cụ web trực tuyến (WebApplication).</span></li><li><a href="https://developers.google.com/search/docs/appearance/structured-data/organization" target="_blank" rel="noopener">Google Search Central — Organization Structured Data (sameAs &amp; Brand Identity) ↗</a><span class="ref-note">Giúp Google &amp; Knowledge Graph nhận diện đúng thực thể doanh nghiệp chính thức và gom tín hiệu tên thương hiệu mới.</span></li></ul></div></details>
           </div>
         </div>
       </section>
@@ -5335,40 +5335,42 @@
           <span class="sec-pill">1 P0 · 1 P1</span>
         </div>
         <div class="section-body">
-          <div class="nt-card nt-p0" id="new-c1" data-nttags="p0 content">
+          <div class="nt-card" id="new-c1" data-nttags="p0 content">
             <div class="nt-head">
               <div class="nt-title-blk">
                 <span class="code-badge">NEW-C1</span>
-                <span class="tag p0">P0 · Làm ngay</span>
+                <span class="tag p0">P0</span>
                 <span class="nt-title">Sửa Template SEO Title &amp; Meta Description nhóm Job Listing (Title ≠ H1 · sửa chính tả &#x27;cập nhập&#x27; → &#x27;cập nhật&#x27; · xử lý trùng Title/Meta)</span>
               </div>
-              <span class="nt-pic">👤 Dev CMS + SEO GTV</span>
+              <span class="nt-pic">Dev CMS + SEO GTV</span>
             </div>
-            <div class="nt-grid">
-              <div class="nt-box nb-what"><span class="nt-box-lbl">❌ Là lỗi gì?</span>Toàn bộ template Meta Description của nhóm <code>/viec-lam/*</code> live đang sai chính tả <b><code>"cập nhập mới nhất"</code></b> (đúng là <i>cập nhật</i>); thẻ <code>&lt;title&gt;</code> gần như trùng nguyên văn <code>&lt;h1&gt;</code>; crawl 22/12 ghi nhận <b>46 URL trùng Title</b> (15 nhóm, gồm <code>-vi.html</code> vs <code>-trang-1-vi.html</code>) và <b>41 URL trùng Meta</b>.</div>
-              <div class="nt-box nb-cause"><span class="nt-box-lbl">🔎 Nguyên nhân phát sinh</span>Đợt 2 ngày 15/12 mới có ticket tách SEO Title/Meta cho <b>CMS Blog (<code>#11 Blog</code>)</b>, chưa rà soát và sửa công thức sinh Title/Meta mặc định của nhóm <b>Job Listing</b>.</div>
-              <div class="nt-box nb-impact"><span class="nt-box-lbl">📉 Ảnh hưởng gì?</span>Lỗi chính tả lộ trực tiếp trên kết quả tìm kiếm Google làm giảm độ tin cậy thương hiệu và kéo giảm <b>CTR organic</b> trên hàng chục nghìn URL thuộc cụm <b>60% KPI Organic Pageview</b>.</div>
-              <div class="nt-box nb-action"><span class="nt-box-lbl">✅ Action xử lý &amp; Nghiệm thu (DoD)</span>Sửa ngay <code>"cập nhập" → "cập nhật"</code> trong chuỗi template Meta; tách công thức <code>Title</code> khác <code>H1</code> (ưu tiên khoảng lương/lợi ích/ứng tuyển nhanh); xử lý canonical/301 cho biến thể trùng <code>-trang-1-vi.html</code>.</div>
-            </div>
-            <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(Meta lỗi &#x27;cập nhập&#x27; · Title trùng H1)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-1-vi.html</code><span class="eu-note">(trùng Title với bản gốc)</span></li><li><code class="raw-url">https://careerviet.vn/careermap</code><span class="eu-note">(trùng Meta Description)</span></li></ul></div>
-            <details class="nt-refs"><summary><span>📚 Tài liệu chính thức Google / Nguồn trust cao (2 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/appearance/title-link" target="_blank" rel="noopener">Google Search Central — Influencing Title Links in Search Results ↗</a><span class="ref-note">Title độc nhất, rõ lợi ích, tránh lặp khuôn máy móc để Google không tự viết lại tiêu đề.</span></li><li><a href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noopener">Google Search Central — Control Your Snippets (Meta Descriptions) ↗</a><span class="ref-note">Meta Description rõ ràng, không sai chính tả, khác biệt theo từng trang giúp tăng CTR trực tiếp từ SERP.</span></li></ul></div></details>
-          </div>          <div class="nt-card nt-p1" id="new-c2" data-nttags="p1 content">
+            <ul class="vs-bullets nt-bullets">
+              <li><b>Là lỗi gì:</b> Toàn bộ template Meta Description của nhóm <code>/viec-lam/*</code> live đang sai chính tả <b><code>"cập nhập mới nhất"</code></b> (đúng là <i>cập nhật</i>); thẻ <code>&lt;title&gt;</code> gần như trùng nguyên văn <code>&lt;h1&gt;</code>; crawl 22/12 ghi nhận <b>46 URL trùng Title</b> (15 nhóm, gồm <code>-vi.html</code> vs <code>-trang-1-vi.html</code>) và <b>41 URL trùng Meta</b>.</li>
+              <li><b>Nguyên nhân phát sinh:</b> Đợt 2 ngày 15/12 mới có ticket tách SEO Title/Meta cho <b>CMS Blog (<code>#11 Blog</code>)</b>, chưa rà soát và sửa công thức sinh Title/Meta mặc định của nhóm <b>Job Listing</b>.</li>
+              <li><b>Ảnh hưởng:</b> Lỗi chính tả lộ trực tiếp trên kết quả tìm kiếm Google làm giảm độ tin cậy thương hiệu và kéo giảm <b>CTR organic</b> trên hàng chục nghìn URL thuộc cụm <b>60% KPI Organic Pageview</b>.</li>
+              <li><b>Action xử lý &amp; DoD:</b> Sửa ngay <code>"cập nhập" → "cập nhật"</code> trong chuỗi template Meta; tách công thức <code>Title</code> khác <code>H1</code> (ưu tiên khoảng lương/lợi ích/ứng tuyển nhanh); xử lý canonical/301 cho biến thể trùng <code>-trang-1-vi.html</code>.</li>
+            </ul>
+            <div class="nt-url-line"><b>URL bị lỗi:</b><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code> <span class="eu-note">(Meta lỗi &#x27;cập nhập&#x27; · Title trùng H1)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-1-vi.html</code> <span class="eu-note">(trùng Title với bản gốc)</span></li><li><code class="raw-url">https://careerviet.vn/careermap</code> <span class="eu-note">(trùng Meta Description)</span></li></ul></div>
+            
+            <details class="nt-refs"><summary><span>Tài liệu chính thức Google / Nguồn trust cao (2 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/appearance/title-link" target="_blank" rel="noopener">Google Search Central — Influencing Title Links in Search Results ↗</a><span class="ref-note">Title độc nhất, rõ lợi ích, tránh lặp khuôn máy móc để Google không tự viết lại tiêu đề.</span></li><li><a href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noopener">Google Search Central — Control Your Snippets (Meta Descriptions) ↗</a><span class="ref-note">Meta Description rõ ràng, không sai chính tả, khác biệt theo từng trang giúp tăng CTR trực tiếp từ SERP.</span></li></ul></div></details>
+          </div>          <div class="nt-card" id="new-c2" data-nttags="p1 content">
             <div class="nt-head">
               <div class="nt-title-blk">
                 <span class="code-badge">NEW-C2</span>
-                <span class="tag p1">P1 · Giá trị cao</span>
+                <span class="tag p1">P1</span>
                 <span class="nt-title">Tạo mới Bộ Khung Sản Xuất Content T12+: 4 Template Outline AM v4 · Sổ claims.md · Vocabulary 5 ngăn · Script auto-check trước khi tick Sheet</span>
               </div>
-              <span class="nt-pic">👤 Team GTV (Tự làm ngay · 0 phụ thuộc Dev)</span>
+              <span class="nt-pic">Team GTV (Tự làm ngay · 0 phụ thuộc Dev)</span>
             </div>
-            <div class="nt-grid">
-              <div class="nt-box nb-what"><span class="nt-box-lbl">❌ Là lỗi gì?</span><b>192/192 dòng T12 trống Cột M</b> (<code>Link outline &amp; AM</code>); tỷ lệ SEO Review trả sửa lên tới <b>75,9% (22/29 bài)</b>; 5/12 bài gõ tay rời rạc mốc ngày cứng <code>2025–2027</code>; nhóm Location vỡ trần link (78–81 link, 44 link Cột 3 Bảng Công ty); <b>Row 493</b> tick <code>IL Theme = TRUE</code> nhưng Google Doc có <b>0 link</b>.</div>
-              <div class="nt-box nb-cause"><span class="nt-box-lbl">🔎 Nguyên nhân phát sinh</span>Chưa rút 4 bài điểm cao nhất T12 thành 4 file Template AM v4 gắn đầu Sheet; chưa có sổ dữ kiện chung (<code>claims.md</code>), bộ từ vựng 5 ngăn và script tự đếm lỗi trước khi chuyển sang SEO Review.</div>
-              <div class="nt-box nb-impact"><span class="nt-box-lbl">📉 Ảnh hưởng gì?</span>Tiêu tốn công sức viết/sửa lặp lại ở cả đội Content lẫn SEO, làm chậm tốc độ phủ bài programmatic và dễ lọt lỗi quá tải link/sai số liệu lên live.</div>
-              <div class="nt-box nb-action"><span class="nt-box-lbl">✅ Action xử lý &amp; Nghiệm thu (DoD)</span>GTV tự triển khai trong 1–2 ngày (không chờ Dev): rút 4 Template AM v4 từ <code>Video Editor</code>, <code>Siemens</code>, <code>Dược sĩ TPHCM</code>, <code>Đà Lạt</code> gắn vào Cột M; chốt 1 file <code>claims.md</code> + <code>Vocabulary 5 ngăn</code>; chạy script soát 100% Docs T12 (0 link Cột 3, prose ≤ 1/80 từ, 0 gạch dài/chấm phẩy, 0 bài tick TRUE mà 0 link).</div>
-            </div>
-            <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787</code><span class="eu-note">(Sheet T12 · 192/192 trống Cột M)</span></li><li><code class="raw-url">https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0</code><span class="eu-note">(Đồng Nai · 81 link / 22 Cột 3)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1Lipf-0JgELdEdy88lMS6kp13ak9jIBJ1w9-bsm6tX7c/edit?usp=sharing</code><span class="eu-note">(Row 493 · tick TRUE nhưng 0 link)</span></li></ul></div>
-            <details class="nt-refs"><summary><span>📚 Tài liệu chính thức Google / Nguồn trust cao (2 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener">Google Search Central — Creating Helpful, Reliable, People-First Content ↗</a><span class="ref-note">Nội dung phải mang dữ kiện/giá trị thực tế riêng thay vì lặp khung chung chung.</span></li><li><a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener">Google Search Central — Spam Policies: Scaled Content Abuse ↗</a><span class="ref-note">Cảnh báo tạo nội dung programmatic hàng loạt thiếu dữ kiện khác biệt (mỗi trang cần ≥ 3 dữ kiện độc lập thật).</span></li></ul></div></details>
+            <ul class="vs-bullets nt-bullets">
+              <li><b>Là lỗi gì:</b> <b>192/192 dòng T12 trống Cột M</b> (<code>Link outline &amp; AM</code>); tỷ lệ SEO Review trả sửa lên tới <b>75,9% (22/29 bài)</b>; 5/12 bài gõ tay rời rạc mốc ngày cứng <code>2025–2027</code>; nhóm Location vỡ trần link (78–81 link, 44 link Cột 3 Bảng Công ty); <b>Row 493</b> tick <code>IL Theme = TRUE</code> nhưng Google Doc có <b>0 link</b>.</li>
+              <li><b>Nguyên nhân phát sinh:</b> Chưa rút 4 bài điểm cao nhất T12 thành 4 file Template AM v4 gắn đầu Sheet; chưa có sổ dữ kiện chung (<code>claims.md</code>), bộ từ vựng 5 ngăn và script tự đếm lỗi trước khi chuyển sang SEO Review.</li>
+              <li><b>Ảnh hưởng:</b> Tiêu tốn công sức viết/sửa lặp lại ở cả đội Content lẫn SEO, làm chậm tốc độ phủ bài programmatic và dễ lọt lỗi quá tải link/sai số liệu lên live.</li>
+              <li><b>Action xử lý &amp; DoD:</b> GTV tự triển khai trong 1–2 ngày (không chờ Dev): rút 4 Template AM v4 từ <code>Video Editor</code>, <code>Siemens</code>, <code>Dược sĩ TPHCM</code>, <code>Đà Lạt</code> gắn vào Cột M; chốt 1 file <code>claims.md</code> + <code>Vocabulary 5 ngăn</code>; chạy script soát 100% Docs T12 (0 link Cột 3, prose ≤ 1/80 từ, 0 gạch dài/chấm phẩy, 0 bài tick TRUE mà 0 link).</li>
+            </ul>
+            <div class="nt-url-line"><b>URL bị lỗi:</b><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787</code> <span class="eu-note">(Sheet T12 · 192/192 trống Cột M)</span></li><li><code class="raw-url">https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0</code> <span class="eu-note">(Đồng Nai · 81 link / 22 Cột 3)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1Lipf-0JgELdEdy88lMS6kp13ak9jIBJ1w9-bsm6tX7c/edit?usp=sharing</code> <span class="eu-note">(Row 493 · tick TRUE nhưng 0 link)</span></li></ul></div>
+            
+            <details class="nt-refs"><summary><span>Tài liệu chính thức Google / Nguồn trust cao (2 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener">Google Search Central — Creating Helpful, Reliable, People-First Content ↗</a><span class="ref-note">Nội dung phải mang dữ kiện/giá trị thực tế riêng thay vì lặp khung chung chung.</span></li><li><a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener">Google Search Central — Spam Policies: Scaled Content Abuse ↗</a><span class="ref-note">Cảnh báo tạo nội dung programmatic hàng loạt thiếu dữ kiện khác biệt (mỗi trang cần ≥ 3 dữ kiện độc lập thật).</span></li></ul></div></details>
           </div>
         </div>
       </section>
@@ -5378,27 +5380,27 @@
           <span class="sec-pill">1 P0</span>
         </div>
         <div class="section-body">
-          <div class="nt-card nt-p0" id="new-o1" data-nttags="p0 offsite">
+          <div class="nt-card" id="new-o1" data-nttags="p0 offsite">
             <div class="nt-head">
               <div class="nt-title-blk">
                 <span class="code-badge">NEW-O1</span>
-                <span class="tag p0">P0 · Làm ngay</span>
+                <span class="tag p0">P0</span>
                 <span class="nt-title">Khóa Cannibal Offsite &amp; 30,39M link dofollow từ White-label Mirror (vieclam.tuoitre.vn · careerstart.vn · TalentNetwork) + Lập Master List Backlink</span>
               </div>
-              <span class="nt-pic">👤 Dev + Product + Hợp đồng Đối tác + SEO</span>
+              <span class="nt-pic">Dev + Product + Hợp đồng Đối tác + SEO</span>
             </div>
-            <div class="nt-grid">
-              <div class="nt-box nb-what"><span class="nt-box-lbl">❌ Là lỗi gì?</span>Riêng <code>vieclam.tuoitre.vn</code> chiếm <b>28.945.730 link (94,4% tổng GSC)</b>, trùng <b>92,1% text &amp; 50/50 Job ID</b> với <code>careerviet.vn</code>, nhả <b>38–43 link <code>dofollow</code>/trang</b> (30–36 exact-match SEO Footer) + hàng triệu trang <b>0 job</b> <code>/vi/jobs/*</code> trả <code>HTTP 200</code>, <code>index, follow</code>; <code>careerstart.vn</code> (315K link) tự đặt <b>self-canonical</b> trên <code>/viec-lam/*</code>; mạng TalentNetwork (~1,1M link trên 10 domain ĐH/DN) gắn footer <code>dofollow</code> sitewide.</div>
-              <div class="nt-box nb-cause"><span class="nt-box-lbl">🔎 Nguyên nhân phát sinh</span>Đối tác báo chí (<code>tuoitre.vn</code>) dùng Reverse Proxy chung 1 source code Next.js với CareerViet (<code>robots.txt</code> giống hệt 100%) nhưng không tách cấu hình theo host (render nguyên khối SEO Footer chứa absolute link trỏ về CRV); template TalentNetwork mặc định gắn link footer <code>dofollow</code>.</div>
-              <div class="nt-box nb-impact"><span class="nt-box-lbl">📉 Ảnh hưởng gì?</span>(1) <b>Cannibal SERP &amp; AI Search:</b> <code>rel="canonical"</code> chỉ là gợi ý (<i>hint</i>) nên domain báo DR cao như <code>tuoitre.vn</code> dễ đè CRV, còn AI Bots thường bỏ qua canonical; (2) <b>Dấu chân Link Spam (Widget/Mirror):</b> 28,9M link exact-match từ trang trùng lặp + 0 job; (3) <b>Che mờ 99,1% hồ sơ backlink thật</b> trong GSC/Ahrefs.</div>
-              <div class="nt-box nb-action"><span class="nt-box-lbl">✅ Action xử lý &amp; Nghiệm thu (DoD)</span><b>(1) Host <code>vieclam.tuoitre.vn</code>:</b> ẩn hoàn toàn SEO Footer trùng lặp + đổi 100% link về CRV sang <code>rel="nofollow"</code> + gắn <code>noindex, follow</code> (bắt buộc <code>noindex/410</code> mọi trang 0 job <code>/vi/jobs/*</code>, tạm gỡ <code>Disallow</code> để Google xóa index cũ rồi mới chặn lại). <b>(2) <code>careerstart.vn</code>:</b> tách nội dung Sinh viên/Fresher + sửa H1 <code>&#123;&#123;SHARE&#125;&#125;</code> hoặc <code>noindex</code>. <b>(3) Template TalentNetwork:</b> gắn <code>rel="nofollow"</code> đồng loạt cho link footer. <b>(4) Lập Master List Backlink</b> trong <code>07-offpage-backlink/</code>. <b>⚠️ TUYỆT ĐỐI KHÔNG disavow <code>domain:tuoitre.vn</code>!</b></div>
-            </div>
-            <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://vieclam.tuoitre.vn/viec-lam/ho-chi-minh-l8-vi.html</code><span class="eu-note">(92,1% duplicate · 43 dofollow / 36 exact-match)</span></li><li><code class="raw-url">https://vieclam.tuoitre.vn/vi/jobs/nhan-vien-ke-toan-kenh-online-in-quang-nam-kl510</code><span class="eu-note">(trang 0 job trả HTTP 200 · dofollow)</span></li><li><code class="raw-url">https://careerstart.vn/viec-lam/ho-chi-minh-l8-vi.html</code><span class="eu-note">(self-canonical · H1 {{SHARE}} · 10 dofollow)</span></li></ul></div>
-            <details class="nt-refs"><summary><span>📚 Tài liệu chính thức Google / Nguồn trust cao (4 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener">Google Search Central — Spam Policies: Link Spam (Widget &amp; Distributed Links) ↗</a><span class="ref-note">Link nhúng sẵn trong widget/white-label phân phối trên nhiều website với anchor từ khóa thương mại nằm trong nhóm rủi ro Link Spam nếu không gắn nofollow.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links" target="_blank" rel="noopener">Google Search Central — Qualify Outbound Links (rel=&#x27;nofollow&#x27;) ↗</a><span class="ref-note">Hướng dẫn chuẩn gắn rel=&#x27;nofollow&#x27; cho link đối tác/widget để tránh tạo tín hiệu thao túng hồ sơ backlink.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" target="_blank" rel="noopener">Google Search Central — Consolidate Duplicate URLs (Canonical = Hint) ↗</a><span class="ref-note">Google nêu rõ rel=&#x27;canonical&#x27; chỉ là tín hiệu gợi ý mạnh (hint), không phải lệnh bắt buộc — có thể bị ghi đè bởi tín hiệu authority/internal link mạnh hơn.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" target="_blank" rel="noopener">Google Search Central — Block Search Indexing with &#x27;noindex&#x27; ↗</a><span class="ref-note">Để Google xóa index trang 0 job khỏi kết quả tìm kiếm, KHÔNG được chặn robots.txt đồng thời với noindex — bot phải vào đọc được thẻ noindex/410 trước.</span></li></ul></div></details>
+            <ul class="vs-bullets nt-bullets">
+              <li><b>Là lỗi gì:</b> Riêng <code>vieclam.tuoitre.vn</code> chiếm <b>28.945.730 link (94,4% tổng GSC)</b>, trùng <b>92,1% text &amp; 50/50 Job ID</b> với <code>careerviet.vn</code>, nhả <b>38–43 link <code>dofollow</code>/trang</b> (30–36 exact-match SEO Footer) + hàng triệu trang <b>0 job</b> <code>/vi/jobs/*</code> trả <code>HTTP 200</code>, <code>index, follow</code>; <code>careerstart.vn</code> (315K link) tự đặt <b>self-canonical</b> trên <code>/viec-lam/*</code>; mạng TalentNetwork (~1,1M link trên 10 domain ĐH/DN) gắn footer <code>dofollow</code> sitewide.</li>
+              <li><b>Nguyên nhân phát sinh:</b> Đối tác báo chí (<code>tuoitre.vn</code>) dùng Reverse Proxy chung 1 source code Next.js với CareerViet (<code>robots.txt</code> giống hệt 100%) nhưng không tách cấu hình theo host (render nguyên khối SEO Footer chứa absolute link trỏ về CRV); template TalentNetwork mặc định gắn link footer <code>dofollow</code>.</li>
+              <li><b>Ảnh hưởng:</b> (1) <b>Cannibal SERP &amp; AI Search:</b> <code>rel="canonical"</code> chỉ là gợi ý (<i>hint</i>) nên domain báo DR cao như <code>tuoitre.vn</code> dễ đè CRV, còn AI Bots thường bỏ qua canonical; (2) <b>Dấu chân Link Spam (Widget/Mirror):</b> 28,9M link exact-match từ trang trùng lặp + 0 job; (3) <b>Che mờ 99,1% hồ sơ backlink thật</b> trong GSC/Ahrefs.</li>
+              <li><b>Action xử lý &amp; DoD:</b> <b>(1) Host <code>vieclam.tuoitre.vn</code>:</b> ẩn hoàn toàn SEO Footer trùng lặp + đổi 100% link về CRV sang <code>rel="nofollow"</code> + gắn <code>noindex, follow</code> (bắt buộc <code>noindex/410</code> mọi trang 0 job <code>/vi/jobs/*</code>, tạm gỡ <code>Disallow</code> để Google xóa index cũ rồi mới chặn lại). <b>(2) <code>careerstart.vn</code>:</b> tách nội dung Sinh viên/Fresher + sửa H1 <code>&#123;&#123;SHARE&#125;&#125;</code> hoặc <code>noindex</code>. <b>(3) Template TalentNetwork:</b> gắn <code>rel="nofollow"</code> đồng loạt cho link footer. <b>(4) Lập Master List Backlink</b> trong <code>07-offpage-backlink/</code>. <b>⚠️ TUYỆT ĐỐI KHÔNG disavow <code>domain:tuoitre.vn</code>!</b></li>
+            </ul>
+            <div class="nt-url-line"><b>URL bị lỗi:</b><ul class="eu-list"><li><code class="raw-url">https://vieclam.tuoitre.vn/viec-lam/ho-chi-minh-l8-vi.html</code> <span class="eu-note">(92,1% duplicate · 43 dofollow / 36 exact-match)</span></li><li><code class="raw-url">https://vieclam.tuoitre.vn/vi/jobs/nhan-vien-ke-toan-kenh-online-in-quang-nam-kl510</code> <span class="eu-note">(trang 0 job trả HTTP 200 · dofollow)</span></li><li><code class="raw-url">https://careerstart.vn/viec-lam/ho-chi-minh-l8-vi.html</code> <span class="eu-note">(self-canonical · H1 {{SHARE}} · 10 dofollow)</span></li></ul></div>
+            <div class="fig-grid" style="margin:10px 0 6px"><figure class="fig-card"><img src="assets/vs-jl-20261229/20261229_offsite_gsc-top-linking-sites.png" alt="GSC Top Linking Sites: 30,66M external links, riêng tuoitre.vn (vieclam.tuoitre.vn) chiếm 28,94M link (94,4%)." loading="lazy"><figcaption>GSC Top Linking Sites: 30,66M external links, riêng tuoitre.vn (vieclam.tuoitre.vn) chiếm 28,94M link (94,4%).</figcaption></figure></div>
+            <details class="nt-refs"><summary><span>Tài liệu chính thức Google / Nguồn trust cao (4 nguồn HTTP 200)</span><span>Bấm để mở ▾</span></summary><div class="nt-refs-body"><ul><li><a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener">Google Search Central — Spam Policies: Link Spam (Widget &amp; Distributed Links) ↗</a><span class="ref-note">Link nhúng sẵn trong widget/white-label phân phối trên nhiều website với anchor từ khóa thương mại nằm trong nhóm rủi ro Link Spam nếu không gắn nofollow.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links" target="_blank" rel="noopener">Google Search Central — Qualify Outbound Links (rel=&#x27;nofollow&#x27;) ↗</a><span class="ref-note">Hướng dẫn chuẩn gắn rel=&#x27;nofollow&#x27; cho link đối tác/widget để tránh tạo tín hiệu thao túng hồ sơ backlink.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" target="_blank" rel="noopener">Google Search Central — Consolidate Duplicate URLs (Canonical = Hint) ↗</a><span class="ref-note">Google nêu rõ rel=&#x27;canonical&#x27; chỉ là tín hiệu gợi ý mạnh (hint), không phải lệnh bắt buộc — có thể bị ghi đè bởi tín hiệu authority/internal link mạnh hơn.</span></li><li><a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" target="_blank" rel="noopener">Google Search Central — Block Search Indexing with &#x27;noindex&#x27; ↗</a><span class="ref-note">Để Google xóa index trang 0 job khỏi kết quả tìm kiếm, KHÔNG được chặn robots.txt đồng thời với noindex — bot phải vào đọc được thẻ noindex/410 trước.</span></li></ul></div></details>
           </div>
         </div>
       </section>
-
     </div>
 
     <div class="pillar-panel" id="panel-glossary" data-pillar="glossary" hidden>
