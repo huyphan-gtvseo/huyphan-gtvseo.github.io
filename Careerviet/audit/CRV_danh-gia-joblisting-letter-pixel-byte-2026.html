@@ -956,6 +956,22 @@
   .gl-def { font-size: 12.8px; color: var(--text-muted); line-height: 1.48; }
   @media (max-width: 780px) { .gl-grid { grid-template-columns: 1fr; } }
 
+
+  .gl-sub { margin-bottom: 18px; scroll-margin-top: 76px; }
+  .gl-sub:last-child { margin-bottom: 0; }
+  .gl-sub.hidden { display: none; }
+  .gl-sub-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 13px; font-weight: 800; color: var(--blue-dark);
+    background: #f8fafd; border-left: 3.5px solid var(--blue);
+    border-radius: 6px; padding: 7px 11px; margin-bottom: 10px;
+  }
+  .gl-sub-cnt {
+    font-size: 11px; font-weight: 700; color: var(--mut);
+    background: #fff; border: 1px solid var(--line);
+    padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+  }
+
 </style>
 </head>
 <body>
@@ -4220,28 +4236,9 @@
           <span class="sec-pill">39 thuật ngữ</span>
         </div>
         <div class="section-body">
+        <div class="gl-sub" id="gl-vis-1">
+          <div class="gl-sub-hd"><span>1.1. Bốn trụ & Nguyên lý bố cục</span><span class="gl-sub-cnt">11 từ</span></div>
           <div class="gl-grid">
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">Above the fold</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Vùng màn hình thấy được khi chưa cuộn.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">Block</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Một vùng mà mắt thấy là tách riêng nhờ khoảng trắng, nền hoặc viền.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">Block map</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Bản chữ liệt kê từng section: heading, câu trả lời, dạng nội dung, hình, chức năng, vị trí.</div>
-          </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
               <span class="gl-term">Bốn trụ của Visual Semantics</span>
@@ -4251,38 +4248,10 @@
           </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
-              <span class="gl-term">Card</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Một block nhỏ lặp lại, mỗi thẻ nói về một đối tượng.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">Centerpiece</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Phần nội dung trọng tâm của trang, thường gồm H1, câu trả lời đầu và chức năng chính.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">Chunking</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Chia trang thành khối theo bố cục, hoặc chia chữ thành đoạn.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
               <span class="gl-term">Commercialization</span>
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Tín hiệu mua bán thật: số mẫu, giá, đơn vị tiền, còn hàng, bảo hành, nút.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">Component Dictionary</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Kho kiểu khối đã chốt của dự án: khối nào, dùng cho dữ liệu nào, mấy nhãn.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
@@ -4307,10 +4276,64 @@
           </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
-              <span class="gl-term">DOM order, visual order</span>
+              <span class="gl-term">Ma trận 2×2</span>
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
-            <div class="gl-def">DOM order là thứ tự trong HTML; Visual order là thứ tự mắt thấy.</div>
+            <div class="gl-def">Hai câu hỏi chia nội dung thành bốn ô: có khung hay đoạn văn × dữ kiện hay ý kiến.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Ma trận 4×4</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Bốn góc của chữ ghép với bốn trụ của hình, dùng để soát cả trang.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Pixel</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Thứ mắt người đọc nhìn thấy: khối nào, to hay nhỏ, đứng trước hay sau, bấm vào đâu.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Verbalization</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Gắn lời cho thứ nhìn thấy: logo, icon, con số, nhãn, nút.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Visual Semantics</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Phần nghĩa máy và người đọc lấy từ cách trang được trình bày: khối, vị trí, cỡ, chức năng.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Visualization</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Biến một thuộc tính thành khối nhìn ra ngay: bảng, thẻ, biểu đồ, ảnh.</div>
+          </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-vis-2">
+          <div class="gl-sub-hd"><span>1.2. Màn đầu (ATF), Centerpiece & Intent</span><span class="gl-sub-cnt">8 từ</span></div>
+          <div class="gl-grid">
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Above the fold</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Vùng màn hình thấy được khi chưa cuộn.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Centerpiece</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Phần nội dung trọng tâm của trang, thường gồm H1, câu trả lời đầu và chức năng chính.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
@@ -4321,10 +4344,78 @@
           </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
-              <span class="gl-term">Factual, Opinionated</span>
+              <span class="gl-term">Hybrid content</span>
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
-            <div class="gl-def">Factual là dữ kiện kiểm lại được; Opinionated là ý kiến, trải nghiệm.</div>
+            <div class="gl-def">Một URL phục vụ nhiều intent quanh một thực thể và một việc chính, mỗi intent một khối.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Layout archetype</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Khuôn quen của một loại trang: công cụ, danh mục, bài hướng dẫn.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Macro context, Micro context</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Macro là phần trên, bám query chính; Micro là phần dưới, bắc cầu sang trang khác.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">QDP (Visual)</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Query đáng một trang: đạt ít nhất 3 trên 4 tiêu chí.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">SERP hybrid, SERP phân mảnh</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">SERP hybrid là đa số trang tự ghép nhiều intent; SERP phân mảnh là top 10 chia thành các loại trang đứng riêng.</div>
+          </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-vis-3">
+          <div class="gl-sub-hd"><span>1.3. Khối, Thẻ & Thành phần giao diện (Component)</span><span class="gl-sub-cnt">14 từ</span></div>
+          <div class="gl-grid">
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Block</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Một vùng mà mắt thấy là tách riêng nhờ khoảng trắng, nền hoặc viền.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Block map</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Bản chữ liệt kê từng section: heading, câu trả lời, dạng nội dung, hình, chức năng, vị trí.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Card</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Một block nhỏ lặp lại, mỗi thẻ nói về một đối tượng.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Chunking</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Chia trang thành khối theo bố cục, hoặc chia chữ thành đoạn.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Component Dictionary</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Kho kiểu khối đã chốt của dự án: khối nào, dùng cho dữ liệu nào, mấy nhãn.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
@@ -4342,13 +4433,6 @@
           </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
-              <span class="gl-term">Hybrid content</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Một URL phục vụ nhiều intent quanh một thực thể và một việc chính, mỗi intent một khối.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
               <span class="gl-term">Info-tab</span>
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
@@ -4363,66 +4447,10 @@
           </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
-              <span class="gl-term">Layout archetype</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Khuôn quen của một loại trang: công cụ, danh mục, bài hướng dẫn.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">Ma trận 2×2</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Hai câu hỏi chia nội dung thành bốn ô: có khung hay đoạn văn × dữ kiện hay ý kiến.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">Ma trận 4×4</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Bốn góc của chữ ghép với bốn trụ của hình, dùng để soát cả trang.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">Macro context, Micro context</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Macro là phần trên, bám query chính; Micro là phần dưới, bắc cầu sang trang khác.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">Pixel</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Thứ mắt người đọc nhìn thấy: khối nào, to hay nhỏ, đứng trước hay sau, bấm vào đâu.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">Priority, trọng số của khối</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Khối này là phần chính, hỗ trợ hay phụ đối với query của trang.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">QDP (Visual)</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Query đáng một trang: đạt ít nhất 3 trên 4 tiêu chí.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
               <span class="gl-term">Section</span>
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Một phần lớn của trang, thường mở bằng một H2, trả lời một nhóm câu hỏi.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">SERP hybrid, SERP phân mảnh</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">SERP hybrid là đa số trang tự ghép nhiều intent; SERP phân mảnh là top 10 chia thành các loại trang đứng riêng.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
@@ -4433,24 +4461,10 @@
           </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
-              <span class="gl-term">Structured, Unstructured</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Structured là có khung (bảng, thẻ, danh sách); Unstructured là đoạn văn.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
               <span class="gl-term">Tooltip</span>
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
             <div class="gl-def">Chữ giải thích hiện ra khi rê chuột hoặc chạm vào biểu tượng.</div>
-          </div>
-          <div class="gl-card" data-gcat="visual">
-            <div class="gl-top">
-              <span class="gl-term">Verbalization</span>
-              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
-            </div>
-            <div class="gl-def">Gắn lời cho thứ nhìn thấy: logo, icon, con số, nhãn, nút.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
@@ -4466,21 +4480,39 @@
             </div>
             <div class="gl-def">Khoảng trống chia trang thành từng vùng.</div>
           </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-vis-4">
+          <div class="gl-sub-hd"><span>1.4. Dạng hiển thị, DOM & Thực chiến Job Listing</span><span class="gl-sub-cnt">6 từ</span></div>
+          <div class="gl-grid">
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
-              <span class="gl-term">Visual Semantics</span>
+              <span class="gl-term">DOM order, visual order</span>
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
-            <div class="gl-def">Phần nghĩa máy và người đọc lấy từ cách trang được trình bày: khối, vị trí, cỡ, chức năng.</div>
+            <div class="gl-def">DOM order là thứ tự trong HTML; Visual order là thứ tự mắt thấy.</div>
           </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
-              <span class="gl-term">Visualization</span>
+              <span class="gl-term">Factual, Opinionated</span>
               <span class="gl-badge gl-badge-vis">Pixel · M4</span>
             </div>
-            <div class="gl-def">Biến một thuộc tính thành khối nhìn ra ngay: bảng, thẻ, biểu đồ, ảnh.</div>
+            <div class="gl-def">Factual là dữ kiện kiểm lại được; Opinionated là ý kiến, trải nghiệm.</div>
           </div>
-
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Priority, trọng số của khối</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Khối này là phần chính, hỗ trợ hay phụ đối với query của trang.</div>
+          </div>
+          <div class="gl-card" data-gcat="visual">
+            <div class="gl-top">
+              <span class="gl-term">Structured, Unstructured</span>
+              <span class="gl-badge gl-badge-vis">Pixel · M4</span>
+            </div>
+            <div class="gl-def">Structured là có khung (bảng, thẻ, danh sách); Unstructured là đoạn văn.</div>
+          </div>
           <div class="gl-card" data-gcat="visual">
             <div class="gl-top">
               <span class="gl-term">Skeleton Loading</span>
@@ -4497,28 +4529,17 @@
           </div>
           </div>
         </div>
+        </div>
       </section>
       <section class="section gl-sec" id="gl-con" data-gsec="content">
         <div class="section-head">
-          <div><h2>2. Content (Letter · Production · AM · Humanize · Quy trình)</h2></div>
+          <div><h2>2. Content (Topical Map · AA · OL-AM · Production · Humanize · GEO)</h2></div>
           <span class="sec-pill">134 thuật ngữ</span>
         </div>
         <div class="section-body">
+        <div class="gl-sub" id="gl-con-1">
+          <div class="gl-sub-hd"><span>2.1. Topical Map & Kiến trúc chủ đề (Module 1)</span><span class="gl-sub-cnt">42 từ</span></div>
           <div class="gl-grid">
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Algorithmic Authorship (AA)</span>
-              <span class="gl-badge gl-badge-con">Letter · M2</span>
-            </div>
-            <div class="gl-def">Phần luật xếp câu của semantic content writing: chọn chủ ngữ, động từ và thứ tự từ để câu chỉ có một cách hiểu.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Anchor, Bridge, Return</span>
-              <span class="gl-badge gl-badge-con">Letter · M2</span>
-            </div>
-            <div class="gl-def">Ba bước trong một mục: mở chạm main attribute, giải thích ý phụ, kéo về.</div>
-          </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
               <span class="gl-term">Attribute</span>
@@ -4549,13 +4570,6 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">Câu dẫn trước danh sách</span>
-              <span class="gl-badge gl-badge-con">Letter · M2</span>
-            </div>
-            <div class="gl-def">Câu trọn ý đứng trước danh sách, nói danh sách gồm những gì.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">Câu nối về Core (contextual bridge)</span>
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
@@ -4577,38 +4591,10 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">Claim và bằng chứng</span>
-              <span class="gl-badge gl-badge-con">Letter · M2</span>
-            </div>
-            <div class="gl-def">Claim là lời khẳng định (&quot;best&quot;, &quot;uy tín&quot;); bằng chứng là số, giấy phép, người thật đứng ngay dưới claim đó.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">Co-occurrence</span>
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Các chữ hay xuất hiện cùng nhau khi người ta viết về một chủ đề.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Commodity content</span>
-              <span class="gl-badge gl-badge-con">Letter · M3</span>
-            </div>
-            <div class="gl-def">Nội dung ai cũng dựng lại được từ SERP và AI.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Component</span>
-              <span class="gl-badge gl-badge-con">Letter · M1</span>
-            </div>
-            <div class="gl-def">Khối trả lời dạng bảng, bộ lọc hoặc công cụ tính, dùng cho query cần tra số liệu hoặc thao tác.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">contentEffort</span>
-              <span class="gl-badge gl-badge-con">Letter · M3</span>
-            </div>
-            <div class="gl-def">Một trường trong tài liệu rò rỉ Google Leak, mô tả ước lượng effort bằng LLM cho trang bài viết.</div>
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
@@ -4623,13 +4609,6 @@
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Số mục dành cho một góc so với các mục khác trong cùng trang; GTV kiểm thêm từng section đã đủ ý chưa.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Contextual signifier</span>
-              <span class="gl-badge gl-badge-con">Letter · M2</span>
-            </div>
-            <div class="gl-def">Chữ làm người đọc chờ một loại thông tin ở phần tiếp theo.</div>
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
@@ -4654,52 +4633,10 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">E-E-A-T</span>
-              <span class="gl-badge gl-badge-con">Letter · M3</span>
-            </div>
-            <div class="gl-def">Trải nghiệm, chuyên môn, uy tín, độ tin cậy.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">EAV (Entity, Attribute, Value)</span>
-              <span class="gl-badge gl-badge-con">Letter · M2</span>
-            </div>
-            <div class="gl-def">Vật nào, đặc điểm nào, giá trị bao nhiêu.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Effort (chữ của Google)</span>
-              <span class="gl-badge gl-badge-con">Letter · M3</span>
-            </div>
-            <div class="gl-def">Mức độ công sức thật của con người bỏ vào việc tạo nội dung hoặc hệ thống tạo ra nội dung.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">Embedding</span>
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Cách máy đổi chữ thành dãy số để những chữ gần nghĩa nằm gần nhau (Word2Vec là đời đầu).</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Factual Anchor</span>
-              <span class="gl-badge gl-badge-con">Letter · M2</span>
-            </div>
-            <div class="gl-def">Câu đầu của mục, nêu dữ kiện trả lời thẳng heading.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Human Effort</span>
-              <span class="gl-badge gl-badge-con">Letter · M3</span>
-            </div>
-            <div class="gl-def">Công sức thật của con người bỏ vào nội dung hoặc vào hệ thống tạo nội dung (tính cả hình ảnh, giao diện, công cụ).</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Information Gain</span>
-              <span class="gl-badge gl-badge-con">Letter · M3</span>
-            </div>
-            <div class="gl-def">Thông tin có trong bài này mà các bài người đọc đã xem trước đó chưa có.</div>
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
@@ -4714,13 +4651,6 @@
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Internal link là link giữa các trang trong cùng website; Anchor text là chữ được gắn link.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Letter</span>
-              <span class="gl-badge gl-badge-con">Letter · M0</span>
-            </div>
-            <div class="gl-def">Câu chữ trên trang: chủ đề, heading, từng câu, con số, bằng chứng.</div>
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
@@ -4752,13 +4682,6 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">Modality</span>
-              <span class="gl-badge gl-badge-con">Letter · M2</span>
-            </div>
-            <div class="gl-def">Chữ thể hiện mức chắc chắn: là, có thể, nên, phải, sẽ.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">N-gram và site-wide n-gram</span>
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
@@ -4770,13 +4693,6 @@
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Hệ thống của Google xếp lại kết quả theo dữ liệu click, giữ 13 tháng.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Originality</span>
-              <span class="gl-badge gl-badge-con">Letter · M3</span>
-            </div>
-            <div class="gl-def">Mức độ nội dung mang lại thông tin hoặc góc nhìn độc đáo, gốc mà các website khác chưa có.</div>
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
@@ -4798,13 +4714,6 @@
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Thứ tự các H2 và H3 của một trang, lấy từ cây cụm từ sau khi đã bỏ phiếu.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Phép thử chi phí sao chép</span>
-              <span class="gl-badge gl-badge-con">Letter · M3</span>
-            </div>
-            <div class="gl-def">Hỏi từng khối: có Google và AI trong tay, người khác dựng lại được không?</div>
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
@@ -4899,13 +4808,6 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">SPO (Subject, Predicate, Object)</span>
-              <span class="gl-badge gl-badge-con">Letter · M2</span>
-            </div>
-            <div class="gl-def">Cấu trúc câu rõ ai làm gì, lên cái gì.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">TF-IDF và BM25</span>
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
@@ -4917,13 +4819,6 @@
               <span class="gl-badge gl-badge-con">Letter · M1</span>
             </div>
             <div class="gl-def">Bản kế hoạch gồm 5 thành phần: Source Context, Central Entity, Central Search Intent, Core Section, Outer Section.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Trần tổng bài</span>
-              <span class="gl-badge gl-badge-con">Letter · M7</span>
-            </div>
-            <div class="gl-def">Số từ tối đa cho cả bài, vượt không quá 20%.</div>
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
@@ -4939,12 +4834,242 @@
             </div>
             <div class="gl-def">Volume là lượt tìm ước tính/tháng từ keyword tool; Impression là số lần hiện trên Google (GSC).</div>
           </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-con-2">
+          <div class="gl-sub-hd"><span>2.2. Viết câu Algorithmic Authorship (Module 2)</span><span class="gl-sub-cnt">11 từ</span></div>
+          <div class="gl-grid">
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Algorithmic Authorship (AA)</span>
+              <span class="gl-badge gl-badge-con">Letter · M2</span>
+            </div>
+            <div class="gl-def">Phần luật xếp câu của semantic content writing: chọn chủ ngữ, động từ và thứ tự từ để câu chỉ có một cách hiểu.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Anchor, Bridge, Return</span>
+              <span class="gl-badge gl-badge-con">Letter · M2</span>
+            </div>
+            <div class="gl-def">Ba bước trong một mục: mở chạm main attribute, giải thích ý phụ, kéo về.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Câu dẫn trước danh sách</span>
+              <span class="gl-badge gl-badge-con">Letter · M2</span>
+            </div>
+            <div class="gl-def">Câu trọn ý đứng trước danh sách, nói danh sách gồm những gì.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Claim và bằng chứng</span>
+              <span class="gl-badge gl-badge-con">Letter · M2</span>
+            </div>
+            <div class="gl-def">Claim là lời khẳng định (&quot;best&quot;, &quot;uy tín&quot;); bằng chứng là số, giấy phép, người thật đứng ngay dưới claim đó.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Contextual signifier</span>
+              <span class="gl-badge gl-badge-con">Letter · M2</span>
+            </div>
+            <div class="gl-def">Chữ làm người đọc chờ một loại thông tin ở phần tiếp theo.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">EAV (Entity, Attribute, Value)</span>
+              <span class="gl-badge gl-badge-con">Letter · M2</span>
+            </div>
+            <div class="gl-def">Vật nào, đặc điểm nào, giá trị bao nhiêu.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Factual Anchor</span>
+              <span class="gl-badge gl-badge-con">Letter · M2</span>
+            </div>
+            <div class="gl-def">Câu đầu của mục, nêu dữ kiện trả lời thẳng heading.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Letter</span>
+              <span class="gl-badge gl-badge-con">Letter · M0</span>
+            </div>
+            <div class="gl-def">Câu chữ trên trang: chủ đề, heading, từng câu, con số, bằng chứng.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Modality</span>
+              <span class="gl-badge gl-badge-con">Letter · M2</span>
+            </div>
+            <div class="gl-def">Chữ thể hiện mức chắc chắn: là, có thể, nên, phải, sẽ.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">SPO (Subject, Predicate, Object)</span>
+              <span class="gl-badge gl-badge-con">Letter · M2</span>
+            </div>
+            <div class="gl-def">Cấu trúc câu rõ ai làm gì, lên cái gì.</div>
+          </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
               <span class="gl-term">Word sequence</span>
               <span class="gl-badge gl-badge-con">Letter · M2</span>
             </div>
             <div class="gl-def">Thứ tự từ trong câu; thứ đứng đầu giữ trọng tâm (Salience).</div>
+          </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-con-3">
+          <div class="gl-sub-hd"><span>2.3. Human Effort, Information Gain & E-E-A-T (Module 3)</span><span class="gl-sub-cnt">8 từ</span></div>
+          <div class="gl-grid">
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Commodity content</span>
+              <span class="gl-badge gl-badge-con">Letter · M3</span>
+            </div>
+            <div class="gl-def">Nội dung ai cũng dựng lại được từ SERP và AI.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">contentEffort</span>
+              <span class="gl-badge gl-badge-con">Letter · M3</span>
+            </div>
+            <div class="gl-def">Một trường trong tài liệu rò rỉ Google Leak, mô tả ước lượng effort bằng LLM cho trang bài viết.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">E-E-A-T</span>
+              <span class="gl-badge gl-badge-con">Letter · M3</span>
+            </div>
+            <div class="gl-def">Trải nghiệm, chuyên môn, uy tín, độ tin cậy.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Effort (chữ của Google)</span>
+              <span class="gl-badge gl-badge-con">Letter · M3</span>
+            </div>
+            <div class="gl-def">Mức độ công sức thật của con người bỏ vào việc tạo nội dung hoặc hệ thống tạo ra nội dung.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Human Effort</span>
+              <span class="gl-badge gl-badge-con">Letter · M3</span>
+            </div>
+            <div class="gl-def">Công sức thật của con người bỏ vào nội dung hoặc vào hệ thống tạo nội dung (tính cả hình ảnh, giao diện, công cụ).</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Information Gain</span>
+              <span class="gl-badge gl-badge-con">Letter · M3</span>
+            </div>
+            <div class="gl-def">Thông tin có trong bài này mà các bài người đọc đã xem trước đó chưa có.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Originality</span>
+              <span class="gl-badge gl-badge-con">Letter · M3</span>
+            </div>
+            <div class="gl-def">Mức độ nội dung mang lại thông tin hoặc góc nhìn độc đáo, gốc mà các website khác chưa có.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Phép thử chi phí sao chép</span>
+              <span class="gl-badge gl-badge-con">Letter · M3</span>
+            </div>
+            <div class="gl-def">Hỏi từng khối: có Google và AI trong tay, người khác dựng lại được không?</div>
+          </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-con-4">
+          <div class="gl-sub-hd"><span>2.4. Outline & Article Methodology — OL-AM (Module 7)</span><span class="gl-sub-cnt">11 từ</span></div>
+          <div class="gl-grid">
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Trần tổng bài</span>
+              <span class="gl-badge gl-badge-con">Letter · M7</span>
+            </div>
+            <div class="gl-def">Số từ tối đa cho cả bài, vượt không quá 20%.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">AM (Article Methodology)</span>
+              <span class="gl-badge gl-badge-con">Production · M7</span>
+            </div>
+            <div class="gl-def">Cột trong outline ghi cách triển khai từng mục cho người viết.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Content Template</span>
+              <span class="gl-badge gl-badge-con">Production · M6</span>
+            </div>
+            <div class="gl-def">Outline đã duyệt của một bài mẫu, chốt thành khung cho cả loạt trang cùng khuôn từ khoá.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Cột Information Gain</span>
+              <span class="gl-badge gl-badge-con">Production · M7</span>
+            </div>
+            <div class="gl-def">Cột ghi điều mình có mà trang khác chưa có.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Dữ kiện &amp; Link</span>
+              <span class="gl-badge gl-badge-con">Production · M7</span>
+            </div>
+            <div class="gl-def">Cột chứa số liệu, nguồn, ngày kiểm, link và chỗ chờ khách.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Hình &amp; Nguồn</span>
+              <span class="gl-badge gl-badge-con">Production · M7</span>
+            </div>
+            <div class="gl-def">Cột ghi loại ảnh, ảnh chứng minh ý nào, lấy ở đâu, alt là gì.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">K2Q (keyword to question)</span>
+              <span class="gl-badge gl-badge-con">Production · M7</span>
+            </div>
+            <div class="gl-def">Đổi từ khoá thành câu hỏi để làm heading.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Mini Summary</span>
+              <span class="gl-badge gl-badge-con">Production · M7</span>
+            </div>
+            <div class="gl-def">Đoạn mở của H2 có nhiều H3 con: trả lời ý chính rồi dẫn xuống.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">PQ (Preceding Question)</span>
+              <span class="gl-badge gl-badge-con">Production · M7</span>
+            </div>
+            <div class="gl-def">Câu hỏi nảy ra trong đầu người đọc trước khi họ đọc tiếp.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Tab Luật chung</span>
+              <span class="gl-badge gl-badge-con">Production · M7</span>
+            </div>
+            <div class="gl-def">Một tab cạnh outline, ghi các luật viết dùng cho nhiều bài.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Trục chính (main attribute)</span>
+              <span class="gl-badge gl-badge-con">Production · M7</span>
+            </div>
+            <div class="gl-def">Thuộc tính mà cả trang xoay quanh.</div>
+          </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-con-5">
+          <div class="gl-sub-hd"><span>2.5. Content Production & Programmatic (Module 6)</span><span class="gl-sub-cnt">31 từ</span></div>
+          <div class="gl-grid">
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Component</span>
+              <span class="gl-badge gl-badge-con">Letter · M1</span>
+            </div>
+            <div class="gl-def">Khối trả lời dạng bảng, bộ lọc hoặc công cụ tính, dùng cho query cần tra số liệu hoặc thao tác.</div>
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
@@ -4969,20 +5094,6 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">AI detector (máy dò AI)</span>
-              <span class="gl-badge gl-badge-con">Production · M8</span>
-            </div>
-            <div class="gl-def">Công cụ chấm xác suất một bài do AI viết (GTM/GTV không dùng làm cổng chấm).</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">AM (Article Methodology)</span>
-              <span class="gl-badge gl-badge-con">Production · M7</span>
-            </div>
-            <div class="gl-def">Cột trong outline ghi cách triển khai từng mục cho người viết.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">Bài mẫu (examples)</span>
               <span class="gl-badge gl-badge-con">Production · M6</span>
             </div>
@@ -4997,59 +5108,10 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">Clarity</span>
-              <span class="gl-badge gl-badge-con">Production · M8</span>
-            </div>
-            <div class="gl-def">Loại sửa làm câu rõ nghĩa: tách câu, trả chủ ngữ, thêm từ nối, đổi từ khó.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Content Template</span>
-              <span class="gl-badge gl-badge-con">Production · M6</span>
-            </div>
-            <div class="gl-def">Outline đã duyệt của một bài mẫu, chốt thành khung cho cả loạt trang cùng khuôn từ khoá.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Cột Information Gain</span>
-              <span class="gl-badge gl-badge-con">Production · M7</span>
-            </div>
-            <div class="gl-def">Cột ghi điều mình có mà trang khác chưa có.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">Data Correction Log</span>
               <span class="gl-badge gl-badge-con">Production · M6</span>
             </div>
             <div class="gl-def">Danh sách các claim sai tìm thấy ở Verify, chờ người duyệt.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Data fix</span>
-              <span class="gl-badge gl-badge-con">Production · M8</span>
-            </div>
-            <div class="gl-def">Loại sửa dữ kiện sai đã được người duyệt ở Verify.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">De-AI</span>
-              <span class="gl-badge gl-badge-con">Production · M8</span>
-            </div>
-            <div class="gl-def">Loại sửa bỏ khuôn câu lặp và cụm từ AI hay dùng.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Đọc lạnh</span>
-              <span class="gl-badge gl-badge-con">Production · M8</span>
-            </div>
-            <div class="gl-def">Một agent chưa tham gia viết đọc bài một lượt để soi lỗi khách quan.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Dữ kiện &amp; Link</span>
-              <span class="gl-badge gl-badge-con">Production · M7</span>
-            </div>
-            <div class="gl-def">Cột chứa số liệu, nguồn, ngày kiểm, link và chỗ chờ khách.</div>
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
@@ -5081,13 +5143,6 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">Hình &amp; Nguồn</span>
-              <span class="gl-badge gl-badge-con">Production · M7</span>
-            </div>
-            <div class="gl-def">Cột ghi loại ảnh, ảnh chứng minh ý nào, lấy ở đâu, alt là gì.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">Hook</span>
               <span class="gl-badge gl-badge-con">Production · M6</span>
             </div>
@@ -5095,24 +5150,10 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">Humanize</span>
-              <span class="gl-badge gl-badge-con">Production · M8</span>
-            </div>
-            <div class="gl-def">Công đoạn sửa từng câu và cụm từ cho dễ đọc, giữ nguyên ý và dữ kiện.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">Ingest</span>
               <span class="gl-badge gl-badge-con">Production · M6</span>
             </div>
             <div class="gl-def">Nhờ AI đọc tài liệu mới, so với repo đã có (báo mới/gộp/mâu thuẫn), chờ người duyệt mới ghi.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">K2Q (keyword to question)</span>
-              <span class="gl-badge gl-badge-con">Production · M7</span>
-            </div>
-            <div class="gl-def">Đổi từ khoá thành câu hỏi để làm heading.</div>
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
@@ -5137,13 +5178,6 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">Mini Summary</span>
-              <span class="gl-badge gl-badge-con">Production · M7</span>
-            </div>
-            <div class="gl-def">Đoạn mở của H2 có nhiều H3 con: trả lời ý chính rồi dẫn xuống.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">Mô tả có điều kiện</span>
               <span class="gl-badge gl-badge-con">Production · M6</span>
             </div>
@@ -5158,13 +5192,6 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">Paraphrase</span>
-              <span class="gl-badge gl-badge-con">Production · M8</span>
-            </div>
-            <div class="gl-def">Nhờ AI viết lại từng câu của một bài đã có.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">Phase</span>
               <span class="gl-badge gl-badge-con">Production · M6</span>
             </div>
@@ -5176,13 +5203,6 @@
               <span class="gl-badge gl-badge-con">Production · M6</span>
             </div>
             <div class="gl-def">Các cụm từ người trong ngành thật sự dùng.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">PQ (Preceding Question)</span>
-              <span class="gl-badge gl-badge-con">Production · M7</span>
-            </div>
-            <div class="gl-def">Câu hỏi nảy ra trong đầu người đọc trước khi họ đọc tiếp.</div>
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
@@ -5235,31 +5255,10 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">Tab Luật chung</span>
-              <span class="gl-badge gl-badge-con">Production · M7</span>
-            </div>
-            <div class="gl-def">Một tab cạnh outline, ghi các luật viết dùng cho nhiều bài.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Test 30 giây</span>
-              <span class="gl-badge gl-badge-con">Production · M8</span>
-            </div>
-            <div class="gl-def">Lướt cả bài trong 30 giây để tìm chỗ còn nghe giọng AI.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">Trang hybrid</span>
               <span class="gl-badge gl-badge-con">Production · M6</span>
             </div>
             <div class="gl-def">Trang vừa trả lời câu hỏi, vừa cho người đọc làm ngay một việc.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Trục chính (main attribute)</span>
-              <span class="gl-badge gl-badge-con">Production · M7</span>
-            </div>
-            <div class="gl-def">Thuộc tính mà cả trang xoay quanh.</div>
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
@@ -5275,6 +5274,86 @@
             </div>
             <div class="gl-def">Khung chia từ vựng: thực thể, thuộc tính, động từ, mô tả có điều kiện, từ cấm.</div>
           </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Programmatic SEO (pSEO)</span>
+              <span class="gl-badge gl-badge-con">Thực chiến CRV · Letter</span>
+            </div>
+            <div class="gl-def">Tạo hàng trăm trang danh mục theo khuôn (Job × Title/Location/Company) kèm dữ liệu động và ≥3 dữ kiện khác biệt mỗi trang.</div>
+          </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-con-6">
+          <div class="gl-sub-hd"><span>2.6. Humanize, Voice & Chống văn AI (Module 8)</span><span class="gl-sub-cnt">9 từ</span></div>
+          <div class="gl-grid">
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">AI detector (máy dò AI)</span>
+              <span class="gl-badge gl-badge-con">Production · M8</span>
+            </div>
+            <div class="gl-def">Công cụ chấm xác suất một bài do AI viết (GTM/GTV không dùng làm cổng chấm).</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Clarity</span>
+              <span class="gl-badge gl-badge-con">Production · M8</span>
+            </div>
+            <div class="gl-def">Loại sửa làm câu rõ nghĩa: tách câu, trả chủ ngữ, thêm từ nối, đổi từ khó.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Data fix</span>
+              <span class="gl-badge gl-badge-con">Production · M8</span>
+            </div>
+            <div class="gl-def">Loại sửa dữ kiện sai đã được người duyệt ở Verify.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">De-AI</span>
+              <span class="gl-badge gl-badge-con">Production · M8</span>
+            </div>
+            <div class="gl-def">Loại sửa bỏ khuôn câu lặp và cụm từ AI hay dùng.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Đọc lạnh</span>
+              <span class="gl-badge gl-badge-con">Production · M8</span>
+            </div>
+            <div class="gl-def">Một agent chưa tham gia viết đọc bài một lượt để soi lỗi khách quan.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Humanize</span>
+              <span class="gl-badge gl-badge-con">Production · M8</span>
+            </div>
+            <div class="gl-def">Công đoạn sửa từng câu và cụm từ cho dễ đọc, giữ nguyên ý và dữ kiện.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Paraphrase</span>
+              <span class="gl-badge gl-badge-con">Production · M8</span>
+            </div>
+            <div class="gl-def">Nhờ AI viết lại từng câu của một bài đã có.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Test 30 giây</span>
+              <span class="gl-badge gl-badge-con">Production · M8</span>
+            </div>
+            <div class="gl-def">Lướt cả bài trong 30 giây để tìm chỗ còn nghe giọng AI.</div>
+          </div>
+          <div class="gl-card" data-gcat="content">
+            <div class="gl-top">
+              <span class="gl-term">Voice Anchor</span>
+              <span class="gl-badge gl-badge-con">Thực chiến CRV · Content</span>
+            </div>
+            <div class="gl-def">Chốt 2 bài mẫu đã duyệt tốt nhất cho từng Intent để đội viết/review đọc lấy giọng chuẩn trước khi làm hàng loạt.</div>
+          </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-con-7">
+          <div class="gl-sub-hd"><span>2.7. Prompt & AI (Module 9)</span><span class="gl-sub-cnt">8 từ</span></div>
+          <div class="gl-grid">
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
               <span class="gl-term">Câu chung</span>
@@ -5331,6 +5410,11 @@
             </div>
             <div class="gl-def">Dòng cuối prompt, bắt AI đọc lại kết quả theo một câu hỏi cụ thể.</div>
           </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-con-8">
+          <div class="gl-sub-hd"><span>2.8. Quy trình 7 bước, GEO & Internal Link (Module 10 + CRV)</span><span class="gl-sub-cnt">14 từ</span></div>
+          <div class="gl-grid">
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
               <span class="gl-term">Đóng băng</span>
@@ -5408,14 +5492,6 @@
             </div>
             <div class="gl-def">Một trang đại diện cho một loại trang, được làm trọn 7 bước trước khi nhân rộng.</div>
           </div>
-
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
-              <span class="gl-term">Programmatic SEO (pSEO)</span>
-              <span class="gl-badge gl-badge-con">Thực chiến CRV · Letter</span>
-            </div>
-            <div class="gl-def">Tạo hàng trăm trang danh mục theo khuôn (Job × Title/Location/Company) kèm dữ liệu động và ≥3 dữ kiện khác biệt mỗi trang.</div>
-          </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
               <span class="gl-term">Chunk Self-Containment</span>
@@ -5432,19 +5508,13 @@
           </div>
           <div class="gl-card" data-gcat="content">
             <div class="gl-top">
-              <span class="gl-term">Voice Anchor</span>
-              <span class="gl-badge gl-badge-con">Thực chiến CRV · Content</span>
-            </div>
-            <div class="gl-def">Chốt 2 bài mẫu đã duyệt tốt nhất cho từng Intent để đội viết/review đọc lấy giọng chuẩn trước khi làm hàng loạt.</div>
-          </div>
-          <div class="gl-card" data-gcat="content">
-            <div class="gl-top">
               <span class="gl-term">Silo Internal Link</span>
               <span class="gl-badge gl-badge-con">Thực chiến CRV · IL v19</span>
             </div>
             <div class="gl-def">Giữ luồng liên kết nội bộ gọn trong đúng cụm chủ đề/tầng trang (ví dụ trang Company không trỏ link sang công ty đối thủ).</div>
           </div>
           </div>
+        </div>
         </div>
       </section>
       <section class="section gl-sec" id="gl-tech" data-gsec="technical">
@@ -5453,21 +5523,9 @@
           <span class="sec-pill">34 thuật ngữ</span>
         </div>
         <div class="section-body">
+        <div class="gl-sub" id="gl-tech-1">
+          <div class="gl-sub-hd"><span>3.1. Crawl, Index & Điều hướng Bot</span><span class="gl-sub-cnt">9 từ</span></div>
           <div class="gl-grid">
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
-              <span class="gl-term">2MB</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Phần đầu của mỗi file mà Googlebot Search lấy, tính trên dữ liệu chưa nén (cập nhật 03/02/2026).</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
-              <span class="gl-term">alt</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Chữ mô tả ảnh nằm trong thẻ &lt;img&gt;.</div>
-          </div>
           <div class="gl-card" data-gcat="technical">
             <div class="gl-top">
               <span class="gl-term">Byte</span>
@@ -5484,20 +5542,6 @@
           </div>
           <div class="gl-card" data-gcat="technical">
             <div class="gl-top">
-              <span class="gl-term">CLS</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Mức bố cục bị nhảy trong khi tải (Cumulative Layout Shift, đạt ≤ 0,1).</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
-              <span class="gl-term">Core Web Vitals</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Ba số đo trải nghiệm người dùng thật p75: LCP, INP và CLS.</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
               <span class="gl-term">Crawl</span>
               <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
@@ -5505,10 +5549,57 @@
           </div>
           <div class="gl-card" data-gcat="technical">
             <div class="gl-top">
-              <span class="gl-term">CSS</span>
+              <span class="gl-term">Index</span>
               <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
-            <div class="gl-def">File quy định cách trình bày trang.</div>
+            <div class="gl-def">Bước Google xử lý trang và lưu vào kho tìm kiếm.</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">Mã phản hồi (status code)</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">Con số máy chủ trả về trước tiên (200, 301, 404, 410).</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">noindex</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">Lệnh trong thẻ meta hoặc HTTP header yêu cầu không index trang (vẫn phải cho crawl).</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">robots.txt</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">File cho bot biết URL nào được phép hoặc bị chặn tải.</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">Soft 404</span>
+              <span class="gl-badge gl-badge-tech">Thực chiến CRV · Byte</span>
+            </div>
+            <div class="gl-def">Trang không tồn tại hoặc hết nội dung nhưng máy chủ vẫn trả HTTP 200 thay vì 404/410, làm lãng phí crawl budget.</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">Hreflang &amp; Return Tag</span>
+              <span class="gl-badge gl-badge-tech">Thực chiến CRV · Byte</span>
+            </div>
+            <div class="gl-def">Khai báo cặp trang song ngữ (vi-vn ↔ en-vn) bắt buộc 2 chiều đối xứng và có self-reference, không xung đột canonical.</div>
+          </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-tech-2">
+          <div class="gl-sub-hd"><span>3.2. Render, HTML gốc, DOM & Next.js SSR</span><span class="gl-sub-cnt">12 từ</span></div>
+          <div class="gl-grid">
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">2MB</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">Phần đầu của mỗi file mà Googlebot Search lấy, tính trên dữ liệu chưa nén (cập nhật 03/02/2026).</div>
           </div>
           <div class="gl-card" data-gcat="technical">
             <div class="gl-top">
@@ -5516,13 +5607,6 @@
               <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
             <div class="gl-def">Cây nội dung trình duyệt dựng từ HTML; JavaScript có thể thêm, bớt trên cây này.</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
-              <span class="gl-term">FAQ rich result</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Kiểu kết quả hỏi đáp mở rộng trên SERP (Google đã ngừng hiển thị từ 07/05/2026).</div>
           </div>
           <div class="gl-card" data-gcat="technical">
             <div class="gl-top">
@@ -5547,20 +5631,6 @@
           </div>
           <div class="gl-card" data-gcat="technical">
             <div class="gl-top">
-              <span class="gl-term">Index</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Bước Google xử lý trang và lưu vào kho tìm kiếm.</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
-              <span class="gl-term">INP</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Độ trễ từ lúc bấm tới lúc trang phản hồi (Interaction to Next Paint, thay FID, đạt ≤ 200ms).</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
               <span class="gl-term">JavaScript</span>
               <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
@@ -5575,66 +5645,10 @@
           </div>
           <div class="gl-card" data-gcat="technical">
             <div class="gl-top">
-              <span class="gl-term">Lazy-load</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Hoãn tải ảnh hoặc khối ở dưới cho tới khi gần hiện ra (không dùng cho ảnh LCP).</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
-              <span class="gl-term">LCP</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Thời điểm khối nội dung lớn nhất trên màn đầu hiện xong (Largest Contentful Paint, đạt ≤ 2,5s).</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
-              <span class="gl-term">Mã phản hồi (status code)</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Con số máy chủ trả về trước tiên (200, 301, 404, 410).</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
-              <span class="gl-term">noindex</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Lệnh trong thẻ meta hoặc HTTP header yêu cầu không index trang (vẫn phải cho crawl).</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
-              <span class="gl-term">Ô bẫy spam (honeypot)</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Ô ẩn trong form, chỉ bot mới điền — phải ẩn khỏi mắt người đọc.</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
               <span class="gl-term">Render</span>
               <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
             <div class="gl-def">Bước Google chạy JavaScript để dựng trang hoàn chỉnh.</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
-              <span class="gl-term">robots.txt</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">File cho bot biết URL nào được phép hoặc bị chặn tải.</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
-              <span class="gl-term">Schema (JSON-LD)</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Đoạn dữ kiện khai báo cấu trúc cho máy, thường nằm trong thẻ &lt;script type=&quot;application/ld+json&quot;&gt;.</div>
-          </div>
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
-              <span class="gl-term">Screaming Frog</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Phần mềm thu thập toàn site để tìm lỗi kỹ thuật hàng loạt.</div>
           </div>
           <div class="gl-card" data-gcat="technical">
             <div class="gl-top">
@@ -5652,14 +5666,6 @@
           </div>
           <div class="gl-card" data-gcat="technical">
             <div class="gl-top">
-              <span class="gl-term">TTFB và thời gian phản hồi</span>
-              <span class="gl-badge gl-badge-tech">Byte · M5</span>
-            </div>
-            <div class="gl-def">Thời gian chờ byte đầu tiên; Crawl stats đo riêng từ phía Google (GTV đặt tốt &lt; 200ms, cờ đỏ &gt; 500ms).</div>
-          </div>
-
-          <div class="gl-card" data-gcat="technical">
-            <div class="gl-top">
               <span class="gl-term">SSR vs CSR (Server/Client Rendering)</span>
               <span class="gl-badge gl-badge-tech">Thực chiến CRV · Byte</span>
             </div>
@@ -5672,19 +5678,99 @@
             </div>
             <div class="gl-def">Chuỗi dữ liệu React Server Component nhúng cuối HTML Next.js; quá lớn sẽ đẩy dung lượng HTML tiến sát mốc 2 MB.</div>
           </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-tech-3">
+          <div class="gl-sub-hd"><span>3.3. Tốc độ, Core Web Vitals & Media</span><span class="gl-sub-cnt">8 từ</span></div>
+          <div class="gl-grid">
           <div class="gl-card" data-gcat="technical">
             <div class="gl-top">
-              <span class="gl-term">Soft 404</span>
-              <span class="gl-badge gl-badge-tech">Thực chiến CRV · Byte</span>
+              <span class="gl-term">alt</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
-            <div class="gl-def">Trang không tồn tại hoặc hết nội dung nhưng máy chủ vẫn trả HTTP 200 thay vì 404/410, làm lãng phí crawl budget.</div>
+            <div class="gl-def">Chữ mô tả ảnh nằm trong thẻ &lt;img&gt;.</div>
           </div>
           <div class="gl-card" data-gcat="technical">
             <div class="gl-top">
-              <span class="gl-term">Hreflang &amp; Return Tag</span>
-              <span class="gl-badge gl-badge-tech">Thực chiến CRV · Byte</span>
+              <span class="gl-term">CLS</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
             </div>
-            <div class="gl-def">Khai báo cặp trang song ngữ (vi-vn ↔ en-vn) bắt buộc 2 chiều đối xứng và có self-reference, không xung đột canonical.</div>
+            <div class="gl-def">Mức bố cục bị nhảy trong khi tải (Cumulative Layout Shift, đạt ≤ 0,1).</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">Core Web Vitals</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">Ba số đo trải nghiệm người dùng thật p75: LCP, INP và CLS.</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">CSS</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">File quy định cách trình bày trang.</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">INP</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">Độ trễ từ lúc bấm tới lúc trang phản hồi (Interaction to Next Paint, thay FID, đạt ≤ 200ms).</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">Lazy-load</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">Hoãn tải ảnh hoặc khối ở dưới cho tới khi gần hiện ra (không dùng cho ảnh LCP).</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">LCP</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">Thời điểm khối nội dung lớn nhất trên màn đầu hiện xong (Largest Contentful Paint, đạt ≤ 2,5s).</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">TTFB và thời gian phản hồi</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">Thời gian chờ byte đầu tiên; Crawl stats đo riêng từ phía Google (GTV đặt tốt &lt; 200ms, cờ đỏ &gt; 500ms).</div>
+          </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-tech-4">
+          <div class="gl-sub-hd"><span>3.4. Schema, Bảo mật & Công cụ Audit</span><span class="gl-sub-cnt">5 từ</span></div>
+          <div class="gl-grid">
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">FAQ rich result</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">Kiểu kết quả hỏi đáp mở rộng trên SERP (Google đã ngừng hiển thị từ 07/05/2026).</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">Ô bẫy spam (honeypot)</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">Ô ẩn trong form, chỉ bot mới điền — phải ẩn khỏi mắt người đọc.</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">Schema (JSON-LD)</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">Đoạn dữ kiện khai báo cấu trúc cho máy, thường nằm trong thẻ &lt;script type=&quot;application/ld+json&quot;&gt;.</div>
+          </div>
+          <div class="gl-card" data-gcat="technical">
+            <div class="gl-top">
+              <span class="gl-term">Screaming Frog</span>
+              <span class="gl-badge gl-badge-tech">Byte · M5</span>
+            </div>
+            <div class="gl-def">Phần mềm thu thập toàn site để tìm lỗi kỹ thuật hàng loạt.</div>
           </div>
           <div class="gl-card" data-gcat="technical">
             <div class="gl-top">
@@ -5695,6 +5781,7 @@
           </div>
           </div>
         </div>
+        </div>
       </section>
       <section class="section gl-sec" id="gl-bl" data-gsec="backlink">
         <div class="section-head">
@@ -5702,6 +5789,8 @@
           <span class="sec-pill">13 thuật ngữ</span>
         </div>
         <div class="section-body">
+        <div class="gl-sub" id="gl-bl-1">
+          <div class="gl-sub-hd"><span>4.1. Chiến lược & Chấm nguồn Backlink</span><span class="gl-sub-cnt">7 từ</span></div>
           <div class="gl-grid">
           <div class="gl-card" data-gcat="backlink">
             <div class="gl-top">
@@ -5712,38 +5801,10 @@
           </div>
           <div class="gl-card" data-gcat="backlink">
             <div class="gl-top">
-              <span class="gl-term">Claim (Offsite)</span>
-              <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
-            </div>
-            <div class="gl-def">Một thuộc tính cụ thể gắn với tên thương hiệu trong bài của bên thứ ba.</div>
-          </div>
-          <div class="gl-card" data-gcat="backlink">
-            <div class="gl-top">
-              <span class="gl-term">Consensus</span>
-              <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
-            </div>
-            <div class="gl-def">Nhiều nguồn độc lập bên ngoài cùng nói nhất quán một điều về thương hiệu.</div>
-          </div>
-          <div class="gl-card" data-gcat="backlink">
-            <div class="gl-top">
-              <span class="gl-term">Corroboration link</span>
-              <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
-            </div>
-            <div class="gl-def">Link đặt trong bài ngoài web, trỏ ra nguồn thẩm quyền để xác thực claim.</div>
-          </div>
-          <div class="gl-card" data-gcat="backlink">
-            <div class="gl-top">
               <span class="gl-term">External Topical Map</span>
               <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
             </div>
             <div class="gl-def">Bản đồ bài viết đặt trên website của bên thứ ba, dùng chung bộ dữ kiện với web chính.</div>
-          </div>
-          <div class="gl-card" data-gcat="backlink">
-            <div class="gl-top">
-              <span class="gl-term">First recommended brand rate</span>
-              <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
-            </div>
-            <div class="gl-def">Tỷ lệ câu trả lời AI gợi ý thương hiệu của mình ở vị trí đầu tiên.</div>
           </div>
           <div class="gl-card" data-gcat="backlink">
             <div class="gl-top">
@@ -5775,17 +5836,50 @@
           </div>
           <div class="gl-card" data-gcat="backlink">
             <div class="gl-top">
-              <span class="gl-term">Reasoning engineering</span>
-              <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
-            </div>
-            <div class="gl-def">Hỏi AI vì sao nó chọn một thương hiệu, rồi bổ sung đúng bằng chứng còn thiếu để AI đổi đề xuất.</div>
-          </div>
-          <div class="gl-card" data-gcat="backlink">
-            <div class="gl-top">
               <span class="gl-term">T.T.T</span>
               <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
             </div>
             <div class="gl-def">Thang chấm nguồn link tổng 100 điểm: Theme (35) · Traffic (35) · Trust (30).</div>
+          </div>
+          </div>
+        </div>
+        <div class="gl-sub" id="gl-bl-2">
+          <div class="gl-sub-hd"><span>4.2. Consensus, Truth Range & AI Visibility ngoài web</span><span class="gl-sub-cnt">6 từ</span></div>
+          <div class="gl-grid">
+          <div class="gl-card" data-gcat="backlink">
+            <div class="gl-top">
+              <span class="gl-term">Claim (Offsite)</span>
+              <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
+            </div>
+            <div class="gl-def">Một thuộc tính cụ thể gắn với tên thương hiệu trong bài của bên thứ ba.</div>
+          </div>
+          <div class="gl-card" data-gcat="backlink">
+            <div class="gl-top">
+              <span class="gl-term">Consensus</span>
+              <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
+            </div>
+            <div class="gl-def">Nhiều nguồn độc lập bên ngoài cùng nói nhất quán một điều về thương hiệu.</div>
+          </div>
+          <div class="gl-card" data-gcat="backlink">
+            <div class="gl-top">
+              <span class="gl-term">Corroboration link</span>
+              <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
+            </div>
+            <div class="gl-def">Link đặt trong bài ngoài web, trỏ ra nguồn thẩm quyền để xác thực claim.</div>
+          </div>
+          <div class="gl-card" data-gcat="backlink">
+            <div class="gl-top">
+              <span class="gl-term">First recommended brand rate</span>
+              <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
+            </div>
+            <div class="gl-def">Tỷ lệ câu trả lời AI gợi ý thương hiệu của mình ở vị trí đầu tiên.</div>
+          </div>
+          <div class="gl-card" data-gcat="backlink">
+            <div class="gl-top">
+              <span class="gl-term">Reasoning engineering</span>
+              <span class="gl-badge gl-badge-bl">Ngoài web · M11</span>
+            </div>
+            <div class="gl-def">Hỏi AI vì sao nó chọn một thương hiệu, rồi bổ sung đúng bằng chứng còn thiếu để AI đổi đề xuất.</div>
           </div>
           <div class="gl-card" data-gcat="backlink">
             <div class="gl-top">
@@ -5796,9 +5890,10 @@
           </div>
           </div>
         </div>
+        </div>
       </section>
 
-      <section class="section" id="gl-myths">
+<section class="section" id="gl-myths">
         <div class="section-head">
           <div><h2>5. 9 Điểm Hay Hiểu Lầm Nhất Toàn Khóa (Từ <code>#cu-moi</code> &amp; <code>#hoi-dap</code>)</h2></div>
           <span class="sec-pill">Tra nhanh khi tranh cãi</span>
@@ -5918,13 +6013,47 @@
 
     <div class="toc-set" data-toc-for="glossary" hidden>
       <details class="toc-grp" open>
-        <summary><span class="toc-g-l"><span class="toc-caret">▶</span> 4 Hạng mục (220 từ)</span><span class="toc-cnt">220</span></summary>
+        <summary><span class="toc-g-l"><span class="toc-caret">▶</span> 1. Visual Semantics</span><span class="toc-cnt">39</span></summary>
         <div class="toc-g-body">
-          <a href="#gl-vis">1. Visual Semantics <span class="nav-count">39</span></a>
-          <a href="#gl-con">2. Content (Letter/AM/Prod) <span class="nav-count">134</span></a>
-          <a href="#gl-tech">3. Technical (Byte) <span class="nav-count">34</span></a>
-          <a href="#gl-bl">4. Backlink (Ngoài web) <span class="nav-count">13</span></a>
-          <a href="#gl-myths">5. 9 Điểm hay hiểu lầm <span class="nav-count">9</span></a>
+          <a href="#gl-vis-1">1.1. Bốn trụ & Nguyên lý bố cục <span class="nav-count">11</span></a>
+          <a href="#gl-vis-2">1.2. Màn đầu, Centerpiece & Intent <span class="nav-count">8</span></a>
+          <a href="#gl-vis-3">1.3. Khối, Thẻ & Thành phần giao diện <span class="nav-count">14</span></a>
+          <a href="#gl-vis-4">1.4. Dạng hiển thị, DOM & Thực chiến Job Listing <span class="nav-count">6</span></a>
+        </div>
+      </details>
+      <details class="toc-grp" open>
+        <summary><span class="toc-g-l"><span class="toc-caret">▶</span> 2. Content</span><span class="toc-cnt">134</span></summary>
+        <div class="toc-g-body">
+          <a href="#gl-con-1">2.1. Topical Map & Kiến trúc chủ đề <span class="nav-count">42</span></a>
+          <a href="#gl-con-2">2.2. Viết câu Algorithmic Authorship <span class="nav-count">11</span></a>
+          <a href="#gl-con-3">2.3. Human Effort, Information Gain & E-E-A-T <span class="nav-count">8</span></a>
+          <a href="#gl-con-4">2.4. Outline & Article Methodology — OL-AM <span class="nav-count">11</span></a>
+          <a href="#gl-con-5">2.5. Content Production & Programmatic <span class="nav-count">31</span></a>
+          <a href="#gl-con-6">2.6. Humanize, Voice & Chống văn AI <span class="nav-count">9</span></a>
+          <a href="#gl-con-7">2.7. Prompt & AI <span class="nav-count">8</span></a>
+          <a href="#gl-con-8">2.8. Quy trình 7 bước, GEO & Internal Link <span class="nav-count">14</span></a>
+        </div>
+      </details>
+      <details class="toc-grp" open>
+        <summary><span class="toc-g-l"><span class="toc-caret">▶</span> 3. Technical (Byte)</span><span class="toc-cnt">34</span></summary>
+        <div class="toc-g-body">
+          <a href="#gl-tech-1">3.1. Crawl, Index & Điều hướng Bot <span class="nav-count">9</span></a>
+          <a href="#gl-tech-2">3.2. Render, HTML gốc, DOM & Next.js SSR <span class="nav-count">12</span></a>
+          <a href="#gl-tech-3">3.3. Tốc độ, Core Web Vitals & Media <span class="nav-count">8</span></a>
+          <a href="#gl-tech-4">3.4. Schema, Bảo mật & Công cụ Audit <span class="nav-count">5</span></a>
+        </div>
+      </details>
+      <details class="toc-grp" open>
+        <summary><span class="toc-g-l"><span class="toc-caret">▶</span> 4. Backlink</span><span class="toc-cnt">13</span></summary>
+        <div class="toc-g-body">
+          <a href="#gl-bl-1">4.1. Chiến lược & Chấm nguồn Backlink <span class="nav-count">7</span></a>
+          <a href="#gl-bl-2">4.2. Consensus, Truth Range & AI Visibility ngoài web <span class="nav-count">6</span></a>
+        </div>
+      </details>
+      <details class="toc-grp" open>
+        <summary><span class="toc-g-l"><span class="toc-caret">▶</span> 5. Điểm hay hiểu lầm</span><span class="toc-cnt">9</span></summary>
+        <div class="toc-g-body">
+          <a href="#gl-myths">9 Hiểu lầm toàn khóa <span class="nav-count">9</span></a>
         </div>
       </details>
     </div>
@@ -6023,7 +6152,7 @@
     if (!activeToc) return;
     const linksMap = {};
     activeToc.querySelectorAll('a[href^="#"]').forEach(a => { linksMap[a.getAttribute('href').slice(1)] = a; });
-    const secs = Array.from(activePanel.querySelectorAll('section[id]'));
+    const secs = Array.from(activePanel.querySelectorAll('section[id], .gl-sub[id]'));
     io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting && linksMap[entry.target.id]) {
@@ -6194,6 +6323,9 @@
     glCards.forEach(card => {
       const matchCat = (activeGFilter === 'all' || card.dataset.gcat === activeGFilter);
       card.classList.toggle('hidden', !(matchCat && (!q || card.textContent.toLowerCase().includes(q))));
+    });
+    document.querySelectorAll('.gl-sub').forEach(sub => {
+      sub.classList.toggle('hidden', sub.querySelectorAll('.gl-card:not(.hidden)').length === 0);
     });
     glSecs.forEach(sec => {
       sec.classList.toggle('hidden', sec.querySelectorAll('.gl-card:not(.hidden)').length === 0);
