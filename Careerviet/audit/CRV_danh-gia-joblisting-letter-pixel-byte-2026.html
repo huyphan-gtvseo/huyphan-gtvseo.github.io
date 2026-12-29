@@ -1236,66 +1236,126 @@
   .gl-legend-bar .lg-it { display: inline-flex; align-items: center; gap: 6px; }
 
 
+  /* Plain-text raw faulty URLs (no hidden anchor text — directly readable & copyable!) */
   .err-urls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px;
-    margin-top: 6px;
+    margin-top: 7px;
+    padding: 6px 9px;
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
     font-size: 11.4px;
-    line-height: 1.35;
+    line-height: 1.5;
   }
+  .err-urls.eu-case { margin: 4px 0 12px; padding: 8px 11px; }
   .err-urls .eu-lbl {
     font-weight: 800;
     color: #991b1b;
-    white-space: nowrap;
+    margin-bottom: 3px;
+    display: block;
   }
-  .err-urls a {
-    display: inline-flex;
-    align-items: center;
+  .err-urls .eu-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
     gap: 3px;
-    padding: 2px 8px;
-    border-radius: 5px;
-    background: #fff5f5;
-    border: 1px solid #fecaca;
-    color: #b91c1c;
-    text-decoration: none;
-    font-weight: 600;
-    word-break: break-word;
-    max-width: 100%;
-    transition: all 0.14s;
   }
-  .err-urls a:hover {
-    background: #fee2e2;
-    border-color: #f87171;
-    color: #7f1d1d;
-    text-decoration: underline;
-  }
-  .err-urls.eu-case {
-    margin: 2px 0 12px;
-    padding: 7px 11px;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    border-radius: 8px;
-  }
-  .p0-ulinks {
-    display: inline-flex;
+  .err-urls .eu-list li {
+    display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    margin-left: 4px;
-    vertical-align: middle;
+    align-items: baseline;
+    gap: 6px;
+    word-break: break-all;
   }
-  .p0-ulinks a {
+  .err-urls code.raw-url {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 11px;
-    font-weight: 700;
+    color: #b91c1c;
+    background: #fff;
+    border: 1px solid #fecaca;
     padding: 1px 6px;
     border-radius: 4px;
+    user-select: all;
+    word-break: break-all;
+  }
+  .err-urls .eu-note {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+    word-break: normal;
+  }
+  .p0-raw-urls {
+    display: block;
+    margin-top: 4px;
+    font-size: 10.8px;
+    line-height: 1.45;
+  }
+  .p0-raw-urls code.raw-url {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.6px;
+    color: #b91c1c;
     background: #fff;
     border: 1px solid #fca5a5;
-    color: #b91c1c;
-    text-decoration: none;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin: 2px 4px 0 0;
+    word-break: break-all;
+    user-select: all;
   }
-  .p0-ulinks a:hover { background: #fee2e2; text-decoration: underline; }
+
+  /* Visual Semantics per-case Action Box */
+  .vs-action-box {
+    margin: 10px 0 12px;
+    padding: 11px 14px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-left: 4px solid #0f766e;
+    border-radius: 8px;
+    font-size: 12.8px;
+    line-height: 1.55;
+  }
+  .vs-action-hd {
+    font-weight: 800;
+    color: #0f766e;
+    font-size: 13px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .vs-action-box ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #134e4a;
+  }
+  .vs-action-box li { margin: 4px 0; }
+
+  /* Filter match counter badge inside Content/Visual/Tech toolbars */
+  .filter-stat {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Nested collapsible for 6 Evidence Docs inside Next.js section */
+  details.cl-group.cl-sub-details {
+    margin-top: 14px;
+    margin-bottom: 0;
+    border-color: #cbd5e1;
+  }
+  details.cl-group.cl-sub-details > summary.cl-group-hd {
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+  details.cl-group.cl-sub-details .cl-group-title { font-size: 13.8px; }
 
 </style>
 </head>
@@ -1398,23 +1458,6 @@
         <h1>Checklist 48 Tiêu Chí Đánh Giá Content &amp; Internal Link Job Listing CareerViet</h1>
       </div>
 
-      <div class="toolbar">
-        <div class="search-wrap">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Tìm nhanh trong 48 tiêu chí (Title, Meta, cập nhập, GEO, Chunk, Modality, Cột 3, WorkMode)...">
-        </div>
-        <div class="filters">
-          <button type="button" class="chip active" data-filter="all">Tất cả (48)</button>
-          <button type="button" class="chip" data-filter="pass">✅ Đạt (24)</button>
-          <button type="button" class="chip" data-filter="warn">⚠️ Cải thiện (14)</button>
-          <button type="button" class="chip" data-filter="fail">❌ Chưa đạt (10)</button>
-          <button type="button" class="chip" data-filter="chan">🔴 Chặn (17)</button>
-          <button type="button" class="chip" data-filter="onpage">🧩 Onpage (6)</button>
-          <button type="button" class="chip" data-filter="geo">🤖 GEO (5)</button>
-          <button type="button" class="chip" data-filter="il">🔗 IL (8)</button>
-          <button type="button" class="chip" data-filter="unchecked">☐ Chưa tick</button>
-        </div>
-      </div>
 
 <section class="section" id="sec-recap">
       <div class="section-head">
@@ -1851,7 +1894,35 @@
       </div>
     </section>
 
-    <section class="section" id="sec-outline">
+          <details class="cl-group" id="con-checklist">
+        <summary class="cl-group-hd">
+          <div class="cl-group-title"><span class="cl-group-caret">▶</span><span>3. Bộ Tiêu Chí Chấm Điểm Content &amp; Internal Link (48 tiêu chí · 6 Cổng đánh giá)</span></div>
+          <div class="cl-group-meta">
+            <span class="sec-pill">24 Đạt · 14 Cải thiện · 10 Chưa đạt</span>
+            <span class="cl-group-hint">Bấm để mở / thu gọn &amp; lọc</span>
+          </div>
+        </summary>
+        <div class="cl-group-body">
+          <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Tìm nhanh trong 48 tiêu chí (Title, Meta, cập nhập, GEO, Chunk, Modality, Cột 3, WorkMode)...">
+        </div>
+        <div class="filters">
+          <button type="button" class="chip active" data-filter="all">Tất cả (48)</button>
+          <button type="button" class="chip" data-filter="pass">✅ Đạt (24)</button>
+          <button type="button" class="chip" data-filter="warn">⚠️ Cải thiện (14)</button>
+          <button type="button" class="chip" data-filter="fail">❌ Chưa đạt (10)</button>
+          <button type="button" class="chip" data-filter="chan">🔴 Chặn (17)</button>
+          <button type="button" class="chip" data-filter="onpage">🧩 Onpage (6)</button>
+          <button type="button" class="chip" data-filter="geo">🤖 GEO (5)</button>
+          <button type="button" class="chip" data-filter="il">🔗 IL (8)</button>
+          <button type="button" class="chip" data-filter="unchecked">☐ Chưa tick</button>
+        </div>
+      
+        <div class="filter-stat" id="conFilterStat">Đang hiển thị <b>48 / 48</b> tiêu chí trong 6 cổng đánh giá</div>
+      </div>
+          <section class="section" id="sec-outline">
       <div class="section-head">
         <div><h2>3. Cổng 1 · Gốc Chiến Lược, Programmatic &amp; Outline AM v4 (Module 1, 6, 7)</h2></div>
         <span class="sec-pill">8 tiêu chí · Cổng 1</span>
@@ -1870,7 +1941,7 @@
               </div>
               <div class="cl-desc">Mỗi dạng bài (<code>Title/Industry · Location · Title×Loc · Company · Work mode</code>) phải có 1 file <strong>Outline AM v4</strong> đã duyệt (áp dụng từ 23/12/2026): 6 cột (<code>Định dạng | Heading | AM 60–120 từ | Information Gain | Dữ kiện &amp; Link | Hình &amp; Nguồn</code>) + <code>Tab Luật chung</code> (8 gốc + 2 riêng CRV) + 1 trần từ chung.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế T12 (192 bài):</b> <b>192/192 dòng T12 trống Cột M</b>; sheet vẫn còn 5 link bản T06 cũ dài 7.941 từ. Cần rút ngay 4 Template AM v4 từ bài mẫu tốt nhất T12 (PHP, Đà Lạt, Siemens, Dược sĩ TPHCM) và khóa dropdown cột Entity.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787" target="_blank" rel="noopener" title="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787">Sheet T12 (192/192 trống Cột M) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787</code><span class="eu-note">(Sheet T12 · 192/192 trống Cột M)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="outline" data-tags="pass chan">
@@ -1941,7 +2012,7 @@
               </div>
               <div class="cl-desc">Heading ngắn gọn <strong>6–14 từ</strong>; H2 đặt câu hỏi thì H3 con phải là câu trả lời/nhánh nội dung (không hỏi chồng hỏi trừ mục FAQ); không đặt H3 trùng y tên một URL trang con đã có.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế T12:</b> Đa số H2 tốt nhưng vài bài có H2/H3 dài 16–20 từ (vd <i>"Các nhóm việc làm đang có nhiều tin tuyển dụng và mức lương tham khảo tại Đồng Nai"</i> — 18 từ; nên rút còn 10–12 từ).</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m" target="_blank" rel="noopener" title="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m">Doc Đồng Nai (H2 18 từ) ↗</a> <a href="https://docs.google.com/document/d/1ChDeJKkL9hip1BnFKaY1ZMzudY1NHYQ4-6hAsln2Ep8/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1ChDeJKkL9hip1BnFKaY1ZMzudY1NHYQ4-6hAsln2Ep8/edit?usp=sharing">Doc HCNS Hà Nội (3 H2 dài) ↗</a> <a href="https://docs.google.com/document/d/1AyCaC0fyYkT926JJkUthIk60yXiZnAVpdVbTTAFu5ZA/edit?usp=drive_link" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1AyCaC0fyYkT926JJkUthIk60yXiZnAVpdVbTTAFu5ZA/edit?usp=drive_link">Doc Dược sĩ TPHCM ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0</code><span class="eu-note">(Đồng Nai)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1ChDeJKkL9hip1BnFKaY1ZMzudY1NHYQ4-6hAsln2Ep8/edit?usp=sharing</code><span class="eu-note">(HCNS Hà Nội)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="outline" data-tags="fail nen">
@@ -1956,7 +2027,7 @@
               </div>
               <div class="cl-desc">Mọi góp ý trả sửa lặp ≥2 lần phải phân vào <code>active-lessons.md</code> → đưa lên <code>Tab Luật chung</code>; Sheet triển khai phải khóa dropdown 6 dạng bài và điền đủ <code>Word Count</code> trước khi đẩy duyệt.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế T12:</b> Tỷ lệ trả sửa nội bộ <b>SEO Review = 22/29 bài (75,9%)</b>; 174/192 dòng trống Word Count; cột Entity còn gõ tách 3 kiểu cho nhóm Title; mới 12/192 bài tới Onpage Done.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787" target="_blank" rel="noopener" title="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787">Sheet T12 (75,9% trả sửa · 174 dòng trống WC) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787</code><span class="eu-note">(Sheet T12 · 75,9% trả sửa)</span></li></ul></div>
             </div>
           </div>
           <div class="cl-item" data-group="outline" data-tags="pass nen">
@@ -2038,7 +2109,7 @@
               </div>
               <div class="cl-desc">So ≥2 đối tượng/mức lương → kẻ bảng có đủ hàng tiêu đề <code>&lt;thead&gt;</code>, ghi đơn vị (<code>triệu đồng/tháng · Gross/Net</code>) và nguồn ngay dưới bảng. Sau mỗi bảng phải có 1–2 câu rút ý (và nêu khi nào cần xem bảng sau).</div>
               <div class="cl-evidence ev-warn"><b>Thực tế T12 &amp; Live:</b> Trong Google Doc đã có câu rút ý tốt, <b>nhưng khi xuất lên CMS CareerViet bảng lương bị mất <code>&lt;thead&gt;</code> (<code>thead=0</code>)</b> và nhiều bảng chưa ghi rõ Gross/Net ngay tiêu đề cột.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (0 &lt;thead&gt; · &#x27;tháng tháng&#x27;) ↗</a> <a href="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m" target="_blank" rel="noopener" title="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m">Doc Đồng Nai (bản Doc) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(0 &lt;thead&gt; · &#x27;tháng tháng&#x27;)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="aa" data-tags="pass nen">
@@ -2162,7 +2233,7 @@
               </div>
               <div class="cl-desc">Theo nguyên tắc Module 6 (không để người/AI viết tay khối dữ liệu thay đổi liên tục từ DB) và Spec Dynamic Data Đợt 2: danh sách Top 10 doanh nghiệp đang tuyển phải gọi qua <strong>Component SSR</strong>, không gõ cứng vào Google Doc để tránh lỗi thời sau vài tuần.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế T12:</b> 100% bài có mục <i>"Công ty đang tuyển nhiều nhất {updated_month}"</i> (Đồng Nai, Đà Lạt, Video Editor, HCNS HN, IT HN) vẫn đang <b>gõ danh sách công ty tĩnh trong Google Doc</b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m" target="_blank" rel="noopener" title="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m">Doc Đồng Nai (gõ tay Top Cty) ↗</a> <a href="https://docs.google.com/document/d/17uT66MK2Ni77QqFCkz5sRcU3DOCiyvFoOnEpjkYoxvQ/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/17uT66MK2Ni77QqFCkz5sRcU3DOCiyvFoOnEpjkYoxvQ/edit?usp=sharing">Doc Đà Lạt ↗</a> <a href="https://docs.google.com/document/d/1CuBbhVd4Qyd82xjFCkakJIIdjPoV_Ej-2OrXIdVxpjE/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1CuBbhVd4Qyd82xjFCkakJIIdjPoV_Ej-2OrXIdVxpjE/edit?tab=t.0">Doc Video Editor ↗</a> <a href="https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0">Doc IT Hà Nội ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0</code><span class="eu-note">(Đồng Nai)</span></li><li><code class="raw-url">https://docs.google.com/document/d/17uT66MK2Ni77QqFCkz5sRcU3DOCiyvFoOnEpjkYoxvQ/edit?usp=sharing</code><span class="eu-note">(Đà Lạt)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0</code><span class="eu-note">(IT Hà Nội)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="effort" data-tags="warn nen">
@@ -2177,7 +2248,7 @@
               </div>
               <div class="cl-desc">Các mốc thời gian dùng chung toàn dự án (sáp nhập hành chính <code>01/7/2025</code>, hiệu lực lương tối thiểu vùng <code>01/01/2027</code>...) cần chuẩn hóa trong 1 sổ <code>claims.md</code> có trạng thái <code>approved</code> để tránh các bài viết lệch mốc nhau.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế T12:</b> 5/12 bài gõ rời các mốc cứng <code>01/7/2025</code>, <code>30/4/2026</code>, <code>31/12/2026</code>, <code>01/01/2027</code> — dễ bị cũ hoặc lệch khi sang năm 2027 nếu không quản lý tập trung.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m" target="_blank" rel="noopener" title="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m">Doc Đồng Nai (4 mốc ngày cứng) ↗</a> <a href="https://docs.google.com/document/d/17uT66MK2Ni77QqFCkz5sRcU3DOCiyvFoOnEpjkYoxvQ/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/17uT66MK2Ni77QqFCkz5sRcU3DOCiyvFoOnEpjkYoxvQ/edit?usp=sharing">Doc Đà Lạt (3 mốc cứng) ↗</a> <a href="https://docs.google.com/document/d/1h1TBkc8KCWxgMmoMaKUdHe8W3F3R8lcN5OZ9QaOKOzE/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1h1TBkc8KCWxgMmoMaKUdHe8W3F3R8lcN5OZ9QaOKOzE/edit?usp=sharing">Doc VietABank (2 mốc cứng) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0</code><span class="eu-note">(4 mốc cứng)</span></li><li><code class="raw-url">https://docs.google.com/document/d/17uT66MK2Ni77QqFCkz5sRcU3DOCiyvFoOnEpjkYoxvQ/edit?usp=sharing</code><span class="eu-note">(3 mốc cứng)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="effort" data-tags="warn chan">
@@ -2192,7 +2263,7 @@
               </div>
               <div class="cl-desc">Mở phiên mới kiểm từng số liệu, tên công ty, nguồn gốc; mọi claim bị gắn <code>CORRECT</code> phải dừng chờ người duyệt; thiếu dữ kiện thật thì giữ <code>[KHÁCH ĐIỀN: ...]</code>, tuyệt đối không để AI tự suy diễn.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế T12:</b> Số liệu trong 12 bài mẫu khá chuẩn nhưng chưa có log/cột xác nhận đã qua bước Verify độc lập trước khi sang SEO Review (góp phần làm tỷ lệ trả sửa 75,9%).</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787" target="_blank" rel="noopener" title="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787">Sheet T12 (thiếu cột log Verify CP-07) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787</code><span class="eu-note">(Sheet T12 · thiếu cột Verify CP-07)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="effort" data-tags="pass nen">
@@ -2246,7 +2317,7 @@
               </div>
               <div class="cl-desc">Thay dấu gạch dài và dấu chấm phẩy bằng chấm câu + trả chủ ngữ hoặc từ nối rõ quan hệ (<code>vì, nên, nhưng, còn</code>); <strong>không băm câu thành câu cụt</strong> làm mất liên kết nhân quả.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế T12:</b> Gần đạt tuyệt đối — <b>11/12 bài có 0 gạch dài</b> (chỉ <i>VietABank</i> dính 1) và <b>9/12 bài có 0 dấu <code>;</code></b> (<i>Đà Lạt</i> 2, <i>Photographer</i> 1, <i>HCNS HN</i> 1). Chạy script lint trước khi nộp là sạch 100%.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/1h1TBkc8KCWxgMmoMaKUdHe8W3F3R8lcN5OZ9QaOKOzE/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1h1TBkc8KCWxgMmoMaKUdHe8W3F3R8lcN5OZ9QaOKOzE/edit?usp=sharing">Doc VietABank (1 gạch dài) ↗</a> <a href="https://docs.google.com/document/d/17uT66MK2Ni77QqFCkz5sRcU3DOCiyvFoOnEpjkYoxvQ/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/17uT66MK2Ni77QqFCkz5sRcU3DOCiyvFoOnEpjkYoxvQ/edit?usp=sharing">Doc Đà Lạt (2 dấu ;) ↗</a> <a href="https://docs.google.com/document/d/1zlJAZTbf6FZpGJpgTI_wwHUE5Hbw1f9Xa2InDqTaVa4/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1zlJAZTbf6FZpGJpgTI_wwHUE5Hbw1f9Xa2InDqTaVa4/edit?usp=sharing">Doc Photographer (1 dấu ;) ↗</a> <a href="https://docs.google.com/document/d/1ChDeJKkL9hip1BnFKaY1ZMzudY1NHYQ4-6hAsln2Ep8/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1ChDeJKkL9hip1BnFKaY1ZMzudY1NHYQ4-6hAsln2Ep8/edit?usp=sharing">Doc HCNS HN (1 dấu ;) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/document/d/1h1TBkc8KCWxgMmoMaKUdHe8W3F3R8lcN5OZ9QaOKOzE/edit?usp=sharing</code><span class="eu-note">(VietABank · 1 gạch dài)</span></li><li><code class="raw-url">https://docs.google.com/document/d/17uT66MK2Ni77QqFCkz5sRcU3DOCiyvFoOnEpjkYoxvQ/edit?usp=sharing</code><span class="eu-note">(Đà Lạt · 2 dấu ;)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1zlJAZTbf6FZpGJpgTI_wwHUE5Hbw1f9Xa2InDqTaVa4/edit?usp=sharing</code><span class="eu-note">(Photographer · 1 dấu ;)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="humanize" data-tags="warn nen">
@@ -2261,7 +2332,7 @@
               </div>
               <div class="cl-desc">Tránh thói quen AI ép mọi câu thành 3 vế song song (<i>"A, B và C"</i> — chỉ giữ 3 khi thực tế có đúng 3 nhóm/món). Câu dài ngắn theo ý, trung bình ~17 từ/câu.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế T12:</b> Do đặc thù Job Listing hay liệt kê ngành/khu vực/kỹ năng, nhiều bài T12 có mật độ cấu trúc <code>A, B và C</code> cao (10–21 cụm/1.000 từ) — nên chuyển phần liệt kê ≥4 mục sang bảng hoặc đa dạng cách nối câu.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/1zlJAZTbf6FZpGJpgTI_wwHUE5Hbw1f9Xa2InDqTaVa4/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1zlJAZTbf6FZpGJpgTI_wwHUE5Hbw1f9Xa2InDqTaVa4/edit?usp=sharing">Doc Photographer (21,2 cụm/1k từ) ↗</a> <a href="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m" target="_blank" rel="noopener" title="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m">Doc Đồng Nai (17,0 cụm/1k từ) ↗</a> <a href="https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0">Doc IT Hà Nội (16,5 cụm/1k từ) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/document/d/1zlJAZTbf6FZpGJpgTI_wwHUE5Hbw1f9Xa2InDqTaVa4/edit?usp=sharing</code><span class="eu-note">(Photographer · 21,2/1k từ)</span></li><li><code class="raw-url">https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0</code><span class="eu-note">(Đồng Nai · 17,0/1k từ)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="humanize" data-tags="warn nen">
@@ -2276,7 +2347,7 @@
               </div>
               <div class="cl-desc">Chuẩn hóa bộ từ vựng 5 ngăn (<i>Thực thể khóa · Thuộc tính · Động từ · Mô tả có điều kiện · Từ cấm &amp; từ thay</i>) lấy từ SERP đối thủ (TopCV, VietnamWorks) &amp; tin tuyển dụng thật trước khi viết.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế T12:</b> Từ vựng chuyên ngành trong các bài T12 khá sát (PLC, C&amp;B, HoSE, MySQL, in-house), nhưng chưa có file <code>vocabulary/_project.json</code> chuẩn hóa dùng chung để chặn lỗi lặp từ giữa các bài trong lô.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787" target="_blank" rel="noopener" title="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787">Sheet T12 (chưa gắn Vocabulary 5 ngăn) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787</code><span class="eu-note">(Sheet T12 · chưa gắn Vocabulary 5 ngăn)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="humanize" data-tags="warn nen">
@@ -2291,7 +2362,7 @@
               </div>
               <div class="cl-desc">Khi biên tập cuối: không chạm Heading, Link, Số liệu, <code>[KHÁCH ĐIỀN]</code>. Người đọc bắt buộc 2 lượt: <strong>Lượt 1</strong> cắt câu vòng/đảo ý → <strong>Lượt 2</strong> soi logic nhân quả quanh <code>vì/nên/nhờ/giúp</code> và kiểm lại câu sau khi chèn anchor.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế T12:</b> Bài <i>HCNS Hà Nội</i> (Tuần 4) vẫn lọt câu sai ngữ pháp tự nhiên sau khi chèn anchor (<i>"lọc để tuyển dụng nhân viên hành chính nhân sự..."</i>) vì thiếu lượt đọc to cuối sau khâu gắn link.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/1ChDeJKkL9hip1BnFKaY1ZMzudY1NHYQ4-6hAsln2Ep8/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1ChDeJKkL9hip1BnFKaY1ZMzudY1NHYQ4-6hAsln2Ep8/edit?usp=sharing">Doc HCNS Hà Nội (lọt câu chèn anchor gãy ngữ pháp) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/document/d/1ChDeJKkL9hip1BnFKaY1ZMzudY1NHYQ4-6hAsln2Ep8/edit?usp=sharing</code><span class="eu-note">(HCNS Hà Nội · câu chèn anchor gãy)</span></li></ul></div>
             </div>
           </div>
           <div class="cl-item" data-group="humanize" data-tags="warn nen">
@@ -2306,7 +2377,7 @@
               </div>
               <div class="cl-desc">Mỗi dạng Intent phải chốt 2 bài mẫu đã duyệt (vd <i>Video Editor</i> cho Title, <i>Siemens</i> cho Company) làm chuẩn giọng đọc trước khi viết lô.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> Chưa khóa danh sách bài mẫu duyệt ngay đầu sheet T12 nên độ đồng đều giữa 4 Intent & giữa các tuần còn lệch rõ (<code>7.1</code> vs <code>8.5/10</code>).</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787" target="_blank" rel="noopener" title="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787">Sheet T12 (chưa khóa 2 bài mẫu duyệt/Intent) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787</code><span class="eu-note">(Sheet T12 · chưa khóa bài mẫu/Intent)</span></li></ul></div>
             </div>
           </div>
         </div>
@@ -2332,7 +2403,7 @@
               </div>
               <div class="cl-desc">URL không dấu, chữ thường; Title bám Main Predicate khác H1 & URL, không để nhiều URL indexable trùng nhau thẻ <code>&lt;title&gt;</code>.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> Title live <code>Tuyển dụng 716 việc làm Kế toán / Kiểm toán tại Hồ Chí Minh MỚI 12/2026 - CareerViet.vn</code> <b>trùng gần như nguyên văn H1</b>; crawl 22/12 còn <b>46 URL trùng Title</b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (Title trùng H1) ↗</a> <a href="https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html">Tất cả việc làm (trùng Title trang 1) ↗</a> <a href="https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-1-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-1-vi.html">Tất cả việc làm trang 1 ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(Title trùng H1)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html</code><span class="eu-note">(trùng Title trang 1)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-1-vi.html</code></li></ul></div>
             </div>
           </div>
           <div class="cl-item" data-group="onpage" data-tags="fail chan onpage">
@@ -2347,7 +2418,7 @@
               </div>
               <div class="cl-desc">Viết đúng chính tả, nêu rõ số tin + khoảng lương thị trường + lợi ích hành động để kéo CTR; không trùng lặp giữa các trang.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> <b>Bắt lỗi chính tả template live:</b> Meta Description ghi sai <code>"cập nhập mới nhất"</code> (đúng là <i>cập nhật</i>), câu mô tả chung chung (<i>doanh nghiệp uy tín, lương cao</i>), thiếu khoảng lương; crawl 22/12 còn <b>41 URL trùng Meta</b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (lỗi &#x27;cập nhập mới nhất&#x27;) ↗</a> <a href="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html">Live Đồng Nai (template chung) ↗</a> <a href="https://careerviet.vn/" target="_blank" rel="noopener" title="https://careerviet.vn/">Trang chủ (trùng Meta) ↗</a> <a href="https://careerviet.vn/careermap" target="_blank" rel="noopener" title="https://careerviet.vn/careermap">CareerMap (trùng Meta) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(lỗi &#x27;cập nhập&#x27;)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/dong-nai-l61-vi.html</code><span class="eu-note">(template chung)</span></li><li><code class="raw-url">https://careerviet.vn/careermap</code><span class="eu-note">(trùng Meta)</span></li></ul></div>
             </div>
           </div>
           <div class="cl-item" data-group="onpage" data-tags="warn nen onpage">
@@ -2362,7 +2433,7 @@
               </div>
               <div class="cl-desc">Đúng 1 H1 khớp query chính; hệ thống H2/H3 phủ tự nhiên biến thể từ khóa phụ (lương, khu vực, cấp bậc, yêu cầu) không nhồi nhét.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> H2/H3 trong 12 Docs T12 phủ biến thể tốt; tuy nhiên trên trang live vẫn dính <b>102/102 trang trùng 2 thẻ <code>&lt;h1&gt;</code></b> và 58 <code>&lt;h2&gt;</code> ở Job Card.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (2 &lt;h1&gt; · 58 &lt;h2&gt;) ↗</a> <a href="https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html">Tất cả việc làm (2 &lt;h1&gt;) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(2 &lt;h1&gt; · 58 &lt;h2&gt;)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html</code><span class="eu-note">(2 &lt;h1&gt;)</span></li></ul></div>
             </div>
           </div>
           <div class="cl-item" data-group="onpage" data-tags="pass nen onpage">
@@ -2419,7 +2490,7 @@
               </div>
               <div class="cl-desc">Đặt tóm tắt số liệu chính (số tin, khoảng lương, nhóm tuyển nhiều) và bảng tóm tắt lên sớm, không giấu/làm mờ dữ kiện chính.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> 12/12 Docs đưa bảng lương &amp; nhóm việc lên ngay H2-1/H2-2 khá tốt, nhưng trên trang live bảng lương vẫn bị <b>fade mờ &amp; cắt ngang</b> sau nút <i>Xem thêm</i>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (bảng lương bị fade cắt ngang) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(bảng lương bị fade cắt ngang)</span></li></ul></div>
             </div>
           </div>
           <div class="cl-item" data-group="onpage" data-tags="pass nen geo">
@@ -2462,7 +2533,7 @@
               </div>
               <div class="cl-desc">Mọi số liệu lương, doanh thu, quy mô có cấu trúc câu S-V-O ngắn gọn dễ trích kèm <b>Nguồn + Tháng/Năm</b> ngay tại ô bảng hoặc cuối câu.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> Đa số câu dữ kiện rõ S-V-O, nhưng nhiều ô bảng lương trên live &amp; một số bài Doc vẫn <b>thiếu tháng/năm nguồn ngay tại bảng</b> và thiếu chữ <code>Gross/Net</code>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (bảng lương thiếu /tháng &amp; nguồn) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(thiếu /tháng &amp; nguồn tại bảng)</span></li></ul></div>
             </div>
           </div>
           <div class="cl-item" data-group="onpage" data-tags="pass nen geo">
@@ -2502,7 +2573,7 @@
               </div>
               <div class="cl-desc">Giới hạn mật độ <code>FLAG-DENSITY</code> cho đoạn văn xuôi (không tính bảng và nhóm liệt kê 5–7 quận/tỉnh): <strong>≤ 16 prose link</strong>, <strong>≤ 1 link / 80 từ</strong>, ≤ 2 link/câu, ≤ 3–4 link/H2 section; xóa hoàn toàn khối dump nối dấu <code>·</code> cuối bài.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế T12:</b> Nhóm <i>Title</i> &amp; <i>Company</i> đạt rất tốt (1/91–130 từ), <b>nhưng nhóm <code>Job × Location</code> vỡ trần nặng</b>: <i>Đồng Nai</i> 81 tổng link (<b>24 prose = 1/66,3 từ</b>), <i>TPHCM</i> 78 tổng link (<b>25 prose = 1/64,6 từ</b>); ngược lại <i>Long Khánh</i> chỉ có 1 prose link / 21 tổng link.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m" target="_blank" rel="noopener" title="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m">Doc Đồng Nai (81 link · 24 prose) ↗</a> <a href="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html">Live Đồng Nai ↗</a> <a href="https://docs.google.com/document/d/1j1dZrdpHht4oapqVvMqXLUECcNamHLXeDxp6lo0N6MA/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1j1dZrdpHht4oapqVvMqXLUECcNamHLXeDxp6lo0N6MA/edit?tab=t.0">Doc TP.HCM (78 link · 25 prose) ↗</a> <a href="https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html">Live TP.HCM ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/dong-nai-l61-vi.html</code><span class="eu-note">(81 link)</span></li><li><code class="raw-url">https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0</code><span class="eu-note">(Doc Đồng Nai)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1j1dZrdpHht4oapqVvMqXLUECcNamHLXeDxp6lo0N6MA/edit?tab=t.0</code><span class="eu-note">(Doc TP.HCM · 78 link)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="il" data-tags="fail chan il">
@@ -2517,7 +2588,7 @@
               </div>
               <div class="cl-desc">Không chèn internal link vào Cột 3 bảng công ty trong Google Doc; trên site mục này mở Dynamic Job Detail để tránh phồng outlink và đúng trải nghiệm xem tin của chính doanh nghiệp đó.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế T12:</b> <b>4 bài lớn vẫn dính link Cột 3</b>: <i>Đồng Nai</i> (<b>22 link</b>), <i>TPHCM</i> (<b>13 link</b>), <i>Long Khánh</i> (<b>5 link</b>), <i>IT Hà Nội</i> (<b>4 link</b>). Gỡ bỏ lỗi này cắt ngay 15–25% link thừa.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m" target="_blank" rel="noopener" title="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m">Doc Đồng Nai (22 link Cột 3) ↗</a> <a href="https://docs.google.com/document/d/1j1dZrdpHht4oapqVvMqXLUECcNamHLXeDxp6lo0N6MA/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1j1dZrdpHht4oapqVvMqXLUECcNamHLXeDxp6lo0N6MA/edit?tab=t.0">Doc TP.HCM (13 link Cột 3) ↗</a> <a href="https://docs.google.com/document/d/1hBf5sSvASmfw8BhCjh1DFgg8CEDTiKrXT9ykJ0zITHs/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1hBf5sSvASmfw8BhCjh1DFgg8CEDTiKrXT9ykJ0zITHs/edit?usp=sharing">Doc Long Khánh (5 link Cột 3) ↗</a> <a href="https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0">Doc IT Hà Nội (4 link Cột 3) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0</code><span class="eu-note">(22 link Cột 3)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1j1dZrdpHht4oapqVvMqXLUECcNamHLXeDxp6lo0N6MA/edit?tab=t.0</code><span class="eu-note">(13 link Cột 3)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1hBf5sSvASmfw8BhCjh1DFgg8CEDTiKrXT9ykJ0zITHs/edit?usp=sharing</code><span class="eu-note">(5 link Cột 3)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="il" data-tags="fail chan il">
@@ -2532,7 +2603,7 @@
               </div>
               <div class="cl-desc">Doanh nghiệp có trong <code>0. Bộ KW Joblisting - Tổng</code> (đạt gate job) phải trỏ thẳng vào <strong>URL SEO Job Listing</strong> (<code>/viec-lam/...-k</code> hoặc <code>-p35...</code>) để tầng <code>Job × Company</code> nhận đủ internal link; chỉ doanh nghiệp ngoài bộ KW mới trỏ <code>/vi/nha-tuyen-dung/</code>.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế T12:</b> Trên cả 5 bài có bảng công ty đã kiểm (<i>Đồng Nai, TPHCM, Long Khánh, Video Editor, IT Hà Nội</i>), <b>45/45 dòng Cột 1 đều trỏ <code>/vi/nha-tuyen-dung/</code> (0 link về URL SEO Company)</b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m" target="_blank" rel="noopener" title="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m">Doc Đồng Nai (10/10 trỏ Profile) ↗</a> <a href="https://docs.google.com/document/d/1CuBbhVd4Qyd82xjFCkakJIIdjPoV_Ej-2OrXIdVxpjE/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1CuBbhVd4Qyd82xjFCkakJIIdjPoV_Ej-2OrXIdVxpjE/edit?tab=t.0">Doc Video Editor (10/10 trỏ Profile) ↗</a> <a href="https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0">Doc IT Hà Nội (10/10 trỏ Profile) ↗</a> <a href="https://docs.google.com/document/d/1AyCaC0fyYkT926JJkUthIk60yXiZnAVpdVbTTAFu5ZA/edit?usp=drive_link" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1AyCaC0fyYkT926JJkUthIk60yXiZnAVpdVbTTAFu5ZA/edit?usp=drive_link">Doc Dược sĩ TPHCM (10/10 trỏ Profile) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0</code><span class="eu-note">(Đồng Nai · 10/10 Profile)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1CuBbhVd4Qyd82xjFCkakJIIdjPoV_Ej-2OrXIdVxpjE/edit?tab=t.0</code><span class="eu-note">(Video Editor)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0</code><span class="eu-note">(IT Hà Nội)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="il" data-tags="fail nen il">
@@ -2547,7 +2618,7 @@
               </div>
               <div class="cl-desc">Trang <code>Location</code> (tỉnh/quận) đã có Bảng Công ty &amp; Bảng Vị trí thì <strong>bỏ rule chèn Company &amp; Ngành ở đoạn văn</strong>; trang <code>Company</code> cấm tuyệt đối trỏ sang Company đối thủ.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế T12:</b> Trang <i>Company</i> giữ silo rất tốt (0 link sang đối thủ), <b>nhưng trang <i>Đồng Nai</i> và <i>TPHCM</i> vẫn lặp thêm 3–4 link tập đoàn</b> (<i>Vingroup, VinFast, Masan, Unilever</i>) trong đoạn văn sau bảng công ty.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m" target="_blank" rel="noopener" title="https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0#heading=h.k8u3esroj65m">Doc Đồng Nai (lặp link tập đoàn trong đoạn văn) ↗</a> <a href="https://docs.google.com/document/d/1j1dZrdpHht4oapqVvMqXLUECcNamHLXeDxp6lo0N6MA/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1j1dZrdpHht4oapqVvMqXLUECcNamHLXeDxp6lo0N6MA/edit?tab=t.0">Doc TP.HCM (lặp link tập đoàn) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/document/d/194_RauhCfLUE9DapD_zYUFLZ5InA0-1OG-AdhFIWT4A/edit?tab=t.0</code><span class="eu-note">(Đồng Nai)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1j1dZrdpHht4oapqVvMqXLUECcNamHLXeDxp6lo0N6MA/edit?tab=t.0</code><span class="eu-note">(TP.HCM)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="il" data-tags="warn nen il">
@@ -2562,7 +2633,7 @@
               </div>
               <div class="cl-desc">Mọi dạng bài đều chèn tự nhiên <strong>1–2 link Work mode</strong> (<code>online / remote / part-time / freelancer</code>, ưu tiên bản ghép tỉnh nếu đủ job); tỉnh/quận <code>&lt; 10 job</code> phải xóa hẳn cả text lẫn link; ưu tiên 15 cặp chủ lực trùng URL <code>c{N}</code> vào cột Vị trí.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế T12:</b> Mới <b>3/9 bài đã gắn IL có link Work mode</b> (<i>Đồng Nai, Video Editor, Photographer</i>); toàn bộ nhóm <i>Company</i> (VinCons, Siemens, VNVC) và <i>Title×Loc</i> (IT HN, Dược sĩ TPHCM) có <b>0 link Work mode</b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/1-y-hQYhPtBKAbj4GWHNyAZK63kX2RNZM5PNd-PsS_fs/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1-y-hQYhPtBKAbj4GWHNyAZK63kX2RNZM5PNd-PsS_fs/edit?tab=t.0">Doc VinCons (0 link Work mode) ↗</a> <a href="https://docs.google.com/document/d/1D6ytp4Rko39YlEfPh2zswWURmBL6-8tp3_lC8GXskLg/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1D6ytp4Rko39YlEfPh2zswWURmBL6-8tp3_lC8GXskLg/edit?tab=t.0">Doc Siemens (0 link Work mode) ↗</a> <a href="https://docs.google.com/document/d/1hBf5sSvASmfw8BhCjh1DFgg8CEDTiKrXT9ykJ0zITHs/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1hBf5sSvASmfw8BhCjh1DFgg8CEDTiKrXT9ykJ0zITHs/edit?usp=sharing">Doc Long Khánh (0 link Work mode) ↗</a> <a href="https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0">Doc IT Hà Nội (0 link Work mode) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/document/d/1-y-hQYhPtBKAbj4GWHNyAZK63kX2RNZM5PNd-PsS_fs/edit?tab=t.0</code><span class="eu-note">(VinCons · 0 WorkMode)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1D6ytp4Rko39YlEfPh2zswWURmBL6-8tp3_lC8GXskLg/edit?tab=t.0</code><span class="eu-note">(Siemens)</span></li><li><code class="raw-url">https://docs.google.com/document/d/1UVXeLo4sWwDqJg_rjoTWJ1wSwvINuM6tjkp1-q9ZvA0/edit?tab=t.0</code><span class="eu-note">(IT Hà Nội)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="il" data-tags="pass chan il">
@@ -2591,7 +2662,7 @@
               </div>
               <div class="cl-desc">Mỗi URL đích chỉ xuất hiện <strong>tối đa 1 lần/bài</strong> (không tách run thành 2–3 link kề nhau); anchor đa dạng tự nhiên, cấm generic (<i>xem thêm, tại đây</i>) và cấm ghép động từ sai ngữ pháp trước keyword (vd <i>"lọc để tuyển dụng..."</i>).</div>
               <div class="cl-evidence ev-warn"><b>Thực tế T12:</b> 0 generic anchor, nhưng <i>VNVC</i> bị tách run <code>C&amp;B</code> thành <b>3 link trùng cùng URL</b> <code>c-b-k-vi.html</code> (1 link chuỗi rỗng); <i>HCNS HN</i> dính cụm <i>"lọc để tuyển dụng nhân viên..."</i>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/1NDvEewmDjwwON_sH6j6oR-aovA6ChX9Y4-xMADJh-gg/edit?tab=t.0" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1NDvEewmDjwwON_sH6j6oR-aovA6ChX9Y4-xMADJh-gg/edit?tab=t.0">Doc VNVC (3 link trùng c-b-k-vi.html) ↗</a> <a href="https://careerviet.vn/viec-lam/cong-ty-co-phan-vacxin-viet-nam-p35A7F2D2-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/cong-ty-co-phan-vacxin-viet-nam-p35A7F2D2-vi.html">Live VNVC ↗</a> <a href="https://docs.google.com/document/d/1ChDeJKkL9hip1BnFKaY1ZMzudY1NHYQ4-6hAsln2Ep8/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1ChDeJKkL9hip1BnFKaY1ZMzudY1NHYQ4-6hAsln2Ep8/edit?usp=sharing">Doc HCNS Hà Nội (câu gãy ngữ pháp) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/document/d/1NDvEewmDjwwON_sH6j6oR-aovA6ChX9Y4-xMADJh-gg/edit?tab=t.0</code><span class="eu-note">(VNVC · 3 link trùng c-b-k-vi.html)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/cong-ty-co-phan-vacxin-viet-nam-p35A7F2D2-vi.html</code></li><li><code class="raw-url">https://docs.google.com/document/d/1ChDeJKkL9hip1BnFKaY1ZMzudY1NHYQ4-6hAsln2Ep8/edit?usp=sharing</code><span class="eu-note">(HCNS HN)</span></li></ul></div>
             </div>
           </div>
 <div class="cl-item" data-group="il" data-tags="fail nen il">
@@ -2606,14 +2677,16 @@
               </div>
               <div class="cl-desc">Chỉ tick <code>TRUE</code> ở cột <code>Internal link theme</code> sau khi đọc lại toàn bộ Doc xác nhận đủ link, không lệch ký tự tiếng Việt và không bỏ sót.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế T12:</b> Phát hiện <b>Row 493 (Tuyển nhân viên IT)</b> đã tick <code>IL Theme = TRUE</code> trên sheet nhưng mở Google Doc ra có <b>0 link</b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://docs.google.com/document/d/1Lipf-0JgELdEdy88lMS6kp13ak9jIBJ1w9-bsm6tX7c/edit?usp=sharing" target="_blank" rel="noopener" title="https://docs.google.com/document/d/1Lipf-0JgELdEdy88lMS6kp13ak9jIBJ1w9-bsm6tX7c/edit?usp=sharing">Doc Tuyển nhân viên IT (Row 493 · tick TRUE nhưng 0 link) ↗</a> <a href="https://careerviet.vn/viec-lam/nhan-vien-it-k-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/nhan-vien-it-k-vi.html">Live Nhân viên IT ↗</a> <a href="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787" target="_blank" rel="noopener" title="https://docs.google.com/spreadsheets/d/1U38hUAiNd5mZu_lywhPfGES-A_ROKq1c_8P-6xhwfus/edit?gid=933520787#gid=933520787">Sheet T12 ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://docs.google.com/document/d/1Lipf-0JgELdEdy88lMS6kp13ak9jIBJ1w9-bsm6tX7c/edit?usp=sharing</code><span class="eu-note">(Row 493 · tick TRUE nhưng 0 link)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/nhan-vien-it-k-vi.html</code></li></ul></div>
             </div>
           </div>
         </div>
       </div>
     </section>
+        </div>
+      </details>
 
-<section class="section" id="sec-retired">
+    <section class="section" id="sec-retired">
       <div class="section-head">
         <div>
           <h2>9. 10 Quy Tắc Cũ Đã Gỡ Bỏ (Cập Nhật Từ 23/12/2026)</h2>
@@ -3091,7 +3164,8 @@
             <li>Nút <i>"Dành cho nhà tuyển dụng"</i> trong Header dùng <code>&lt;h4&gt;</code> tại <b>byte 32.145</b>, xuất hiện trước <code>&lt;h1&gt;</code> (<b>byte 42.005</b>).</li>
             <li>Dải pill quận/huyện chen trên <code>&lt;h1&gt;</code> đang xếp <b>A–Z</b>: <i>Huyện Bình Chánh (4)</i>, <i>Huyện Củ Chi (8)</i> đứng trước <b>Quận 1 (66)</b> và <b>Quận 3 (34)</b>.</li>
           </ul>
-          <div class="err-urls eu-case"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (7 mục menu · 0 &lt;nav&gt; · &lt;h4&gt; trước &lt;h1&gt;) ↗</a> <a href="https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html">Việc làm TP.HCM (pill quận xếp A–Z) ↗</a></div>
+          <div class="vs-action-box"><div class="vs-action-hd">✅ Action xử lý &amp; Nghiệm thu (DoD) cho khối này</div><ul><li><b>Dev Frontend (Header HTML):</b> Bọc Main Menu bằng <code>&lt;nav aria-label="Điều hướng chính"&gt;</code>; rút gọn menu còn <b>≤ 6 mục</b> trên 1 hàng; đổi nút <i>"Dành cho nhà tuyển dụng"</i> từ <code>&lt;h4&gt;</code> sang <code>&lt;span&gt;</code> hoặc <code>&lt;a&gt;</code> (đảm bảo <b>0 thẻ Heading đứng trước <code>&lt;h1&gt;</code></b>).</li><li><b>Dev + Product (Dải Pill quận/huyện):</b> Đổi logic sắp xếp từ A–Z sang <b>giảm dần theo số tin tuyển dụng đang hoạt động</b> (VD trang TP.HCM: Quận 1 [66 tin], Thủ Đức, Bình Thạnh lên đầu thay vì Bình Chánh [4 tin]).</li><li><b>Nghiệm thu (DoD):</b> View-source có <code>&lt;nav&gt;</code>, 0 heading trước <code>&lt;h1&gt;</code>, menu ≤ 6 mục, pill đầu tiên có số tin cao nhất.</li></ul></div>
+          <div class="err-urls eu-case"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li><li><code class="raw-url">https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html</code><span class="eu-note">(pill quận A–Z)</span></li></ul></div>
           <div class="fig-grid fig2">
             <figure class="fig-card">
               <img src="assets/vs-jl-20261229/20261229_vs-jl-01a-header-atf_desktop.png" alt="Live site Desktop ATF Header và dải pill quận" loading="lazy">
@@ -3117,7 +3191,8 @@
             <li><b>Mobile (<code>390×844</code>):</b> Banner <code>XEM ĐỘ TƯƠNG THÍCH VỚI AI</code> chiếm <code>&gt;100px</code> chen trực tiếp giữa dải pill và <code>&lt;h1&gt;</code>, đẩy <code>&lt;h1&gt;</code> xuống <b>y = 330px</b>, Job Card đầu xuống <b>y = 446px</b>, rồi popup Web Push tiếng Anh (<i>sai chính tả "lastest"</i>) che nút <i>Ứng tuyển ngay</i>.</li>
             <li><b>Desktop (<code>1440×900</code>):</b> <i>(Đã cải thiện so với 15/12: hết thẻ quảng cáo trái ngành trên H1)</i>. Tuy nhiên <code>H1</code> cỡ <code>22px</code> chỉ hơn <code>H2</code> tin <code>19px</code> đúng 3px, thiếu câu mở số liệu ngắn, và góc dưới phải chồng <b>4 lớp nổi</b>.</li>
           </ul>
-          <div class="err-urls eu-case"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (mở Mobile 390px &amp; Desktop 1440px) ↗</a></div>
+          <div class="vs-action-box"><div class="vs-action-hd">✅ Action xử lý &amp; Nghiệm thu (DoD) cho khối này</div><ul><li><b>Product + Dev (ATF Mobile 390px):</b> Dời banner quảng cáo <i>AI Matching</i> xuống <b>sau Job Card thứ 2–3</b> trên Mobile; tắt hoặc hoãn hiển thị popup Web Push (đồng thời sửa lỗi chính tả tiếng Anh <code>"lastest" → "latest"</code> / đổi sang tiếng Việt); gộp 4 lớp nổi góc phải Desktop thành tối đa <b>1 nút hỗ trợ gọn</b>.</li><li><b>Dev Frontend (Tách bậc cỡ chữ H1 vs Job title):</b> <b>Vừa tăng H1, vừa hạ nhẹ Job title</b> để tạo tỷ lệ tách bậc <b>≥ 1,6×–1,75×</b>: Desktop đặt <code>&lt;h1&gt;</code> <b>28–30px</b> (bold, <code>line-height: 1.25</code>) và Job title <code>&lt;h3&gt;</code> <b>16–17px</b> (giảm từ 19px — chênh 12px thay vì 3px); Mobile đặt <code>&lt;h1&gt;</code> <b>22–24px</b> và Job title <b>15–16px</b>. Thêm 1 dòng tóm tắt số tin sống + khoảng lương thị trường ngay dưới H1.</li><li><b>Nghiệm thu (DoD):</b> Trên Mobile 390px thấy rõ <code>&lt;h1&gt;</code> ở trên cùng + ≥ 1 Job Card kèm nút <i>Ứng tuyển ngay</i> không bị popup che; H1 và Job title tách bậc rõ ràng.</li></ul></div>
+          <div class="err-urls eu-case"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(Desktop 1440px &amp; Mobile 390px)</span></li></ul></div>
           <div class="fig-grid fig1">
             <figure class="fig-card fig-mobile">
               <img src="assets/vs-jl-20261229/20261229_vs-jl-02-atf-mobile_390x844.png" alt="Live site Mobile ATF 390x844 bị banner AI Matching và popup Push che" loading="lazy">
@@ -3140,7 +3215,8 @@
             <li><b>Trong View-source:</b> 50/50 tin bọc <code>&lt;div class="job-item"&gt;</code> (<b>0 <code>&lt;article&gt;</code></b>); tiêu đề tin dùng <code>&lt;h2&gt;</code> (<b>58 <code>&lt;h2&gt;</code>/trang</b>); tên công ty dùng <code>&lt;h3&gt;</code> (<b>52 <code>&lt;h3&gt;</code>/trang</b>).</li>
             <li><b>Điểm tốt đã sửa:</b> <b>99/99 thẻ <code>&lt;time&gt;</code></b> đã có <code>dateTime="YYYY-MM-DD"</code> chuẩn ISO-8601 (tăng từ 0/100 hôm 15/12).</li>
           </ul>
-          <div class="err-urls eu-case"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (50% &#x27;$ Cạnh tranh&#x27; · 0 &lt;article&gt;) ↗</a></div>
+          <div class="vs-action-box"><div class="vs-action-hd">✅ Action xử lý &amp; Nghiệm thu (DoD) cho khối này</div><ul><li><b>Dev Frontend (Sửa 1 Component Job Card áp toàn site):</b> Đổi khung ngoài <code>&lt;div class="job-item"&gt;</code> → <code>&lt;article&gt;</code>; hạ Job title từ <code>&lt;h2&gt;</code> → <code>&lt;h3&gt;</code> (cỡ chữ <b>16–17px</b> trên Desktop, <b>15–16px</b> trên Mobile); đổi tên công ty từ <code>&lt;h3&gt;</code> → <code>&lt;p&gt;</code> (<code>14px</code>); giữ nguyên <code>&lt;time dateTime&gt;</code>.</li><li><b>Product + Content (Khuôn 5 phần &amp; Commercialization):</b> Thay 3 tag xám lặp tên ngành ở đáy thẻ bằng <b>3 nhãn so sánh cố định</b> (<i>Kinh nghiệm · Cấp bậc · Hình thức làm việc</i>). Khuyến khích NTD nhập khoảng lương cụ thể hoặc hiển thị thêm <b>dải lương thị trường tham khảo (VietnamSalary)</b> ngay đầu trang để bù 50% tin ghi <i>"$ Cạnh tranh"</i>.</li><li><b>Nghiệm thu (DoD):</b> Có ≥ 50 thẻ <code>&lt;article&gt;</code>, <b>0 thẻ <code>&lt;h2&gt;</code></b> trong lưới tin; so 3 thẻ liền kề thấy ngay khác biệt về kinh nghiệm, cấp bậc và mức lương.</li></ul></div>
+          <div class="err-urls eu-case"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
           <div class="fig-grid fig2">
             <figure class="fig-card">
               <img src="assets/vs-jl-20261229/20261229_vs-jl-03a-jobcard-grid_desktop.png" alt="Live site lưới 3 Job Card và Commercialization" loading="lazy">
@@ -3166,7 +3242,8 @@
             <li><b>Trên site:</b> Khối SEO Footer dài <b>2.651 từ</b> (rút gọn sau nút <code>Xem thêm</code>). Bảng lương bị <b>fade mờ &amp; cắt ngang</b>, cột lương ghi <i>"7 đến 9,8 triệu đồng"</i> thiếu <code>/tháng</code>, Gross/Net và nguồn ngay tại bảng.</li>
             <li><b>Trong View-source:</b> <code>&lt;table&gt;</code> có <b>0 <code>&lt;thead&gt;</code></b> (đặt <code>&lt;th&gt;</code> trong <code>&lt;tbody&gt;</code>), lặp CSS inline; dòng mở đầu dính lỗi <b><code>"trong tháng tháng 12/2026"</code></b> và còn link URL có dấu + chữ hoa (<code>/viec-lam/Kế-toán-trưởng-k-vi.html</code>).</li>
           </ul>
-          <div class="err-urls eu-case"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (bảng lương fade cắt · 0 &lt;thead&gt; · &#x27;tháng tháng&#x27;) ↗</a> <a href="https://careerviet.vn/viec-lam/Thi%E1%BA%BFt-k%E1%BA%BF-n%E1%BB%99i-th%E1%BA%A5t-k-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/Thi%E1%BA%BFt-k%E1%BA%BF-n%E1%BB%99i-th%E1%BA%A5t-k-vi.html">Link có dấu trong SEO Footer (301) ↗</a></div>
+          <div class="vs-action-box"><div class="vs-action-hd">✅ Action xử lý &amp; Nghiệm thu (DoD) cho khối này</div><ul><li><b>Dev Frontend (Bảng lương &amp; SEO Footer):</b> Bỏ lớp gradient fade cắt ngang giữa bảng mức lương (cho hiển thị trọn bảng đầu tiên, chỉ thu gọn phần chữ dài bên dưới nút <i>Xem thêm</i>); tách hàng tiêu đề bảng thành <code>&lt;thead&gt;&lt;tr&gt;&lt;th&gt;</code> chuẩn HTML5; sửa bug ghép biến <code>"tháng tháng 12/2026" → "tháng 12/2026"</code>.</li><li><b>Content + SEO:</b> Rút gọn SEO Footer các trang cũ dài &gt; 2.500 từ về chuẩn mới <b>900–1.700 từ</b>; thêm đủ đơn vị <code>/tháng</code>, phân biệt <code>Gross/Net</code> và dòng <i>Nguồn: VietnamSalary (12/2026)</i> ngay dưới bảng; thay toàn bộ URL có dấu sang slug chuẩn không dấu trả HTTP 200.</li><li><b>Nghiệm thu (DoD):</b> Bảng lương đọc trọn không bị cắt, có <code>&lt;thead&gt;</code>, 0 chuỗi <code>"tháng tháng"</code>, 0 URL có dấu 301.</li></ul></div>
+          <div class="err-urls eu-case"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li><li><code class="raw-url">https://careerviet.vn/viec-lam/Thi%E1%BA%BFt-k%E1%BA%BF-n%E1%BB%99i-th%E1%BA%A5t-k-vi.html</code><span class="eu-note">(link có dấu 301)</span></li></ul></div>
           <div class="fig-grid fig2">
             <figure class="fig-card">
               <img src="assets/vs-jl-20261229/20261229_vs-jl-04a-salary-table-seo-footer_desktop.png" alt="Live site bảng mức lương SEO Footer" loading="lazy">
@@ -3192,7 +3269,8 @@
             <li>Trang <i>Kế toán / Kiểm toán TP.HCM</i> hiện <b>chưa có</b> khối Top doanh nghiệp đang tuyển.</li>
             <li>Mẫu thử nghiệm trên trang Cần Thơ (<code>can-tho-l71-vi.html</code>, chụp 16/12/2026) có bảng 3 cột <i>Logo+Tên | Ngành hàng | 2 vị trí tuyển nhiều</i> — đạt tốt Verbalization và chi tiết hơn TopCV, nhưng trước đây phải dán tay ~235 dòng CSS inline → cần chuyển sang <b>Component SSR</b> (<code>[[block:top_companies_*]]</code>).</li>
           </ul>
-          <div class="err-urls eu-case"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (chưa có bảng Top Doanh nghiệp) ↗</a> <a href="https://careerviet.vn/viec-lam/tai-can-tho-l71-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/tai-can-tho-l71-vi.html">Cần Thơ (mẫu đạt 3 cột — tham chiếu tách CSS) ↗</a></div>
+          <div class="vs-action-box"><div class="vs-action-hd">✅ Action xử lý &amp; Nghiệm thu (DoD) cho khối này</div><ul><li><b>Dev Frontend + Backend (Component SSR dùng chung):</b> Chuyển mẫu bảng 3 cột <i>Top Doanh nghiệp đang tuyển</i> (Logo+Tên · Ngành hàng · 2 vị trí tuyển nhiều) từ dán tay ~235 dòng CSS inline sang <b>Component SSR động</b> (<code>[[block:top_companies_*]]</code>) tự lấy dữ liệu từ DB hàng ngày và nhân rộng lên toàn bộ nhóm trang Ngành × Tỉnh (bắt đầu từ Kế toán TP.HCM, IT Hà Nội, TP.HCM).</li><li><b>SEO / Internal Link:</b> Cột 1 ưu tiên trỏ về URL SEO <code>Job × Company</code> (<code>/viec-lam/...-p35...</code>) nếu DN nằm trong Bộ KW Tổng; <b>gỡ toàn bộ link ở Cột 3</b> (chỉ giữ chữ tên vị trí) để không vỡ mật độ internal link.</li><li><b>Nghiệm thu (DoD):</b> Tắt JS vẫn đọc đủ bảng Top Doanh nghiệp trong HTML gốc; 0 CSS inline dài trong bài; có logo + ngành + vị trí cụ thể.</li></ul></div>
+          <div class="err-urls eu-case"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(chưa có Top DN)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tai-can-tho-l71-vi.html</code><span class="eu-note">(mẫu Cần Thơ)</span></li></ul></div>
           <div class="fig-grid fig2">
             <figure class="fig-card">
               <img src="assets/vs-jl-20261229/20261216_tech_h31-crv-top-company-cantho.jpg" alt="Live site bảng Top doanh nghiệp Cần Thơ trên CareerViet" loading="lazy">
@@ -3218,7 +3296,8 @@
             <li><b>Trên site:</b> Cột phải <i>"Việc làm được tìm kiếm nhiều nhất"</i> trên trang Kế toán TP.HCM hiển thị <b>9/10 từ khóa trái ngành</b> (<i>Online, Sales Executive, Logistics, Tiếng Trung, Marketing, Purchasing...</i>). 6 box chân trang còn <code>Việc làm tại google</code>, <code>Việc làm tài xế</code>.</li>
             <li><b>Trong View-source:</b> Cột phải <b>0 <code>&lt;aside&gt;</code></b>; phân trang <b>0 <code>&lt;nav&gt;</code></b>; đặc biệt <b>href phân trang trong HTML SSR đang trỏ nhầm sang <code>/viec-lam/tat-ca-viec-lam-trang-2-vi.html</code></b> thay vì phân trang ngành Kế toán TP.HCM!</li>
           </ul>
-          <div class="err-urls eu-case"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (cột phải 9/10 trái ngành · phân trang SSR sai) ↗</a> <a href="https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-2-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-2-vi.html">URL phân trang SSR bị trỏ nhầm ↗</a></div>
+          <div class="vs-action-box"><div class="vs-action-hd">✅ Action xử lý &amp; Nghiệm thu (DoD) cho khối này</div><ul><li><b>Dev Backend (Contextualization &amp; Phân trang SSR):</b> Lọc động hộp cột phải <i>"Việc làm được tìm kiếm nhiều nhất"</i> và 6 box chân trang theo đúng <b>ngành/tỉnh của trang đang mở</b> (loại bỏ từ khóa rác/trái ngành như <i>google, tài xế, Tiếng Trung</i> trên trang Kế toán). Sửa ngay bug <code>href</code> phân trang SSR từ <code>tat-ca-viec-lam-trang-2-vi.html</code> về <b>đúng slug trang hiện tại</b> (<code>ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-trang-2-vi.html</code>) kèm <b>self-canonical</b> cho trang 2+.</li><li><b>Dev Frontend (Landmark HTML5):</b> Bọc cột phụ bằng <code>&lt;aside&gt;</code> và khối phân trang bằng <code>&lt;nav aria-label="Phân trang"&gt;</code>.</li><li><b>Nghiệm thu (DoD):</b> ≥ 80% link cột phải &amp; box chân trang cùng chủ đề; View-source có <code>&lt;aside&gt;</code>, <code>&lt;nav&gt;</code> và <code>href</code> phân trang SSR khớp 100% slug trang.</li></ul></div>
+          <div class="err-urls eu-case"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-2-vi.html</code><span class="eu-note">(URL phân trang SSR bị trỏ nhầm)</span></li></ul></div>
           <div class="fig-grid fig2">
             <figure class="fig-card">
               <img src="assets/vs-jl-20261229/20261229_vs-jl-06a-contextual-bridge_desktop.png" alt="Live site cột phải và 6 box chân trang lệch ngữ cảnh" loading="lazy">
@@ -3244,7 +3323,8 @@
             <li><b>Trong View-source:</b> Có <b>2 thẻ <code>&lt;h1&gt;</code> trùng nhau</b> (byte 42.005 trong Skeleton kèm <b>136 node <code>SearchJobResultLoading</code></b> + byte 773.072 trong <code>&lt;div hidden id="S:0"&gt;</code>). <b>DOM order ngược Visual order</b>: SEO Footer (57 KB) đứng trước 50 Job Card thật (773 KB).</li>
             <li><b>Khi tắt JavaScript:</b> Màn hình chỉ hiển thị <b>44 khung xám Skeleton</b>, <b>0/50 Job Card hiển thị được</b> vì 50 tin bị nhốt trong <code>&lt;div hidden id="S:0"&gt;</code>.</li>
           </ul>
-          <div class="err-urls eu-case"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (2 &lt;h1&gt; · DOM ngược · tắt JS 0/50 tin) ↗</a> <a href="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html">Việc làm Đồng Nai (cùng lỗi Next.js S:0) ↗</a></div>
+          <div class="vs-action-box"><div class="vs-action-hd">✅ Action xử lý &amp; Nghiệm thu (DoD) cho khối này</div><ul><li><b>Dev Next.js (Sửa 1 lỗi gốc dứt điểm 4 lỗi P0):</b> Bỏ bọc <code>&lt;Suspense fallback={SearchJobResultLoading}&gt;</code> ở khối H1 + danh sách 50 Job Card; <code>await</code> trực tiếp dữ liệu trong Server Component để in thẳng HTML SSR ngay trên đầu <code>&lt;main&gt;</code> (không nhốt vào <code>&lt;div hidden id="S:0"&gt;</code>). Giữ nguyên toàn bộ JS tương tác cho lọc/sort/ứng tuyển.</li><li><b>Dev Next.js (P1 làm tiếp):</b> Tỉa các field JSON thừa trong <code>__next_f</code> (hiện 681 KB / 1.008 KB) để kéo HTML gốc từ ~1 MB về ~400 KB và giảm TTFB.</li><li><b>Nghiệm thu (DoD):</b> Tắt JavaScript trên Chrome thấy đủ <b>50/50 Job Card</b>; <code>count(&lt;h1&gt;) = 1</code>; <code>SearchJobResultLoading = 0</code>; thứ tự DOM: 50 Job Card đứng TRƯỚC SEO Footer.</li></ul></div>
+          <div class="err-urls eu-case"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li><li><code class="raw-url">https://careerviet.vn/viec-lam/dong-nai-l61-vi.html</code></li></ul></div>
           <div class="fig-grid fig2">
             <figure class="fig-card">
               <img src="assets/vs-jl-20261229/20261229_vs-jl-07a-dup-h1-skeleton_viewsource.png" alt="View-source trùng 2 H1, 136 skeleton và 50 tin nhốt trong div hidden S:0" loading="lazy">
@@ -3297,7 +3377,7 @@
               </div>
               <div class="cl-desc">Header gọn ≤6 mục chính, bọc bằng <code>&lt;nav aria-label='Điều hướng chính'&gt;</code> để máy nhận diện vùng điều hướng.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> Main Menu đang có <b>7 mục</b> và bọc bằng <code>&lt;div class='main-menu'&gt;</code> (<b>0 <code>&lt;nav&gt;</code></b>).</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (7 mục menu · 0 &lt;nav&gt;) ↗</a> <a href="https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html">Live TP.HCM ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li><li><code class="raw-url">https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item vs-cl-item" data-vstags="fail p0">
@@ -3312,7 +3392,7 @@
               </div>
               <div class="cl-desc">Không dùng thẻ heading cho nút tiện ích ở Header/Drawer khiến thứ tự cây tiêu đề gãy trước khi vào <code>&lt;h1&gt;</code>.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> Nút <i>'Dành cho nhà tuyển dụng'</i> trong Header dùng <code>&lt;h4&gt;</code> tại <b>byte 32.145</b>, đứng trước <code>&lt;h1&gt;</code> (byte 42.005).</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (&lt;h4&gt; byte 32 KB trước &lt;h1&gt;) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item vs-cl-item" data-vstags="fail p0">
@@ -3327,7 +3407,7 @@
               </div>
               <div class="cl-desc">Chưa cuộn trên Mobile ứng viên phải thấy ngay <code>&lt;h1&gt;</code> + tin tuyển dụng đầu tiên kèm nút ứng tuyển, không bị banner phụ chắn trên đầu.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> Banner <code>AI Matching</code> (&gt;100px) chen giữa bộ lọc và <code>&lt;h1&gt;</code>, đẩy <code>&lt;h1&gt;</code> xuống <code>y=330px</code> và Job Card 1 xuống <code>y=446px</code>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (mở Mobile 390px: banner đẩy H1 xuống y=330px) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(mở Mobile 390px)</span></li></ul></div>
             </div>
           </div>
               <div class="cl-item vs-cl-item" data-vstags="fail p0">
@@ -3342,7 +3422,7 @@
               </div>
               <div class="cl-desc">Sắp xếp pill khu vực theo nhu cầu thật (nhiều tin đứng trước); không để popup Web Push hoặc nút chat nổi đè lên nút ứng tuyển.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> Pill quận xếp <b>A–Z</b> (<i>Bình Chánh 4 tin</i> đứng trước <i>Quận 1 66 tin</i>); popup Push tiếng Anh sai chính tả (<i>'lastest'</i>) + <b>4 lớp nổi</b> chồng che CTA.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html">Live TP.HCM (pill quận A–Z: Bình Chánh trước Quận 1) ↗</a> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (popup Push &#x27;lastest&#x27; + 4 lớp nổi) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ho-chi-minh-l8-vi.html</code><span class="eu-note">(pill quận A–Z)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(popup &#x27;lastest&#x27; + 4 lớp nổi)</span></li></ul></div>
             </div>
           </div>
               <div class="cl-item vs-cl-item" data-vstags="fail p0">
@@ -3357,7 +3437,7 @@
               </div>
               <div class="cl-desc">Tách mỗi thẻ tin thành 1 đơn vị ngữ nghĩa <code>&lt;article&gt;</code>, tránh dùng <code>&lt;h2&gt;</code> ngang cấp với các mục H2 của SEO Footer.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> 50/50 tin trang 1 bọc <code>&lt;div class='job-item'&gt;</code> (<b>0 <code>&lt;article&gt;</code></b>), dùng <b>58 <code>&lt;h2&gt;</code></b> cho tiêu đề tin và <b>52 <code>&lt;h3&gt;</code></b> cho tên công ty.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (0 &lt;article&gt; · 58 &lt;h2&gt; · 52 &lt;h3&gt;) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item vs-cl-item" data-vstags="fail p1">
@@ -3372,7 +3452,7 @@
               </div>
               <div class="cl-desc">Tự động đổ dữ liệu công ty ≥5 tin bằng Component SSR <code>[[block:top_companies_*]]</code>, không dán tay HTML/CSS inline nặng trang.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> Trang <i>Kế toán TP.HCM</i> <b>chưa có</b> bảng Top Doanh nghiệp; mẫu Cần Thơ trước đây phải dán tay ~235 dòng CSS inline.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (chưa có Top DN) ↗</a> <a href="https://careerviet.vn/viec-lam/tai-can-tho-l71-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/tai-can-tho-l71-vi.html">Mẫu Cần Thơ (tham chiếu CSS inline) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(chưa có Top DN)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tai-can-tho-l71-vi.html</code><span class="eu-note">(mẫu Cần Thơ)</span></li></ul></div>
             </div>
           </div>
               <div class="cl-item vs-cl-item" data-vstags="fail p1">
@@ -3387,7 +3467,7 @@
               </div>
               <div class="cl-desc">Bảng thật có <code>&lt;thead&gt;/&lt;th&gt;/&lt;tbody&gt;</code>; không làm mờ cắt ngang giữa bảng; ghi rõ <i>triệu/tháng (Gross/Net) + nguồn</i> ngay tại bảng.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> Bảng lương live có <b>0 <code>&lt;thead&gt;</code></b>, bị <b>fade mờ cắt ngang</b> ngay trước nút <i>Xem thêm</i>, thiếu <code>/tháng</code>, <code>Gross/Net</code> và nguồn tại bảng.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (0 &lt;thead&gt; · fade cắt bảng lương) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item vs-cl-item" data-vstags="fail p1">
@@ -3402,7 +3482,7 @@
               </div>
               <div class="cl-desc">Mọi từ khóa gợi ý ở cột phải và chân trang phải bám đúng ngành/khu vực đang mở để không pha loãng ngữ cảnh.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> Cột phải <i>'Tìm kiếm nhiều nhất'</i> trang Kế toán TP.HCM có <b>9/10 từ khóa trái ngành</b> (<i>Sales, Logistics, Tiếng Trung, Marketing...</i>); 6 box chân trang còn <code>google</code>, <code>tài xế</code>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (cột phải 9/10 từ khóa lệch ngành) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(cột phải 9/10 lệch ngành)</span></li></ul></div>
             </div>
           </div>
               <div class="cl-item vs-cl-item" data-vstags="fail p0">
@@ -3417,7 +3497,7 @@
               </div>
               <div class="cl-desc">Phân tách nội dung phụ khỏi <code>&lt;main&gt;</code> bằng <code>&lt;aside&gt;</code>; phân trang bọc <code>&lt;nav&gt;</code> và trỏ đúng trang 2 của chính danh mục đó.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> <b>0 <code>&lt;aside&gt;</code></b>, <b>0 <code>&lt;nav&gt;</code></b> và <b>href phân trang SSR trỏ nhầm về <code>/viec-lam/tat-ca-viec-lam-trang-2-vi.html</code></b>!</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (0 &lt;aside&gt;/&lt;nav&gt; · phân trang SSR sai URL) ↗</a> <a href="https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-2-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-2-vi.html">URL đích SSR bị trỏ nhầm (tat-ca-viec-lam-trang-2) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(phân trang SSR sai)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-2-vi.html</code><span class="eu-note">(URL bị trỏ nhầm)</span></li></ul></div>
             </div>
           </div>
               <div class="cl-item vs-cl-item" data-vstags="fail p0">
@@ -3432,7 +3512,7 @@
               </div>
               <div class="cl-desc">Thứ tự khối trong HTML phải trùng thứ tự mắt thấy (<code>H1 → 50 tin → Phân trang → Aside → SEO Footer</code>); bỏ skeleton fallback khi đã SSR.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> <b>2 <code>&lt;h1&gt;</code> trùng</b>, 136 node Skeleton, <b>DOM order ngược</b> (SEO Footer 57 KB đứng trước 50 tin trong <code>S:0</code> ở 773 KB), <b>tắt JS chỉ thấy 0/50 tin</b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (2 &lt;h1&gt; · 136 Skeleton · JS-off 0/50 tin) ↗</a> <a href="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html">Live Đồng Nai (cùng lỗi SSR S:0) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li><li><code class="raw-url">https://careerviet.vn/viec-lam/dong-nai-l61-vi.html</code></li></ul></div>
             </div>
           </div>
             </div>
@@ -3452,7 +3532,7 @@
               </div>
               <div class="cl-desc"><code>H1</code> phải to nổi bật nhất khối mở đầu, kèm 1 dòng tóm tắt ngắn (số tin sống + khoảng lương thị trường).</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> <code>H1</code> cỡ <code>22px</code> chỉ hơn <code>H2</code> tin <code>19px</code> đúng 3px (khó tách thị giác) và chưa có câu mở số liệu ngắn ngay dưới H1.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (H1 22px vs H2 19px · thiếu câu mở) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(H1 22px vs H2 19px)</span></li></ul></div>
             </div>
           </div>
               <div class="cl-item vs-cl-item" data-vstags="warn p1">
@@ -3467,7 +3547,7 @@
               </div>
               <div class="cl-desc">Trả lời câu hỏi <i>'So 3 thẻ liền nhau có ra khác biệt?'</i> bằng 3 nhãn cố định: Kinh nghiệm · Cấp bậc · Hình thức làm việc.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> Ba tag xám đáy mỗi thẻ hiện lặp lại tên ngành chung (<i>Kế toán, Thống kê, Tài chính</i>), thiếu 3 nhãn giúp ứng viên so sánh nhanh.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (3 tag đáy lặp tên ngành) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item vs-cl-item" data-vstags="warn p1">
@@ -3482,7 +3562,7 @@
               </div>
               <div class="cl-desc">Hiển thị khoảng lương thật rõ đơn vị tiền tệ trên thẻ tin; khi doanh nghiệp ẩn lương cần bù khoảng lương tham khảo theo cấp bậc.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> <b>25/50 tin trang 1 (50%)</b> ghi <code>$ Cạnh tranh</code> khiến ứng viên khó so sánh lương ngay trên lưới thẻ.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (25/50 tin &#x27;$ Cạnh tranh&#x27;) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item vs-cl-item" data-vstags="warn p1">
@@ -3497,7 +3577,7 @@
               </div>
               <div class="cl-desc">Rút gọn khối chữ cuối trang (1.000–1.700 từ), đặt bảng tóm tắt lên sớm, sạch lỗi ghép biến và link sạch.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> Lô bài mới T12 đã gọn (900–1.720 từ, 0 lỗi ghép biến), nhưng trên trang live <i>Kế toán TP.HCM</i> vẫn là bài cũ dài <b>2.651 từ</b>, dính lỗi <code>'trong tháng tháng 12/2026'</code> và link có dấu.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Live Kế toán TP.HCM (bài cũ 2.651 từ · &#x27;tháng tháng&#x27; · URL có dấu) ↗</a> <a href="https://careerviet.vn/viec-lam/Thi%E1%BA%BFt-k%E1%BA%BF-n%E1%BB%99i-th%E1%BA%A5t-k-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/Thi%E1%BA%BFt-k%E1%BA%BF-n%E1%BB%99i-th%E1%BA%A5t-k-vi.html">URL có dấu từ SEO Footer (301) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(bài cũ 2.651 từ · &#x27;tháng tháng&#x27;)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/Thi%E1%BA%BFt-k%E1%BA%BF-n%E1%BB%99i-th%E1%BA%A5t-k-vi.html</code><span class="eu-note">(link có dấu 301)</span></li></ul></div>
             </div>
           </div>
             </div>
@@ -3725,17 +3805,17 @@
             <div class="status-box fail">
               <h3>❌ 3 Cổng P0 Chưa Đạt (Sửa Ngay) <span>3/8</span></h3>
               <ul>
-                <li><b>B-10 · Tắt JS:</b> 0/50 Job Card hiển thị (44 khung Skeleton; 50 tin nhốt trong <code>&lt;div hidden id="S:0"&gt;</code>). <span class="p0-ulinks"><a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM ↗</a><a href="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html">Đồng Nai ↗</a></span></li>
-                <li><b>B-03 · Canonical:</b> Trang phân trang <code>-trang-2-vi.html</code> trỏ canonical về Trang 1 (sai <code>m05-21</code>); 76 trang EN trỏ về VI. <span class="p0-ulinks"><a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-trang-2-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-trang-2-vi.html">Kế toán TP.HCM trang 2 ↗</a><a href="https://careerviet.vn/en/talentcommunity/performance-la-gi-cac-chi-so-cai-thien-performance-marketing-can-biet.35A53689.html" target="_blank" rel="noopener" title="https://careerviet.vn/en/talentcommunity/performance-la-gi-cac-chi-so-cai-thien-performance-marketing-can-biet.35A53689.html">Blog EN→VI ↗</a></span></li>
-                <li><b>B-23 · Thẻ <code>&lt;a href&gt;</code>:</b> 66/320 thẻ <code>&lt;a&gt;</code> rỗng/thiếu <code>href</code> trên JL mẫu (225 trang toàn site ≥20 thẻ rỗng); menu không SSR. <span class="p0-ulinks"><a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM ↗</a><a href="https://careerviet.vn/viec-lam/nhan-vien-ban-hang-k-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/nhan-vien-ban-hang-k-vi.html">Nhân viên bán hàng ↗</a></span></li>
+                <li><b>B-10 · Tắt JS:</b> 0/50 Job Card hiển thị (44 khung Skeleton; 50 tin nhốt trong <code>&lt;div hidden id="S:0"&gt;</code>).<span class="p0-raw-urls"><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><code class="raw-url">https://careerviet.vn/viec-lam/dong-nai-l61-vi.html</code></span></li>
+                <li><b>B-03 · Canonical:</b> Trang phân trang <code>-trang-2-vi.html</code> trỏ canonical về Trang 1 (sai <code>m05-21</code>); 76 trang EN trỏ về VI.<span class="p0-raw-urls"><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-trang-2-vi.html</code><code class="raw-url">https://careerviet.vn/en/talentcommunity/performance-la-gi-cac-chi-so-cai-thien-performance-marketing-can-biet.35A53689.html</code></span></li>
+                <li><b>B-23 · Thẻ <code>&lt;a href&gt;</code>:</b> 66/320 thẻ <code>&lt;a&gt;</code> rỗng/thiếu <code>href</code> trên JL mẫu (225 trang toàn site ≥20 thẻ rỗng); menu không SSR.<span class="p0-raw-urls"><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><code class="raw-url">https://careerviet.vn/viec-lam/nhan-vien-ban-hang-k-vi.html</code></span></li>
               </ul>
             </div>
             <div class="status-box warn">
               <h3>⚠️ 3 Cổng P0 Cần Cải Thiện <span>3/8</span></h3>
               <ul>
-                <li><b>B-01 · HTTP 200:</b> JL chính <code>200</code>, URL có dấu <code>301</code>; nhưng còn 7 URL <code>307</code> (2 trong Sitemap) &amp; Soft 404 trả <code>200</code> (680 KB). <span class="p0-ulinks"><a href="https://careerviet.vn/vi/nha-tuyen-dung/cong-ty-tnhh-focus-media-viet-nam.35A9C5B9.html" target="_blank" rel="noopener" title="https://careerviet.vn/vi/nha-tuyen-dung/cong-ty-tnhh-focus-media-viet-nam.35A9C5B9.html">Focus Media (307) ↗</a><a href="https://careerviet.vn/crv-audit-nonexistent-page-404-check" target="_blank" rel="noopener" title="https://careerviet.vn/crv-audit-nonexistent-page-404-check">Soft 404 (200) ↗</a></span></li>
-                <li><b>B-02 · Robots &amp; AI:</b> Mở 100% 4 AI Bot (200); nhưng <code>internal-api</code> <code>Disallow: /</code> &amp; 234 URL <code>searchresume.xml</code> xung đột. <span class="p0-ulinks"><a href="https://internal-api.careerviet.vn/robots.txt" target="_blank" rel="noopener" title="https://internal-api.careerviet.vn/robots.txt">internal-api/robots.txt ↗</a><a href="https://careerviet.vn/vi/tim-ung-vien/noi-lam-viec/ho-chi-minh" target="_blank" rel="noopener" title="https://careerviet.vn/vi/tim-ung-vien/noi-lam-viec/ho-chi-minh">searchresume HCM ↗</a></span></li>
-                <li><b>B-11 · Tab/Đọc thêm:</b> SEO Footer có sẵn HTML gốc, nhưng 50 tin chính bị ẩn <code>S:0</code> &amp; dropdown Menu không SSR. <span class="p0-ulinks"><a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM ↗</a></span></li>
+                <li><b>B-01 · HTTP 200:</b> JL chính <code>200</code>, URL có dấu <code>301</code>; nhưng còn 7 URL <code>307</code> (2 trong Sitemap) &amp; Soft 404 trả <code>200</code> (680 KB).<span class="p0-raw-urls"><code class="raw-url">https://careerviet.vn/vi/nha-tuyen-dung/cong-ty-tnhh-focus-media-viet-nam.35A9C5B9.html</code><code class="raw-url">https://careerviet.vn/crv-audit-nonexistent-page-404-check</code></span></li>
+                <li><b>B-02 · Robots &amp; AI:</b> Mở 100% 4 AI Bot (200); nhưng <code>internal-api</code> <code>Disallow: /</code> &amp; 234 URL <code>searchresume.xml</code> xung đột.<span class="p0-raw-urls"><code class="raw-url">https://internal-api.careerviet.vn/robots.txt</code><code class="raw-url">https://careerviet.vn/vi/tim-ung-vien/noi-lam-viec/ho-chi-minh</code></span></li>
+                <li><b>B-11 · Tab/Đọc thêm:</b> SEO Footer có sẵn HTML gốc, nhưng 50 tin chính bị ẩn <code>S:0</code> &amp; dropdown Menu không SSR.<span class="p0-raw-urls"><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></span></li>
               </ul>
             </div>
             <div class="status-box pass">
@@ -3788,8 +3868,16 @@
             </table>
           </div>
 
-          <div class="group-title"><span>B. 4 Ảnh Hưởng Thực Tế Nếu Giữ Nguyên &amp; Dẫn Chứng Chính Thức (Google · Vercel/Next.js · W3C)</span><span>6 nguồn gốc HTTP 200</span></div>
-          <div class="tbl-wrap">
+          <details class="cl-group cl-sub-details" id="tech-evidence-docs">
+            <summary class="cl-group-hd">
+              <div class="cl-group-title"><span class="cl-group-caret">▶</span><span>B. 4 Ảnh Hưởng Thực Tế &amp; 6 Tài Liệu Chứng Minh Chính Thức (Google · Vercel/Next.js · W3C)</span></div>
+              <div class="cl-group-meta">
+                <span class="sec-pill">6 nguồn gốc HTTP 200</span>
+                <span class="cl-group-hint">Bấm để mở dẫn chứng</span>
+              </div>
+            </summary>
+            <div class="cl-group-body">
+              <div class="tbl-wrap">
             <table>
               <thead>
                 <tr>
@@ -3832,6 +3920,8 @@
               </tbody>
             </table>
           </div>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -3874,7 +3964,7 @@
               </div>
               <div class="cl-desc">Đúng 1 thẻ canonical tuyệt đối trong <code>&lt;head&gt;</code>; mỗi trang phân trang phải self-canonical (<code>m05-21</code>).</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> Trang 1 JL đạt 1 canonical trong <code>&lt;head&gt;</code>. <b>Vi phạm P0:</b> trang phân trang <code>-trang-2-vi.html</code> đang trỏ canonical về <b>Trang 1</b> (xung đột với hreflang tự trỏ trang 2); toàn site còn <b>76 trang EN trỏ canonical về bản VI</b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-trang-2-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-trang-2-vi.html">Kế toán TP.HCM trang 2 (canonical trỏ về Trang 1) ↗</a> <a href="https://careerviet.vn/en/talentcommunity/performance-la-gi-cac-chi-so-cai-thien-performance-marketing-can-biet.35A53689.html" target="_blank" rel="noopener" title="https://careerviet.vn/en/talentcommunity/performance-la-gi-cac-chi-so-cai-thien-performance-marketing-can-biet.35A53689.html">Blog EN (canonical trỏ ngược bản VI) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-trang-2-vi.html</code><span class="eu-note">(canonical về Trang 1)</span></li><li><code class="raw-url">https://careerviet.vn/en/talentcommunity/performance-la-gi-cac-chi-so-cai-thien-performance-marketing-can-biet.35A53689.html</code><span class="eu-note">(EN canonical về VI)</span></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="fail p1 grp-a">
@@ -3889,7 +3979,7 @@
               </div>
               <div class="cl-desc">Chỉ chứa URL canonical trả 200, không noindex, không bị robots chặn; ≤ 50.000 URL/file.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> <code>/sitemap/sitemap.xml</code> (200, 13 file con, 36.694 URL) hoạt động, nhưng <b><code>/sitemap.xml</code> gốc trả 404</b> (726 KB HTML), <b>2 URL trong sitemap trả 307</b>, và <b>234 URL <code>searchresume.xml</code> bị <code>robots.txt</code> chặn</b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/sitemap.xml" target="_blank" rel="noopener" title="https://careerviet.vn/sitemap.xml">/sitemap.xml gốc (HTTP 404) ↗</a> <a href="https://careerviet.vn/sitemap/sitemap.xml" target="_blank" rel="noopener" title="https://careerviet.vn/sitemap/sitemap.xml">/sitemap/sitemap.xml (đang sống) ↗</a> <a href="https://careerviet.vn/vi/nha-tuyen-dung/nailroom-mitshouse.35A8AD88.html" target="_blank" rel="noopener" title="https://careerviet.vn/vi/nha-tuyen-dung/nailroom-mitshouse.35A8AD88.html">URL 307 trong Sitemap (Nailroom) ↗</a> <a href="https://careerviet.vn/vi/tim-ung-vien/noi-lam-viec/ho-chi-minh" target="_blank" rel="noopener" title="https://careerviet.vn/vi/tim-ung-vien/noi-lam-viec/ho-chi-minh">URL xung đột searchresume.xml ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/sitemap.xml</code><span class="eu-note">(HTTP 404)</span></li><li><code class="raw-url">https://careerviet.vn/vi/nha-tuyen-dung/nailroom-mitshouse.35A8AD88.html</code><span class="eu-note">(307 trong Sitemap)</span></li><li><code class="raw-url">https://careerviet.vn/vi/tim-ung-vien/noi-lam-viec/ho-chi-minh</code><span class="eu-note">(xung đột robots)</span></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="fail p1 grp-b">
@@ -3904,7 +3994,7 @@
               </div>
               <div class="cl-desc">Đúng 1 thẻ <code>&lt;h1&gt;</code> nổi bật nhất, nằm trong 1.4%–10% đầu file HTML (<code>m05-4</code>, <code>m05-16</code>).</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> <b>102/102 (100%) trang Job Listing có 2 thẻ <code>&lt;h1&gt;</code> trùng nhau</b> trong HTML SSR (<code>byte 38.071</code> [3,69%] trong Loading Skeleton + <code>byte 849.904</code> [82,28%] trong <code>&lt;div hidden id='S:0'&gt;</code>).</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (2 &lt;h1&gt;) ↗</a> <a href="https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html">Tất cả việc làm (2 &lt;h1&gt;) ↗</a> <a href="https://careerviet.vn/viec-lam/tiep-thi-truc-tuyen-c37-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/tiep-thi-truc-tuyen-c37-vi.html">Tiếp thị trực tuyến (2 &lt;h1&gt;) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(2 &lt;h1&gt;)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html</code><span class="eu-note">(2 &lt;h1&gt;)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tiep-thi-truc-tuyen-c37-vi.html</code><span class="eu-note">(2 &lt;h1&gt;)</span></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="fail p1 grp-b">
@@ -3919,7 +4009,7 @@
               </div>
               <div class="cl-desc">Không nhảy cấp, có 1 <code>&lt;main&gt;</code>, list dùng <code>&lt;ul&gt;</code>, bảng dùng <code>&lt;table&gt;/&lt;thead&gt;</code>, thẻ tin dùng <code>&lt;article&gt;</code>.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> Đã có <code>&lt;main&gt;</code> và <code>99/99 &lt;time dateTime&gt;</code>. <b>Chưa đạt:</b> <code>0 &lt;nav&gt;</code>, <code>0 &lt;aside&gt;</code>, <code>0 &lt;article&gt;</code>, <code>&lt;h4&gt;</code> Header đứng trước <code>&lt;h1&gt;</code>, <b>58 <code>&lt;h2&gt;</code></b> ngang cấp SEO Footer, bảng lương <b>0 <code>&lt;thead&gt;</code></b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (0 &lt;nav&gt;/&lt;aside&gt;/&lt;article&gt; · &lt;h4&gt; trước &lt;h1&gt;) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="fail p1 grp-b">
@@ -3934,7 +4024,7 @@
               </div>
               <div class="cl-desc">DOM order khớp visual order trên cả Desktop 1440px và Mobile 390px (<code>m05-3</code>, WCAG C27).</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> <b>DOM bị đảo ngược:</b> khối SEO Footer (<code>byte 57 KB</code>) đứng <b>trước</b> 50 Job Card thật nằm cuối file trong <code>&lt;div hidden id='S:0'&gt;</code> (<code>byte 773–850 KB</code>).</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (SEO Footer 57 KB đứng trước 50 tin S:0 ở 773 KB) ↗</a> <a href="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html">Live Đồng Nai (cùng DOM ngược) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li><li><code class="raw-url">https://careerviet.vn/viec-lam/dong-nai-l61-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="fail p0 grp-c">
@@ -3949,7 +4039,7 @@
               </div>
               <div class="cl-desc">Tắt JS vẫn đọc đủ H1, danh sách tin, lương, địa điểm, link chính (<code>m05-6</code>, <code>m05-8</code>).</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> <b>LỖI P0 CHẶN NẶNG NHẤT:</b> Khi bật <i>Disable JavaScript</i>, trang chỉ hiện <b>44 khung xám Skeleton — 0/50 Job Card hiển thị được</b> vì 50 tin thật bị nhốt trong <code>&lt;div hidden id='S:0'&gt;</code>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (tắt JS: 0/50 tin · 44 Skeleton) ↗</a> <a href="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/dong-nai-l61-vi.html">Live Đồng Nai (cùng lỗi JS-off) ↗</a> <a href="https://careerviet.vn/viec-lam/video-editor-k-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/video-editor-k-vi.html">Live Video Editor (cùng lỗi JS-off) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li><li><code class="raw-url">https://careerviet.vn/viec-lam/dong-nai-l61-vi.html</code></li><li><code class="raw-url">https://careerviet.vn/viec-lam/video-editor-k-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="fail p1 grp-c">
@@ -3964,7 +4054,7 @@
               </div>
               <div class="cl-desc">Nội dung cuối trang hiển thị khi render; phân trang dùng URL riêng có link <code>&lt;a&gt;</code> đúng trang.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> <b>Lỗi phân trang SSR nghiêm trọng:</b> toàn bộ link phân trang trong HTML SSR trang Kế toán TP.HCM đang <b>trỏ nhầm sang <code>/viec-lam/tat-ca-viec-lam-trang-2-vi.html</code></b> thay vì slug ngành/tỉnh hiện tại.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (href phân trang SSR trỏ nhầm) ↗</a> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-trang-2-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-trang-2-vi.html">Kế toán TP.HCM trang 2 (canon sai) ↗</a> <a href="https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-2-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-2-vi.html">URL bị trỏ nhầm (tat-ca-viec-lam-trang-2) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-trang-2-vi.html</code><span class="eu-note">(canon sai)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tat-ca-viec-lam-trang-2-vi.html</code><span class="eu-note">(URL bị trỏ nhầm)</span></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="fail p1 grp-f">
@@ -3979,7 +4069,7 @@
               </div>
               <div class="cl-desc">Chuẩn GTV: &lt; 200ms tốt, &lt; 350ms tối thiểu, &gt; 500ms cờ đỏ (<code>m05-16</code>).</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> URL trúng cache đạt <code>189–239 ms</code>, nhưng crawl 102 trang JL ngày 22/12 ghi nhận <b>TB 1.957 ms (62/102 trang ≥ 1.200 ms)</b> và URL miss cache (<code>?sort=date</code>) mất <b>1.312 ms</b> (vượt cờ đỏ &gt; 500 ms).</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/cong-chung-k-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/cong-chung-k-vi.html">Việc làm Công chứng (TTFB chậm nhất nhóm JL) ↗</a> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (cold TTFB cao · TB nhóm JL 1.957 ms) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/cong-chung-k-vi.html</code><span class="eu-note">(TTFB chậm nhất JL)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="fail p0 grp-h">
@@ -3994,7 +4084,7 @@
               </div>
               <div class="cl-desc">Điều hướng và link trong bài dùng <code>&lt;a href&gt;</code> thật, không rỗng hoặc dùng <code>javascript:</code>.</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> <b>LỖI P0:</b> Trang JL mẫu có <b>66/320 thẻ <code>&lt;a&gt;</code> thiếu/rỗng <code>href</code></b> (toàn site crawl 22/12 có <b>225 trang chứa ≥ 20 thẻ <code>&lt;a&gt;</code> rỗng</b>); dropdown Menu <i>Tìm Việc Làm</i> không có <code>&lt;a href&gt;</code> trong HTML gốc.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (66/320 thẻ &lt;a&gt; rỗng href) ↗</a> <a href="https://careerviet.vn/viec-lam/nhan-vien-ban-hang-k-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/nhan-vien-ban-hang-k-vi.html">Nhân viên bán hàng (nhiều thẻ &lt;a&gt; rỗng) ↗</a> <a href="https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-tai-ho-chi-minh-c31l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-tai-ho-chi-minh-c31l8-vi.html">Bán hàng KD TP.HCM (nhiều thẻ &lt;a&gt; rỗng) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(66 thẻ &lt;a&gt; rỗng)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/nhan-vien-ban-hang-k-vi.html</code></li><li><code class="raw-url">https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-tai-ho-chi-minh-c31l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="fail p1 grp-h">
@@ -4009,7 +4099,7 @@
               </div>
               <div class="cl-desc">0 internal link trỏ 3xx/4xx/noindex; URL SEO cách trang chủ ≤ 3 click (<code>m05-16</code>).</div>
               <div class="cl-evidence ev-fail"><b>Thực tế CareerViet:</b> <b>Chưa đạt:</b> Crawl 22/12 còn <b>30 trang chứa internal link có dấu/<code>http://</code></b> (kể cả trang mẫu Kế toán TP.HCM trỏ 301), <b>21 link trỏ 301/308</b>, <b>2 link trỏ <code>noindex</code></b>; nhóm 160 URL JL trọng điểm click depth sâu do menu không SSR.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/Thi%E1%BA%BFt-k%E1%BA%BF-n%E1%BB%99i-th%E1%BA%A5t-k-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/Thi%E1%BA%BFt-k%E1%BA%BF-n%E1%BB%99i-th%E1%BA%A5t-k-vi.html">Thiết kế nội thất (link có dấu → 301) ↗</a> <a href="https://careerviet.vn/viec-lam/Gi%C3%A1m-s%C3%A1t-an-to%C3%A0n-lao-%C4%91%E1%BB%99ng-k-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/Gi%C3%A1m-s%C3%A1t-an-to%C3%A0n-lao-%C4%91%E1%BB%99ng-k-vi.html">Giám sát ATLĐ (link có dấu → 301) ↗</a> <a href="https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-tai-ho-chi-minh-c31l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ban-hang-kinh-doanh-tai-ho-chi-minh-c31l8-vi.html">Bán hàng KD TP.HCM (chứa link có dấu) ↗</a> <a href="https://careerviet.vn/cv-hay/danh-sach-cv-xin-viec?templatetype=1" target="_blank" rel="noopener" title="https://careerviet.vn/cv-hay/danh-sach-cv-xin-viec?templatetype=1">CVHay templatetype=1 (internal link trỏ noindex) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/Thi%E1%BA%BFt-k%E1%BA%BF-n%E1%BB%99i-th%E1%BA%A5t-k-vi.html</code><span class="eu-note">(link có dấu → 301)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/Gi%C3%A1m-s%C3%A1t-an-to%C3%A0n-lao-%C4%91%E1%BB%99ng-k-vi.html</code><span class="eu-note">(301)</span></li><li><code class="raw-url">https://careerviet.vn/cv-hay/danh-sach-cv-xin-viec?templatetype=1</code><span class="eu-note">(trỏ noindex)</span></li></ul></div>
             </div>
           </div>
             </div>
@@ -4029,7 +4119,7 @@
               </div>
               <div class="cl-desc">URL cần rank trả HTTP 200; redirect chỉ 1 bước (Google + GTV).</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> Job Listing chính trả <code>200</code>; URL có dấu trả <code>301</code> 1 bước. Tuy nhiên crawl 22/12 còn <b>7 URL trả 307</b> (2 URL trong Sitemap) và <b>Soft 404 toàn site trả 200 (680 KB)</b> + <code>noindex</code> + <code>canonical='/'</code>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/vi/nha-tuyen-dung/cong-ty-tnhh-focus-media-viet-nam.35A9C5B9.html" target="_blank" rel="noopener" title="https://careerviet.vn/vi/nha-tuyen-dung/cong-ty-tnhh-focus-media-viet-nam.35A9C5B9.html">Focus Media (HTTP 307) ↗</a> <a href="https://careerviet.vn/vi/nha-tuyen-dung/nailroom-mitshouse.35A8AD88.html" target="_blank" rel="noopener" title="https://careerviet.vn/vi/nha-tuyen-dung/nailroom-mitshouse.35A8AD88.html">Nailroom (307 trong Sitemap) ↗</a> <a href="https://careerviet.vn/vi/talentcommunity/page/999" target="_blank" rel="noopener" title="https://careerviet.vn/vi/talentcommunity/page/999">Blog page/999 (HTTP 307) ↗</a> <a href="https://careerviet.vn/crv-audit-nonexistent-page-404-check" target="_blank" rel="noopener" title="https://careerviet.vn/crv-audit-nonexistent-page-404-check">Soft 404 trả HTTP 200 (680 KB) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/vi/nha-tuyen-dung/cong-ty-tnhh-focus-media-viet-nam.35A9C5B9.html</code><span class="eu-note">(HTTP 307)</span></li><li><code class="raw-url">https://careerviet.vn/vi/nha-tuyen-dung/nailroom-mitshouse.35A8AD88.html</code><span class="eu-note">(307 trong Sitemap)</span></li><li><code class="raw-url">https://careerviet.vn/crv-audit-nonexistent-page-404-check</code><span class="eu-note">(Soft 404 trả 200)</span></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="warn p0 grp-a">
@@ -4044,7 +4134,7 @@
               </div>
               <div class="cl-desc">Crawl & Indexing allowed = Yes; không chặn CSS/JS render; mở bot tìm kiếm AI.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> <code>careerviet.vn/robots.txt</code> (200) chặn tốt <code>/*_rsc=</code> & scraper rác, <b>mở 100% cho OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot</b> (đều trả <code>200</code> trong 47–154ms). Lỗi tồn: <b><code>internal-api.careerviet.vn/robots.txt</code> đang <code>Disallow: /</code></b> và <b>234 URL trong <code>searchresume.xml</code> xung đột Disallow</b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://internal-api.careerviet.vn/robots.txt" target="_blank" rel="noopener" title="https://internal-api.careerviet.vn/robots.txt">internal-api/robots.txt (Disallow: /) ↗</a> <a href="https://careerviet.vn/vi/tim-ung-vien/noi-lam-viec/ho-chi-minh" target="_blank" rel="noopener" title="https://careerviet.vn/vi/tim-ung-vien/noi-lam-viec/ho-chi-minh">Tìm ứng viên HCM (xung đột searchresume.xml) ↗</a> <a href="https://careerviet.vn/vi/tim-ung-vien/noi-lam-viec/ha-noi" target="_blank" rel="noopener" title="https://careerviet.vn/vi/tim-ung-vien/noi-lam-viec/ha-noi">Tìm ứng viên HN (xung đột searchresume.xml) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://internal-api.careerviet.vn/robots.txt</code><span class="eu-note">(Disallow: /)</span></li><li><code class="raw-url">https://careerviet.vn/vi/tim-ung-vien/noi-lam-viec/ho-chi-minh</code><span class="eu-note">(xung đột searchresume.xml)</span></li><li><code class="raw-url">https://careerviet.vn/vi/tim-ung-vien/noi-lam-viec/ha-noi</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="warn p1 grp-b">
@@ -4059,7 +4149,7 @@
               </div>
               <div class="cl-desc">400 ký tự đầu sau <code>&lt;h1&gt;</code> trả lời thẳng nội dung trang, không bị nút phụ/quảng cáo/skeleton chen (<code>m05-4</code>, <code>m05-10</code>).</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> Chạy lệnh Console <code>m05-10</code>: bản live sau H1 bị thanh <i>Sắp xếp theo Cập nhật/Mức lương/AI</i> chen trước tin 1 (thiếu câu mở số liệu ngắn); <b>bản JS-off ngay sau H1 là 136 node Skeleton (0 chữ thật)</b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (thanh Sắp xếp chen sau H1, thiếu câu mở) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="warn p0 grp-c">
@@ -4074,7 +4164,7 @@
               </div>
               <div class="cl-desc">Nội dung ẩn sau nút Đọc thêm/tab phải có sẵn trong raw HTML; giá/tin chính hiện sẵn trên màn hình.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> SEO Footer (2.651 từ) & bảng lương <b>có sẵn trong raw HTML</b> trước khi bấm <i>Xem thêm</i>. Tuy nhiên 50 tin lõi bị ẩn trong <code>S:0</code> và <b>dropdown Menu <i>Tìm Việc Làm</i> không in sẵn link trong HTML gốc</b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (50 tin ẩn trong S:0 · menu dropdown không SSR) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="warn p1 grp-d">
@@ -4089,7 +4179,7 @@
               </div>
               <div class="cl-desc">Ảnh nội dung dùng <code>&lt;img&gt;</code>, có <code>alt</code> mô tả đúng, không nhồi từ khóa.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> Đo live trên trang mẫu: <code>98/105</code> ảnh có <code>alt</code> đầy đủ; còn <b>4 ảnh thiếu thuộc tính <code>alt</code></b> và <b>3 ảnh <code>alt=''</code></b>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (4 ảnh thiếu alt · 3 ảnh alt=&#x27;&#x27;) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="warn p1 grp-e">
@@ -4104,7 +4194,7 @@
               </div>
               <div class="cl-desc">0 lỗi cú pháp, đủ thuộc tính bắt buộc, loại schema khớp mục đích trang.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> <code>0</code> lỗi cú pháp JSON-LD (có <code>WebSite</code> & <code>BreadcrumbList</code>). <b>Cần sửa:</b> <b>234/374 trang (100% JL) thiếu trường <code>item</code>/URL ở tầng cuối <code>BreadcrumbList</code></b>; chưa có <code>ItemList</code> cho trang listing.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (BreadcrumbList thiếu item tầng cuối) ↗</a> <a href="https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html">Tất cả việc làm (thiếu item cuối) ↗</a> <a href="https://careerviet.vn/tinh-luong-gross-net" target="_blank" rel="noopener" title="https://careerviet.vn/tinh-luong-gross-net">Tính lương Gross–Net (thiếu WebApplication schema) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code><span class="eu-note">(Breadcrumb thiếu item)</span></li><li><code class="raw-url">https://careerviet.vn/viec-lam/tat-ca-viec-lam-vi.html</code></li><li><code class="raw-url">https://careerviet.vn/tinh-luong-gross-net</code><span class="eu-note">(thiếu WebApplication)</span></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="warn p1 grp-f">
@@ -4119,7 +4209,7 @@
               </div>
               <div class="cl-desc">Đọc dữ liệu người dùng thật (CrUX p75) trước điểm lab; dùng INP thay FID (<code>m05-12</code>).</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> Chưa kéo được CrUX p75 tự động (PSI API công khai hết quota ngày — cần đối chiếu trực tiếp GSC CWV). <b>2 rủi ro đo thấy trực tiếp:</b> <code>gtm.js</code> tải 2 lần (<code>207 KB ×2</code>) + <code>gtag.js</code> (<code>201 KB</code>) ảnh hưởng <code>INP</code>; banner AI Mobile đẩy H1 xuống 330px.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (kiểm CrUX p75 · banner Mobile LCP · 44 Skeleton CLS) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
             </div>
           </div>
               <div class="cl-item bt-cl-item" data-bttags="warn p1 grp-g">
@@ -4134,7 +4224,7 @@
               </div>
               <div class="cl-desc">Không popup che CTA/nội dung chính; 0px tràn ngang trên màn hình 360px và 390px.</div>
               <div class="cl-evidence ev-warn"><b>Thực tế CareerViet:</b> <b>0px tràn ngang</b> ở cả <code>360px</code> và <code>390px</code>. <b>Lỗi tồn:</b> popup Web Push tiếng Anh (sai chính tả <i>'lastest'</i>) + 4 lớp widget nổi chồng góc dưới che nút <i>Ứng tuyển ngay</i>.</div>
-              <div class="err-urls"><span class="eu-lbl">🔗 URL bị lỗi:</span> <a href="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html" target="_blank" rel="noopener" title="https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html">Kế toán TP.HCM (popup Push &#x27;lastest&#x27; + 4 lớp nổi Desktop/Mobile) ↗</a></div>
+              <div class="err-urls"><span class="eu-lbl">URL bị lỗi:</span><ul class="eu-list"><li><code class="raw-url">https://careerviet.vn/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html</code></li></ul></div>
             </div>
           </div>
             </div>
@@ -4284,14 +4374,15 @@
         </div>
       </section>
 
-      <section class="section" id="tech-vincent">
-        <div class="section-head">
-          <div>
-            <h2>5. Danh Mục 24 Video "Vincent Quay" &amp; 3 Video Lớp BYTE (Toàn Bộ 72 Tập Đào Tạo)</h2>
+      <details class="cl-group" id="tech-vincent">
+        <summary class="cl-group-hd">
+          <div class="cl-group-title"><span class="cl-group-caret">▶</span><span>5. Danh Mục 24 Video "Vincent Quay" &amp; 3 Video Lớp BYTE (Toàn Bộ 72 Tập Đào Tạo)</span></div>
+          <div class="cl-group-meta">
+            <span class="sec-pill">24 Video Vincent quay · 3 Video BYTE</span>
+            <span class="cl-group-hint">Bấm để mở danh sách video</span>
           </div>
-          <span class="sec-pill">24 Vincent Quay · 3 Tập BYTE</span>
-        </div>
-        <div class="section-body">
+        </summary>
+        <div class="cl-group-body">
           <div class="alert alert-blue">
             <strong class="alert-title">Ghi nhận trực tiếp từ trang <code>/video/</code> (<code>#m04-v7</code> &amp; toàn bộ 72 tập):</strong>
             Toàn khóa có <b>24 tập gắn nhãn "Vincent quay"</b> (từ Module 0 đến Module 7, trong đó <code>#m00-v2</code> thực hành tìm lỗi cả 3 lớp gồm Byte, <code>#m04-v7</code> <i>Mổ eHarmony</i> dài 21:36, <code>#m04-v8</code> <i>Mổ Hyper Inkers</i> có phần sửa thứ tự DOM/giá). Riêng <b>Module 5 (Byte)</b> gồm 3 tập dựng AI:
@@ -4534,7 +4625,7 @@
             </table>
           </div>
         </div>
-      </section>
+      </details>
 
       <section class="section" id="tech-glossary">
         <div class="section-head">
@@ -6817,7 +6908,7 @@
     const panel = el.closest('.pillar-panel');
     if (panel) {
       switchPillar(panel.dataset.pillar, false);
-      if (el.tagName === 'DETAILS') el.open = true; setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+      if (el.tagName === 'DETAILS') el.open = true; const pd = el.closest('details.cl-group'); if (pd) pd.open = true; setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
       return true;
     }
     return false;
@@ -6921,12 +7012,23 @@
   let activeFilter = 'all';
   function applyContentFilters() {
     const q = (searchInput.value || '').trim().toLowerCase();
+    let visCount = 0;
     contentItems.forEach(el => {
       const tags = (el.dataset.tags || '').split(' ').filter(Boolean);
       const isChecked = el.querySelector('input').checked;
       let ok = (activeFilter === 'all') || (activeFilter === 'unchecked' ? !isChecked : tags.includes(activeFilter));
-      el.classList.toggle('hidden', !(ok && (!q || el.textContent.toLowerCase().includes(q))));
+      const show = ok && (!q || el.textContent.toLowerCase().includes(q));
+      el.classList.toggle('hidden', !show);
+      if (show) visCount++;
     });
+    let visGates = 0;
+    document.querySelectorAll('#con-checklist > .cl-group-body > section.section').forEach(sec => {
+      const hasVis = sec.querySelectorAll('.cl-item:not(.hidden)').length > 0;
+      sec.classList.toggle('hidden', !hasVis);
+      if (hasVis) visGates++;
+    });
+    const stat = document.getElementById('conFilterStat');
+    if (stat) stat.innerHTML = `Đang hiển thị <b>${visCount} / ${contentItems.length}</b> tiêu chí (${visGates} cổng khớp)`;
     document.querySelectorAll('#glossaryTable tbody tr.gloss-row').forEach(row => {
       row.classList.toggle('hidden', !(!q || row.textContent.toLowerCase().includes(q)));
     });
@@ -7121,11 +7223,14 @@
     if (activeTipBtn && Math.abs(window.scrollY - activeScrollY) > 65) hideTip();
   }, { passive: true });
 
-  // Auto-open grouped checklist details when clicking TOC anchor (#vs-checklist or #tech-24)
-  document.querySelectorAll('a[href="#vs-checklist"], a[href="#tech-24"]').forEach(a => {
+  // Auto-open any grouped <details> when clicking a TOC anchor targeting it or inside it
+  document.querySelectorAll('#toc-right a[href^="#"], #compactTocLinks a[href^="#"]').forEach(a => {
     a.addEventListener('click', () => {
       const target = document.querySelector(a.getAttribute('href'));
-      if (target && target.tagName === 'DETAILS') target.open = true;
+      if (!target) return;
+      if (target.tagName === 'DETAILS') target.open = true;
+      const parentDet = target.closest('details.cl-group');
+      if (parentDet) parentDet.open = true;
     });
   });
 
