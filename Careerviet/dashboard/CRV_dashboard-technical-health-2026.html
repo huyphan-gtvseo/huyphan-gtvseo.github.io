@@ -52,7 +52,7 @@
     --nd:#5F6368;   --nd-bg:#F1F3F4;   --nd-bd:#DADCE0;
     --purp:#5E35B1; --purp-bg:#EDE7F6; --purp-bd:#D1C4E9;
 
-    --sidebar-w:250px;
+    --sidebar-w:264px;
     --header-h:58px;
     --r:12px;
     --shadow:0 2px 6px rgba(15,23,42,.055),0 1px 2px rgba(15,23,42,.035);
@@ -100,6 +100,11 @@
   .nav-item .ni-cnt.purp{background:rgba(94,53,177,.28);color:#D1C4E9}
   .nav-item .ni-cnt.warn{background:rgba(249,171,0,.22);color:#FDE293}
   .nav-item.on .ni-cnt{background:rgba(66,133,244,.32);color:#D2E3FC}
+  .nav-item .ni-dt{font-size:10.5px;font-weight:500;color:#64748B;flex-shrink:0;margin-left:auto;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .nav-item:hover .ni-dt{color:#94A3B8}
+  .nav-item.on .ni-dt{color:#93C5FD;font-weight:600}
+  .nav-item .ni-right{display:inline-flex;align-items:center;gap:5px;margin-left:auto;flex-shrink:0}
+  .nav-item .ni-right .sb-badge-red{margin-left:0}
 
   .sb-foot{border-top:1px solid var(--sb-border);padding:11px 14px;background:rgba(0,0,0,.18);display:flex;flex-direction:column;gap:8px;flex-shrink:0}
   .sb-scores{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -1172,7 +1177,7 @@ body.mode-viewer #btnTopGscScan{display:none!important}
       <div class="sb-logo">CV</div>
       <div class="sb-domain">
         <div class="d-name">careerviet.vn</div>
-        <div class="d-sub"><span class="live-dot"></span>GTV Audit · 17/12/2026</div>
+        <div class="d-sub"><span class="live-dot"></span>Cập nhật · 30/12/2026</div>
       </div>
     </div>
     <nav class="sb-nav" id="sbNav"></nav>
@@ -1727,6 +1732,9 @@ body.mode-viewer #btnTopGscScan{display:none!important}
       const data = await resp.json();
       if(!resp.ok || !data || data.ok === false) throw new Error((data && data.error) || ('HTTP ' + resp.status));
       const tShort = new Date().toLocaleTimeString('vi-VN', { hour:'2-digit', minute:'2-digit' });
+      const todayVN = new Date().toLocaleDateString('vi-VN', { day:'2-digit', month:'2-digit', year:'numeric' });
+      if(payload && /checklist/i.test(payload.action || '')) state.checklistUpdatedAt = todayVN;
+      if(payload && /backlog|approve/i.test(payload.action || '')) state.backlogUpdatedAt = todayVN;
       updateCloudBadges(false, tShort);
       toast(successMsg || '✓ Đã lưu trực tiếp lên Google Sheet');
       return data;
@@ -3332,37 +3340,81 @@ body.mode-viewer #btnTopGscScan{display:none!important}
       clock:`<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4l2.5 1.5" stroke-linecap="round"/></svg>`,
     };
 
+      const okD = (y, mo, d) => {
+        if(mo < 1 || mo > 12 || d < 1 || d > 31 || y < 2020 || y > 2035) return null;
+        const p = n => String(n).padStart(2,'0');
+        return { ts:Date.UTC(y,mo-1,d), short:`${p(d)}/${p(mo)}`, full:`${p(d)}/${p(mo)}/${y}` };
+      };
+      const parseMenuDt = raw => {
+        if(!raw) return null;
+        const s = String(raw).trim();
+        let m = s.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
+        if(m) return okD(+m[1], +m[2], +m[3]);
+        m = s.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/);
+        if(m) return okD(+m[3], +m[2], +m[1]);
+        m = s.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{2})\b/);
+        if(m) return okD(2000 + +m[3], +m[1], +m[2]);
+        m = s.match(/\b(\d{1,2})\/(\d{1,2})\b(?!\/)/);
+        if(m) return okD(2026, +m[2], +m[1]);
+        return null;
+      };
+    const pickNewestDt = (...vals) => {
+      let best = null;
+      vals.forEach(v => { const p = (v && typeof v === 'object' && v.ts) ? v : parseMenuDt(v); if(p && (!best || p.ts > best.ts)) best = p; });
+      return best;
+    };
+    const dtCrawl = pickNewestDt(state.gsc.indexing && state.gsc.indexing.date, state.gsc.crawl_live && state.gsc.crawl_live.last_updated, state.gscScanStatus && state.gscScanStatus.gsc_updated_date);
+    const psiRawDates = [];
+    (state.gsc.experience && state.gsc.experience.psi_urls || []).forEach(u => {
+      if(u.mobile && u.mobile.measured_at) psiRawDates.push(u.mobile.measured_at);
+      if(u.desktop && u.desktop.measured_at) psiRawDates.push(u.desktop.measured_at);
+    });
+    const dtSpeed = pickNewestDt(...psiRawDates, '17/12/2026');
+    const enh = state.gsc.enhancements || {};
+    const dtEnh = pickNewestDt(enh.job_postings && enh.job_postings.last_updated, enh.breadcrumbs && enh.breadcrumbs.last_updated, enh.profile_page && enh.profile_page.last_updated);
+    const dtSchema = parseMenuDt('15/12/2026');
+    const dtLinks = pickNewestDt('30/12/2026', state.gsc.links && state.gsc.links.updated_at);
+    const aiPer = (state.gsc.ai_clicks && state.gsc.ai_clicks.period) || '01–30/11/2026';
+    const aiM = aiPer.match(/\/(\d{1,2})\/(\d{4})/);
+    const dtAi = aiM ? { short:`T${Number(aiM[1])}/${aiM[2].slice(-2)}`, full:aiPer } : { short:'T11/26', full:aiPer };
+    const dtIssues = pickNewestDt(state.liveScanAt, liveCrawlData && liveCrawlData.crawled_at, '22/12/2026');
+    const dtQueue = pickNewestDt(state.gscScanStatus && state.gscScanStatus.ran_at, state.liveScanAt, liveCrawlData && liveCrawlData.crawled_at, '22/12/2026');
+    const dtChecklist = pickNewestDt(state.checklistUpdatedAt, '16/12/2026');
+    const dtBacklog = pickNewestDt(state.backlogUpdatedAt, '27/11/2026');
+    const dtRel = pickNewestDt(...(state.releases || []).map(r => r.release_date), '12/12/2026');
+    const dtSite = pickNewestDt(dtCrawl, dtSpeed, dtEnh, dtLinks, dtIssues, dtQueue, dtChecklist, dtBacklog, dtRel, SEED.meta && SEED.meta.updated_at);
+    const dtTag = (d, prefix) => d ? `<span class="ni-dt" title="${esc((prefix||'Cập nhật dữ liệu') + ': ' + (d.full || d.short))}">${esc(d.short)}</span>` : '';
+
     document.getElementById('sbNav').innerHTML = `
       <div class="sb-sec">Executive</div>
-      <button class="nav-item ${(ui.view==='overview'||ui.view==='page_group')?'on':''}" data-nav="overview"><span class="ni-ico">${ic.grid}</span><span class="ni-lbl">Overview</span></button>
-      <button class="nav-item ${ui.view==='issues'?'on':''}" data-nav="issues"><span class="ni-ico">${ic.alert}</span><span class="ni-lbl">All Issues</span></button>
+      <button class="nav-item ${(ui.view==='overview'||ui.view==='page_group')?'on':''}" data-nav="overview" title="Cập nhật toàn site: ${esc(dtSite ? dtSite.full : '30/12/2026')}"><span class="ni-ico">${ic.grid}</span><span class="ni-lbl">Overview</span>${dtTag(dtSite,'Cập nhật toàn site')}</button>
+      <button class="nav-item ${ui.view==='issues'?'on':''}" data-nav="issues" title="Audit & Crawl lỗi: ${esc(dtIssues ? dtIssues.full : '22/12/2026')}"><span class="ni-ico">${ic.alert}</span><span class="ni-lbl">All Issues</span>${dtTag(dtIssues,'Audit & Crawl lỗi')}</button>
 
       <div class="sb-sec">Technical &amp; GSC</div>
-      <button class="nav-item ${ui.view==='crawl_index'?'on':''}" data-nav="crawl_index"><span class="ni-ico">${ic.pulse}</span><span class="ni-lbl">Crawl &amp; Index</span></button>
-      <button class="nav-item ${ui.view==='speed_cwv'?'on':''}" data-nav="speed_cwv"><span class="ni-ico">${ic.gauge}</span><span class="ni-lbl">Speed &amp; PageSpeed</span></button>
-      <button class="nav-item ${ui.view==='enhancements'?'on':''}" data-nav="enhancements"><span class="ni-ico">${ic.layer}</span><span class="ni-lbl">Enhancements</span></button>
-      <button class="nav-item ${ui.view==='schema'?'on':''}" data-nav="schema"><span class="ni-ico">${ic.layer}</span><span class="ni-lbl">Schema Audit</span></button>
-      <button class="nav-item ${ui.view==='links'?'on':''}" data-nav="links"><span class="ni-ico">${ic.link}</span><span class="ni-lbl">Internal link &amp; Backlink</span></button>
+      <button class="nav-item ${ui.view==='crawl_index'?'on':''}" data-nav="crawl_index" title="GSC Crawl & Index: ${esc(dtCrawl ? dtCrawl.full : '30/12/2026')}"><span class="ni-ico">${ic.pulse}</span><span class="ni-lbl">Crawl &amp; Index</span>${dtTag(dtCrawl,'GSC Crawl & Index')}</button>
+      <button class="nav-item ${ui.view==='speed_cwv'?'on':''}" data-nav="speed_cwv" title="Đo PageSpeed & CWV: ${esc(dtSpeed ? dtSpeed.full : '17/12/2026')}"><span class="ni-ico">${ic.gauge}</span><span class="ni-lbl">Speed &amp; PageSpeed</span>${dtTag(dtSpeed,'PageSpeed & CWV')}</button>
+      <button class="nav-item ${ui.view==='enhancements'?'on':''}" data-nav="enhancements" title="GSC Enhancements: ${esc(dtEnh ? dtEnh.full : '30/12/2026')}"><span class="ni-ico">${ic.layer}</span><span class="ni-lbl">Enhancements</span>${dtTag(dtEnh,'GSC Enhancements')}</button>
+      <button class="nav-item ${ui.view==='schema'?'on':''}" data-nav="schema" title="Audit Schema: ${esc(dtSchema ? dtSchema.full : '15/12/2026')}"><span class="ni-ico">${ic.layer}</span><span class="ni-lbl">Schema Audit</span>${dtTag(dtSchema,'Audit Schema')}</button>
+      <button class="nav-item ${ui.view==='links'?'on':''}" data-nav="links" title="GSC Internal & Backlinks: ${esc(dtLinks ? dtLinks.full : '30/12/2026')}"><span class="ni-ico">${ic.link}</span><span class="ni-lbl">Internal link &amp; Backlink</span>${dtTag(dtLinks,'GSC Links')}</button>
 
       <div class="sb-sec">Growth &amp; Brand</div>
-      <button class="nav-item ${ui.view==='brand_ai'?'on':''}" data-nav="brand_ai"><span class="ni-ico">${ic.spark}</span><span class="ni-lbl">Google AI &amp; Brand SOV</span></button>
+      <button class="nav-item ${ui.view==='brand_ai'?'on':''}" data-nav="brand_ai" title="GSC AI Features: ${esc(dtAi.full)}"><span class="ni-ico">${ic.spark}</span><span class="ni-lbl">Google AI &amp; Brand SOV</span>${dtTag(dtAi,'GSC AI Features')}</button>
 
       <div class="sb-sec">Operations</div>
       ${isEditorUnlocked() ? (() => {
         const pCnt = getScanBuckets().pending.length;
-        return `<button class="nav-item ${ui.view==='scan_queue'?'on':''}" data-nav="scan_queue"><span class="ni-ico">${ic.alert}</span><span class="ni-lbl">Hàng chờ duyệt</span>${pCnt>0?`<span class="sb-badge-red">${pCnt}</span>`:''}</button>`;
+        return `<button class="nav-item ${ui.view==='scan_queue'?'on':''}" data-nav="scan_queue" title="Quét gần nhất: ${esc(dtQueue ? dtQueue.full : '22/12/2026')}"><span class="ni-ico">${ic.alert}</span><span class="ni-lbl">Hàng chờ duyệt</span><span class="ni-right">${dtTag(dtQueue,'Quét gần nhất')}${pCnt>0?`<span class="sb-badge-red">${pCnt}</span>`:''}</span></button>`;
       })() : ''}
-      <button class="nav-item ${ui.view==='gtv_checklist'?'on':''}" data-nav="gtv_checklist"><span class="ni-ico">${ic.list}</span><span class="ni-lbl">GTV Checklist</span></button>
-      <button class="nav-item ${ui.view==='backlog'?'on':''}" data-nav="backlog"><span class="ni-ico">${ic.list}</span><span class="ni-lbl">CRV Backlog</span></button>
-      <button class="nav-item ${ui.view==='standards'?'on':''}" data-nav="standards"><span class="ni-ico">${ic.clock}</span><span class="ni-lbl">Release &amp; Impact</span></button>
+      <button class="nav-item ${ui.view==='gtv_checklist'?'on':''}" data-nav="gtv_checklist" title="GTV Checklist: ${esc(dtChecklist ? dtChecklist.full : '16/12/2026')}"><span class="ni-ico">${ic.list}</span><span class="ni-lbl">GTV Checklist</span>${dtTag(dtChecklist,'GTV Checklist')}</button>
+      <button class="nav-item ${ui.view==='backlog'?'on':''}" data-nav="backlog" title="CRV Backlog: ${esc(dtBacklog ? dtBacklog.full : '27/11/2026')}"><span class="ni-ico">${ic.list}</span><span class="ni-lbl">CRV Backlog</span>${dtTag(dtBacklog,'CRV Backlog')}</button>
+      <button class="nav-item ${ui.view==='standards'?'on':''}" data-nav="standards" title="Release gần nhất: ${esc(dtRel ? dtRel.full : '12/12/2026')}"><span class="ni-ico">${ic.clock}</span><span class="ni-lbl">Release &amp; Impact</span>${dtTag(dtRel,'Release gần nhất')}</button>
     `;
-
-
 
     const dSub = document.querySelector('.sidebar .d-sub');
     if(dSub){
-      const dt = fmtCrawlDateVN(state.liveScanAt || (liveCrawlData && liveCrawlData.crawled_at));
-      dSub.innerHTML = `<span class="live-dot"></span>GTV Audit · ${esc(dt)}`;
+      const dtAll = dtSite ? dtSite.full : fmtCrawlDateVN(state.liveScanAt || (liveCrawlData && liveCrawlData.crawled_at));
+      dSub.innerHTML = `<span class="live-dot"></span>Cập nhật · ${esc(dtAll)}`;
+      dSub.title = `Toàn site: ${dtAll} · GSC: ${dtCrawl?dtCrawl.full:'—'} · Crawl lỗi: ${dtIssues?dtIssues.full:'—'} · PSI: ${dtSpeed?dtSpeed.full:'—'}`;
     }
     document.querySelectorAll('[data-nav]').forEach(btn => btn.onclick = () => jumpTo(btn.dataset.nav));
   }
