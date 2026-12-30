@@ -1113,6 +1113,7 @@
 .crawl-console-body .cr-shot-thumb{width:108px;height:66px}
 .crawl-grp-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:#EFF6FF;color:#1E40AF;border:1px solid #BFDBFE;margin-right:6px}
 .crawl-act-line{margin-top:5px;font-size:12px;color:#0F5132;background:#F0FDF4;border-left:3px solid #16A34A;padding:4px 8px;border-radius:0 6px 6px 0;line-height:1.45}
+body.mode-viewer #btnTopGscScan{display:none!important}
 .crawl-log-row{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:6px;background:#FFFFFF;border:1px solid #E6EBF2;font-size:12px;line-height:1.35}
 .crawl-log-row.has-flag{border-color:#FECACA;background:#FFFBFB}
 .crawl-log-st{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;white-space:nowrap;flex-shrink:0}
@@ -1186,6 +1187,7 @@
         <svg class="search-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4" stroke-linecap="round"/></svg>
         <input type="search" class="search-in" id="globalSearch" placeholder="Tìm nhanh mã, lỗi, task...">
       </div>
+      <button type="button" class="btn sm btn-top-scan" id="btnTopGscScan" title="Quét 5 mảng giao diện GSC (chạy trên máy local)">Quét GSC</button>
       <button type="button" class="btn pri sm btn-top-scan" id="btnTopScan">▶ Quét lỗi</button>
       <div class="dd">
         <button class="btn sm" id="btnTools">Dữ liệu ▾</button>
@@ -1543,7 +1545,9 @@
       const rels = (state.releases || []).map(r => [r.id, r.verdict, r.after, (r.images||[]).length]);
       const ms = (state.mainSheetTasks || []).map(x => [x.id, x.status, x.reject_reason, x.due]);
       const sq = (state.scanQueueRows || []).map(x => [x.id, x.review_state, x.review_reason, x.main_sheet_row]);
-      return JSON.stringify({ b: state.backlogOverrides, i: state.itemOverrides, r: rels, p: psi, c: comps, ms, sq });
+      const gs = state.gscScanStatus ? [state.gscScanStatus.ran_at, state.gscScanStatus.findings_count, state.gscScanStatus.unlock_at] : null;
+      const gr = state.gscScanRequest ? [state.gscScanRequest.id, state.gscScanRequest.status, state.gscScanRequest.finished_at] : null;
+      return JSON.stringify({ b: state.backlogOverrides, i: state.itemOverrides, r: rels, p: psi, c: comps, ms, sq, gs, gr });
     }catch(e){ return ''; }
   }
 
@@ -1584,6 +1588,15 @@
             if(Array.isArray(remoteComps) && remoteComps.length){
               state.gsc.experience.competitors = remoteComps;
             }
+          }
+          if(data.metrics.gsc_scan_status && data.metrics.gsc_scan_status.value){
+            state.gscScanStatus = JSON.parse(data.metrics.gsc_scan_status.value);
+          }
+          if(data.metrics.gsc_scan_request && data.metrics.gsc_scan_request.value){
+            state.gscScanRequest = JSON.parse(data.metrics.gsc_scan_request.value);
+          }
+          if(data.metrics.gsc_metrics_latest && data.metrics.gsc_metrics_latest.value){
+            state.gscMetricsLatest = JSON.parse(data.metrics.gsc_metrics_latest.value);
           }
         }catch(e){}
       }
@@ -1826,11 +1839,18 @@
       if(!sr || !sr.id || mergedMap.has(sr.id)) return;
       // Khi đã chuyển sang cơ chế Crawl-First v2: ẩn các dòng AUTO-* cũ (chưa duyệt) để không trùng lặp với lỗi quét thực tế toàn site
       if(isSiteWideV2 && legacyAutoIds.has(sr.id) && sr.review_state !== 'approved') return;
+      const fidUp = String(sr.id || '').toUpperCase();
+      let gscArea = 'crawl', gscCat = 'crawl';
+      if(fidUp.startsWith('GSC-IDX-')){ gscArea = 'index'; gscCat = 'index'; }
+      else if(fidUp.startsWith('GSC-SM-')){ gscArea = 'sitemap'; gscCat = 'sitemaps'; }
+      else if(fidUp.startsWith('GSC-JOB-')){ gscArea = 'hreflang'; gscCat = 'schema'; }
+      else if(fidUp.startsWith('GSC-HOST-')){ gscArea = 'cwv'; gscCat = 'crawl'; }
       mergedMap.set(sr.id, {
         id: sr.id,
         prio: sr.prio || 'P1',
         severity: PRIO_SEV[sr.prio] || 'High',
-        area: 'crawl',
+        category: gscCat,
+        area: gscArea,
         title: sr.title || sr.id,
         impact: sr.action_desc || sr.affected_group || 'Phát hiện từ đợt quét trước',
         code_tag: '',
@@ -2345,6 +2365,61 @@
     });
   }
 
+  /* ── NÚT QUÉT GSC (5 MẢNG TRÊN MÁY LOCAL QUA HÀNG ĐỢI METRICS_LIVE) ── */
+  function openGscScanModal(){
+    if(!isEditorUnlocked()){ openScanDeniedModal(); return; }
+    const st = state.gscScanStatus || null;
+    const req = state.gscScanRequest || null;
+    const isBusy = req && (req.status === 'pending' || req.status === 'running');
+    const isLocked = st && st.rate_limited && st.unlock_at;
+    const needsLogin = (st && st.needs_login) || (req && req.status === 'needs_login');
+
+    let statusHtml = `<div style="font-size:12.5px;color:var(--muted)">Chưa ghi nhận lượt quét GSC nào trên Sheet DB.</div>`;
+    if(needsLogin){
+      statusHtml = `<div class="scan-prog-warn-box"><strong>Cần đăng nhập lại GSC trên máy local</strong><div style="margin-top:4px">Chạy <code>python skills/gsc-ui-export/scripts/gsc_ui_export.py dang-nhap</code> rồi đóng cửa sổ Chrome.</div></div>`;
+    } else if(isLocked){
+      statusHtml = `<div class="scan-prog-warn-box"><strong>Đang khoá an toàn sau lỗi 429</strong><div style="margin-top:4px">Mở lại lúc <strong>${esc(st.unlock_at)}</strong>.</div></div>`;
+    } else if(isBusy){
+      statusHtml = `<div class="scan-prog-done-box" style="background:#EFF6FF;border-color:#BFDBFE;color:#1E3A8A"><strong>${req.status === 'running' ? 'Máy local đang chạy quét GSC…' : 'Đã xếp hàng đợi — chờ máy local xử lý (mỗi 15 phút)…'}</strong><div style="margin-top:4px">Yêu cầu bởi ${esc(req.requested_by || 'Owner')} lúc ${esc(req.requested_at || '—')}.</div></div>`;
+    } else if(st && st.ran_at){
+      statusHtml = `<div class="scan-prog-done-box"><strong>Đã quét lúc ${esc(st.ran_at)}</strong> · GSC cập nhật ngày <strong>${esc(st.gsc_updated_date || '—')}</strong> · <strong>${st.added || 0}</strong> lỗi mới, <strong>${st.updated || 0}</strong> cập nhật.${st.suggest_close_ids && st.suggest_close_ids.length ? `<div style="margin-top:4px">Đề xuất "Đã xử lý" (hết vượt ngưỡng 2 lần liền): <strong>${esc(st.suggest_close_ids.join(', '))}</strong></div>` : ''}</div>`;
+    }
+
+    document.querySelector('#cloudMod .mod-card').classList.remove('wide');
+    document.getElementById('cloudModTitle').textContent = 'Quét GSC 5 mảng (Page indexing · Crawl · Host · Sitemaps · Jobs)';
+    document.getElementById('cloudModBody').innerHTML = `
+      <div class="sq-prompt">
+        ${statusHtml}
+        <div class="sq-prompt-sub">
+          Phạm vi: <strong>5 mảng technical</strong> (~8 lượt tải trang, 2–7 phút, chạy ẩn trên máy local có Chrome đã đăng nhập). Lỗi phát hiện ghi vào tab <strong>Checklist technical Dashboard</strong> ở trạng thái <strong>Chờ duyệt</strong>; ảnh bằng chứng lưu riêng trên Drive nội bộ.
+        </div>
+        <div class="sq-prompt-pills">
+          <span class="pill nd">Giãn cách tối thiểu: 2 giờ/lần</span>
+          <span class="pill nd">Trần chống 429: 40 trang/giờ</span>
+          <span class="pill nd">Người nhận mặc định: CRV – Dev</span>
+        </div>
+      </div>
+    `;
+    document.getElementById('cloudModFt').innerHTML = `
+      <button type="button" class="btn sm" id="btnGscModClose">Đóng</button>
+      <button type="button" class="btn pri sm" id="btnGscQueueNow" ${(isBusy || isLocked) ? 'disabled' : ''}>▶ Gửi yêu cầu Quét GSC</button>
+    `;
+    document.getElementById('cloudMod').classList.add('open');
+    document.getElementById('btnGscModClose').onclick = closeCloudModal;
+    const goBtn = document.getElementById('btnGscQueueNow');
+    if(goBtn) goBtn.onclick = async () => {
+      goBtn.disabled = true;
+      goBtn.textContent = 'Đang gửi yêu cầu...';
+      const res = await pushToSheet({ action: 'request_gsc_scan' }, 'Đã xếp hàng đợi Quét GSC — máy local sẽ chạy ở nhịp kiểm kế tiếp');
+      if(res && res.request){
+        state.gscScanRequest = res.request;
+        writeState();
+        renderAll();
+      }
+      closeCloudModal();
+    };
+  }
+
   /* ── CỔNG XÁC NHẬN CHUNG CHO MỌI NÚT QUÉT (CHỐNG QUÉT LẠI KHI CÒN LỖI CHƯA DUYỆT) ── */
   function openCrawlReviewModal(cat, catLabel){
     if(!isEditorUnlocked()){
@@ -2538,6 +2613,7 @@
           <h2>Hàng chờ duyệt lỗi quét toàn site (Cập nhật: ${esc(bk.crawlDateVN)})</h2>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span class="pill nd">Lịch tự động: 23:59 Chủ Nhật</span>
+            <button type="button" class="btn sm" id="btnSqGscScan">Quét GSC</button>
             <button type="button" class="btn pri sm" id="btnSqTriggerScan">▶ Quét lỗi</button>
           </div>
         </div>
@@ -2569,6 +2645,16 @@
             <div><strong>200 OK: ${cStats.ok_200} · Redirect 3xx: ${cStats.redir_3xx} · 4xx/5xx: ${(cStats.err_4xx||0)+(cStats.err_5xx||0)}</strong><div style="color:var(--muted);font-size:12px">HTML trung bình ${String(cStats.avg_html_kb||0).replace('.',',')} KB · Đối chiếu chéo 35 luật Technical SEO tổng quát</div></div>
           </div>
         </div>
+        ${(() => {
+          const gs = state.gscScanStatus, gr = state.gscScanRequest;
+          if(!gs && !gr) return '';
+          let msg = '';
+          if(gr && (gr.status === 'pending' || gr.status === 'running')) msg = `GSC Queue: ${gr.status === 'running' ? 'Máy local đang quét GSC…' : 'Đang chờ máy local xử lý yêu cầu Quét GSC'} (${gr.requested_at || '—'})`;
+          else if(gs && gs.needs_login) msg = 'GSC: Cần đăng nhập lại phiên Chrome trên máy local (dang-nhap).';
+          else if(gs && gs.rate_limited && gs.unlock_at) msg = `GSC: Đang khoá sau 429 — mở lại lúc ${gs.unlock_at}.`;
+          else if(gs && gs.ran_at) msg = `Đã quét GSC lúc ${gs.ran_at} · GSC cập nhật ngày ${gs.gsc_updated_date || '—'} · ${gs.added || 0} lỗi mới, ${gs.updated || 0} cập nhật.`;
+          return msg ? `<div id="gscQueueBanner" style="margin-top:10px;padding:8px 12px;border-radius:8px;border:1px solid #DCE2EB;background:#F8FAFC;font-size:12.5px;color:#334155">${esc(msg)}</div>` : '';
+        })()}
       </section>
 
       <div class="card">
@@ -2644,6 +2730,8 @@
     });
     // CÙNG CỔNG XÁC NHẬN VỚI TOPBAR (nếu đang có lỗi chờ duyệt thì hỏi xác nhận trước, không tự quét đè!)
     document.getElementById('btnSqTriggerScan').onclick = () => openCrawlReviewModal();
+    const gscBtn = document.getElementById('btnSqGscScan');
+    if(gscBtn) gscBtn.onclick = () => openGscScanModal();
 
     const bulkBtn = document.getElementById('btnSqBulkApprove');
     if(bulkBtn) bulkBtn.onclick = async () => {
@@ -6791,6 +6879,8 @@
   };
   document.getElementById('actApiSyncCfg').onclick = openSheetConfigModal;
   document.getElementById('btnTopScan').onclick = () => openCrawlReviewModal('all', 'Toàn site');
+  const topGsc = document.getElementById('btnTopGscScan');
+  if(topGsc) topGsc.onclick = () => openGscScanModal();
   document.getElementById('cloudModClose').onclick = closeCloudModal;
   document.getElementById('cloudMod').onclick = e => { if(e.target.id === 'cloudMod') closeCloudModal(); };
   document.getElementById('actSnap').onclick = takeSnapshot;
