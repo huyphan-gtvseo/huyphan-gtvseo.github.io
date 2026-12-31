@@ -3,1442 +3,1250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mockup Visual Semantics — CareerViet Job Listing &amp; Job Detail</title>
+<title>Mockup tối ưu trên bố cục hiện tại — CareerViet Job Listing (Ngân hàng) &amp; Job Detail (FE CREDIT)</title>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* =====================================================================
+   EXACT LIVE CAREERVIET TOKENS (Đo trực tiếp 31/12/2026 từ 2 URL gốc)
+   - Font: Barlow (16px)
+   - Heading Navy: #1B2559 | Header Employer Box: #182642
+   - Body Slate: #475569 | Muted: #64748B | Border: #E2E8F0
+   - Primary Pink CTA: #FF2458 (hover #E11D48)
+   - Salary Pill: #FFF0F3 / #E11D48 | Location Pill: #EEF4FF / #1D4ED8
+   - Badge MỚI: #ECFDF5 / #059669 | Search Band BG: #F3F5F9
+   ===================================================================== */
 :root{
-  --navy:#182642; --navy-2:#24365C; --blue:#276AE6; --blue-dark:#1B52BA; --blue-soft:#EEF4FF; --blue-bd:#C9DCFE;
-  --cta:#FF2458; --cta-dark:#DF1546; --cta-soft:#FFF0F4;
-  --ink:#141C2E; --text:#3B4559; --muted:#68738A; --line:#E3E8F0; --line-2:#CFD7E6; --bg:#F5F7FB; --white:#FFFFFF;
-  --ok:#0B7A4B; --ok-bg:#E8F8F0; --ok-bd:#B4E5CD;
-  --warn:#B45309; --warn-bg:#FFF8EB; --warn-bd:#F7D794;
-  --violet:#635AD9; --violet-bg:#F2F1FE;
-  --head:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
-  --body:"Barlow",system-ui,-apple-system,sans-serif;
-  --wrap:1260px; --vbar:46px; --r:10px; --r-lg:14px; --pill:999px;
+  --navy:#1B2559; --navy-dark:#182642; --slate:#475569; --muted:#64748B;
+  --line:#E2E8F0; --line-2:#CBD5E1; --search-bg:#F3F5F9; --jd-bg:#F8FAFC; --white:#FFFFFF;
+  --pink:#FF2458; --pink-dark:#E01548; --pink-soft:#FFF0F3; --pink-txt:#E11D48;
+  --blue:#2563EB; --blue-soft:#EEF4FF; --blue-txt:#1D4ED8;
+  --green:#059669; --green-soft:#ECFDF5; --green-bd:#A7F3D0;
+  --amber:#B45309; --amber-soft:#FFFBEB; --amber-bd:#FCD34D;
+  --font:"Barlow",system-ui,-apple-system,sans-serif;
+  --wrap:1240px; --vbar:46px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font:400 15.5px/1.55 var(--body);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+body{margin:0;font:400 15.5px/1.5 var(--font);color:var(--slate);background:#fff;-webkit-font-smoothing:antialiased}
+body.on-jd{background:var(--jd-bg)}
 body.embed{--vbar:0px}
 button,input,select{font-family:inherit}
 a{color:inherit;text-decoration:none}
-h1,h2,h3,h4{font-family:var(--head);color:var(--ink);margin:0;letter-spacing:-.015em}
+h1,h2,h3,h4{margin:0;color:var(--navy);font-family:var(--font)}
 p{margin:0}
 
-/* ===== MOCKUP TOOLBAR (không thuộc UI thật của trang) ===== */
-.vbar{position:sticky;top:0;z-index:200;display:flex;align-items:center;gap:8px;height:var(--vbar);padding:0 16px;background:#0F172A;color:#94A3B8;font:600 12.5px/1 var(--body);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+/* ===== THANH ĐIỀU KHIỂN MOCKUP (không thuộc giao diện thật) ===== */
+.vbar{position:sticky;top:0;z-index:300;display:flex;align-items:center;gap:8px;height:var(--vbar);padding:0 16px;background:#0F172A;color:#94A3B8;font:600 12.5px/1 var(--font);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .vbar::-webkit-scrollbar{display:none}
-.vbar .vtag{color:#CBD5E1;font-weight:700;letter-spacing:.03em;margin-right:4px}
-.vbar .vtab{background:transparent;color:#CBD5E1;border:1px solid #334155;border-radius:var(--pill);padding:7px 13px;font:600 12.5px/1 var(--head);cursor:pointer;transition:.15s}
+.vbar .vtag{color:#E2E8F0;font-weight:700;margin-right:4px}
+.vbar .vtab{background:transparent;color:#CBD5E1;border:1px solid #334155;border-radius:999px;padding:7px 13px;font:600 12.5px/1 var(--font);cursor:pointer}
 .vbar .vtab:hover{border-color:#64748B;color:#fff}
 .vbar .vtab.on{background:#fff;border-color:#fff;color:#0F172A}
-.vbar .seg{display:inline-flex;border:1px solid #334155;border-radius:var(--pill);overflow:hidden;margin-left:4px}
-.vbar .seg button{background:transparent;border:0;color:#CBD5E1;padding:7px 11px;font:600 12px/1 var(--body);cursor:pointer}
+.vbar .seg{display:inline-flex;border:1px solid #334155;border-radius:999px;overflow:hidden;margin-left:2px}
+.vbar .seg button{background:transparent;border:0;color:#CBD5E1;padding:7px 11px;font:600 12px/1 var(--font);cursor:pointer}
 .vbar .seg button.on{background:#334155;color:#fff}
-.vbar .sal-seg{display:none;align-items:center;gap:4px;margin-left:4px}
-.vbar .sal-seg.show{display:inline-flex}
-.vbar .sal-lbl{font-size:11.5px;color:#94A3B8;margin-right:2px}
-.vbar .nt{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid #334155;border-radius:var(--pill);color:#E2E8F0;padding:6px 12px 6px 8px;font:600 12px/1 var(--body);cursor:pointer}
+.vbar .nt{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid #334155;border-radius:999px;color:#E2E8F0;padding:6px 12px 6px 8px;font:600 12px/1 var(--font);cursor:pointer}
 .vbar .nt i{font-style:normal;width:28px;height:15px;border-radius:999px;background:#10B981;position:relative;transition:.2s}
 .vbar .nt i::after{content:"";position:absolute;top:2px;left:15px;width:11px;height:11px;border-radius:50%;background:#fff;transition:.2s}
 body.notes-off .vbar .nt i{background:#475569}
 body.notes-off .vbar .nt i::after{left:2px}
 body.embed .vbar{display:none}
-body.mobile-mode .site-hd,body.mobile-mode .view,body.mobile-mode .site-ft{display:none!important}
-.phone{display:none;background:#E2E8F0;padding:24px 16px 40px;min-height:calc(100vh - var(--vbar));justify-content:center;align-items:flex-start}
+body.mobile-mode .cv-header,body.mobile-mode .view,body.mobile-mode .cv-footer{display:none!important}
+.phone{display:none;background:#E2E8F0;padding:22px 14px 36px;min-height:calc(100vh - var(--vbar));justify-content:center;align-items:flex-start}
 .phone.on{display:flex}
-.phone iframe{width:398px;height:min(856px,calc(100vh - 96px));border:9px solid #0F172A;border-radius:34px;background:#fff;box-shadow:0 24px 60px rgba(15,23,42,.28)}
+.phone iframe{width:398px;height:min(856px,calc(100vh - 94px));border:9px solid #0F172A;border-radius:34px;background:#fff;box-shadow:0 24px 60px rgba(15,23,42,.26)}
 .view{display:none}
 .view.on{display:block}
 
-/* ===== VISUAL SEMANTIC ANNOTATION PILLS (Bật/tắt trên thanh mockup) ===== */
-.ann-host{position:relative}
-.ann-bar{position:absolute;top:10px;right:12px;z-index:35;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-body.notes-off .ann-bar{display:none}
-.ann-btn{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;border-radius:var(--pill);border:1px solid #CBD5E1;background:rgba(255,255,255,.96);font:700 11px/1 var(--head);color:#1E293B;box-shadow:0 2px 6px rgba(15,23,42,.09);cursor:pointer;white-space:nowrap}
-.ann-btn:hover,.ann-btn[aria-expanded="true"]{border-color:var(--navy);background:#fff;box-shadow:0 4px 12px rgba(15,23,42,.15)}
-.ann-btn::before{content:"";width:7px;height:7px;border-radius:50%;background:#10B981}
-.ann-btn.mod::before{background:#F59E0B}
-.ann-btn.keep::before{background:#635AD9}
-.ann-btn .tag-p{font-weight:800;color:#DC2626}
-.ann-btn.mod .tag-p{color:#B45309}
-.ann-btn.keep .tag-p{color:#4F46E5}
-.ann-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:80;width:min(420px,calc(100vw - 28px));max-height:68vh;overflow:auto;background:#fff;border:1px solid var(--line-2);border-radius:14px;box-shadow:0 20px 48px rgba(15,23,42,.22);padding:15px 17px;font:400 13.5px/1.55 var(--body);color:var(--text);text-align:left;white-space:normal}
-.ann-pop[hidden]{display:none}
-.ann-pop .ap-hd{font:800 13.5px/1.35 var(--head);color:var(--ink);margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--line)}
-.ann-pop .ap-k{display:block;margin:10px 0 3px;font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--blue-dark)}
-.ann-pop .ap-k.mkt{color:var(--ok)}
-.ann-pop .ap-k.dod{color:var(--warn)}
-.ann-pop ul{margin:0;padding-left:17px}
-.ann-pop li{margin:3px 0}
-.ann-pop code{font:500 12px/1.3 ui-monospace,Consolas,monospace;background:#F1F5F9;padding:1px 5px;border-radius:4px;color:var(--navy)}
+/* ===== ĐÁNH DẤU CÁC ĐIỂM BỔ SUNG / TINH CHỈNH NHẸ TRÊN LAYOUT GỐC ===== */
+.opt-mark{position:relative;border-radius:10px;transition:box-shadow .18s}
+body:not(.notes-off) .opt-mark{outline:2px dashed #10B981;outline-offset:3px}
+body:not(.notes-off) .opt-mark.tweak{outline-color:#F59E0B}
+.pin-wrap{position:relative;display:inline-flex;align-items:center}
+.opt-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid #10B981;background:#ECFDF5;color:#065F46;font:700 11.5px/1.1 var(--font);cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(15,23,42,.08);z-index:25}
+.opt-tag.tweak{border-color:#F59E0B;background:#FFFBEB;color:#92400E}
+.opt-tag:hover,.opt-tag[aria-expanded="true"]{background:#065F46;color:#fff}
+.opt-tag.tweak:hover,.opt-tag.tweak[aria-expanded="true"]{background:#B45309;color:#fff}
+.opt-pin{position:absolute;top:-12px;right:8px;z-index:40}
+body.notes-off .opt-pin,body.notes-off .opt-tag{display:none}
+.opt-pop{position:absolute;top:calc(100% + 7px);right:0;z-index:90;width:min(390px,calc(100vw - 28px));background:#fff;border:1px solid var(--line-2);border-radius:12px;box-shadow:0 16px 42px rgba(15,23,42,.2);padding:14px 16px;font:400 13.5px/1.5 var(--font);color:var(--slate);text-align:left;white-space:normal}
+.opt-pop[hidden]{display:none}
+.opt-pop .op-t{font:700 14px/1.3 var(--font);color:var(--navy);margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.opt-pop .op-l{display:block;margin:8px 0 3px;font:700 11px/1.2 var(--font);letter-spacing:.05em;text-transform:uppercase;color:#1D4ED8}
+.opt-pop .op-l.m{color:#059669}
+.opt-pop .op-l.o{color:#B45309}
+.opt-pop ul{margin:0;padding-left:16px}
+.opt-pop li{margin:2px 0}
+.opt-pop code{font:500 12px/1.2 ui-monospace,Consolas,monospace;background:#F1F5F9;padding:1px 4px;border-radius:3px;color:var(--navy)}
 
-/* ===== SITE HEADER (Chuẩn VS-C01: đúng 6 mục, bọc <nav>, 0 <h4> trước <h1>) ===== */
-.site-hd{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:40}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
-.hd-in{display:flex;align-items:center;gap:24px;height:62px}
-.brand{display:inline-flex;align-items:center;gap:8px;flex:none}
-.brand-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--navy),var(--blue));display:grid;place-items:center;color:#fff;font:800 15px/1 var(--head)}
-.brand-name{font:800 19px/1 var(--head);color:var(--navy);letter-spacing:-.02em}
-.brand-name span{color:var(--blue)}
-.main-nav{display:flex;align-items:center;gap:20px;font:600 14.5px/1 var(--body);color:var(--text)}
-.main-nav a{padding:6px 0;position:relative}
-.main-nav a.on{color:var(--blue);font-weight:700}
-.main-nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:2.5px;background:var(--blue);border-radius:2px}
-.main-nav a:hover{color:var(--blue)}
-.hd-r{margin-left:auto;display:flex;align-items:center;gap:12px;font:600 14px/1 var(--body)}
-.hd-login{color:var(--ink);padding:8px 10px}
-.hd-emp{background:var(--navy);color:#fff;padding:9px 14px;border-radius:8px;font:600 13.5px/1 var(--head);white-space:nowrap}
-.hd-menu-btn{display:none;background:none;border:1px solid var(--line-2);border-radius:8px;width:36px;height:36px;place-items:center;color:var(--ink);cursor:pointer}
+/* Legend strip nhỏ gọn trên đầu khi bật Ghi chú */
+.legend-strip{background:#F0FDF4;border-bottom:1px solid #BBF7D0;padding:7px 0;font:500 13px/1.35 var(--font);color:#166534}
+body.notes-off .legend-strip{display:none}
+.legend-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.lg-dot{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.lg-dot i{width:14px;height:10px;border-radius:3px;border:2px dashed #10B981;display:inline-block}
+.lg-dot.tw i{border-color:#F59E0B}
 
-/* ===== BUTTONS & SHARED UTILITIES ===== */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding:0 18px;border-radius:8px;border:1px solid transparent;font:700 14px/1 var(--head);cursor:pointer;white-space:nowrap;transition:.15s}
-.btn-cta{background:var(--cta);color:#fff}
-.btn-cta:hover{background:var(--cta-dark)}
-.btn-blue{background:var(--blue);color:#fff}
-.btn-blue:hover{background:var(--blue-dark)}
-.btn-line{background:#fff;color:var(--ink);border-color:var(--line-2)}
-.btn-line:hover{border-color:var(--blue);color:var(--blue)}
-.btn-sm{height:34px;padding:0 13px;font-size:13px}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:var(--pill);font:600 12.5px/1.1 var(--body);border:1px solid var(--line);background:#fff;color:var(--text);white-space:nowrap}
-.pill:hover{border-color:var(--blue);color:var(--blue)}
-.pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.pill em{font-style:normal;opacity:.75;font-weight:500}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg)}
-.badge-hot{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;background:#FFF1F2;color:#BE123C;font:700 11.5px/1.1 var(--head)}
-.badge-ok{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;background:var(--ok-bg);color:var(--ok);font:700 11.5px/1.1 var(--head)}
-.badge-v{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;background:var(--violet-bg);color:var(--violet);font:700 11.5px/1.1 var(--head)}
+/* =====================================================================
+   HEADER GIỮ NGUYÊN 100% GIAO DIỆN LIVE CAREERVIET (80px, trắng, box #182642)
+   ===================================================================== */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 18px}
+.cv-header{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:50}
+.cv-hd-in{display:flex;align-items:stretch;height:76px;max-width:1440px;margin:0 auto;padding-left:20px}
+.cv-logo{display:flex;flex-direction:column;justify-content:center;padding-right:24px;flex:none}
+.cv-logo .w{font:800 26px/1 var(--font);color:var(--navy);letter-spacing:-.03em}
+.cv-logo .w span{color:#2E5AAC}
+.cv-logo .sub{font:700 7.2px/1.1 var(--font);letter-spacing:.04em;color:#64748B;margin-top:2px}
+.cv-nav{display:flex;align-items:center;gap:18px;font:500 15px/1 var(--font);color:#334155}
+.cv-nav a:hover,.cv-nav a.on{color:var(--navy);font-weight:600}
+.cv-hd-r{margin-left:auto;display:flex;align-items:center;gap:16px;font:500 14.5px/1 var(--font);color:#334155}
+.cv-hd-r .ico-l{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cv-emp{background:var(--navy-dark);color:#fff;height:100%;padding:0 20px;display:flex;flex-direction:column;justify-content:center;margin-left:4px;white-space:nowrap}
+.cv-emp strong{font:700 14.5px/1.25 var(--font);color:#fff}
+.cv-emp small{font:400 12.5px/1.2 var(--font);color:#94A3B8}
+.cv-mob-btn{display:none;background:none;border:1px solid var(--line-2);border-radius:6px;width:34px;height:34px;place-items:center;color:var(--navy);margin-right:10px}
 
-/* =================================================================
-   VIEW 1 · JOB LISTING (/viec-lam/*)
-   ================================================================= */
-.jl-search-band{background:linear-gradient(180deg,#182642 0%,#1E325A 100%);padding:14px 0}
-.search-bar{display:grid;grid-template-columns:1.8fr 1fr 1fr auto;gap:8px;background:#fff;padding:6px;border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,.18)}
-.sb-f{display:flex;align-items:center;gap:8px;padding:0 12px;height:42px;border-right:1px solid var(--line);min-width:0}
-.sb-f:nth-child(3){border-right:0}
-.sb-f input,.sb-f select{border:0;outline:0;width:100%;font:500 14.5px/1.2 var(--body);color:var(--ink);background:transparent;min-width:0}
-.sb-f svg{flex:none;color:var(--muted)}
+/* =====================================================================
+   SEARCH BAR BAND GIỮ NGUYÊN LIVE (#F3F5F9 + trắng + nút hồng #FF2458)
+   ===================================================================== */
+.search-band{background:var(--search-bg);border-bottom:1px solid #E5E9F0;padding:12px 0}
+.sb-row1{display:flex;align-items:center;gap:12px}
+.sb-box{flex:1;display:grid;grid-template-columns:1.2fr 1fr 1fr 44px;background:#fff;border:1px solid #DCE2EC;border-radius:8px;overflow:hidden;height:44px}
+.sb-col{display:flex;align-items:center;gap:8px;padding:0 12px;border-right:1px solid #E8EDF4;min-width:0;font-size:14.5px;color:#64748B}
+.sb-col:nth-child(3){border-right:0}
+.sb-col input{border:0;outline:0;width:100%;font:400 14.5px/1.2 var(--font);color:var(--navy);min-width:0}
+.sb-chip{display:inline-flex;align-items:center;gap:6px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:5px;padding:3px 8px;font:600 13.5px/1.1 var(--font);color:var(--navy)}
+.sb-btn{background:var(--pink);border:0;color:#fff;cursor:pointer;display:grid;place-items:center;font-size:17px}
+.sb-btn:hover{background:var(--pink-dark)}
+.fav-toggle{display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--font);color:#334155;white-space:nowrap}
+.fav-sw{width:34px;height:18px;border-radius:99px;background:#CBD5E1;position:relative;display:inline-block}
+.fav-sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
 
-.jl-top-band{background:#fff;border-bottom:1px solid var(--line);padding:14px 0 16px}
-.pill-row{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #F1F4F9}
-.pill-row::-webkit-scrollbar{display:none}
-.pill-lbl{font:700 12px/1 var(--head);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;flex:none;margin-right:2px}
+.sb-row2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}
+.flt-dd{height:34px;padding:0 12px;border-radius:6px;border:1px solid #DCE2EC;background:#fff;font:500 13.5px/1 var(--font);color:#475569;display:inline-flex;align-items:center;gap:14px;cursor:pointer}
+.flt-dd .ar{font-size:10px;opacity:.65}
+.flt-clear{color:var(--blue);font:600 13.5px/1 var(--font);margin-left:4px;cursor:pointer}
 
-.jl-h1-wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
-.jl-h1{font-size:28px;line-height:1.25;font-weight:800;color:var(--ink)}
-.jl-h1 .cnt{color:var(--blue)}
-.snap-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:7px;padding:8px 12px;border-radius:10px;background:#F8FAFE;border:1px solid #E2EBFA;font:500 14px/1.4 var(--body);color:var(--text)}
-.snap-strip b{color:var(--ink);font-weight:700}
-.snap-strip .sep{color:#CBD5E1}
-.snap-strip .sal-link{color:var(--blue);font-weight:700;display:inline-flex;align-items:center;gap:3px}
-.snap-strip .sal-link:hover{text-decoration:underline}
+/* =====================================================================
+   VIEW 1 · JOB LISTING (ngan-hang-c19-vi.html — GIỮ NGUYÊN BỐ CỤC GỐC)
+   ===================================================================== */
+.jl-body{padding:16px 0 36px}
+.jl-grid{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:20px;align-items:start}
+.jl-grid > *,.jd-grid > *{min-width:0}
 
-.jl-sort-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
-.quick-facets{display:flex;flex-wrap:wrap;gap:6px}
-.sort-sel{display:flex;align-items:center;gap:8px;font:500 13.5px/1 var(--body);color:var(--muted)}
-.sort-sel select{height:34px;border:1px solid var(--line-2);border-radius:8px;padding:0 10px;font:600 13.5px/1 var(--body);color:var(--ink);background:#fff}
+/* Dải lọc nhanh tỉnh/thành theo số tin giảm dần (mảnh 1 dòng) */
+.loc-pills{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px}
+.loc-pills::-webkit-scrollbar{display:none}
+.lp-lbl{font:600 13px/1 var(--font);color:var(--muted);flex:none;margin-right:2px}
+.lp{padding:5px 11px;border-radius:999px;border:1px solid #DCE2EC;background:#fff;font:500 13px/1.1 var(--font);color:#334155;white-space:nowrap}
+.lp.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.lp em{font-style:normal;opacity:.75;margin-left:2px}
 
-.page-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:20px 0 24px;align-items:start}
-.page-grid > *,.seo-foot-grid > *{min-width:0}
+/* Đầu danh sách tin: H1 + Sort + Dòng tóm tắt thị trường 1 dòng */
+.jl-head-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.jl-h1{font:700 25px/1.25 var(--font);color:var(--navy)}
+.jl-sort{font:600 14px/1 var(--font);color:var(--navy);display:inline-flex;align-items:center;gap:6px}
+.jl-snap{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:7px 12px;margin-bottom:14px;border-radius:8px;background:#F8FAFC;border:1px solid #E2E8F0;font:500 13.5px/1.4 var(--font);color:#475569}
+.jl-snap b{color:var(--navy);font-weight:700}
+.jl-snap a{color:var(--blue);font-weight:600}
+.jl-snap a:hover{text-decoration:underline}
 
-/* Job Card (Khuôn 5 phần chuẩn Visual Semantics: <article> + <h3> + <p> + 3 nhãn cố định + countdown) */
-.job-list{display:flex;flex-direction:column;gap:12px}
-.jcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:start;transition:border-color .15s,box-shadow .15s}
-.jcard:hover{border-color:var(--blue-bd);box-shadow:0 8px 24px -12px rgba(24,38,66,.16)}
-.jcard.featured{border-left:3.5px solid var(--blue);background:linear-gradient(90deg,#FAFCFF 0%,#FFFFFF 24%)}
-.jlogo{width:64px;height:64px;border-radius:10px;border:1px solid var(--line);background:#F8FAFC;display:grid;place-items:center;font:800 13px/1.1 var(--head);color:var(--navy);text-align:center;padding:4px}
-.jmain{min-width:0}
-.jtitle-row{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
-.jtitle{font-size:16.5px;line-height:1.35;font-weight:700;color:var(--ink)}
-.jtitle a:hover{color:var(--blue)}
-.jco{font:500 14px/1.35 var(--body);color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.jco .vcheck{color:var(--blue);font-weight:700;font-size:12px}
-.jsal-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
-.jsal{font:800 15.5px/1.2 var(--head);color:var(--cta)}
-.jsal.neg{color:var(--navy);font-weight:700}
-.jsal-hint{font:500 12.5px/1.2 var(--body);color:var(--blue-dark);background:var(--blue-soft);padding:3px 8px;border-radius:6px}
-.jloc{font:500 13.5px/1.2 var(--body);color:var(--text);display:inline-flex;align-items:center;gap:4px}
-/* 3 nhãn so sánh nhanh cố định cùng thứ tự: Kinh nghiệm · Cấp bậc · Hình thức */
-.jtags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
-.jtags li{padding:4px 9px;border-radius:6px;background:#F1F5F9;font:600 12.5px/1.15 var(--body);color:#334155}
-.jtags li span{color:var(--muted);font-weight:500;margin-right:3px}
-.jright{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px;min-width:128px;height:100%}
-.jtime{font:600 12.5px/1.2 var(--body);color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-bd);padding:4px 8px;border-radius:6px;white-space:nowrap}
-.jtime.calm{color:var(--muted);background:#F8FAFC;border-color:var(--line)}
-.jacts{display:flex;align-items:center;gap:6px;margin-top:auto}
-.btn-save{width:34px;height:34px;border-radius:8px;border:1px solid var(--line-2);background:#fff;display:grid;place-items:center;color:var(--muted);cursor:pointer}
-.btn-save:hover{border-color:var(--cta);color:var(--cta)}
+/* JOB CARD GIỮ NGUYÊN 100% STYLE LIVE CAREERVIET (Premium gradient + ribbon + nút #FF2458) */
+.cv-cards{display:flex;flex-direction:column;gap:12px}
+.cv-card{position:relative;border:1px solid #E2E8F0;border-radius:12px;padding:16px 34px 16px 16px;background:#fff;display:grid;grid-template-columns:82px minmax(0,1fr);gap:14px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.cv-card.prem-blue{background:linear-gradient(135deg,#E7F3FE 0%,#F5FAFF 58%,#FFFFFF 100%);border-color:#D4E8FB}
+.cv-card.prem-pink{background:linear-gradient(135deg,#FFF1F4 0%,#FFF8FA 58%,#FFFFFF 100%);border-color:#FADCE4}
+.prem-rib{position:absolute;top:14px;right:0;bottom:14px;width:24px;background:linear-gradient(180deg,#E2E8F0,#CBD5E1,#E2E8F0);border-radius:6px 0 0 6px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:700 10px/1 var(--font);letter-spacing:.08em;color:#475569}
+.cv-logo-box{width:82px;height:82px;border-radius:10px;background:#fff;border:1px solid #E5EAF2;display:grid;place-items:center;font:800 12px/1.15 var(--font);color:var(--navy);text-align:center;padding:6px}
+.cv-c-body{min-width:0}
+.cv-badges{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+.b-new{padding:2px 7px;border-radius:4px;border:1px solid #10B981;background:#ECFDF5;color:#059669;font:700 11px/1.1 var(--font)}
+.b-urg{padding:2px 7px;border-radius:4px;border:1px solid #FDA4AF;background:#FFF1F2;color:#E11D48;font:700 11px/1.1 var(--font)}
+.b-spon{padding:2px 7px;border-radius:4px;background:#F1F5F9;color:#64748B;font:600 11px/1.1 var(--font)}
+.cv-c-title{font:700 17.5px/1.3 var(--font);color:var(--navy)}
+.cv-card.prem-pink .cv-c-title{color:#BE123C}
+.cv-c-title a:hover{text-decoration:underline}
+.cv-c-co{font:500 14px/1.35 var(--font);color:#64748B;margin-top:3px}
+.cv-c-pills{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:8px}
+.p-sal{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;background:var(--pink-soft);color:var(--pink-txt);font:700 13.5px/1.2 var(--font)}
+.p-loc{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;background:var(--blue-soft);color:var(--blue-txt);font:600 13.5px/1.2 var(--font)}
+.p-vns-mini{font:500 12.5px/1.2 var(--font);color:#475569;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.85);border:1px dashed #CBD5E1}
+.cv-c-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px;font:500 13px/1.2 var(--font);color:#64748B}
+.cv-c-meta .cd{color:var(--amber);font-weight:700}
+.cv-c-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.cv-3tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.cv-3tags li{padding:4px 9px;border-radius:6px;background:#EEF2F6;font:600 12.5px/1.15 var(--font);color:#334155}
+.cv-3tags li span{color:#64748B;font-weight:400;margin-right:3px}
+.cv-c-acts{display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn-heart{width:34px;height:34px;border-radius:50%;border:1px solid #E2E8F0;background:#fff;display:grid;place-items:center;color:#64748B;cursor:pointer;font-size:15px}
+.btn-apply{height:36px;padding:0 16px;border-radius:7px;border:0;background:var(--pink);color:#fff;font:700 13px/1 var(--font);letter-spacing:.02em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.btn-apply:hover{background:var(--pink-dark)}
 
-/* Inline Contextual Marketing Strip (3 công cụ đồng ngữ cảnh thay banner đè ATF Mobile) */
-.ctx-strip{background:linear-gradient(135deg,#F4F7FF 0%,#F7F4FF 100%);border:1px solid var(--blue-bd);border-radius:var(--r-lg);padding:16px 18px}
-.ctx-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.ctx-hd h2{font-size:15.5px;font-weight:800;color:var(--navy)}
-.ctx-hd span{font:600 12px/1 var(--body);color:var(--blue)}
-.ctx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ctx-card{background:#fff;border:1px solid #DDE6F8;border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:5px}
-.ctx-card:hover{border-color:var(--blue)}
-.ctx-ico{font:700 11.5px/1 var(--head);color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
-.ctx-ico.ai{color:var(--violet)}
-.ctx-ico.al{color:var(--ok)}
-.ctx-card h3{font-size:14.5px;font-weight:700;color:var(--ink)}
-.ctx-card p{font-size:13px;color:var(--muted);line-height:1.4}
-.ctx-card .ctx-go{margin-top:auto;padding-top:6px;font:700 13px/1 var(--head);color:var(--blue)}
-.ctx-card .ctx-go.ai{color:var(--violet)}
-.ctx-card .ctx-go.al{color:var(--ok)}
+/* Thanh công cụ đồng ngữ cảnh gọn 1 dòng giữa danh sách tin */
+.inline-tool-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:10px;background:#F8FAFF;border:1px solid #D7E3FC}
+.itb-l{font:600 14px/1.35 var(--font);color:var(--navy)}
+.itb-l span{display:block;font:400 13px/1.35 var(--font);color:var(--muted)}
+.itb-r{display:flex;flex-wrap:wrap;gap:8px}
+.itb-btn{height:34px;padding:0 12px;border-radius:7px;border:1px solid #CBD5E1;background:#fff;font:600 13px/1 var(--font);color:var(--navy);display:inline-flex;align-items:center;gap:5px}
+.itb-btn.pri{background:var(--navy-dark);border-color:var(--navy-dark);color:#fff}
 
-/* Pagination (<nav>) */
-.pag{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px}
-.pag a,.pag span{min-width:36px;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:#fff;display:inline-flex;align-items:center;justify-content:center;font:600 14px/1 var(--body);color:var(--ink)}
-.pag a.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.pag a:hover:not(.on){border-color:var(--blue);color:var(--blue)}
+/* Phân trang chuẩn <nav> */
+.cv-pag{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px}
+.cv-pag a{min-width:34px;height:34px;padding:0 9px;border-radius:6px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;font:600 14px/1 var(--font);color:var(--navy)}
+.cv-pag a.on{background:var(--navy);border-color:var(--navy);color:#fff}
 
-/* Right Rail (<aside> — 100% cùng ngữ cảnh, 0 link trái ngành) */
-.rail{display:flex;flex-direction:column;gap:14px}
-.rail-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:16px}
-.rail-card h2{font-size:15.5px;font-weight:800;margin-bottom:4px;color:var(--navy)}
-.rail-sub{font-size:13px;color:var(--muted);margin-bottom:12px}
-.sal-bars{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
-.sbar-row{font-size:13px}
-.sbar-top{display:flex;justify-content:space-between;margin-bottom:4px}
-.sbar-top b{color:var(--ink);font-weight:700}
-.sbar-track{height:7px;background:#EEF2F7;border-radius:99px;overflow:hidden}
-.sbar-fill{height:100%;background:linear-gradient(90deg,var(--blue),#60A5FA);border-radius:99px}
-.rel-chips{display:flex;flex-wrap:wrap;gap:6px}
-.rel-chips a{padding:6px 10px;border-radius:8px;background:#F4F6FA;border:1px solid #E5EAF2;font:600 13px/1.2 var(--body);color:var(--ink)}
-.rel-chips a:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
-.alert-form{display:flex;flex-direction:column;gap:8px}
-.alert-form input{height:38px;border:1px solid var(--line-2);border-radius:8px;padding:0 11px;font:500 14px/1 var(--body)}
+/* RIGHT RAIL GIỮ NGUYÊN BỐ CỤC LIVE (AI Matching + Tìm kiếm nhiều nhất + VietnamSalary + Job Alert) */
+.cv-rail{display:flex;flex-direction:column;gap:14px}
+.ai-card{border:2px solid #2563EB;border-radius:12px;background:linear-gradient(180deg,#F5F9FF 0%,#FFFFFF 60%,#EEF4FF 100%);padding:16px;text-align:center}
+.ai-card .ai-logo{font:800 22px/1 var(--font);color:#0EA5E9;letter-spacing:-.02em}
+.ai-card .ai-logo span{color:var(--navy)}
+.ai-card .ai-sub{font:600 12px/1.2 var(--font);color:#64748B;margin-top:2px}
+.ai-radar{width:118px;height:118px;margin:12px auto;border-radius:50%;background:radial-gradient(circle,#38BDF8 0%,#2563EB 48%,#E0F2FE 49%,#F0F9FF 100%);display:grid;place-items:center;color:#fff;font:800 20px/1 var(--font);border:6px solid #DBEAFE}
+.ai-cta{width:100%;height:38px;border:0;border-radius:8px;background:linear-gradient(90deg,#182642,#2563EB);color:#fff;font:700 12.5px/1 var(--font);letter-spacing:.02em;cursor:pointer}
 
-/* Trust Bar Top Doanh nghiệp SSR (3 cột chuẩn Verbalization) */
-.sec-band{padding:24px 0}
-.sec-box{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px}
-.sec-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px}
-.sec-hd h2{font-size:20px;font-weight:800;color:var(--navy)}
-.sec-hd .meta-upd{font:500 13px/1 var(--body);color:var(--muted)}
+.rail-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+.rail-box h2{font:700 15.5px/1.3 var(--font);color:var(--navy);margin-bottom:10px}
+.kw-chips{display:flex;flex-wrap:wrap;gap:7px}
+.kw-chips a{padding:6px 11px;border-radius:999px;border:1px solid #E2E8F0;background:#F8FAFC;font:500 13.5px/1.15 var(--font);color:#334155}
+.kw-chips a:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+
+.vns-banner{border-radius:12px;background:linear-gradient(135deg,#182642 0%,#1D4ED8 100%);color:#fff;padding:16px}
+.vns-banner b{display:block;font:700 15px/1.3 var(--font);margin-bottom:5px}
+.vns-banner p{font:400 13px/1.4 var(--font);color:#DBEAFE;margin-bottom:10px}
+.vns-banner a{display:inline-flex;align-items:center;padding:7px 12px;border-radius:6px;background:var(--pink);color:#fff;font:700 13px/1 var(--font)}
+
+.alert-rail{background:var(--navy-dark);color:#fff;border-radius:12px;padding:14px 15px}
+.alert-rail b{display:block;font:700 14.5px/1.3 var(--font);margin-bottom:4px}
+.alert-rail p{font:400 12.5px/1.35 var(--font);color:#CBD5E1;margin-bottom:9px}
+.alert-rail-row{display:flex;gap:6px}
+.alert-rail-row input{flex:1;min-width:0;height:34px;border-radius:6px;border:0;padding:0 10px;font-size:13.5px}
+.alert-rail-row button{height:34px;padding:0 12px;border-radius:6px;border:0;background:var(--pink);color:#fff;font:700 12.5px/1 var(--font);cursor:pointer;white-space:nowrap}
+
+/* Bảng Top Doanh nghiệp SSR + SEO Footer gọn (KHÔNG fade mờ!) */
+.jl-bottom-sec{margin-top:24px;display:flex;flex-direction:column;gap:16px}
+.white-sec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.white-sec h2{font:700 18.5px/1.3 var(--font);color:var(--navy);margin-bottom:10px}
 .tbl-wrap{overflow-x:auto;max-width:100%}
-table.crv-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
-table.crv-tbl thead th{background:var(--navy);color:#fff;font:700 13px/1.3 var(--head);padding:10px 13px;text-align:left;white-space:nowrap}
-table.crv-tbl tbody td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:middle}
-table.crv-tbl tbody tr:nth-child(even) td{background:#F8FAFC}
-.co-cell{display:flex;align-items:center;gap:10px}
-.co-mini{width:42px;height:28px;border-radius:6px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font:800 10.5px/1 var(--head);color:var(--navy);flex:none}
-.co-cell a{font-weight:700;color:var(--navy)}
-.co-cell a:hover{color:var(--blue)}
-.tbl-note{margin-top:9px;font-size:13px;color:var(--muted);font-style:italic}
+table.cv-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cv-tbl thead th{background:var(--navy);color:#fff;font:700 13.5px/1.3 var(--font);padding:9px 12px;text-align:left;white-space:nowrap}
+table.cv-tbl tbody td{padding:10px 12px;border-bottom:1px solid var(--line)}
+table.cv-tbl tbody tr:nth-child(even) td{background:#F8FAFC}
+table.cv-tbl a{color:var(--navy);font-weight:700}
+table.cv-tbl a:hover{color:var(--blue)}
+.tbl-cap{font:400 13px/1.4 var(--font);color:var(--muted);margin-top:8px;font-style:italic}
 
-/* SEO Footer gọn (KHÔNG fade mờ cắt bảng!) */
-.seo-foot-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin-top:14px;align-items:start}
-.faq-list{display:flex;flex-direction:column;gap:8px}
-.faq-list details{border:1px solid var(--line);border-radius:10px;background:#FAFBFE}
-.faq-list summary{padding:11px 14px;font:700 14.5px/1.35 var(--head);color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.faq-list summary::-webkit-details-marker{display:none}
-.faq-list summary::after{content:"+";font-size:18px;color:var(--blue);font-weight:700;flex:none}
-.faq-list details[open] summary::after{content:"–"}
-.faq-list .faq-a{padding:0 14px 12px;font-size:14px;color:var(--text);line-height:1.55}
+/* =====================================================================
+   VIEW 2 · JOB DETAIL (senior-process-management-specialist.35C91E99.html)
+   GIỮ NGUYÊN 100% TEMPLATE-2 LIVE (trắng trên nền #F8FAFC, nút hồng #FF2458,
+   lưới meta 3 cột, phúc lợi 2 cột, thẻ FE CREDIT + 4 ảnh, rail phải AI + Tương tự)
+   ===================================================================== */
+.jd-body{padding:18px 0 42px}
+.jd-grid{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:20px;align-items:start}
+.jd-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
 
-/* Khám phá 3 tab gọn (thay link farm 166 link / 6 box rác) */
-.exp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
-.exp-tab{padding:7px 14px;border-radius:var(--pill);border:1px solid var(--line-2);background:#fff;font:700 13px/1 var(--head);color:var(--text);cursor:pointer}
-.exp-tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.exp-pane{display:none}
-.exp-pane.on{display:flex;flex-wrap:wrap;gap:8px}
-.exp-pane a{padding:6px 12px;border-radius:8px;background:#F4F6FA;border:1px solid #E5EAF2;font:600 13.5px/1.2 var(--body);color:var(--ink)}
-.exp-pane a:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+/* Top Banner inside white card (đúng 1:1 ảnh jd_atf.png) */
+.jd-top{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
+.jd-logo{width:96px;height:96px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font:800 15px/1.1 var(--font);color:#008542;text-align:center;padding:6px}
+.jd-logo span{color:#E11D48}
+.jd-h1{font:700 23px/1.3 var(--font);color:var(--navy);margin:4px 0 3px}
+.jd-co-name{font:500 15px/1.3 var(--font);color:#64748B}
+.jd-sal-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.jd-vns-inline{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:6px;background:#F8FAFF;border:1px dashed #93C5FD;font:500 13px/1.25 var(--font);color:#334155}
+.jd-vns-inline b{color:var(--navy)}
+.jd-vns-inline a{color:var(--blue);font-weight:700}
 
-/* =================================================================
-   VIEW 2 · JOB DETAIL (/vi/tim-viec-lam/*)
-   ================================================================= */
-/* Compact Dark Hero tích hợp H1 + Lương + CTA (kiểu T6 — không mất ATF) */
-.jd-hero{background:linear-gradient(135deg,#142038 0%,#1F345E 100%);color:#fff;padding:20px 0 22px}
-.jd-hero-card{background:#fff;color:var(--ink);border-radius:16px;padding:22px 24px;box-shadow:0 16px 40px rgba(10,18,36,.24)}
-.jd-top-ctx{font:500 13px/1.3 var(--body);color:var(--muted);margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.jd-top-ctx a{color:var(--blue);font-weight:600}
-.jd-top-ctx a:hover{text-decoration:underline}
-.jd-h1-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.jd-h1{font-size:27px;line-height:1.25;font-weight:800;color:var(--ink)}
-.jd-co-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px;font:600 14.5px/1.3 var(--body);color:var(--text)}
-.jd-co-line a{color:var(--navy);font-weight:700}
-.jd-co-line a:hover{color:var(--blue)}
-.jd-rating{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;background:#FEF9C3;color:#854D0E;font:700 12.5px/1.2 var(--head)}
+/* Action Row giống hệt ảnh live (full-width #FF2458 + Lưu + Share + Report) */
+.jd-actions{display:flex;align-items:center;gap:10px;margin:16px 0 18px}
+.jd-btn-apply{flex:1;height:44px;border:0;border-radius:8px;background:var(--pink);color:#fff;font:700 14.5px/1 var(--font);letter-spacing:.02em;cursor:pointer}
+.jd-btn-apply:hover{background:var(--pink-dark)}
+.jd-btn-save{height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line-2);background:#fff;font:600 14px/1 var(--font);color:var(--navy);display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.jd-btn-ico{width:44px;height:44px;border-radius:8px;border:1px solid var(--line-2);background:#F8FAFC;color:#475569;display:grid;place-items:center;cursor:pointer;flex:none}
 
-/* Khối Lương nổi bật ≥24px + Neo VietnamSalary ngay kề */
-.jd-sal-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0;padding:12px 16px;border-radius:12px;background:#FFF7F9;border:1px solid #FFD6E0}
-.jd-sal-box.neg-mode{background:#F6F9FF;border-color:var(--blue-bd)}
-.jd-sal-val{font:800 25px/1.15 var(--head);color:var(--cta)}
-.jd-sal-box.neg-mode .jd-sal-val{color:var(--navy)}
-.jd-sal-vns{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:#fff;border:1px dashed #93B4F5;font:500 13.5px/1.35 var(--body);color:var(--text)}
-.jd-sal-vns b{color:var(--blue-dark)}
-.jd-sal-vns a{color:var(--blue);font-weight:700}
-.jd-sal-vns a:hover{text-decoration:underline}
+/* Meta Grid 3 cột giống hệt ảnh live (+ thêm 2 ô workHours & Số lượng, gắn link S1) */
+.jd-meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px;padding:14px 0 18px;border-bottom:1px solid var(--line)}
+.jdm-k{font:600 12px/1.2 var(--font);color:#64748B;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:5px}
+.jdm-v{font:700 14.5px/1.35 var(--font);color:var(--navy);margin-top:3px}
+.jdm-v a{color:var(--blue-txt);text-decoration:underline;text-decoration-color:#BFDBFE;text-underline-offset:2px}
+.jdm-v a:hover{text-decoration-color:var(--blue-txt)}
+.jdm-v .cd{color:var(--amber);font-weight:700;font-size:13px;margin-left:4px}
 
-/* Meta Strip 4 trục có gắn link thay thế Breadcrumb (S1) */
-.jd-meta-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 16px}
-.jm-item{background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-.jm-k{font:600 11.5px/1.2 var(--head);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.jm-v{font:700 14px/1.35 var(--body);color:var(--ink);margin-top:3px;display:block}
-.jm-v a{color:var(--blue-dark)}
-.jm-v a:hover{text-decoration:underline}
+/* Các mục nội dung JD giống hệt ảnh live (MÔ TẢ, YÊU CẦU, PHÚC LỢI 2 cột, ĐỊA ĐIỂM, THÔNG TIN KHÁC, CÔNG TY, ẢNH, TAGS) */
+.jd-block{padding:18px 0;border-bottom:1px solid var(--line)}
+.jd-block:last-child{border-bottom:0;padding-bottom:4px}
+.jd-block h2{font:700 16px/1.3 var(--font);color:var(--navy);text-transform:uppercase;margin-bottom:10px}
+.jd-block ul{margin:0;padding-left:18px}
+.jd-block li{margin:5px 0;color:#334155;font-size:15px}
 
-/* CTA + Urgency + Social Proof */
-.jd-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.jd-cta-main{min-width:210px;height:46px;font-size:15.5px}
-.jd-proof-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-left:auto;font:600 13.5px/1.3 var(--body);color:var(--text)}
+/* Phúc lợi 2 cột 6 ô giống hệt ảnh jd_mid.png */
+.ben-2col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ben-box{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;font:700 14.5px/1.3 var(--font);color:var(--navy)}
 
-/* Sticky In-page Anchor Nav (B6) */
-.jd-subnav{position:sticky;top:var(--vbar);z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.jd-subnav-in{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;height:46px}
-.jd-subnav a{padding:7px 13px;border-radius:var(--pill);font:700 13.5px/1 var(--head);color:var(--muted);white-space:nowrap}
-.jd-subnav a:hover,.jd-subnav a.on{background:var(--blue-soft);color:var(--blue)}
-.jd-subnav .sn-apply{margin-left:auto;height:32px;padding:0 14px;font-size:12.5px}
+/* Thanh An toàn ứng tuyển cực gọn */
+.safe-bar{margin-top:14px;padding:10px 14px;border-radius:8px;border:1px solid var(--green-bd);background:var(--green-soft);font:500 13.5px/1.4 var(--font);color:#065F46}
+.safe-bar details{margin-top:6px}
+.safe-bar summary{font:700 13px/1.2 var(--font);color:#047857;cursor:pointer}
+.safe-bar ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#064E3B}
 
-/* Entity Card Skeleton 8 slot (A4 + A6 workHours) */
-.attr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
-.attr-cell{padding:10px 12px;border-radius:10px;background:#F8FAFC;border:1px solid #EAEFF6}
-.attr-cell span{display:block;font:600 11.5px/1.2 var(--head);color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-.attr-cell strong{display:block;margin-top:3px;font:700 14px/1.35 var(--body);color:var(--ink)}
-.attr-cell a{color:var(--blue-dark)}
+/* Thẻ Công ty FE CREDIT giống hệt ảnh jd_low.png */
+.co-card{border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:4px}
+.co-card-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.co-card-top .jd-logo{width:76px;height:76px;font-size:13px}
+.co-card-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn-follow{height:34px;padding:0 14px;border-radius:7px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:600 13.5px/1 var(--font);cursor:pointer}
+.btn-co-ov{height:34px;padding:0 14px;border-radius:7px;border:0;background:var(--navy);color:#fff;font:600 13.5px/1 var(--font);cursor:pointer}
+.co-meta4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:12px;margin-top:12px;border-top:1px solid var(--line);font-size:13.5px}
+.co-meta4 span{display:block;color:var(--muted);font-size:12.5px}
+.co-meta4 b{color:var(--navy)}
+.co-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.co-ph{height:96px;border-radius:8px;display:flex;align-items:flex-end;padding:8px;color:#fff;font:600 11.5px/1.2 var(--font);position:relative}
+.co-ph.v{background:linear-gradient(135deg,#182642,#2563EB)}
+.co-ph.p1{background:linear-gradient(135deg,#334155,#64748B)}
+.co-ph.p2{background:linear-gradient(135deg,#0F766E,#14B8A6)}
+.co-ph.p3{background:linear-gradient(135deg,#1E3A8A,#3B82F6)}
+.co-ph .pl{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:11px}
 
-/* Benefits 6-icon grid */
-.ben-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.ben-item{padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#FCFDFF}
-.ben-item b{display:block;font:700 14px/1.3 var(--head);color:var(--navy);margin-bottom:2px}
-.ben-item span{font-size:13px;color:var(--muted)}
+/* Từ khóa / Kỹ năng 2 hàng gọn */
+.tag-tier{margin-top:8px}
+.tag-tier-k{font:700 12px/1 var(--font);color:var(--muted);text-transform:uppercase;margin-bottom:6px;display:block}
+.tag-row{display:flex;flex-wrap:wrap;gap:7px}
+.tag-row a{padding:5px 11px;border-radius:6px;border:1px solid #DCE2EC;background:#F8FAFC;font:600 13px/1.2 var(--font);color:#334155}
+.tag-row.pri a{background:var(--blue-soft);border-color:#BFDBFE;color:var(--blue-txt)}
+.tag-row a:hover{border-color:var(--blue);color:var(--blue)}
 
-/* Chunked JD */
-.jd-sec{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;margin-bottom:14px}
-.jd-sec h2{font-size:18.5px;font-weight:800;color:var(--navy);margin-bottom:10px}
-.jd-sec h3{font-size:15px;font-weight:700;color:var(--ink);margin:14px 0 6px}
-.jd-sec ul{margin:0;padding-left:19px}
-.jd-sec li{margin:5px 0;color:var(--text)}
+/* Thanh sticky đáy giống hệt ảnh jd_mid.png (#182642 + #FF2458) */
+.jd-sticky-bar{margin-top:16px;display:flex;align-items:center;background:var(--navy-dark);border-radius:8px;overflow:hidden;color:#fff}
+.jd-sb-l{flex:1;display:flex;align-items:center;gap:18px;padding:12px 18px;font:500 14px/1 var(--font);flex-wrap:wrap}
+.jd-sb-l a{display:inline-flex;align-items:center;gap:6px;color:#E2E8F0}
+.jd-sb-l a:hover{color:#fff}
+.jd-sb-btn{height:48px;padding:0 28px;border:0;background:var(--pink);color:#fff;font:700 14px/1 var(--font);cursor:pointer;white-space:nowrap}
 
-/* Contextual Action Box "Chuẩn bị hồ sơ" */
-.prep-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#F2F1FE 0%,#EEF4FF 100%);border:1px solid #D5D2F7}
-.prep-txt b{display:block;font:800 14.5px/1.3 var(--head);color:var(--navy)}
-.prep-txt span{font-size:13.5px;color:var(--text)}
-.prep-btns{display:flex;flex-wrap:wrap;gap:8px}
+/* Rail phải JD giống hệt ảnh jd_mid.png (AI Matching + CÁC CÔNG VIỆC TƯƠNG TỰ) */
+.sim-card-wrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.sim-hd{background:#F1F5F9;border-radius:8px;padding:8px 12px;text-align:center;font:700 13.5px/1.2 var(--font);color:var(--navy);text-transform:uppercase;margin-bottom:12px}
+.sim-job{padding:12px 0;border-bottom:1px solid var(--line)}
+.sim-job:last-of-type{border-bottom:0}
+.sim-job-top{display:grid;grid-template-columns:50px minmax(0,1fr);gap:10px;align-items:start}
+.sim-logo{width:50px;height:50px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font:800 10px/1.1 var(--font);color:var(--navy);text-align:center;padding:3px}
+.sim-title{font:700 14.5px/1.3 var(--font);color:var(--navy)}
+.sim-co{font:500 12.5px/1.3 var(--font);color:var(--muted);margin-top:2px}
+.sim-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.sim-pills .p-sal,.sim-pills .p-loc{font-size:12px;padding:2px 7px}
+.sim-acts{display:flex;align-items:center;gap:8px;margin-top:8px}
+.sim-acts .btn-outline-pink{flex:1;height:32px;border-radius:6px;border:1px solid var(--pink);background:#fff;color:var(--pink);font:600 13px/1 var(--font);cursor:pointer}
+.sim-all-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:38px;margin-top:8px;border-radius:8px;border:1px solid var(--line-2);background:#fff;color:var(--navy);font:700 13.5px/1 var(--font)}
+.sim-all-btn:hover{border-color:var(--blue);color:var(--blue)}
 
-/* Kỹ năng phân tầng 2 tầng (A7) */
-.skill-tier{margin-top:10px}
-.skill-tier-lbl{font:700 12px/1 var(--head);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px;display:block}
-.skill-chips{display:flex;flex-wrap:wrap;gap:7px}
-.skill-chips a{padding:6px 11px;border-radius:8px;font:600 13.5px/1.2 var(--body);border:1px solid var(--blue-bd);background:var(--blue-soft);color:var(--blue-dark)}
-.skill-chips.opt a{border-color:var(--line-2);background:#F8FAFC;color:var(--text)}
-.skill-chips a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* Footer gọn */
+.cv-footer{background:var(--navy-dark);color:#CBD5E1;padding:18px 0;font-size:13px;margin-top:12px}
+.cv-ft-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
-/* Thông tin bổ sung prominence thấp (Rào chắn R1-R3 Giới tính/Độ tuổi) */
-.extra-low{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
-.extra-low b{color:var(--text)}
-
-/* Thanh An toàn tuyển dụng gọn (Anti-scam C4) */
-.safe-strip{margin-top:16px;border:1px solid var(--ok-bd);background:var(--ok-bg);border-radius:12px;padding:12px 15px}
-.safe-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.safe-msg{font:600 13.5px/1.45 var(--body);color:#065F46}
-.safe-msg b{color:#064E3B}
-.safe-acts{display:flex;align-items:center;gap:12px;font:700 13px/1 var(--head)}
-.safe-report{color:#B91C1C}
-.safe-det{margin-top:8px}
-.safe-det summary{font:700 13px/1.2 var(--head);color:var(--ok);cursor:pointer;list-style:none}
-.safe-det summary::-webkit-details-marker{display:none}
-.safe-det ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#14532D}
-.safe-det li{margin:3px 0}
-
-/* Thẻ Về doanh nghiệp + Video/Ảnh môi trường thật (mở thẳng, không tab ẩn) */
-.co-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
-.co-stat{background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.co-stat b{display:block;font:800 16px/1.2 var(--head);color:var(--navy)}
-.co-stat span{font-size:12.5px;color:var(--muted)}
-.media-row{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;margin:12px 0 14px}
-.media-slot{border-radius:10px;height:126px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;color:#fff;font:700 12.5px/1.3 var(--head);position:relative;overflow:hidden}
-.media-slot.vid{background:linear-gradient(135deg,#182642 0%,#276AE6 100%)}
-.media-slot.p1{background:linear-gradient(135deg,#334155 0%,#475569 100%)}
-.media-slot.p2{background:linear-gradient(135deg,#1E3A5F 0%,#2E5C8A 100%)}
-.play-ico{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--cta);display:grid;place-items:center;font-size:14px}
-
-/* Rail Việc tương tự above-fold (B4) */
-.sim-list{display:flex;flex-direction:column;gap:10px}
-.sim-item{padding:11px 12px;border:1px solid var(--line);border-radius:10px;display:block;transition:.15s}
-.sim-item:hover{border-color:var(--blue);background:#FAFCFF}
-.sim-item h3{font-size:14px;font-weight:700;color:var(--ink);line-height:1.35}
-.sim-co{font-size:12.5px;color:var(--muted);margin-top:2px}
-.sim-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;margin-top:6px;font:700 12.5px/1.2 var(--body)}
-.sim-sal{color:var(--cta)}
-.sim-sal.neg{color:var(--navy)}
-.sim-day{color:var(--warn)}
-.rail-exit{display:flex;align-items:center;justify-content:center;margin-top:12px;padding:9px;border-radius:8px;background:var(--blue-soft);color:var(--blue-dark);font:700 13.5px/1 var(--head)}
-.rail-exit:hover{background:#DCE8FE}
-
-/* Site Footer gọn */
-.site-ft{background:var(--navy);color:#CBD5E1;padding:22px 0;font-size:13.5px;margin-top:12px}
-.ft-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-
-/* Mobile Persistent Bottom Apply Bar (Job Detail) */
-.mob-apply-bar{display:none}
-
-/* ===== RESPONSIVE MOBILE (390px) ===== */
+/* ===== RESPONSIVE MOBILE 390px ===== */
 @media (max-width:960px){
-  .page-grid{grid-template-columns:1fr}
-  .seo-foot-grid{grid-template-columns:1fr}
-  .ctx-grid{grid-template-columns:1fr}
-  .jd-meta-strip,.attr-grid,.co-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ben-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jl-grid,.jd-grid{grid-template-columns:1fr}
+  .cv-nav,.cv-hd-r .ico-l{display:none}
+  .cv-mob-btn{display:grid}
+  .co-meta4,.co-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  .wrap{padding:0 14px}
-  .hd-in{height:54px;gap:10px}
-  .main-nav,.hd-login{display:none}
-  .hd-menu-btn{display:grid}
-  .hd-emp{padding:8px 10px;font-size:12px}
-  .jl-search-band{padding:10px 0}
-  .search-bar{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:5px}
-  .sb-f{border-right:0;height:36px;padding:0 8px}
-  .sb-f:nth-child(2),.sb-f:nth-child(3){display:none}
-  .search-bar .btn{height:36px;padding:0 13px;font-size:13px}
-  .jl-top-band{padding:10px 0 12px}
-  .pill-row{padding-bottom:8px;margin-bottom:8px}
-  .jl-h1{font-size:20px;line-height:1.25}
-  .snap-strip{font-size:13px;padding:7px 10px}
-  .jcard{grid-template-columns:48px minmax(0,1fr);padding:13px 14px;gap:10px}
-  .jlogo{width:48px;height:48px;font-size:11px}
-  .jright{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:space-between;min-width:0;padding-top:8px;border-top:1px solid #F1F5F9}
-  .jtitle{font-size:15.5px}
-  .jd-hero{padding:12px 0 16px}
-  .jd-hero-card{padding:16px}
-  .jd-h1{font-size:20px}
-  .jd-sal-val{font-size:20px}
-  .jd-cta-main{flex:1;min-width:0}
-  .jd-proof-row{margin-left:0;width:100%}
-  .media-row{grid-template-columns:1fr}
-  .ben-grid{grid-template-columns:1fr}
-  .ann-bar{position:static;margin-bottom:8px;justify-content:flex-start}
-  .ann-pop{left:0;right:auto}
-  body.on-jd{padding-bottom:68px}
-  body.on-jd .mob-apply-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:120;background:#fff;border-top:1px solid var(--line-2);padding:10px 14px;align-items:center;gap:10px;box-shadow:0 -6px 20px rgba(15,23,42,.12)}
-  .mob-apply-bar .ma-sal{font:800 14px/1.2 var(--head);color:var(--cta)}
-  .mob-apply-bar .ma-sub{font-size:11.5px;color:var(--muted)}
-  .mob-apply-bar .btn-cta{margin-left:auto;height:40px;padding:0 18px}
+  .wrap{padding:0 12px}
+  .cv-hd-in{height:56px;padding-left:12px;align-items:center}
+  .cv-logo .w{font-size:21px}
+  .cv-logo .sub{display:none}
+  .cv-emp{padding:0 10px}
+  .cv-emp strong{font-size:12px}
+  .cv-emp small{display:none}
+  .sb-row1{flex-direction:column;align-items:stretch;gap:8px}
+  .sb-box{grid-template-columns:minmax(0,1fr) 42px;height:40px}
+  .sb-col:nth-child(2),.sb-col:nth-child(3),.fav-toggle{display:none}
+  .sb-row2{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+  .sb-row2::-webkit-scrollbar{display:none}
+  .flt-dd{flex:none;height:30px;padding:0 10px;font-size:12.5px}
+  .jl-h1{font-size:19px}
+  .cv-card{grid-template-columns:54px minmax(0,1fr);padding:13px 26px 13px 12px;gap:10px}
+  .cv-logo-box{width:54px;height:54px;font-size:10px}
+  .prem-rib{width:20px;font-size:9px}
+  .cv-c-title{font-size:15.5px}
+  .cv-c-acts{width:100%;justify-content:flex-end}
+  .jd-card{padding:15px}
+  .jd-top{grid-template-columns:64px minmax(0,1fr);gap:12px}
+  .jd-logo{width:64px;height:64px;font-size:11px}
+  .jd-h1{font-size:19px}
+  .jd-actions{flex-wrap:wrap}
+  .jd-btn-apply{min-width:100%;order:-1}
+  .jd-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ben-2col{grid-template-columns:1fr}
+  .jd-sticky-bar{flex-direction:column;align-items:stretch}
+  .jd-sb-l{gap:10px;padding:10px 12px;font-size:13px}
+  .jd-sb-btn{width:100%;height:42px}
+  .opt-pin{position:static;margin-bottom:6px;display:inline-flex}
+  .opt-pop{left:0;right:auto}
 }
 </style>
 </head>
 <body>
 
-<!-- ===== THANH ĐIỀU KHIỂN MOCKUP (KHÔNG THUỘC THIẾT KẾ TRANG THẬT) ===== -->
-<div class="vbar" role="region" aria-label="Thanh điều khiển mockup">
-  <span class="vtag">MOCKUP VISUAL SEMANTICS · CRV</span>
-  <button type="button" class="vtab on" data-go="jl">1. Job Listing (/viec-lam/*)</button>
-  <button type="button" class="vtab" data-go="jd">2. Job Detail (/vi/tim-viec-lam/*)</button>
+<!-- ===== THANH ĐIỀU KHIỂN MOCKUP ===== -->
+<div class="vbar" role="region" aria-label="Điều khiển mockup">
+  <span class="vtag">TỐI ƯU TRÊN LAYOUT HIỆN TẠI · CAREERVIET</span>
+  <button type="button" class="vtab on" data-go="jl">1. Job Listing (Ngân hàng c19)</button>
+  <button type="button" class="vtab" data-go="jd">2. Job Detail (FE CREDIT 35C91E99)</button>
 
-  <div class="seg" role="group" aria-label="Chế độ thiết bị">
+  <div class="seg" role="group" aria-label="Thiết bị">
     <button type="button" class="on" data-dev="desktop">Desktop</button>
     <button type="button" data-dev="mobile">Mobile 390px</button>
   </div>
 
-  <div class="sal-seg" id="salSeg" role="group" aria-label="Trạng thái lương Job Detail">
-    <span class="sal-lbl">State lương JD:</span>
-    <div class="seg">
-      <button type="button" class="on" data-sal="neg">Thỏa thuận (90% tin)</button>
-      <button type="button" data-sal="num">Có lương số</button>
-    </div>
-  </div>
-
   <button type="button" class="nt" id="toggleNotes" aria-pressed="true">
-    <i></i> Ghi chú Visual Semantics &amp; MKT
+    <i></i> Đánh dấu điểm bổ sung / sửa
   </button>
 </div>
 
-<!-- ===== HEADER SITE CHUNG (Chuẩn VS-C01: đúng 6 mục, bọc <nav>, 0 <h4> trước <h1>) ===== -->
-<header class="site-hd ann-host">
-  <div class="wrap hd-in">
-    <a class="brand" href="#top" onclick="return false">
-      <span class="brand-mark">CV</span>
-      <span class="brand-name">Career<span>Viet</span></span>
-    </a>
-    <nav class="main-nav" aria-label="Điều hướng chính">
-      <a href="#jl" class="on" onclick="return false">Tìm Việc Làm</a>
-      <a href="#cv" onclick="return false">CV Hay</a>
-      <a href="#sal" onclick="return false">VietnamSalary</a>
-      <a href="#map" onclick="return false">CareerMap</a>
-      <a href="#camnang" onclick="return false">Cẩm Nang</a>
-      <a href="#tools" onclick="return false">Công cụ</a>
-    </nav>
-    <div class="hd-r">
-      <a class="hd-login" href="#login" onclick="return false">Đăng nhập</a>
-      <span class="hd-emp">Dành cho Nhà Tuyển Dụng</span>
-      <button type="button" class="hd-menu-btn" aria-label="Mở menu">☰</button>
-    </div>
+<!-- CHÚ THÍCH NHANH CÁC KHUNG NÉT ĐỨT -->
+<div class="legend-strip">
+  <div class="wrap legend-in">
+    <span><b>Nguyên tắc:</b> Giữ nguyên 100% khung bố cục, màu sắc (#1B2559 / #FF2458 / #F3F5F9) và số section hiện có của CareerViet — chỉ bổ sung/tinh chỉnh nhẹ tại các ô có viền nét đứt:</span>
+    <span class="lg-dot"><i></i> + Bổ sung nhỏ trong layout sẵn có</span>
+    <span class="lg-dot tw"><i></i> ✎ Tinh chỉnh dữ liệu / ngữ cảnh trên khối cũ</span>
+    <span>(Bấm vào từng nhãn xanh/cam để xem lý do SEO + UX/MKT · Tắt công tắc góc phải trên để xem giao diện sạch)</span>
   </div>
-  <div class="ann-bar">
-    <button type="button" class="ann-btn mod" aria-expanded="false">Header · <span class="tag-p">VS-C01/02</span></button>
-    <div class="ann-pop" hidden>
-      <div class="ap-hd">Header chuẩn Semantic HTML5 — gọn 6 mục, không heading trước H1</div>
-      <span class="ap-k">Visual Semantics</span>
-      <ul>
-        <li>Rút từ 7 xuống <b>đúng 6 mục</b> 1 hàng, bọc trong <code>&lt;nav aria-label="Điều hướng chính"&gt;</code>.</li>
-        <li>Nút <i>"Dành cho Nhà Tuyển Dụng"</i> đổi từ <code>&lt;h4&gt;</code> sang <code>&lt;span&gt;</code> → <b>0 thẻ Heading đứng trước <code>&lt;h1&gt;</code></b>.</li>
-      </ul>
-      <span class="ap-k mkt">UX &amp; Marketing</span>
-      <ul>
-        <li>Thanh điều hướng thoáng, ưu tiên 4 sản phẩm chủ lực (Việc làm · CV Hay · VietnamSalary · CareerMap) và giữ CTA NTD nổi bật.</li>
-      </ul>
+</div>
+
+<!-- ===== HEADER GIỮ NGUYÊN 100% LIVE CAREERVIET ===== -->
+<header class="cv-header">
+  <div class="cv-hd-in">
+    <button type="button" class="cv-mob-btn" aria-label="Menu">☰</button>
+    <a href="#top" class="cv-logo" onclick="return false">
+      <span class="w">career<span>viet</span></span>
+      <span class="sub">LEADING THE HUMAN RESOURCES INDUSTRY</span>
+    </a>
+    <nav class="cv-nav" aria-label="Điều hướng chính">
+      <a href="#jl" class="on" onclick="return false">Tìm Việc Làm</a>
+      <a href="#cv" onclick="return false">CVHay</a>
+      <a href="#vns" onclick="return false">VietnamSalary</a>
+      <a href="#map" onclick="return false">CareerMap</a>
+      <a href="#cn" onclick="return false">Cẩm Nang</a>
+      <a href="#tool" onclick="return false">Công cụ</a>
+    </nav>
+    <div class="cv-hd-r">
+      <a href="#tb" class="ico-l" onclick="return false">🔔 Thông Báo Việc Làm</a>
+      <a href="#lg" class="ico-l" onclick="return false">👤 Đăng nhập</a>
+      <span class="ico-l">VI ▾</span>
+      <div class="cv-emp">
+        <strong>Dành cho nhà tuyển dụng ▾</strong>
+        <small>Đăng tuyển, Tìm ứng viên</small>
+      </div>
     </div>
   </div>
 </header>
 
 <!-- =====================================================================
-     VIEW 1 · JOB LISTING (/viec-lam/ke-toan-kiem-toan-tai-ho-chi-minh-c2l8-vi.html)
+     VIEW 1 · JOB LISTING: https://careerviet.vn/viec-lam/ngan-hang-c19-vi.html
      ===================================================================== -->
 <div class="view on" id="view-jl">
 
-  <!-- Thanh tìm kiếm gọn -->
-  <section class="jl-search-band" aria-label="Tìm kiếm việc làm">
+  <!-- SEARCH BAR BAND GIỮ NGUYÊN LIVE -->
+  <section class="search-band" aria-label="Tìm kiếm và lọc tin">
     <div class="wrap">
-      <form class="search-bar" onsubmit="return false">
-        <div class="sb-f">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" value="Kế toán / Kiểm toán" aria-label="Chức danh hoặc từ khóa">
+      <div class="sb-row1">
+        <div class="sb-box">
+          <div class="sb-col">🔍 <input type="text" placeholder="Nhập chức danh, vị trí, công ty..." aria-label="Từ khóa"></div>
+          <div class="sb-col">💼 <span class="sb-chip">Ngân hàng ×</span></div>
+          <div class="sb-col">📍 Tỉnh, Thành Phố</div>
+          <button type="button" class="sb-btn" aria-label="Tìm kiếm">🔍</button>
         </div>
-        <div class="sb-f">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <select aria-label="Địa điểm"><option>Hồ Chí Minh</option><option>Hà Nội</option><option>Bình Dương</option><option>Đà Nẵng</option></select>
-        </div>
-        <div class="sb-f">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-          <select aria-label="Mức lương"><option>Tất cả mức lương</option><option>10 – 15 triệu</option><option>15 – 25 triệu</option><option>Trên 25 triệu</option></select>
-        </div>
-        <button type="submit" class="btn btn-cta">Tìm việc ngay</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Centerpiece Head: Info-tab xếp theo số tin + H1 tách bậc + Market Snapshot 1 dòng -->
-  <section class="jl-top-band ann-host">
-    <div class="wrap">
-      <div class="ann-bar">
-        <button type="button" class="ann-btn" aria-expanded="false">Thêm mới · <span class="tag-p">Market Snapshot</span></button>
-        <div class="ann-pop" hidden>
-          <div class="ap-hd">Màn đầu (ATF) sạch + Dòng tóm tắt thị trường 1 dòng dưới H1</div>
-          <span class="ap-k">Visual Semantics (VS-C03 · VS-C05 · VS-C06)</span>
-          <ul>
-            <li><b>Info-tab quận xếp theo số tin giảm dần</b> (Quận 1 <code>66</code>, Quận 3 <code>34</code> đứng đầu thay vì A–Z).</li>
-            <li><b>1 thẻ <code>&lt;h1&gt;</code> duy nhất</b> cỡ <code>28px</code> Desktop / <code>21px</code> Mobile (lớn hơn hẳn Job Title <code>16.5px</code>).</li>
-            <li><b>Market Snapshot 1 dòng</b> bù trụ Commercialization khi 50% tin ghi <i>Thỏa thuận</i> — không đổ intro 200 chữ đẩy tin tụt khỏi ATF.</li>
-          </ul>
-          <span class="ap-k mkt">UX &amp; Marketing</span>
-          <ul>
-            <li>Mobile 390px: <b>bỏ banner AI Matching chen trên H1</b> và tắt popup Web Push tiếng Anh → chưa cuộn đã thấy rõ H1 + Job Card #1 + nút Ứng tuyển.</li>
-            <li>Tạo link kéo traffic cực tự nhiên sang <b>VietnamSalary</b> ngay tại nơi ứng viên cần tham chiếu mức lương.</li>
-          </ul>
-        </div>
+        <label class="fav-toggle"><span class="fav-sw"></span> Doanh nghiệp yêu thích</label>
       </div>
-
-      <div class="pill-row" aria-label="Lọc nhanh theo quận xếp theo số tin giảm dần">
-        <span class="pill-lbl">Khu vực nhiều tin:</span>
-        <a href="#q1" class="pill on" onclick="return false">Tất cả TP.HCM <em>(716)</em></a>
-        <a href="#q1" class="pill" onclick="return false">Quận 1 <em>(66)</em></a>
-        <a href="#q3" class="pill" onclick="return false">Quận 3 <em>(34)</em></a>
-        <a href="#bt" class="pill" onclick="return false">Bình Thạnh <em>(29)</em></a>
-        <a href="#tb" class="pill" onclick="return false">Tân Bình <em>(24)</em></a>
-        <a href="#td" class="pill" onclick="return false">TP. Thủ Đức <em>(22)</em></a>
-        <a href="#q7" class="pill" onclick="return false">Quận 7 <em>(19)</em></a>
-        <a href="#pn" class="pill" onclick="return false">Phú Nhuận <em>(15)</em></a>
-      </div>
-
-      <div class="jl-h1-wrap">
-        <h1 class="jl-h1">Tuyển dụng <span class="cnt">716</span> việc làm Kế toán / Kiểm toán tại TP.HCM</h1>
-      </div>
-
-      <div class="snap-strip">
-        <span>Lương phổ biến: <b>12 – 22 triệu/tháng</b> <em>(VietnamSalary)</em></span>
-        <span class="sep">·</span>
-        <span><b>54%</b> tin công khai lương</span>
-        <span class="sep">·</span>
-        <span>Cập nhật <time datetime="2026-12-31">31/12/2026</time></span>
-        <span class="sep">·</span>
-        <a class="sal-link" href="#sal" onclick="return false">Tra lương ngành Kế toán ›</a>
-      </div>
-
-      <div class="jl-sort-row">
-        <div class="quick-facets">
-          <button type="button" class="pill on">Tất cả</button>
-          <button type="button" class="pill">Có mức lương rõ</button>
-          <button type="button" class="pill">Không yêu cầu kinh nghiệm</button>
-          <button type="button" class="pill">Hybrid / Remote</button>
-          <button type="button" class="pill">Tuyển gấp</button>
-        </div>
-        <div class="sort-sel">
-          <span>Sắp xếp:</span>
-          <select aria-label="Sắp xếp danh sách tin">
-            <option>Phù hợp nhất</option>
-            <option>Mới cập nhật</option>
-            <option>Lương cao đến thấp</option>
-          </select>
-        </div>
+      <div class="sb-row2">
+        <button type="button" class="flt-dd">Mức Lương <span class="ar">▾</span></button>
+        <button type="button" class="flt-dd">Cấp Bậc <span class="ar">▾</span></button>
+        <button type="button" class="flt-dd">Đăng Trong Vòng <span class="ar">▾</span></button>
+        <button type="button" class="flt-dd">Hình Thức Việc Làm <span class="ar">▾</span></button>
+        <button type="button" class="flt-dd">Kinh Nghiệm Làm Việc <span class="ar">▾</span></button>
+        <button type="button" class="flt-dd">⚡ Việc Làm Khẩn Cấp</button>
+        <span class="flt-clear">↺ Xóa bộ lọc</span>
       </div>
     </div>
   </section>
 
-  <!-- Main 2-Column: Lưới Job Card + Inline Contextual Marketing Strip + Rail phải cùng ngữ cảnh -->
-  <div class="wrap page-grid">
-    <main class="ann-host">
-      <div class="ann-bar">
-        <button type="button" class="ann-btn mod" aria-expanded="false">Job Card 5 phần · <span class="tag-p">VS-C07/09</span></button>
-        <div class="ann-pop" hidden>
-          <div class="ap-hd">Job Card Khuôn 5 phần + SSR Blocking (0 Skeleton ẩn S:0)</div>
-          <span class="ap-k">Visual Semantics &amp; Technical</span>
-          <ul>
-            <li>Bọc mỗi thẻ trong <code>&lt;article&gt;</code> · Tiêu đề tin dùng <code>&lt;h3&gt;</code> (<code>16.5px</code>) · Công ty dùng <code>&lt;p&gt;</code> · Ngày dùng <code>&lt;time datetime&gt;</code>.</li>
-            <li><b>3 nhãn so sánh nhanh cố định cùng thứ tự:</b> <code>Kinh nghiệm</code> · <code>Cấp bậc</code> · <code>Hình thức</code> (thay 3 tag tên ngành lặp vô nghĩa).</li>
-            <li>Render thẳng 50 tin trong HTML gốc (bỏ <code>&lt;div hidden id="S:0"&gt;</code>), DOM order khớp Visual order.</li>
-          </ul>
-          <span class="ap-k mkt">UX &amp; Marketing</span>
-          <ul>
-            <li>Ứng viên so sánh 3 tin liên tiếp trong 2 giây; nhãn <code>Còn N ngày</code> tạo nhịp hành động tăng click vào JD.</li>
-            <li>Tin <i>Thỏa thuận</i> vẫn kèm gợi ý dải lương thị trường nhẹ giúp ứng viên không bị "mù thu nhập".</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="job-list">
-        <!-- Job Card 1 -->
-        <article class="jcard featured">
-          <div class="jlogo">VINAMILK</div>
-          <div class="jmain">
-            <div class="jtitle-row">
-              <h3 class="jtitle"><a href="#jd" data-jump-jd>Chuyên viên Kế toán Tổng hợp (SAP / Báo cáo tài chính)</a></h3>
-              <span class="badge-hot">Tuyển gấp</span>
-            </div>
-            <p class="jco">Công ty Cổ phần Sữa Việt Nam (Vinamilk) <span class="vcheck">✓ Đã xác thực</span></p>
-            <div class="jsal-row">
-              <span class="jsal">18 – 25 Triệu VND</span>
-              <span class="jloc">📍 Quận 7, TP.HCM</span>
-            </div>
-            <ul class="jtags">
-              <li><span>KN:</span> 2–4 năm</li>
-              <li><span>Cấp bậc:</span> Nhân viên</li>
-              <li><span>Hình thức:</span> Toàn thời gian</li>
-            </ul>
-          </div>
-          <div class="jright">
-            <time class="jtime" datetime="2027-01-05">Còn 5 ngày</time>
-            <div class="jacts">
-              <button type="button" class="btn-save" title="Lưu tin" aria-label="Lưu tin">♡</button>
-              <a href="#jd" class="btn btn-cta btn-sm" data-jump-jd>Xem &amp; Ứng tuyển</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Job Card 2 -->
-        <article class="jcard">
-          <div class="jlogo">KPMG</div>
-          <div class="jmain">
-            <div class="jtitle-row">
-              <h3 class="jtitle"><a href="#jd" data-jump-jd>Senior Audit Associate — Kiểm toán Báo cáo Tài chính</a></h3>
-            </div>
-            <p class="jco">KPMG Vietnam <span class="vcheck">✓ Đã xác thực</span></p>
-            <div class="jsal-row">
-              <span class="jsal neg">Thỏa thuận</span>
-              <span class="jsal-hint">Thị trường: 18 – 28 tr/tháng</span>
-              <span class="jloc">📍 Quận 1, TP.HCM</span>
-            </div>
-            <ul class="jtags">
-              <li><span>KN:</span> 2–3 năm</li>
-              <li><span>Cấp bậc:</span> Chuyên viên</li>
-              <li><span>Hình thức:</span> Hybrid</li>
-            </ul>
-          </div>
-          <div class="jright">
-            <time class="jtime calm" datetime="2027-01-18">Còn 18 ngày</time>
-            <div class="jacts">
-              <button type="button" class="btn-save" title="Lưu tin" aria-label="Lưu tin">♡</button>
-              <a href="#jd" class="btn btn-line btn-sm" data-jump-jd>Xem tin</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Job Card 3 -->
-        <article class="jcard">
-          <div class="jlogo">PNJ</div>
-          <div class="jmain">
-            <div class="jtitle-row">
-              <h3 class="jtitle"><a href="#jd" data-jump-jd>Kế toán Thuế &amp; Công nợ (Kinh nghiệm từ 1 năm)</a></h3>
-            </div>
-            <p class="jco">Công ty CP Vàng Bạc Đá Quý Phú Nhuận (PNJ) <span class="vcheck">✓ Đã xác thực</span></p>
-            <div class="jsal-row">
-              <span class="jsal">13 – 17 Triệu VND</span>
-              <span class="jloc">📍 Phú Nhuận, TP.HCM</span>
-            </div>
-            <ul class="jtags">
-              <li><span>KN:</span> 1–2 năm</li>
-              <li><span>Cấp bậc:</span> Nhân viên</li>
-              <li><span>Hình thức:</span> Toàn thời gian</li>
-            </ul>
-          </div>
-          <div class="jright">
-            <time class="jtime" datetime="2027-01-07">Còn 7 ngày</time>
-            <div class="jacts">
-              <button type="button" class="btn-save" title="Lưu tin" aria-label="Lưu tin">♡</button>
-              <a href="#jd" class="btn btn-line btn-sm" data-jump-jd>Xem tin</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- INLINE CONTEXTUAL MARKETING STRIP (Dời AI Matching + gắn CVHay & Job Alert đúng ngữ cảnh) -->
-        <section class="ctx-strip ann-host" aria-label="Công cụ hỗ trợ ứng tuyển ngành Kế toán">
-          <div class="ann-bar">
-            <button type="button" class="ann-btn" aria-expanded="false">Thêm mới · <span class="tag-p">3 Công cụ ngữ cảnh</span></button>
-            <div class="ann-pop" hidden>
-              <div class="ap-hd">Dải 3 công cụ đồng ngữ cảnh — Marketing hệ sinh thái không che ATF</div>
-              <span class="ap-k">Visual Semantics (Website Function + Contextualization)</span>
+  <!-- MAIN CONTENT: 2 CỘT GIỮ NGUYÊN LIVE -->
+  <div class="wrap jl-body">
+    <div class="jl-grid">
+      <main>
+        <!-- ĐIỂM TỐI ƯU #1: KÉO H1 LÊN ATF + DẢI TỈNH THEO SỐ TIN + 1 DÒNG SNAPSHOT THỊ TRƯỜNG -->
+        <div class="opt-mark" style="padding:8px 10px 4px;margin:-8px -10px 10px">
+          <div class="opt-pin">
+            <button type="button" class="opt-tag" aria-expanded="false">+ Bổ sung #1 · Kéo H1 lên ATF &amp; 1 dòng lương</button>
+            <div class="opt-pop" hidden>
+              <div class="op-t">Bỏ khoảng trống VPBank trên H1 + Thêm 1 dòng Snapshot thị trường</div>
+              <span class="op-l o">Hiện trạng trên ngan-hang-c19-vi.html</span>
               <ul>
-                <li>Thay thế hoàn toàn banner AI Matching từng chen trước H1 trên Mobile 390px.</li>
-                <li>Cả 3 nút đều khóa đúng chủ đề <b>Kế toán / Kiểm toán TP.HCM</b> → giữ trọn ngữ cảnh trang.</li>
+                <li>Thẻ đơn độc <i>VPBank</i> (<code>career-introduce-slider</code>, cao 329px) chen trên H1, đẩy H1 tụt xuống tận <code>y = 510px</code>.</li>
+                <li>H1 cỡ <code>22px</code> chỉ hơn Job title <code>19px</code> đúng 3px; thiếu thông số lương chung để bù tỷ lệ tin <i>Cạnh tranh</i>.</li>
               </ul>
-              <span class="ap-k mkt">UX &amp; Marketing</span>
+              <span class="op-l">Tối ưu nhẹ trên layout hiện tại</span>
               <ul>
-                <li>Đẩy người tìm việc sang <b>CVHay (19 trang mẫu CV vị trí mới)</b>, <b>AI Matching</b> và <b>Job Alert</b> ngay sau khi họ xem 3 tin đầu tiên.</li>
+                <li>Đưa thẻ tài trợ VPBank xuống làm tin #1 trong danh sách (gắn nhãn <i>Tài trợ</i>) → H1 lên ngay <code>y ≈ 195px</code>.</li>
+                <li>Nâng H1 lên <code>25px</code> + thêm <b>1 dòng tóm tắt lương VietnamSalary</b> &amp; dải tỉnh xếp theo số tin giảm dần (HCM → HN → ĐN).</li>
+              </ul>
+              <span class="op-l m">Lợi ích UX &amp; Marketing</span>
+              <ul>
+                <li>Không thêm tường chữ SEO, nhìn vào thấy ngay phổ lương ngành Ngân hàng + kéo traffic tự nhiên sang VietnamSalary.</li>
               </ul>
             </div>
           </div>
-          <div class="ctx-hd">
-            <h2>Bộ công cụ tăng cơ hội trúng tuyển ngành Kế toán</h2>
-            <span>Miễn phí từ CareerViet</span>
-          </div>
-          <div class="ctx-grid">
-            <a href="#cvhay" class="ctx-card" onclick="return false">
-              <span class="ctx-ico">CVHay · Chuẩn ATS</span>
-              <h3>Mẫu CV Kế toán – Kiểm toán</h3>
-              <p>Điền sẵn mẫu mô tả thành tích sổ sách, thuế &amp; xuất PDF sạch ATS.</p>
-              <span class="ctx-go">Dùng mẫu CV Kế toán ›</span>
-            </a>
-            <a href="#aimatch" class="ctx-card" onclick="return false">
-              <span class="ctx-ico ai">AI Matching</span>
-              <h3>Xem độ tương thích CV của bạn</h3>
-              <p>Tải CV lên để hệ thống tự lọc tin Kế toán TP.HCM hợp nhất.</p>
-              <span class="ctx-go ai">Kiểm tra độ khớp ngay ›</span>
-            </a>
-            <a href="#alert" class="ctx-card" onclick="return false">
-              <span class="ctx-ico al">Job Alert · Hằng tuần</span>
-              <h3>Nhận tin Kế toán TP.HCM mới</h3>
-              <p>Không bỏ lỡ tin công khai lương ≥15 triệu gửi thẳng hộp thư.</p>
-              <span class="ctx-go al">Đăng ký nhận tin ›</span>
-            </a>
-          </div>
-        </section>
 
-        <!-- Job Card 4 -->
-        <article class="jcard">
-          <div class="jlogo">FPT</div>
-          <div class="jmain">
-            <div class="jtitle-row">
-              <h3 class="jtitle"><a href="#jd" data-jump-jd>Kế toán trưởng Chi nhánh (Lương 30 – 45 Triệu + Thưởng quý)</a></h3>
+          <div class="loc-pills">
+            <span class="lp-lbl">Nhiều tin nhất:</span>
+            <a href="#all" class="lp on" onclick="return false">Toàn quốc <em>(2.316)</em></a>
+            <a href="#hcm" class="lp" onclick="return false">Hồ Chí Minh <em>(1.042)</em></a>
+            <a href="#hn" class="lp" onclick="return false">Hà Nội <em>(815)</em></a>
+            <a href="#dn" class="lp" onclick="return false">Đà Nẵng <em>(112)</em></a>
+            <a href="#bd" class="lp" onclick="return false">Bình Dương <em>(68)</em></a>
+            <a href="#hp" class="lp" onclick="return false">Hải Phòng <em>(54)</em></a>
+            <a href="#ct" class="lp" onclick="return false">Cần Thơ <em>(41)</em></a>
+          </div>
+
+          <div class="jl-head-row">
+            <h1 class="jl-h1">Tuyển dụng 2.316 việc làm ngành Ngân hàng MỚI 31/12/2026</h1>
+            <span class="jl-sort">Sắp xếp theo ▾</span>
+          </div>
+
+          <div class="jl-snap">
+            <span>Lương phổ biến ngành Ngân hàng: <b>15 – 32 triệu/tháng</b> <em>(VietnamSalary)</em></span>
+            <span>·</span>
+            <span>Cập nhật hằng ngày</span>
+            <span>·</span>
+            <a href="#vns" onclick="return false">Xem chi tiết mức lương Ngân hàng ›</a>
+          </div>
+        </div>
+
+        <!-- DANH SÁCH JOB CARD GIỮ NGUYÊN 100% HÌNH DÁNG & MÀU GRADIENT LIVE -->
+        <div class="cv-cards">
+
+          <!-- CARD #1: Đưa VPBank (trước nằm lơ lửng trên H1) về đúng vị trí #1 có nhãn Tài trợ + 3 nhãn so sánh + đếm ngược -->
+          <article class="cv-card prem-blue opt-mark tweak">
+            <div class="opt-pin">
+              <button type="button" class="opt-tag tweak" aria-expanded="false">✎ Tinh chỉnh #2 · Job Card (3 nhãn + Đếm ngược)</button>
+              <div class="opt-pop" hidden>
+                <div class="op-t">Giữ nguyên giao diện thẻ Premium — chỉ đổi 3 chi tiết nhỏ bên trong</div>
+                <span class="op-l o">Hiện trạng trên ngan-hang-c19-vi.html</span>
+                <ul>
+                  <li>Đáy thẻ chỉ ghi 1–3 tag tên ngành lặp lại (<i>Ngân hàng</i>); tiêu đề tin dùng <code>&lt;h2&gt;</code> và bọc <code>&lt;div&gt;</code>.</li>
+                  <li>Hiển thị <i>Hạn nộp: 31-01-2027</i> (bắt người dùng tự trừ ngày) và nhãn <code>$ Cạnh tranh</code>.</li>
+                </ul>
+                <span class="op-l">Tối ưu nhẹ trên thẻ sẵn có</span>
+                <ul>
+                  <li>Đổi thẻ đáy thành <b>3 nhãn so nhanh cố định:</b> <code>KN</code> · <code>Cấp bậc</code> · <code>Hình thức</code>.</li>
+                  <li>Thêm đếm ngược <code>Còn 31 ngày</code> cạnh hạn nộp; đổi <code>$ Cạnh tranh</code> → <code>$ Thỏa thuận</code>; đổi HTML thành <code>&lt;article&gt;</code> + <code>&lt;h3&gt;</code> + render SSR thẳng (bỏ ẩn <code>S:0</code>).</li>
+                </ul>
+              </div>
             </div>
-            <p class="jco">FPT Telecom — Khối Tài chính Kế toán <span class="vcheck">✓ Đã xác thực</span></p>
-            <div class="jsal-row">
-              <span class="jsal">30 – 45 Triệu VND</span>
-              <span class="jloc">📍 Quận 7, TP.HCM</span>
+            <span class="prem-rib">★ PREMIUM</span>
+            <div class="cv-logo-box" style="color:#008542">BAOVIET<br>Bank</div>
+            <div class="cv-c-body">
+              <div class="cv-badges">
+                <span class="b-new">MỚI</span>
+              </div>
+              <h3 class="cv-c-title"><a href="#jd" data-jump-jd>Trưởng Phòng Quản Lý Tài Sản Nợ - Có (ALM)</a></h3>
+              <p class="cv-c-co">Ngân Hàng Thương Mại Cổ Phần Bảo Việt</p>
+              <div class="cv-c-pills">
+                <span class="p-sal">$ Thỏa thuận</span>
+                <span class="p-loc">📍 Hà Nội</span>
+                <span class="p-vns-mini">Thị trường: 35–55 tr/tháng</span>
+              </div>
+              <div class="cv-c-meta">
+                <span class="cd">⏱ Còn 31 ngày</span>
+                <span>Hạn nộp: <time datetime="2027-01-31">31-01-2027</time></span>
+                <span>| Cập nhật: <time datetime="2026-12-31">31-12-2026</time></span>
+              </div>
+              <div class="cv-c-foot">
+                <ul class="cv-3tags">
+                  <li><span>KN:</span> 5+ năm</li>
+                  <li><span>Cấp bậc:</span> Quản lý</li>
+                  <li><span>Hình thức:</span> Toàn thời gian</li>
+                </ul>
+                <div class="cv-c-acts">
+                  <button type="button" class="btn-heart" aria-label="Lưu tin">♡</button>
+                  <a href="#jd" class="btn-apply" data-jump-jd>ỨNG TUYỂN NGAY</a>
+                </div>
+              </div>
             </div>
-            <ul class="jtags">
-              <li><span>KN:</span> 5+ năm</li>
-              <li><span>Cấp bậc:</span> Quản lý</li>
-              <li><span>Hình thức:</span> Toàn thời gian</li>
-            </ul>
-          </div>
-          <div class="jright">
-            <time class="jtime calm" datetime="2027-01-22">Còn 22 ngày</time>
-            <div class="jacts">
-              <button type="button" class="btn-save" title="Lưu tin" aria-label="Lưu tin">♡</button>
-              <a href="#jd" class="btn btn-line btn-sm" data-jump-jd>Xem tin</a>
+          </article>
+
+          <!-- CARD #2: SACOMBANK (giữ nguyên màu hồng phấn Premium của live!) -->
+          <article class="cv-card prem-pink">
+            <span class="prem-rib">★ PREMIUM</span>
+            <div class="cv-logo-box" style="background:#005BAC;color:#fff;border-color:#005BAC">SACOMBANK</div>
+            <div class="cv-c-body">
+              <div class="cv-badges">
+                <span class="b-urg">⚡ URGENT</span>
+                <span class="b-new">MỚI</span>
+              </div>
+              <h3 class="cv-c-title"><a href="#jd" data-jump-jd>GIÁM ĐỐC TÀI TRỢ THƯƠNG MẠI (SENIOR RM, TRADE FINANCE) - KHỐI DOANH NGHIỆP</a></h3>
+              <p class="cv-c-co">NGÂN HÀNG THƯƠNG MẠI CỔ PHẦN SÀI GÒN TÀI LỘC (SACOMBANK)</p>
+              <div class="cv-c-pills">
+                <span class="p-sal">$ Lương: Trên 30 Triệu VND</span>
+                <span class="p-loc">📍 Hồ Chí Minh</span>
+              </div>
+              <div class="cv-c-meta">
+                <span class="cd">⏱ Còn 17 ngày</span>
+                <span>Hạn nộp: <time datetime="2027-01-17">17-01-2027</time></span>
+                <span>| Cập nhật: <time datetime="2026-12-31">31-12-2026</time></span>
+              </div>
+              <div class="cv-c-foot">
+                <ul class="cv-3tags">
+                  <li><span>KN:</span> 5+ năm</li>
+                  <li><span>Cấp bậc:</span> Giám đốc</li>
+                  <li><span>Hình thức:</span> Toàn thời gian</li>
+                </ul>
+                <div class="cv-c-acts">
+                  <button type="button" class="btn-heart" aria-label="Lưu tin">♡</button>
+                  <a href="#jd" class="btn-apply" data-jump-jd>ỨNG TUYỂN NGAY</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD #3: FE CREDIT (bấm vào nhảy thẳng sang View 2 Job Detail FE CREDIT!) -->
+          <article class="cv-card">
+            <div class="cv-logo-box" style="color:#008542">FE <span style="color:#E11D48">CREDIT</span></div>
+            <div class="cv-c-body">
+              <div class="cv-badges">
+                <span class="b-new">MỚI</span>
+              </div>
+              <h3 class="cv-c-title"><a href="#jd" data-jump-jd>Senior Process Management Specialist</a></h3>
+              <p class="cv-c-co">FE CREDIT</p>
+              <div class="cv-c-pills">
+                <span class="p-sal">$ Thỏa thuận</span>
+                <span class="p-loc">📍 Hồ Chí Minh</span>
+                <span class="p-vns-mini">Thị trường: 22–35 tr/tháng</span>
+              </div>
+              <div class="cv-c-meta">
+                <span class="cd">⏱ Còn 30 ngày</span>
+                <span>Hạn nộp: <time datetime="2027-01-30">30-01-2027</time></span>
+                <span>| Cập nhật: <time datetime="2026-12-30">30-12-2026</time></span>
+              </div>
+              <div class="cv-c-foot">
+                <ul class="cv-3tags">
+                  <li><span>KN:</span> 3–4 năm</li>
+                  <li><span>Cấp bậc:</span> Nhân viên</li>
+                  <li><span>Hình thức:</span> Toàn thời gian</li>
+                </ul>
+                <div class="cv-c-acts">
+                  <button type="button" class="btn-heart" aria-label="Lưu tin">♡</button>
+                  <a href="#jd" class="btn-apply" data-jump-jd>ỨNG TUYỂN NGAY</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ĐIỂM BỔ SUNG #3: 1 THANH MỎNG HỖ TRỢ NGÀNH NGÂN HÀNG (CHÈN SAU TIN #3 — KHÔNG CHE ATF MOBILE) -->
+          <div class="inline-tool-bar opt-mark">
+            <div class="opt-pin">
+              <button type="button" class="opt-tag" aria-expanded="false">+ Bổ sung #3 · Thanh công cụ mỏng (sau tin #3)</button>
+              <div class="opt-pop" hidden>
+                <div class="op-t">1 thanh mảnh 58px kéo traffic sang CVHay &amp; AI Matching đúng ngữ cảnh</div>
+                <span class="op-l m">Dung hoà UX &amp; Marketing</span>
+                <ul>
+                  <li>Không chiếm 1 section to. Chèn gọn sau tin #3 để kéo ứng viên sang <b>Mẫu CV Ngân hàng (CVHay)</b> &amp; <b>AI Matching</b> (trên Mobile dời AI Matching từ trên H1 xuống đúng chỗ này).</li>
+                </ul>
+              </div>
+            </div>
+            <div class="itb-l">
+              Chuẩn bị hồ sơ ứng tuyển ngành Ngân hàng?
+              <span>Tối ưu tỷ lệ qua vòng lọc CV với công cụ miễn phí của CareerViet</span>
+            </div>
+            <div class="itb-r">
+              <a href="#cv" class="itb-btn pri" onclick="return false">Tạo CV Ngân hàng chuẩn ATS ›</a>
+              <a href="#ai" class="itb-btn" onclick="return false">✦ Xem độ khớp CV bằng AI</a>
             </div>
           </div>
-        </article>
-      </div>
 
-      <!-- Phân trang chuẩn <nav> với URL slug trang hiện tại -->
-      <nav class="pag ann-host" aria-label="Phân trang danh sách việc làm">
-        <a class="on" href="#p1" onclick="return false">1</a>
-        <a href="#p2" onclick="return false">2</a>
-        <a href="#p3" onclick="return false">3</a>
-        <a href="#p4" onclick="return false">4</a>
-        <span>…</span>
-        <a href="#p15" onclick="return false">15</a>
-        <a href="#p2" onclick="return false">Trang sau ›</a>
-      </nav>
-    </main>
-
-    <!-- Cột phải <aside> — 100% cùng chủ đề Kế toán TP.HCM (sửa lỗi 9/10 từ khóa trái ngành) -->
-    <aside class="rail ann-host" aria-label="Thông tin thị trường và lọc liên quan">
-      <div class="ann-bar">
-        <button type="button" class="ann-btn mod" aria-expanded="false">Rail &lt;aside&gt; · <span class="tag-p">VS-C15/16</span></button>
-        <div class="ann-pop" hidden>
-          <div class="ap-hd">Cột phụ &lt;aside&gt; — 100% cùng ngữ cảnh, bỏ 4 lớp nổi chồng chéo</div>
-          <span class="ap-k">Visual Semantics (Contextualization)</span>
-          <ul>
-            <li>Bọc bằng <code>&lt;aside&gt;</code>; 100% từ khóa tìm kiếm liên quan thuộc cụm <b>Kế toán / Kiểm toán</b> (sửa lỗi 9/10 trái ngành như <i>Sales, Logistics, Tiếng Trung</i> hiện tại).</li>
-            <li>Mini-chart lương <b>VietnamSalary</b> trực quan hóa khoảng thu nhập ngay trên cột phụ.</li>
-          </ul>
-          <span class="ap-k mkt">UX &amp; Marketing</span>
-          <ul>
-            <li>Bỏ 4 lớp nổi đè nhau ở góc dưới phải (AI Matching + Job Alert + Push + Zalo), gom form Job Alert gọn vào cột phụ sạch sẽ.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="rail-card">
-        <h2>Mức lương Kế toán TP.HCM</h2>
-        <p class="rail-sub">Số liệu thực tế từ VietnamSalary (12/2026 · Gross/tháng)</p>
-        <div class="sal-bars">
-          <div class="sbar-row">
-            <div class="sbar-top"><span>Mới ra trường (&lt;1 năm)</span><b>8 – 11 triệu</b></div>
-            <div class="sbar-track"><div class="sbar-fill" style="width:32%"></div></div>
-          </div>
-          <div class="sbar-row">
-            <div class="sbar-top"><span>Nhân viên (1–3 năm)</span><b>12 – 18 triệu</b></div>
-            <div class="sbar-track"><div class="sbar-fill" style="width:54%"></div></div>
-          </div>
-          <div class="sbar-row">
-            <div class="sbar-top"><span>Chuyên viên / Senior</span><b>18 – 28 triệu</b></div>
-            <div class="sbar-track"><div class="sbar-fill" style="width:76%"></div></div>
-          </div>
-          <div class="sbar-row">
-            <div class="sbar-top"><span>Kế toán trưởng</span><b>30 – 55 triệu</b></div>
-            <div class="sbar-track"><div class="sbar-fill" style="width:96%"></div></div>
-          </div>
-        </div>
-        <a href="#vns" class="btn btn-line btn-sm" style="width:100%" onclick="return false">So sánh lương của bạn ›</a>
-      </div>
-
-      <div class="rail-card">
-        <h2>Tìm kiếm phổ biến cùng ngành</h2>
-        <p class="rail-sub">Chỉ hiển thị nhóm vị trí Kế toán – Kiểm toán tại TP.HCM</p>
-        <div class="rel-chips">
-          <a href="#k1" onclick="return false">Kế toán tổng hợp</a>
-          <a href="#k2" onclick="return false">Kế toán thuế</a>
-          <a href="#k3" onclick="return false">Kế toán công nợ</a>
-          <a href="#k4" onclick="return false">Kế toán trưởng</a>
-          <a href="#k5" onclick="return false">Kiểm toán nội bộ</a>
-          <a href="#k6" onclick="return false">Kế toán kho</a>
-          <a href="#k7" onclick="return false">Kế toán bán hàng</a>
-          <a href="#k8" onclick="return false">Kế toán làm việc từ xa</a>
-        </div>
-      </div>
-
-      <div class="rail-card">
-        <h2>Nhận việc Kế toán TP.HCM</h2>
-        <p class="rail-sub">Cập nhật tin lương cao mới nhất mỗi thứ 2 &amp; thứ 5.</p>
-        <form class="alert-form" onsubmit="return false">
-          <input type="email" placeholder="Nhập email của bạn..." aria-label="Email nhận việc làm">
-          <button type="submit" class="btn btn-blue btn-sm">Tạo thông báo việc làm</button>
-        </form>
-      </div>
-    </aside>
-  </div>
-
-  <!-- TRUST BAR SSR: TOP DOANH NGHIỆP ĐANG TUYỂN (3 CỘT CHUẨN VERBALIZATION) -->
-  <section class="sec-band">
-    <div class="wrap">
-      <div class="sec-box ann-host">
-        <div class="ann-bar">
-          <button type="button" class="ann-btn" aria-expanded="false">Thêm mới SSR · <span class="tag-p">VS-C11/12</span></button>
-          <div class="ann-pop" hidden>
-            <div class="ap-hd">Component SSR Top Doanh nghiệp 3 cột (Thay HTML/CSS gõ tay)</div>
-            <span class="ap-k">Visual Semantics (Trust Bar + Verbalization)</span>
-            <ul>
-              <li>Mỗi logo đi kèm ngành nghề và 2 vị trí đang tuyển thật (đạt chuẩn Verbalization, chi tiết hơn TopCV).</li>
-              <li>Render tự động bằng Component SSR <code>[[block:top_companies_industry]]</code>, không CSS inline rác, cột 3 giữ <b>0 link</b> đúng chuẩn IL v19.</li>
-            </ul>
-            <span class="ap-k mkt">UX &amp; Marketing</span>
-            <ul>
-              <li>Tăng độ tin cậy của trang danh sách &amp; trở thành vị trí showcase Employer Branding rất đẹp cho khách hàng doanh nghiệp.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="sec-hd">
-          <h2>Doanh nghiệp đang tuyển nhiều Kế toán / Kiểm toán tại TP.HCM</h2>
-          <span class="meta-upd">Tự động cập nhật từ tin đang mở · <time datetime="2026-12-31">31/12/2026</time></span>
-        </div>
-        <div class="tbl-wrap">
-          <table class="crv-tbl">
-            <thead>
-              <tr>
-                <th>Doanh nghiệp</th>
-                <th>Lĩnh vực hoạt động</th>
-                <th>Vị trí đang tuyển nhiều</th>
-                <th>Số tin mở</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><div class="co-cell"><span class="co-mini">VNM</span><a href="#co1" onclick="return false">Vinamilk</a></div></td>
-                <td>FMCG · Sản xuất Thực phẩm</td>
-                <td>Kế toán tổng hợp, Kiểm toán nội bộ</td>
-                <td><b>14 tin</b></td>
-              </tr>
-              <tr>
-                <td><div class="co-cell"><span class="co-mini">KPMG</span><a href="#co2" onclick="return false">KPMG Vietnam</a></div></td>
-                <td>Kiểm toán · Tư vấn Thuế</td>
-                <td>Audit Associate, Tax Consultant</td>
-                <td><b>11 tin</b></td>
-              </tr>
-              <tr>
-                <td><div class="co-cell"><span class="co-mini">PNJ</span><a href="#co3" onclick="return false">PNJ Group</a></div></td>
-                <td>Bán lẻ · Trang sức</td>
-                <td>Kế toán thuế, Kế toán công nợ</td>
-                <td><b>9 tin</b></td>
-              </tr>
-              <tr>
-                <td><div class="co-cell"><span class="co-mini">FPT</span><a href="#co4" onclick="return false">FPT Telecom</a></div></td>
-                <td>Viễn thông · Công nghệ</td>
-                <td>Kế toán trưởng chi nhánh, Kế toán doanh thu</td>
-                <td><b>8 tin</b></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="tbl-note">Hiển thị doanh nghiệp có ≥ 5 tin tuyển dụng đang mở tại TP.HCM. Bấm vào tên doanh nghiệp để xem toàn bộ vị trí.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- MICRO CONTEXT: CẨM NANG THỊ TRƯỜNG NHANH (Mở sẵn bảng lương, không fade mờ + FAQ accordion + 3 tab khám phá) -->
-  <section class="sec-band" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-box ann-host">
-        <div class="ann-bar">
-          <button type="button" class="ann-btn mod" aria-expanded="false">SEO Footer gọn · <span class="tag-p">VS-C13/14</span></button>
-          <div class="ann-pop" hidden>
-            <div class="ap-hd">Cẩm nang thị trường gọn — Mở sẵn bảng lương (0 fade mờ) + 3 tab khám phá</div>
-            <span class="ap-k">Visual Semantics &amp; GEO</span>
-            <ul>
-              <li>Bảng HTML dùng đúng <code>&lt;thead&gt;&lt;th&gt;</code>, ghi đủ đơn vị <b>triệu đồng/tháng (Gross)</b> và nguồn <b>VietnamSalary 12/2026</b>.</li>
-              <li><b>Gỡ hiệu ứng fade mờ cắt ngang bảng lương</b>; giữ bài gọn 1.000–1.500 từ đúng lô T12, sửa lỗi <code>"tháng tháng"</code>.</li>
-              <li>Khối 3 tab cuối trang thay thế 6 box chân trang rác (bỏ <i>google, tài xế</i>).</li>
-            </ul>
-            <span class="ap-k mkt">UX &amp; Marketing</span>
-            <ul>
-              <li>Trình bày như một thẻ phân tích thị trường dễ tra cứu, không tạo cảm giác tường chữ SEO dài lê thê.</li>
-            </ul>
-          </div>
+          <!-- CARD #4: BVBank -->
+          <article class="cv-card prem-blue">
+            <span class="prem-rib">★ PREMIUM</span>
+            <div class="cv-logo-box" style="color:#1E40AF">BVBank</div>
+            <div class="cv-c-body">
+              <div class="cv-badges"><span class="b-new">MỚI</span></div>
+              <h3 class="cv-c-title"><a href="#jd" data-jump-jd>Chuyên Viên/Nhân Viên Vận Hành Và Giám Sát Thanh Toán 24/7</a></h3>
+              <p class="cv-c-co">BVBank - Ngân hàng Bản Việt</p>
+              <div class="cv-c-pills">
+                <span class="p-sal">$ 15 – 22 Triệu VND</span>
+                <span class="p-loc">📍 Hồ Chí Minh</span>
+              </div>
+              <div class="cv-c-meta">
+                <span>Hạn nộp: <time datetime="2027-01-25">25-01-2027</time></span>
+                <span>| Cập nhật: <time datetime="2026-12-31">31-12-2026</time></span>
+              </div>
+              <div class="cv-c-foot">
+                <ul class="cv-3tags">
+                  <li><span>KN:</span> 1–3 năm</li>
+                  <li><span>Cấp bậc:</span> Nhân viên</li>
+                  <li><span>Hình thức:</span> Toàn thời gian</li>
+                </ul>
+                <div class="cv-c-acts">
+                  <button type="button" class="btn-heart" aria-label="Lưu tin">♡</button>
+                  <a href="#jd" class="btn-apply" data-jump-jd>ỨNG TUYỂN NGAY</a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
 
-        <div class="sec-hd">
-          <h2>Tổng quan thị trường tuyển dụng Kế toán / Kiểm toán TP.HCM (12/2026)</h2>
-          <span class="meta-upd">Dữ liệu CareerViet &amp; VietnamSalary</span>
-        </div>
-        <p style="margin-bottom:14px">Hiện có <b>716 tin tuyển dụng Kế toán / Kiểm toán tại TP.HCM</b> đang mở, tập trung cao nhất tại Quận 1 (66 tin), Quận 3 (34 tin) và Bình Thạnh (29 tin). Nhóm Kế toán tổng hợp và Kế toán thuế chiếm hơn 58% nhu cầu, ưu tiên ứng viên thành thạo MISA, SAP và kê khai thuế điện tử.</p>
+        <!-- Phân trang <nav> -->
+        <nav class="cv-pag" aria-label="Phân trang">
+          <a href="#p1" class="on" onclick="return false">1</a>
+          <a href="#p2" onclick="return false">2</a>
+          <a href="#p3" onclick="return false">3</a>
+          <a href="#p4" onclick="return false">4</a>
+          <a href="#p5" onclick="return false">5</a>
+          <a href="#p2" onclick="return false">›</a>
+        </nav>
 
-        <div class="seo-foot-grid">
-          <div>
-            <h3 style="font-size:15.5px;margin-bottom:8px;color:var(--navy)">Bảng mức lương Kế toán TP.HCM theo kinh nghiệm</h3>
+        <!-- PHẦN CUỐI TRANG GIỮ NGUYÊN BỐ CỤC SEO FOOTER + CHỈ THÊM BẢNG TOP NGÂN HÀNG SSR & BỎ FADE MỜ BẢNG LƯƠNG -->
+        <div class="jl-bottom-sec">
+          <section class="white-sec opt-mark">
+            <div class="opt-pin">
+              <button type="button" class="opt-tag" aria-expanded="false">+ Bổ sung #4 · Bảng Top Ngân hàng SSR (3 cột)</button>
+              <div class="opt-pop" hidden>
+                <div class="op-t">Component SSR Top Doanh nghiệp 3 cột (đã có trong spec Dynamic Data)</div>
+                <span class="op-l">Visual Semantics (Trust Bar + Verbalization)</span>
+                <ul>
+                  <li>Nhân rộng mẫu Cần Thơ bằng Component SSR sạch CSS inline; cột 3 không gắn link (đúng chuẩn IL v19).</li>
+                </ul>
+                <span class="op-l m">Marketing</span>
+                <ul>
+                  <li>Giúp trang Ngân hàng có ngay bằng chứng thương hiệu uy tín (Sacombank, VPBank, FE CREDIT, Bảo Việt Bank...) mà không mang cảm giác nhồi SEO.</li>
+                </ul>
+              </div>
+            </div>
+            <h2>Top Ngân hàng &amp; Tổ chức tài chính đang tuyển nhiều (12/2026)</h2>
             <div class="tbl-wrap">
-              <table class="crv-tbl">
+              <table class="cv-tbl">
                 <thead>
                   <tr>
-                    <th>Cấp bậc / Kinh nghiệm</th>
-                    <th>Mức lương (triệu/tháng · Gross)</th>
-                    <th>Ghi chú nguồn</th>
+                    <th>Ngân hàng / Tổ chức</th>
+                    <th>Nhóm vị trí đang tuyển nhiều</th>
+                    <th>Số tin mở</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>Thực tập / Mới tốt nghiệp</td><td><b>8 – 11 triệu</b></td><td>VietnamSalary 12/2026</td></tr>
-                  <tr><td>Nhân viên (1 – 3 năm)</td><td><b>12 – 18 triệu</b></td><td>VietnamSalary 12/2026</td></tr>
-                  <tr><td>Senior / Kế toán tổng hợp</td><td><b>18 – 28 triệu</b></td><td>VietnamSalary 12/2026</td></tr>
-                  <tr><td>Kế toán trưởng / Manager</td><td><b>30 – 55 triệu</b></td><td>VietnamSalary 12/2026</td></tr>
+                  <tr><td><a href="#sb" onclick="return false">Sacombank</a></td><td>Quan hệ khách hàng SME, Tài trợ thương mại</td><td><b>86 tin</b></td></tr>
+                  <tr><td><a href="#vp" onclick="return false">VPBank</a></td><td>Tư vấn tài chính cá nhân, Thẩm định tín dụng</td><td><b>74 tin</b></td></tr>
+                  <tr><td><a href="#fe" onclick="return false">FE CREDIT</a></td><td>Quản trị quy trình, Kiểm soát thu hồi nợ</td><td><b>52 tin</b></td></tr>
+                  <tr><td><a href="#bv" onclick="return false">BVBank – Ngân hàng Bản Việt</a></td><td>Vận hành thanh toán 24/7, Giao dịch viên</td><td><b>39 tin</b></td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="tbl-note">Lưu ý: Thu nhập thực tế có thể cao hơn 10–20% tại khối FDI hoặc doanh nghiệp yêu cầu chứng chỉ ACCA / CPA.</p>
-          </div>
+            <p class="tbl-cap">Tự động cập nhật hằng ngày từ các tin đang mở tuyển trên CareerViet.</p>
+          </section>
 
-          <div>
-            <h3 style="font-size:15.5px;margin-bottom:8px;color:var(--navy)">Câu hỏi ứng viên hay gặp</h3>
-            <div class="faq-list">
-              <details open>
-                <summary>Kế toán mới ra trường tại TP.HCM có dễ xin việc không?</summary>
-                <div class="faq-a">Có — hiện có 112 tin không yêu cầu kinh nghiệm tại TP.HCM, chủ yếu ở vị trí Kế toán kho, Kế toán bán hàng và Trợ lý kiểm toán với mức khởi điểm 8–11 triệu/tháng.</div>
-              </details>
-              <details>
-                <summary>Tin tuyển dụng ghi "Thỏa thuận" nên đề xuất lương thế nào?</summary>
-                <div class="faq-a">Ứng viên nên tra dải lương trung vị theo đúng số năm kinh nghiệm trên VietnamSalary và cộng thêm 10–15% nếu có kinh nghiệm quyết toán thuế hoặc sử dụng ERP/SAP.</div>
-              </details>
-              <details>
-                <summary>Những chứng chỉ nào giúp tăng lương nhanh nhất ngành Kế toán?</summary>
-                <div class="faq-a">Chứng chỉ Kế toán trưởng (Bộ Tài chính), ACCA, CPA Việt Nam và kỹ năng Power BI / SAP là 4 nhóm kỹ năng có biên độ lương cao nhất trên CareerViet.</div>
-              </details>
+          <section class="white-sec opt-mark tweak">
+            <div class="opt-pin">
+              <button type="button" class="opt-tag tweak" aria-expanded="false">✎ Tinh chỉnh #5 · Mở bảng lương (bỏ fade mờ)</button>
+              <div class="opt-pop" hidden>
+                <div class="op-t">Giữ nguyên khối SEO Footer hiện có — chỉ bỏ fade mờ &amp; bổ sung nguồn/đơn vị</div>
+                <span class="op-l">Visual Semantics &amp; GEO</span>
+                <ul>
+                  <li>Dùng đúng <code>&lt;thead&gt;&lt;th&gt;</code>, ghi rõ <b>triệu/tháng (Gross) · Nguồn VietnamSalary 12/2026</b>.</li>
+                  <li>Không cắt mờ bảng lương sau nút <i>Xem thêm</i>; giữ bài gọn 1.000–1.500 từ đúng lô T12.</li>
+                </ul>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <!-- Khám phá thêm 3 tab gọn -->
-        <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)">
-          <h3 style="font-size:15.5px;margin-bottom:10px;color:var(--navy)">Khám phá thêm việc làm liên quan</h3>
-          <div class="exp-tabs" data-tabs="jl-exp">
-            <button type="button" class="exp-tab on" data-pane="jl-t1">Theo vị trí Kế toán</button>
-            <button type="button" class="exp-tab" data-pane="jl-t2">Theo quận / khu vực TP.HCM</button>
-            <button type="button" class="exp-tab" data-pane="jl-t3">Theo hình thức làm việc</button>
-          </div>
-          <div class="exp-pane on" id="jl-t1">
-            <a href="#x1" onclick="return false">Kế toán tổng hợp TP.HCM</a>
-            <a href="#x2" onclick="return false">Kế toán thuế TP.HCM</a>
-            <a href="#x3" onclick="return false">Kế toán trưởng TP.HCM</a>
-            <a href="#x4" onclick="return false">Kiểm toán nội bộ TP.HCM</a>
-            <a href="#x5" onclick="return false">Kế toán thanh toán</a>
-            <a href="#x6" onclick="return false">Kế toán giá thành sản xuất</a>
-          </div>
-          <div class="exp-pane" id="jl-t2">
-            <a href="#q1" onclick="return false">Việc làm Kế toán Quận 1 (66)</a>
-            <a href="#q3" onclick="return false">Việc làm Kế toán Quận 3 (34)</a>
-            <a href="#bt" onclick="return false">Việc làm Kế toán Bình Thạnh (29)</a>
-            <a href="#tb" onclick="return false">Việc làm Kế toán Tân Bình (24)</a>
-            <a href="#td" onclick="return false">Việc làm Kế toán TP. Thủ Đức (22)</a>
-            <a href="#q7" onclick="return false">Việc làm Kế toán Quận 7 (19)</a>
-          </div>
-          <div class="exp-pane" id="jl-t3">
-            <a href="#w1" onclick="return false">Việc làm Kế toán Remote / Làm tại nhà</a>
-            <a href="#w2" onclick="return false">Việc làm Kế toán Hybrid</a>
-            <a href="#w3" onclick="return false">Việc làm Kế toán Part-time</a>
-            <a href="#w4" onclick="return false">Thực tập sinh Kế toán – Kiểm toán</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- =====================================================================
-     VIEW 2 · JOB DETAIL (/vi/tim-viec-lam/ke-toan-tong-hop-vinamilk.html)
-     ===================================================================== -->
-<div class="view" id="view-jd">
-
-  <!-- HERO COMPACT TÍCH HỢP (H1 + Lương nổi bật + Neo VietnamSalary + Meta có link S1 + CTA + Urgency) -->
-  <section class="jd-hero">
-    <div class="wrap">
-      <div class="jd-hero-card ann-host">
-        <div class="ann-bar">
-          <button type="button" class="ann-btn" aria-expanded="false">ATF 7 khối · <span class="tag-p">A1/A2 · B1/B2 · C1–C3</span></button>
-          <div class="ann-pop" hidden>
-            <div class="ap-hd">Màn đầu Job Detail — Đủ 7 khối quyết định Apply &amp; Tôn trọng 3 ràng buộc CRV</div>
-            <span class="ap-k">Visual Semantics &amp; Ràng buộc chốt 19/08</span>
-            <ul>
-              <li><b>Không bật thanh Breadcrumb UI</b> (ràng buộc CRV) → thay bằng dòng ngữ cảnh <code>S3</code> + gắn link thẳng vào <b>Địa điểm · Cấp bậc · Hình thức · Ngành</b> (<code>S1</code>).</li>
-              <li><b>2 State lương tách bạch</b> (bấm nút <i>State lương JD</i> trên thanh đen để thử): khi <i>Thỏa thuận</i>, tuyệt đối <b>không đẩy vào schema <code>baseSalary</code></b> và không ghi chữ "Lương Thỏa thuận" lên H1; thay vào đó gắn dải tham khảo VietnamSalary ngay bên cạnh.</li>
-              <li>Bỏ Hero banner marketing rời kiểu <i>"Connecting Talent..."</i> (từng đẩy CTA tụt khỏi ATF ở 6/10 bản redesign).</li>
-            </ul>
-            <span class="ap-k mkt">UX &amp; Marketing</span>
-            <ul>
-              <li>Đếm ngược <code>Còn 6 ngày</code> + <code>Tuyển 02 vị trí</code> + <code>248 lượt xem</code> + <code>4.3★</code> bù đòn bẩy Apply khi ~90% tin không công khai lương.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Dòng ngữ cảnh tự nhiên S3 (thay thế breadcrumb UI nhẹ nhàng) -->
-        <div class="jd-top-ctx">
-          <span>Vị trí thuộc nhóm</span>
-          <a href="#jl" data-jump-jl>Việc làm Kế toán / Kiểm toán</a>
-          <span>tại</span>
-          <a href="#jl" data-jump-jl>TP. Hồ Chí Minh</a>
-          <span>· Mã tin: CV-35C4A9</span>
-        </div>
-
-        <div class="jd-h1-row">
-          <div>
-            <h1 class="jd-h1" id="jdH1">Chuyên viên Kế toán Tổng hợp (SAP / Báo cáo tài chính)</h1>
-            <div class="jd-co-line">
-              <a href="#co-section">Công ty Cổ phần Sữa Việt Nam (Vinamilk)</a>
-              <span class="badge-ok">✓ NTD Đã xác thực</span>
-              <span class="jd-rating">★ 4.3 · 128 đánh giá</span>
-              <span style="color:var(--muted);font-weight:500">4.820 người theo dõi</span>
+            <h2>Mức lương tham khảo ngành Ngân hàng tháng 12/2026</h2>
+            <p style="margin-bottom:10px">Hiện có <b>2.316 việc làm ngành Ngân hàng</b> trên CareerViet, tập trung mạnh ở khối Khách hàng Doanh nghiệp (SME), Tín dụng và Vận hành số.</p>
+            <div class="tbl-wrap">
+              <table class="cv-tbl">
+                <thead>
+                  <tr>
+                    <th>Cấp bậc / Nhóm vị trí</th>
+                    <th>Mức lương (triệu/tháng · Gross)</th>
+                    <th>Nguồn tham khảo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Giao dịch viên / CV Quan hệ KH mới</td><td><b>10 – 16 triệu</b></td><td>VietnamSalary 12/2026</td></tr>
+                  <tr><td>Chuyên viên Tín dụng / Vận hành (2–4 năm)</td><td><b>16 – 28 triệu</b></td><td>VietnamSalary 12/2026</td></tr>
+                  <tr><td>Trưởng phòng / Senior RM / ALM</td><td><b>30 – 60 triệu</b></td><td>VietnamSalary 12/2026</td></tr>
+                </tbody>
+              </table>
             </div>
-          </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- RIGHT RAIL GIỮ NGUYÊN BỐ CỤC LIVE (AI Matching + Tìm kiếm nhiều nhất + Banner VietnamSalary + Job Alert gọn) -->
+      <aside class="cv-rail" aria-label="Công cụ và tìm kiếm liên quan">
+        <div class="ai-card">
+          <div class="ai-logo">ai<span>matching</span></div>
+          <div class="ai-sub">careerviet [AI]</div>
+          <div class="ai-radar">80%</div>
+          <button type="button" class="ai-cta">CLICK NGAY XEM ĐỘ TƯƠNG THÍCH VỚI AI</button>
         </div>
 
-        <!-- KHỐI LƯƠNG NỔI BẬT ≥24px + NEO VIETNAMSALARY NGAY CẠNH -->
-        <div class="jd-sal-box neg-mode" id="jdSalBox">
-          <div class="jd-sal-val" id="jdSalVal">Thỏa thuận</div>
-          <div class="jd-sal-vns" id="jdSalVns">
-            <span>Tham khảo thị trường (VietnamSalary): <b>16 – 24 triệu/tháng</b></span>
-            <a href="#vns" onclick="return false">Xem chi tiết lương vị trí này ›</a>
-          </div>
-        </div>
-
-        <!-- META STRIP 4 Ô CÓ LINK (S1 — phục hồi điều hướng hub ngay trên ATF) -->
-        <div class="jd-meta-strip">
-          <div class="jm-item">
-            <span class="jm-k">Địa điểm làm việc</span>
-            <span class="jm-v"><a href="#jl" data-jump-jl>Quận 7, TP.HCM</a></span>
-          </div>
-          <div class="jm-item">
-            <span class="jm-k">Kinh nghiệm</span>
-            <span class="jm-v">2 – 4 năm</span>
-          </div>
-          <div class="jm-item">
-            <span class="jm-k">Cấp bậc</span>
-            <span class="jm-v"><a href="#jl" data-jump-jl>Nhân viên / Chuyên viên</a></span>
-          </div>
-          <div class="jm-item">
-            <span class="jm-k">Hình thức</span>
-            <span class="jm-v"><a href="#jl" data-jump-jl>Toàn thời gian (T2–T6)</a></span>
-          </div>
-        </div>
-
-        <!-- CTA + URGENCY + SOCIAL PROOF -->
-        <div class="jd-cta-row">
-          <button type="button" class="btn btn-cta jd-cta-main">Ứng tuyển ngay</button>
-          <button type="button" class="btn btn-line">♡ Lưu tin</button>
-          <div class="jd-proof-row">
-            <span class="badge-hot">⏱ Còn 6 ngày để ứng tuyển</span>
-            <span>Tuyển <b>02 vị trí</b></span>
-            <span>· <b>248</b> lượt xem</span>
-            <span class="badge-ok">Ứng tuyển trực tiếp</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STICKY ANCHOR NAV TRONG TRANG (B6) -->
-  <nav class="jd-subnav" aria-label="Điều hướng nhanh nội dung tin">
-    <div class="wrap jd-subnav-in">
-      <a href="#jd-info" class="on">Thông tin &amp; Phúc lợi</a>
-      <a href="#jd-desc">Mô tả công việc</a>
-      <a href="#jd-req">Yêu cầu &amp; Kỹ năng</a>
-      <a href="#jd-company">Về doanh nghiệp</a>
-      <a href="#jd-explore">Việc làm liên quan</a>
-      <button type="button" class="btn btn-cta sn-apply">Ứng tuyển ngay</button>
-    </div>
-  </nav>
-
-  <!-- MAIN 2-COLUMN (Cuộn dọc liên tục 0 tab ẩn + Rail phải giữ Việc tương tự above-fold) -->
-  <div class="wrap page-grid">
-    <main>
-
-      <!-- 1. THÔNG TIN CHUNG 8 SLOT (ENTITY CARD SKELETON) + PHÚC LỢI -->
-      <section class="jd-sec ann-host" id="jd-info">
-        <div class="ann-bar">
-          <button type="button" class="ann-btn mod" aria-expanded="false">8 Slot chuẩn · <span class="tag-p">A4 / A6</span></button>
-          <div class="ann-pop" hidden>
-            <div class="ap-hd">Bảng thuộc tính cố định 8 slot + Hiển thị workHours (Giờ làm)</div>
-            <span class="ap-k">Visual Semantics &amp; Google Jobs</span>
-            <ul>
-              <li>Đủ 8 slot lặp đều trên mọi JD để máy học mẫu: <i>Ngày đăng · Hạn nộp · Ngành (phân cấp Cha › Con có link) · Cấp bậc · Kinh nghiệm · Số lượng tuyển · Hình thức · Thời gian làm việc (<code>workHours</code>)</i>.</li>
-              <li>Khớp 100% giữa JSON-LD và nội dung hiển thị (không bỏ quên <code>workHours</code> hay ẩn trong tab).</li>
-            </ul>
-            <span class="ap-k mkt">UX &amp; Marketing</span>
-            <ul>
-              <li>Bỏ lặp thông tin giữa strip meta và "Thông tin khác"; trình bày phúc lợi thành lưới 6 ô dễ quét.</li>
-            </ul>
-          </div>
-        </div>
-
-        <h2>Thông tin tuyển dụng</h2>
-        <div class="attr-grid">
-          <div class="attr-cell"><span>Ngày đăng</span><strong><time datetime="2026-12-26">26/12/2026</time></strong></div>
-          <div class="attr-cell"><span>Hạn ứng tuyển</span><strong><time datetime="2027-01-06">06/01/2027</time> (Còn 6 ngày)</strong></div>
-          <div class="attr-cell"><span>Ngành nghề</span><strong><a href="#jl" data-jump-jl>Kế toán / Kiểm toán</a> › <a href="#jl" data-jump-jl>Kế toán tổng hợp</a></strong></div>
-          <div class="attr-cell"><span>Số lượng tuyển</span><strong>02 vị trí</strong></div>
-          <div class="attr-cell"><span>Cấp bậc</span><strong>Nhân viên / Chuyên viên</strong></div>
-          <div class="attr-cell"><span>Kinh nghiệm</span><strong>2 – 4 năm</strong></div>
-          <div class="attr-cell"><span>Loại hình</span><strong>Nhân viên chính thức</strong></div>
-          <div class="attr-cell"><span>Thời gian làm việc</span><strong>T2 – T6 (08:30 – 17:30)</strong></div>
-        </div>
-
-        <h2 style="margin-top:20px">Phúc lợi dành cho bạn</h2>
-        <div class="ben-grid">
-          <div class="ben-item"><b>Thưởng 14–16 tháng lương</b><span>Thưởng KPI quý &amp; thưởng lễ theo doanh số</span></div>
-          <div class="ben-item"><b>Bảo hiểm sức khỏe PVI</b><span>Gói cao cấp cho nhân viên &amp; người thân</span></div>
-          <div class="ben-item"><b>Lộ trình đào tạo ACCA</b><span>Tài trợ 70% học phí chứng chỉ chuyên môn</span></div>
-          <div class="ben-item"><b>Khám sức khỏe định kỳ</b><span>Gói khám tổng quát hằng năm tại BV quốc tế</span></div>
-          <div class="ben-item"><b>Xe đưa đón &amp; Phụ cấp cơm</b><span>Phụ cấp ăn trưa 1,2 triệu/tháng + gửi xe</span></div>
-          <div class="ben-item"><b>15 ngày phép năm</b><span>Nghỉ T7–CN, linh hoạt làm việc kết hợp</span></div>
-        </div>
-      </section>
-
-      <!-- 2. MÔ TẢ CÔNG VIỆC (Chia 3 nhóm có heading phụ kiểu T4 — 0 trùng heading) -->
-      <section class="jd-sec" id="jd-desc">
-        <h2>Mô tả công việc</h2>
-        <h3>1. Hạch toán kế toán &amp; Kiểm soát sổ sách</h3>
-        <ul>
-          <li>Kiểm tra chứng từ đầu vào – đầu ra, hạch toán phát sinh hằng ngày trên hệ thống SAP ERP.</li>
-          <li>Đối chiếu công nợ phải thu, phải trả và tồn kho định kỳ cuối tháng với các nhà máy/chi nhánh.</li>
-        </ul>
-        <h3>2. Báo cáo Thuế &amp; Báo cáo Tài chính</h3>
-        <ul>
-          <li>Lập tờ khai thuế GTGT, TNCN, TNDN định kỳ và chuẩn bị hồ sơ quyết toán theo đúng luật hiện hành.</li>
-          <li>Tham gia lập Báo cáo Tài chính tháng, quý, năm theo chuẩn VAS và hỗ trợ chuyển đổi IFRS.</li>
-        </ul>
-        <h3>3. Phối hợp Kiểm toán &amp; Cải tiến quy trình</h3>
-        <ul>
-          <li>Làm việc trực tiếp với kiểm toán độc lập (Big4) và cơ quan thuế trong các đợt kiểm tra định kỳ.</li>
-          <li>Đề xuất chuẩn hóa quy trình đối soát tự động bằng Excel Power Query / Power BI.</li>
-        </ul>
-      </section>
-
-      <!-- 3. YÊU CẦU CÔNG VIỆC + KHỐI "CHUẨN BỊ HỒ SƠ" + KỸ NĂNG PHÂN TẦNG (A7) + THÔNG TIN PHỤ (R1-R3) -->
-      <section class="jd-sec ann-host" id="jd-req">
-        <div class="ann-bar">
-          <button type="button" class="ann-btn" aria-expanded="false">Thêm mới · <span class="tag-p">Chuẩn bị CV + Skill 2 tầng</span></button>
-          <div class="ann-pop" hidden>
-            <div class="ap-hd">Khối "Chuẩn bị hồ sơ" đúng ngữ cảnh + Chip kỹ năng phân tầng 2 tầng</div>
-            <span class="ap-k">Visual Semantics (A7 · S2 · Rào chắn R1–R3)</span>
-            <ul>
-              <li>Tách riêng <i>Yêu cầu</i> khỏi <i>Quyền lợi</i> (không gộp như T4); chia chip thành <b>Kỹ năng bắt buộc</b> và <b>Kỹ năng ưu tiên + Hub đa chiều</b>.</li>
-              <li>Rào chắn Giới tính/Độ tuổi (<code>R1–R3</code>): đặt ở dòng prominence thấp cuối khối, <b>ẩn hoàn toàn khi NTD không yêu cầu</b> và <b>không đẩy vào JSON-LD <code>description</code></b>.</li>
-            </ul>
-            <span class="ap-k mkt">UX &amp; Marketing</span>
-            <ul>
-              <li>Đặt 2 nút <b>AI Matching</b> &amp; <b>Mẫu CV Kế toán chuẩn ATS (CVHay)</b> đúng lúc ứng viên vừa đọc xong Yêu cầu công việc → tỷ lệ chuyển đổi sang hệ sinh thái công cụ cao nhất.</li>
-            </ul>
-          </div>
-        </div>
-
-        <h2>Yêu cầu ứng viên</h2>
-        <ul>
-          <li>Tốt nghiệp Đại học chuyên ngành Kế toán, Kiểm toán hoặc Tài chính Doanh nghiệp.</li>
-          <li>Tối thiểu <b>02 năm kinh nghiệm</b> ở vị trí Kế toán tổng hợp tại doanh nghiệp quy mô từ 200 nhân sự trở lên.</li>
-          <li>Sử dụng thành thạo phần mềm SAP hoặc MISA, Excel nâng cao (PivotTable, Power Query).</li>
-          <li>Nắm chắc quy định thuế GTGT, TNDN, hóa đơn điện tử; ưu tiên ứng viên đang theo học ACCA / CPA.</li>
-        </ul>
-
-        <!-- KHỐI MARKETING NGỮ CẢNH: CHUẨN BỊ HỒ SƠ CHO VỊ TRÍ NÀY -->
-        <div class="prep-box">
-          <div class="prep-txt">
-            <b>Chưa chắc CV đã khớp yêu cầu vị trí Kế toán Tổng hợp?</b>
-            <span>Kiểm tra tỷ lệ khớp ngay bằng AI hoặc tạo nhanh bản CV Kế toán chuẩn ATS.</span>
-          </div>
-          <div class="prep-btns">
-            <button type="button" class="btn btn-blue btn-sm">✦ So độ khớp CV bằng AI</button>
-            <a href="#cvhay-kt" class="btn btn-line btn-sm" onclick="return false">Dùng mẫu CV Kế toán ›</a>
-          </div>
-        </div>
-
-        <!-- CHIP KỸ NĂNG PHÂN TẦNG 2 TẦNG (A7) + ĐA CHIỀU (S2) -->
-        <div class="skill-tier">
-          <span class="skill-tier-lbl">Kỹ năng bắt buộc</span>
-          <div class="skill-chips">
-            <a href="#s1" onclick="return false">Kế toán tổng hợp</a>
-            <a href="#s2" onclick="return false">SAP ERP / MISA</a>
-            <a href="#s3" onclick="return false">Báo cáo tài chính VAS</a>
-            <a href="#s4" onclick="return false">Kê khai thuế GTGT / TNDN</a>
-          </div>
-        </div>
-        <div class="skill-tier">
-          <span class="skill-tier-lbl">Kỹ năng ưu tiên &amp; Tìm việc cùng trục</span>
-          <div class="skill-chips opt">
-            <a href="#s5" onclick="return false">IFRS</a>
-            <a href="#s6" onclick="return false">ACCA / CPA</a>
-            <a href="#s7" onclick="return false">Power BI</a>
-            <a href="#s8" onclick="return false">Việc làm Kế toán Quận 7</a>
-            <a href="#s9" onclick="return false">Việc làm Kế toán TP.HCM</a>
-          </div>
-        </div>
-
-        <!-- Rào chắn R1-R3: chỉ hiển thị thông tin bổ sung thật, prominence thấp, ẩn khi rỗng -->
-        <div class="extra-low">
-          <span><b>Bằng cấp:</b> Đại học trở lên</span>
-          <span><b>Địa chỉ làm việc:</b> Số 10 Tân Trào, P. Tân Phú, Quận 7, TP.HCM</span>
-          <span><i>(Giới tính / Độ tuổi tự động ẩn khi NTD để "Không yêu cầu")</i></span>
-        </div>
-
-        <!-- CTA LẶP CUỐI JD (C6) + THANH AN TOÀN TUYỂN DỤNG GỌN (C4) -->
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
-          <button type="button" class="btn btn-cta" style="min-width:190px">Ứng tuyển vị trí này</button>
-          <button type="button" class="btn btn-line">♡ Lưu tin</button>
-          <span style="align-self:center;font-size:13.5px;color:var(--muted);margin-left:auto">Hạn nộp: <b>06/01/2027</b> (Còn 6 ngày)</span>
-        </div>
-
-        <div class="safe-strip ann-host">
-          <div class="ann-bar" style="top:8px;right:10px">
-            <button type="button" class="ann-btn" aria-expanded="false">Thêm mới · <span class="tag-p">Trust C4</span></button>
-            <div class="ann-pop" hidden>
-              <div class="ap-hd">Thanh "An toàn tuyển dụng" 2 dòng — 11/11 bản cũ đang thiếu</div>
-              <span class="ap-k">Visual Semantics (E-E-A-T / Trust Stacking)</span>
+        <!-- ĐIỂM TINH CHỈNH #6: GIỮ NGUYÊN BOX "TÌM KIẾM NHIỀU NHẤT" NHƯNG LỌC 100% NGÀNH NGÂN HÀNG! -->
+        <div class="rail-box opt-mark tweak">
+          <div class="opt-pin">
+            <button type="button" class="opt-tag tweak" aria-expanded="false">✎ Tinh chỉnh #6 · Lọc 100% cùng ngành</button>
+            <div class="opt-pop" hidden>
+              <div class="op-t">Giữ nguyên widget cột phải — sửa lỗi 10/10 từ khóa trái ngành</div>
+              <span class="op-l o">Đo trực tiếp 31/12 trên ngan-hang-c19-vi.html</span>
               <ul>
-                <li>Tháo rào cản tâm lý lớn nhất trước khi bấm Apply tại thị trường VN (<i>"tin này có lừa đảo không?"</i>).</li>
-                <li>Gọn 2 dòng + <code>&lt;details&gt;</code> mở xem 6 dấu hiệu khi cần — sạch mắt hơn hẳn hộp chữ dài của đối thủ.</li>
+                <li>Box hiện tại đang hiển thị: <i>Logistics, Tiếng Trung, Marketing, Purchasing, Salesman</i> (trái hoàn toàn ngành Ngân hàng).</li>
+              </ul>
+              <span class="op-l">Tối ưu trên đúng box sẵn có</span>
+              <ul>
+                <li>Lọc động theo đúng category <code>c19</code> (Ngân hàng) → vừa tăng CTR người tìm việc, vừa đúng trụ <b>Contextualization</b>.</li>
               </ul>
             </div>
           </div>
-          <div class="safe-top">
-            <div class="safe-msg">🛡️ <b>An toàn ứng tuyển:</b> CareerViet kiểm duyệt hồ sơ doanh nghiệp. Tuyệt đối không đóng phí ứng tuyển hay chuyển tiền làm nhiệm vụ online.</div>
-            <div class="safe-acts">
-              <a href="#report" class="safe-report" onclick="return false">⚑ Báo cáo tin này</a>
+          <h2>Việc làm Ngân hàng được tìm nhiều</h2>
+          <div class="kw-chips">
+            <a href="#k1" onclick="return false">Quan hệ khách hàng</a>
+            <a href="#k2" onclick="return false">Giao dịch viên</a>
+            <a href="#k3" onclick="return false">Thẩm định tín dụng</a>
+            <a href="#k4" onclick="return false">Tài trợ thương mại</a>
+            <a href="#k5" onclick="return false">Quản lý rủi ro</a>
+            <a href="#k6" onclick="return false">Kiểm soát nội bộ</a>
+            <a href="#k7" onclick="return false">Vận hành ngân hàng</a>
+            <a href="#k8" onclick="return false">Chuyên viên ALM</a>
+          </div>
+        </div>
+
+        <!-- Giữ nguyên slot Banner VietnamSalary của cột phải live -->
+        <div class="vns-banner">
+          <b>Vật giá leo thang, lương Ngân hàng bạn đã hợp lý?</b>
+          <p>Tra cứu miễn phí dải lương ngành Ngân hàng theo kinh nghiệm &amp; khu vực trên VietnamSalary.</p>
+          <a href="#vns" onclick="return false">Tra lương ngay ›</a>
+        </div>
+
+        <!-- Gom thanh "Gửi tôi việc làm tương tự" vào cột phải, bỏ 4 lớp nổi chồng nhau & popup Push tiếng Anh -->
+        <div class="alert-rail opt-mark tweak">
+          <div class="opt-pin">
+            <button type="button" class="opt-tag tweak" aria-expanded="false">✎ Tinh chỉnh #7 · Dọn 4 lớp nổi đè nhau</button>
+            <div class="opt-pop" hidden>
+              <div class="op-t">Gom thanh Job Alert vào cột phải — bỏ chồng 4 lớp nổi góc phải</div>
+              <span class="op-l o">Hiện trạng (ảnh chụp 31/12)</span>
+              <ul>
+                <li>Góc dưới phải chồng đè 3–4 lớp: thanh đen <i>Gửi việc tương tự</i> + popup Web Push tiếng Anh sai chính tả (<code>lastest</code>) + icon Zalo đè nút <i>Allow</i>.</li>
+              </ul>
+              <span class="op-l m">Tối ưu UX</span>
+              <ul>
+                <li>Đặt form nhận tin gọn ngay trong cột phải, tắt popup Web Push tiếng Anh → giao diện sạch hẳn mà vẫn giữ tỷ lệ thu email.</li>
+              </ul>
             </div>
           </div>
-          <details class="safe-det">
-            <summary>Xem nhanh 6 dấu hiệu lừa đảo tuyển dụng cần tránh ▾</summary>
-            <ul>
-              <li>Yêu cầu chuyển tiền cọc đồng phục, phí làm hồ sơ hoặc phí mở tài khoản.</li>
-              <li>Giả danh thương hiệu lớn nhưng liên hệ bằng email cá nhân và mời làm nhiệm vụ tăng tương tác.</li>
-              <li>Yêu cầu cung cấp mã OTP ngân hàng, ảnh căn cước kèm thông tin tài khoản tài chính.</li>
-              <li>Mời phỏng vấn ở địa chỉ không trùng trụ sở công ty hoặc hứa hẹn lương bất thường không cần kinh nghiệm.</li>
-            </ul>
-          </details>
+          <b>✉ Gửi tôi việc làm Ngân hàng tương tự</b>
+          <p>Nhận tin tuyển dụng Ngân hàng mới nhất mỗi tuần.</p>
+          <form class="alert-rail-row" onsubmit="return false">
+            <input type="email" placeholder="Nhập email..." aria-label="Email">
+            <button type="submit">Đăng ký ngay</button>
+          </form>
         </div>
-      </section>
-
-      <!-- 4. VỀ DOANH NGHIỆP MỞ THẲNG TRONG LUỒNG + VIDEO/ẢNH VĂN HÓA (Bỏ Tab ẩn T8!) -->
-      <section class="jd-sec ann-host" id="jd-company">
-        <div class="ann-bar">
-          <button type="button" class="ann-btn mod" aria-expanded="false">Bỏ Tab ẩn · <span class="tag-p">D1 / D6</span></button>
-          <div class="ann-pop" hidden>
-            <div class="ap-hd">Mở thẳng thẻ Doanh nghiệp trong luồng + Đẩy Video/Ảnh văn hóa</div>
-            <span class="ap-k">Visual Semantics</span>
-            <ul>
-              <li>Bỏ hẳn <b>Tab "Chi tiết / Tổng quan công ty"</b> (giúp Google và user đọc mạch dọc tự nhiên, không giấu nội dung).</li>
-              <li>4 ô chỉ số công ty kèm Rating <code>4.3★</code> (học điểm mạnh của T10) + Video/Ảnh môi trường thật (lợi thế Marketing riêng của CRV).</li>
-            </ul>
-          </div>
-        </div>
-
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
-          <h2>Về Công ty Cổ phần Sữa Việt Nam (Vinamilk)</h2>
-          <a href="#co-jobs" style="font:700 13.5px/1 var(--head);color:var(--blue)" onclick="return false">Xem tất cả 14 việc đang tuyển ›</a>
-        </div>
-        <div class="co-stats">
-          <div class="co-stat"><b>10.000+</b><span>Quy mô nhân sự</span></div>
-          <div class="co-stat"><b>4.3 ★</b><span>128 đánh giá NV</span></div>
-          <div class="co-stat"><b>14 tin</b><span>Đang mở tuyển</span></div>
-          <div class="co-stat"><b>FMCG</b><span>Lĩnh vực chính</span></div>
-        </div>
-        <div class="media-row">
-          <div class="media-slot vid">
-            <span class="play-ico">▶</span>
-            <span>Video văn hóa khối Tài chính – Kế toán (01:45)</span>
-          </div>
-          <div class="media-slot p1"><span>Không gian văn phòng Quận 7</span></div>
-          <div class="media-slot p2"><span>Chương trình đào tạo nội bộ ACCA</span></div>
-        </div>
-        <p style="font-size:14.5px;color:var(--text)">Vinamilk vận hành hệ thống ERP SAP toàn diện trên 13 nhà máy và mạng lưới phân phối toàn quốc, mang đến môi trường chuẩn mực quốc tế cho đội ngũ Kế toán – Kiểm toán phát triển sự nghiệp dài hạn.</p>
-      </section>
-
-      <!-- 5. KHÁM PHÁ THÊM VIỆC LÀM 3 TAB GỌN TRONG LUỒNG (Kiểu T3 thay 166 link footer) -->
-      <section class="jd-sec ann-host" id="jd-explore">
-        <div class="ann-bar">
-          <button type="button" class="ann-btn" aria-expanded="false">Thay 166 link footer · <span class="tag-p">B1 / B7</span></button>
-          <div class="ann-pop" hidden>
-            <div class="ap-hd">Khối "Khám phá thêm" 3 tab gọn trong luồng — Bỏ link farm footer</div>
-            <span class="ap-k">Visual Semantics (Reasonable Surfer + Tái phân bổ link)</span>
-            <ul>
-              <li>Học điểm sáng nhất của mẫu <b>T3</b>: đưa link điều hướng vào luồng nội dung thay vì dồn 166 link boilerplate ở chân trang.</li>
-              <li>Tích hợp tab <b>Khu vực (có gợi ý địa giới mới sau sáp nhập)</b> bắt kịp TopCV (<code>B8</code>).</li>
-            </ul>
-          </div>
-        </div>
-
-        <h2>Khám phá thêm việc làm liên quan</h2>
-        <div class="exp-tabs" data-tabs="jd-exp">
-          <button type="button" class="exp-tab on" data-pane="jd-t1">Theo Ngành nghề</button>
-          <button type="button" class="exp-tab" data-pane="jd-t2">Theo Kỹ năng</button>
-          <button type="button" class="exp-tab" data-pane="jd-t3">Theo Khu vực (Địa giới mới)</button>
-        </div>
-        <div class="exp-pane on" id="jd-t1">
-          <a href="#jl" data-jump-jl>Việc làm Kế toán / Kiểm toán TP.HCM</a>
-          <a href="#jl" data-jump-jl>Việc làm Tài chính / Đầu tư</a>
-          <a href="#jl" data-jump-jl>Việc làm Kế toán tổng hợp</a>
-          <a href="#jl" data-jump-jl>Việc làm Kiểm toán nội bộ</a>
-          <a href="#jl" data-jump-jl>Việc làm Kế toán thuế</a>
-        </div>
-        <div class="exp-pane" id="jd-t2">
-          <a href="#jl" data-jump-jl>Việc làm SAP ERP</a>
-          <a href="#jl" data-jump-jl>Việc làm MISA</a>
-          <a href="#jl" data-jump-jl>Việc làm chứng chỉ ACCA / CPA</a>
-          <a href="#jl" data-jump-jl>Việc làm Power BI Tài chính</a>
-        </div>
-        <div class="exp-pane" id="jd-t3">
-          <a href="#jl" data-jump-jl>Việc làm Quận 7 / P. Tân Mỹ</a>
-          <a href="#jl" data-jump-jl>Việc làm Quận 1 / P. Sài Gòn</a>
-          <a href="#jl" data-jump-jl>Việc làm TP. Thủ Đức / P. An Khánh</a>
-          <a href="#jl" data-jump-jl>Việc làm Bình Dương (TP.HCM mở rộng)</a>
-        </div>
-      </section>
-    </main>
-
-    <!-- RIGHT RAIL JOB DETAIL: GIỮ VIỆC TƯƠNG TỰ ABOVE-FOLD (Không thay bằng 4-5 slot ads!) -->
-    <aside class="rail ann-host" aria-label="Việc làm tương tự và công cụ">
-      <div class="ann-bar">
-        <button type="button" class="ann-btn keep" aria-expanded="false">Giữ chuẩn · <span class="tag-p">Rail B4 / S4</span></button>
-        <div class="ann-pop" hidden>
-          <div class="ap-hd">Giữ Rail "Việc làm tương tự" ở cột phải (Không đổi lấy 4–5 banner ads)</div>
-          <span class="ap-k">Visual Semantics (B4 · S4)</span>
-          <ul>
-            <li>Cả 10/10 bản redesign trước từng mắc lỗi xóa rail này để đặt 4–5 banner quảng cáo → mất đường thoát khi tin chưa hợp.</li>
-            <li>Mỗi thẻ tương tự có đủ <b>Lương + Địa điểm + Đếm ngược ngày</b> và chốt bằng link hub <code>Xem tất cả 716 việc làm Kế toán TP.HCM →</code> (<code>S4</code>).</li>
-          </ul>
-          <span class="ap-k mkt">UX &amp; Marketing</span>
-          <ul>
-            <li>Tăng pages/session và giữ ứng viên trong hệ sinh thái thay vì thoát ra Google tìm tin khác.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="rail-card" style="background:linear-gradient(135deg,#F5F3FF,#EEF4FF);border-color:#D5D2F7">
-        <span class="badge-v" style="margin-bottom:6px">✦ AI Matching</span>
-        <h2>Độ phù hợp với hồ sơ của bạn</h2>
-        <p class="rail-sub" style="margin-bottom:10px">Tải CV để xem % tương thích và điểm cần bổ sung trước khi nộp.</p>
-        <button type="button" class="btn btn-blue btn-sm" style="width:100%">Đánh giá CV miễn phí</button>
-      </div>
-
-      <div class="rail-card">
-        <h2>Việc làm tương tự</h2>
-        <p class="rail-sub">Cùng nhóm Kế toán Tổng hợp tại TP.HCM</p>
-        <div class="sim-list">
-          <a href="#s1" class="sim-item" onclick="return false">
-            <h3>Kế toán Tổng hợp (Lương 17 – 22 Triệu)</h3>
-            <div class="sim-co">Masan Consumer · Quận 1, TP.HCM</div>
-            <div class="sim-meta"><span class="sim-sal">17 – 22 Triệu</span><span class="sim-day">Còn 4 ngày</span></div>
-          </a>
-          <a href="#s2" class="sim-item" onclick="return false">
-            <h3>Senior General Accountant (SAP)</h3>
-            <div class="sim-co">Unilever Vietnam · Quận 7, TP.HCM</div>
-            <div class="sim-meta"><span class="sim-sal neg">Thỏa thuận</span><span class="sim-day">Còn 9 ngày</span></div>
-          </a>
-          <a href="#s3" class="sim-item" onclick="return false">
-            <h3>Chuyên viên Kế toán Thuế &amp; Báo cáo</h3>
-            <div class="sim-co">PNJ Group · Phú Nhuận, TP.HCM</div>
-            <div class="sim-meta"><span class="sim-sal">15 – 20 Triệu</span><span class="sim-day">Còn 7 ngày</span></div>
-          </a>
-          <a href="#s4" class="sim-item" onclick="return false">
-            <h3>Kế toán Tổng hợp (Hybrid 2 ngày/tuần)</h3>
-            <div class="sim-co">Bosch Vietnam · Quận 1, TP.HCM</div>
-            <div class="sim-meta"><span class="sim-sal">18 – 26 Triệu</span><span class="sim-day">Còn 12 ngày</span></div>
-          </a>
-        </div>
-        <a href="#jl" class="rail-exit" data-jump-jl>Xem tất cả 716 việc làm Kế toán TP.HCM →</a>
-      </div>
-
-      <div class="rail-card">
-        <h2>Gửi tôi việc tương tự</h2>
-        <p class="rail-sub">Nhận ngay tin Kế toán Tổng hợp mới mở qua email.</p>
-        <form class="alert-form" onsubmit="return false">
-          <input type="email" placeholder="Email của bạn..." aria-label="Email nhận việc tương tự">
-          <button type="submit" class="btn btn-line btn-sm">Đăng ký nhận tin</button>
-        </form>
-      </div>
-    </aside>
-  </div>
-
-  <!-- Thanh Apply dính đáy trên Mobile 390px -->
-  <div class="mob-apply-bar">
-    <div>
-      <div class="ma-sal" id="mobSal">Thỏa thuận</div>
-      <div class="ma-sub">Còn 6 ngày · Quận 7</div>
+      </aside>
     </div>
-    <button type="button" class="btn-save" aria-label="Lưu tin">♡</button>
-    <button type="button" class="btn btn-cta">Ứng tuyển ngay</button>
   </div>
 </div>
 
-<!-- ===== FOOTER GỌN ===== -->
-<footer class="site-ft">
-  <div class="wrap ft-in">
-    <span><b>CareerViet.vn</b> · Mockup cấu trúc Visual Semantics × UX × Marketing (Job Listing &amp; Job Detail)</span>
-    <span>GTV SEO · Bản trình bày nội bộ 31/12/2026</span>
+<!-- =====================================================================
+     VIEW 2 · JOB DETAIL: senior-process-management-specialist.35C91E99.html
+     GIỮ NGUYÊN 100% TEMPLATE-2 LIVE (Card trắng trên nền #F8FAFC, nút #FF2458)
+     ===================================================================== -->
+<div class="view" id="view-jd">
+
+  <!-- SEARCH BAR 1 DÒNG GIỮ NGUYÊN LIVE JD -->
+  <section class="search-band" aria-label="Tìm kiếm việc làm">
+    <div class="wrap">
+      <div class="sb-row1">
+        <div class="sb-box">
+          <div class="sb-col">🔍 <input type="text" placeholder="Nhân Viên Kinh Doanh Online..." aria-label="Từ khóa"></div>
+          <div class="sb-col">💼 Ngành Nghề</div>
+          <div class="sb-col">📍 Tỉnh, Thành Phố</div>
+          <button type="button" class="sb-btn" aria-label="Tìm kiếm">🔍</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN 2-COLUMN GIỮ NGUYÊN 100% TEMPLATE-2 LIVE -->
+  <div class="wrap jd-body">
+    <div class="jd-grid">
+      <main class="jd-card">
+
+        <!-- TOP HEADER TRONG CARD TRẮNG (Đúng 1:1 ảnh jd_atf.png + chỉ thêm 1 pill tham khảo VietnamSalary & đếm ngược) -->
+        <div class="jd-top opt-mark">
+          <div class="opt-pin">
+            <button type="button" class="opt-tag" aria-expanded="false">+ Bổ sung #1 · Neo VietnamSalary + Đếm ngược</button>
+            <div class="opt-pop" hidden>
+              <div class="op-t">Giữ nguyên đầu thẻ FE CREDIT — thêm đúng 2 tín hiệu quyết định Apply</div>
+              <span class="op-l">Visual Semantics &amp; Ràng buộc chốt 19/08</span>
+              <ul>
+                <li>Đổi <code>$ Cạnh tranh</code> → <b><code>$ Thỏa thuận</code></b> (<b>không</b> đẩy vào schema <code>baseSalary</code> để sạch lỗi GSC).</li>
+                <li>Gắn 1 pill mảnh <b>Tham khảo thị trường (VietnamSalary): 22–35 tr/tháng</b> ngay bên cạnh → giải tỏa câu hỏi #1 của ứng viên mà không thêm section mới.</li>
+                <li>Gắn <code>⏱ Còn 30 ngày</code> &amp; <code>👁 248 lượt xem</code> ngay dòng badge <code>MỚI</code> (tăng sức thuyết phục apply khi tin không công khai lương).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="jd-logo">FE <span>CREDIT</span></div>
+          <div>
+            <div class="cv-badges">
+              <span class="b-new">MỚI</span>
+              <span class="b-urg" style="background:var(--amber-soft);border-color:var(--amber-bd);color:var(--amber)">⏱ Còn 30 ngày</span>
+              <span class="b-spon">👁 248 lượt xem</span>
+            </div>
+            <h1 class="jd-h1">Senior Process Management Specialist</h1>
+            <div class="jd-co-name">FE CREDIT</div>
+            <div class="jd-sal-row">
+              <span class="p-sal">$ Thỏa thuận</span>
+              <span class="p-loc">📍 Hồ Chí Minh ↗</span>
+              <span class="jd-vns-inline">📊 Thị trường: <b>22–35 tr/tháng</b> · <a href="#vns" onclick="return false">VietnamSalary ›</a></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HÀNG NÚT CTA GIỮ NGUYÊN 100% LIVE (#FF2458 full-width + Lưu + Share + Report) -->
+        <div class="jd-actions">
+          <button type="button" class="jd-btn-apply">NỘP ĐƠN ỨNG TUYỂN</button>
+          <button type="button" class="jd-btn-save">♡ Lưu việc làm</button>
+          <button type="button" class="jd-btn-ico" title="Chia sẻ" aria-label="Chia sẻ">↗</button>
+          <button type="button" class="jd-btn-ico" title="Báo xấu" aria-label="Báo xấu">⚑</button>
+        </div>
+
+        <!-- LƯỚI META 3 CỘT GIỮ NGUYÊN LIVE (+ Gắn link S1 thay Breadcrumb + thêm Thời gian làm việc & Số lượng) -->
+        <div class="jd-meta-grid opt-mark tweak">
+          <div class="opt-pin">
+            <button type="button" class="opt-tag tweak" aria-expanded="false">✎ Tinh chỉnh #2 · Link S1 + workHours</button>
+            <div class="opt-pop" hidden>
+              <div class="op-t">Bù thiếu Breadcrumb bằng link ngay trên lưới Meta sẵn có + Hiển thị workHours</div>
+              <span class="op-l">Visual Semantics &amp; Google Jobs</span>
+              <ul>
+                <li>Tôn trọng ràng buộc <b>không bật thanh Breadcrumb UI</b>: gắn thẻ <code>&lt;a&gt;</code> ngay vào <b>Ngành nghề · Cấp bậc · Hình thức</b> để người dùng &amp; Google bot có đường thoát về hub trang Listing (<code>S1</code>).</li>
+                <li>Bổ sung 2 ô <b>Thời gian làm việc (<code>workHours</code>)</b> &amp; <b>Số lượng tuyển</b> trên đúng lưới 3 cột sẵn có để khớp 100% JSON-LD.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <div class="jdm-k">💼 HÌNH THỨC</div>
+            <div class="jdm-v"><a href="#jl" data-jump-jl>Nhân viên chính thức</a></div>
+          </div>
+          <div>
+            <div class="jdm-k">⏱ KINH NGHIỆM</div>
+            <div class="jdm-v">3 - 4 Năm</div>
+          </div>
+          <div>
+            <div class="jdm-k">👤 CẤP BẬC</div>
+            <div class="jdm-v"><a href="#jl" data-jump-jl>Nhân viên</a></div>
+          </div>
+          <div>
+            <div class="jdm-k">🏷 NGÀNH NGHỀ</div>
+            <div class="jdm-v"><a href="#jl" data-jump-jl>Ngân hàng</a>, <a href="#jl" data-jump-jl>Thương mại điện tử</a>, Dịch vụ khách hàng</div>
+          </div>
+          <div>
+            <div class="jdm-k">📅 NGÀY CẬP NHẬT</div>
+            <div class="jdm-v"><time datetime="2026-12-30">30/12/2026</time></div>
+          </div>
+          <div>
+            <div class="jdm-k">⌛ HẾT HẠN NỘP</div>
+            <div class="jdm-v"><time datetime="2027-01-30">30/01/2027</time> <span class="cd">(Còn 30 ngày)</span></div>
+          </div>
+          <div>
+            <div class="jdm-k">🕒 THỜI GIAN LÀM VIỆC</div>
+            <div class="jdm-v">T2 – T6 (08:30 – 17:30)</div>
+          </div>
+          <div>
+            <div class="jdm-k">👥 SỐ LƯỢNG TUYỂN</div>
+            <div class="jdm-v">02 vị trí</div>
+          </div>
+        </div>
+
+        <!-- MÔ TẢ CÔNG VIỆC (GIỮ NGUYÊN 100% NỘI DUNG LIVE) -->
+        <section class="jd-block">
+          <h2>MÔ TẢ CÔNG VIỆC</h2>
+          <ul>
+            <li>Support Team Leader in the area of improving the business efficiently.</li>
+            <li>Support BUs of Operations Division to build up and document process as VPB FC's regulations.</li>
+            <li>Create and support methodology of process mapping in BPMN format and getting verified by related units.</li>
+            <li>Maintain to use BPMN standard and provide BPMN training at VPB FC as required.</li>
+            <li>Measure quality of operations processes by building reports, diagrams and check practical result by sample test or survey.</li>
+            <li>Coordinate with relevant departments/units, concerned people to assure key deliverables of projects/plans/assignments on schedule.</li>
+          </ul>
+        </section>
+
+        <!-- YÊU CẦU CÔNG VIỆC (GIỮ NGUYÊN LIVE + CHÈN 1 THANH MỎNG CHUẨN BỊ CV NGAY ĐÁY) -->
+        <section class="jd-block">
+          <h2>YÊU CẦU CÔNG VIỆC</h2>
+          <ul>
+            <li>Bachelor Degree in Economics, Business Administration, Finance.</li>
+            <li>At least 03 years' experience, prefer candidate working in finance-banking industry.</li>
+            <li>Experience with business process building and reengineering.</li>
+            <li>Expertise with Process design software (Visio, MS PM, etc.).</li>
+            <li>Fluent in both Vietnamese &amp; English; strong stakeholder engagement &amp; analysis skills.</li>
+          </ul>
+
+          <div class="inline-tool-bar opt-mark" style="margin-top:14px">
+            <div class="opt-pin">
+              <button type="button" class="opt-tag" aria-expanded="false">+ Bổ sung #3 · Thanh Chuẩn bị CV đúng lúc</button>
+              <div class="opt-pop" hidden>
+                <div class="op-t">Đặt đúng lúc ứng viên vừa đọc xong Yêu cầu công việc</div>
+                <span class="op-l m">Marketing hệ sinh thái (CVHay + AI Matching)</span>
+                <ul>
+                  <li>Hiện tại nút <i>"Thiết kế CV Ứng Tuyển"</i> bị chôn tận dưới cùng sau cả hình ảnh công ty và thẻ tag. Đưa lên 1 thanh mỏng ngay dưới <i>Yêu cầu</i> giúp tăng tỷ lệ bấm sang <b>CVHay</b> và <b>AI Matching</b> rõ rệt.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="itb-l">
+              Kiểm tra hồ sơ trước khi nộp vào FE CREDIT?
+              <span>So độ khớp với 5 yêu cầu trên bằng AI hoặc tạo nhanh mẫu CV ngành Ngân hàng</span>
+            </div>
+            <div class="itb-r">
+              <a href="#ai" class="itb-btn pri" onclick="return false">✦ So độ khớp CV</a>
+              <a href="#cv" class="itb-btn" onclick="return false">Mẫu CV Ngân hàng ›</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- PHÚC LỢI 2 CỘT 6 Ô (GIỮ NGUYÊN 100% LIVE) -->
+        <section class="jd-block">
+          <h2>PHÚC LỢI</h2>
+          <div class="ben-2col">
+            <div class="ben-box">🛡️ Chế độ bảo hiểm</div>
+            <div class="ben-box">💵 Phụ cấp</div>
+            <div class="ben-box">💰 Chế độ thưởng</div>
+            <div class="ben-box">❤️ Chăm sóc sức khỏe</div>
+            <div class="ben-box">🎓 Đào tạo</div>
+            <div class="ben-box">📅 Nghỉ phép năm</div>
+          </div>
+        </section>
+
+        <!-- ĐỊA ĐIỂM LÀM VIỆC & THÔNG TIN KHÁC (GIỮ NGUYÊN LIVE, CHỈ BỎ DÒNG LẶP LƯƠNG & ẨN ĐỘ TUỔI KHI KHÔNG GIỚI HẠN) -->
+        <section class="jd-block">
+          <h2>ĐỊA ĐIỂM LÀM VIỆC</h2>
+          <p style="font-size:15px">📍 <b>Hồ Chí Minh</b> — số 9 Đoàn Văn Bơ, Phường 13, Quận 4, Thành phố Hồ Chí Minh</p>
+
+          <div class="opt-mark tweak" style="margin-top:14px;padding:10px 12px;background:#F8FAFC;border-radius:8px">
+            <div class="opt-pin">
+              <button type="button" class="opt-tag tweak" aria-expanded="false">✎ Tinh chỉnh #4 · Sạch Thông tin khác (R3)</button>
+              <div class="opt-pop" hidden>
+                <div class="op-t">Gọn khối Thông tin khác — tuân thủ rào chắn R1–R3</div>
+                <span class="op-l o">Hiện trạng trên FE CREDIT (ảnh jd_low.png)</span>
+                <ul>
+                  <li>Đang hiển thị thừa: <code>Độ tuổi: Không giới hạn tuổi</code> và lặp lại <code>Lương: Cạnh tranh</code>.</li>
+                </ul>
+                <span class="op-l">Tối ưu nhẹ</span>
+                <ul>
+                  <li>Tự động ẩn dòng Giới tính / Độ tuổi khi là <i>Không giới hạn</i> (R3) &amp; bỏ dòng lặp Lương; giữ lại <b>Bằng cấp: Đại học</b>.</li>
+                </ul>
+              </div>
+            </div>
+            <h2 style="margin-bottom:6px">THÔNG TIN KHÁC</h2>
+            <p style="font-size:14.5px;color:#334155">• <b>Bằng cấp:</b> Đại học</p>
+          </div>
+        </section>
+
+        <!-- THẺ DOANH NGHIỆP FE CREDIT + 4 ẢNH CÔNG TY (GIỮ NGUYÊN 100% LIVE!) -->
+        <section class="jd-block">
+          <div class="co-card">
+            <div class="co-card-top">
+              <div class="jd-logo">FE <span>CREDIT</span></div>
+              <div>
+                <h2 style="margin:0 0 2px;text-transform:none;font-size:17px">FE CREDIT</h2>
+                <p style="font-size:14px;color:var(--muted)"><b>Trụ sở:</b> Ree Tower, 9 Doan Van Bo, Dist. 4, HCMC</p>
+                <div class="co-card-btns">
+                  <button type="button" class="btn-follow">+ Theo dõi</button>
+                  <button type="button" class="btn-co-ov">Tổng quan công ty</button>
+                </div>
+              </div>
+            </div>
+            <p style="font-size:14.5px;color:#475569">We were founded as Consumer Finance Division of Vietnam Prosperity Joint-Stock Commercial Bank (VPBank). In 2015, we successfully transferred to an independent company with the Brand FE CREDIT...</p>
+            <div class="co-meta4">
+              <div><span>Người liên hệ</span><b>Phòng Thu Hút Nhân Tài FE CREDIT</b></div>
+              <div><span>Loại hình hoạt động</span><b>Trách nhiệm hữu hạn</b></div>
+              <div><span>Quy mô công ty</span><b>10.000-19.999</b></div>
+              <div><span>Website</span><b>career.fecredit.com.vn</b></div>
+            </div>
+          </div>
+
+          <h2 style="margin-top:18px">HÌNH ẢNH CÔNG TY</h2>
+          <div class="co-photos">
+            <div class="co-ph v"><span class="pl">▶</span><span>BOD Teambuilding</span></div>
+            <div class="co-ph p1"><span>Hoạt động tập thể FE CREDIT</span></div>
+            <div class="co-ph p2"><span>Chương trình cộng đồng</span></div>
+            <div class="co-ph p3"><span>Đội ngũ vận hành</span></div>
+          </div>
+        </section>
+
+        <!-- TỪ KHÓA / KỸ NĂNG (GIỮ NGUYÊN VỊ TRÍ LIVE — CHỈ TÁCH 2 HÀNG RÕ NGHĨA + THAY THẾ BREADCRUMB S2) -->
+        <section class="jd-block opt-mark tweak">
+          <div class="opt-pin">
+            <button type="button" class="opt-tag tweak" aria-expanded="false">✎ Tinh chỉnh #5 · Kỹ năng 2 hàng + Link hub S2</button>
+            <div class="opt-pop" hidden>
+              <div class="op-t">Sửa khối Từ khóa/Kỹ năng đang lặp vô nghĩa (Staff/Executive/Coordinator)</div>
+              <span class="op-l">Visual Semantics (A7 + B5 + S2)</span>
+              <ul>
+                <li>Tách gọn 2 hàng: <b>Kỹ năng chuyên môn</b> (BPMN, Process Management, Visio) &amp; <b>Việc làm cùng trục</b> (Ngân hàng TP.HCM, Quận 4, FE CREDIT) — phục hồi đường điều hướng đa chiều khi không bật Breadcrumb.</li>
+              </ul>
+            </div>
+          </div>
+          <h2>TỪ KHOÁ / KỸ NĂNG</h2>
+          <div class="tag-tier">
+            <span class="tag-tier-k">Kỹ năng chuyên môn</span>
+            <div class="tag-row pri">
+              <a href="#t1" onclick="return false">Process Management</a>
+              <a href="#t2" onclick="return false">BPMN</a>
+              <a href="#t3" onclick="return false">Visio / MS Project</a>
+              <a href="#t4" onclick="return false">Vận hành Ngân hàng</a>
+            </div>
+          </div>
+          <div class="tag-tier">
+            <span class="tag-tier-k">Khám phá việc làm cùng nhóm</span>
+            <div class="tag-row">
+              <a href="#jl" data-jump-jl>Việc làm Ngân hàng</a>
+              <a href="#jl" data-jump-jl>Việc làm Ngân hàng TP.HCM</a>
+              <a href="#jl" data-jump-jl>Việc làm Quận 4 TP.HCM</a>
+              <a href="#jl" data-jump-jl>Việc làm tại FE CREDIT</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- THANH AN TOÀN TUYỂN DỤNG GỌN 1 DÒNG + THANH STICKY ĐÁY GIỮ NGUYÊN LIVE -->
+        <div class="safe-bar opt-mark">
+          <div class="opt-pin" style="top:-13px">
+            <button type="button" class="opt-tag" aria-expanded="false">+ Bổ sung #6 · Thanh An toàn tuyển dụng (C4)</button>
+            <div class="opt-pop" hidden>
+              <div class="op-t">Bổ sung tín hiệu chống lừa đảo gọn 1 thanh ngay trên nút Nộp đơn</div>
+              <span class="op-l m">UX &amp; Trust (E-E-A-T)</span>
+              <ul>
+                <li>Tháo rào cản tâm lý lớn nhất của ứng viên VN trước khi bấm Nộp đơn mà chỉ tốn ~44px chiều cao, không tạo hộp chữ nặng nề.</li>
+              </ul>
+            </div>
+          </div>
+          🛡️ <b>An toàn ứng tuyển:</b> CareerViet kiểm duyệt doanh nghiệp. Tuyệt đối không thu phí ứng viên hay yêu cầu chuyển tiền làm nhiệm vụ.
+          <details>
+            <summary>Xem nhanh 6 dấu hiệu lừa đảo cần tránh ▾</summary>
+            <ul>
+              <li>Yêu cầu đóng phí hồ sơ, cọc đồng phục hoặc chuyển tiền mở tài khoản.</li>
+              <li>Giả danh công ty lớn nhưng liên hệ bằng email cá nhân, mời làm nhiệm vụ online.</li>
+              <li>Yêu cầu gửi mã OTP ngân hàng hoặc giấy tờ tùy thân qua ứng dụng lạ.</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="jd-sticky-bar">
+          <div class="jd-sb-l">
+            <a href="#save" onclick="return false">♡ Lưu việc làm</a>
+            <a href="#alert" onclick="return false">✉ Gửi tôi việc làm tương tự</a>
+            <a href="#rep" onclick="return false">⚑ Báo xấu</a>
+          </div>
+          <button type="button" class="jd-sb-btn">NỘP ĐƠN ỨNG TUYỂN</button>
+        </div>
+      </main>
+
+      <!-- RIGHT RAIL JD GIỮ NGUYÊN 100% LIVE (AI Matching + CÁC CÔNG VIỆC TƯƠNG TỰ) -->
+      <aside class="cv-rail" aria-label="AI Matching và việc làm tương tự">
+        <div class="ai-card">
+          <div class="ai-logo">ai<span>matching</span></div>
+          <div class="ai-sub">careerviet [AI]</div>
+          <div class="ai-radar">80%</div>
+          <button type="button" class="ai-cta">CLICK NGAY XEM ĐỘ TƯƠNG THÍCH VỚI AI</button>
+        </div>
+
+        <!-- ĐIỂM TINH CHỈNH #7: GIỮ NGUYÊN RAIL "CÁC CÔNG VIỆC TƯƠNG TỰ", CHỈ SỬA LOGIC LỌC ĐÚNG NGÀNH + ANCHOR HUB S4 -->
+        <div class="sim-card-wrap opt-mark tweak">
+          <div class="opt-pin">
+            <button type="button" class="opt-tag tweak" aria-expanded="false">✎ Tinh chỉnh #7 · Lọc đúng ngành + Link S4</button>
+            <div class="opt-pop" hidden>
+              <div class="op-t">Sửa lỗi thực tế trên live: Rail tương tự đang gợi ý "Chef" &amp; "SEO"!</div>
+              <span class="op-l o">Bắt trực tiếp 31/12 trên senior-process-management-specialist</span>
+              <ul>
+                <li>Tin gốc là <b>Ngân hàng / Quản trị quy trình (FE CREDIT)</b>, nhưng cột phải hiện đang đề xuất <i>Assistant Warehouse</i>, <i>Senior SEO Specialist</i> và <i>Chef Senior Specialist (Bếp trưởng)</i>!</li>
+              </ul>
+              <span class="op-l">Tối ưu trên đúng khung sẵn có</span>
+              <ul>
+                <li>Khóa thuật toán lọc 100% cùng nhóm <b>Ngân hàng / Vận hành / Quản trị quy trình</b> + thêm đếm ngược <code>Còn N ngày</code>.</li>
+                <li>Đổi nút cuối rail từ <i>"Xem tất cả →"</i> thành <b><code>Xem tất cả việc làm Ngân hàng TP.HCM →</code></b> (<code>S4</code> bù Breadcrumb).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sim-hd">CÁC CÔNG VIỆC TƯƠNG TỰ</div>
+
+          <div class="sim-job">
+            <div class="sim-job-top">
+              <div class="sim-logo" style="color:#008542">FE <span style="color:#E11D48">CREDIT</span></div>
+              <div>
+                <div class="sim-title"><a href="#s1" onclick="return false">Call Collections Quality Control Specialist</a></div>
+                <div class="sim-co">FE CREDIT</div>
+                <div class="sim-pills">
+                  <span class="p-sal">$ Thỏa thuận</span>
+                  <span class="p-loc">📍 Hồ Chí Minh</span>
+                </div>
+              </div>
+            </div>
+            <div class="sim-acts">
+              <button type="button" class="btn-heart" aria-label="Lưu">♡</button>
+              <button type="button" class="btn-outline-pink">Ứng tuyển ngay</button>
+            </div>
+          </div>
+
+          <div class="sim-job">
+            <div class="sim-job-top">
+              <div class="sim-logo" style="color:#005BAC">VPBank</div>
+              <div>
+                <div class="sim-badges" style="margin-bottom:3px"><span class="b-new">MỚI</span></div>
+                <div class="sim-title"><a href="#s2" onclick="return false">Chuyên viên Quản trị Quy trình Vận hành (BPMN)</a></div>
+                <div class="sim-co">VPBank · Khối Vận hành</div>
+                <div class="sim-pills">
+                  <span class="p-sal">$ 20 – 30 Triệu VND</span>
+                  <span class="p-loc">📍 Hồ Chí Minh</span>
+                </div>
+              </div>
+            </div>
+            <div class="sim-acts">
+              <button type="button" class="btn-heart" aria-label="Lưu">♡</button>
+              <button type="button" class="btn-outline-pink">Ứng tuyển ngay</button>
+            </div>
+          </div>
+
+          <div class="sim-job">
+            <div class="sim-job-top">
+              <div class="sim-logo" style="color:#1E40AF">ACB</div>
+              <div>
+                <div class="sim-badges" style="margin-bottom:3px"><span class="b-urg">⚡ URGENT</span> <span class="b-new">MỚI</span></div>
+                <div class="sim-title"><a href="#s3" onclick="return false">Senior Business Process Improvement Specialist</a></div>
+                <div class="sim-co">Ngân hàng TMCP Á Châu (ACB)</div>
+                <div class="sim-pills">
+                  <span class="p-sal">$ 25 – 38 Triệu VND</span>
+                  <span class="p-loc">📍 Hồ Chí Minh</span>
+                </div>
+              </div>
+            </div>
+            <div class="sim-acts">
+              <button type="button" class="btn-heart" aria-label="Lưu">♡</button>
+              <button type="button" class="btn-outline-pink">Ứng tuyển ngay</button>
+            </div>
+          </div>
+
+          <a href="#jl" class="sim-all-btn" data-jump-jl>Xem tất cả việc làm Ngân hàng TP.HCM →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER GỌN -->
+<footer class="cv-footer">
+  <div class="wrap cv-ft-in">
+    <span><b>CareerViet.vn</b> · Mockup tối ưu trực tiếp trên bố cục &amp; màu sắc hiện tại (Job Listing `ngan-hang-c19-vi` &amp; Job Detail `35C91E99`)</span>
+    <span>GTV SEO · 31/12/2026</span>
   </div>
 </footer>
 
-<!-- ===== KHUNG MOBILE 390px (Iframe embed chính file này) ===== -->
+<!-- MOBILE 390px FRAME -->
 <div class="phone" id="phoneFrame">
   <iframe id="phoneIframe" title="Xem trước Mobile 390px"></iframe>
 </div>
@@ -1451,13 +1259,10 @@ table.crv-tbl tbody tr:nth-child(even) td{background:#F8FAFC}
 
   let curView = qs.get('view') === 'jd' ? 'jd' : 'jl';
   let curDev = 'desktop';
-  let curSal = qs.get('sal') === 'num' ? 'num' : 'neg';
   let notesOn = qs.get('notes') !== '0';
 
   const vtabs = document.querySelectorAll('.vtab');
   const devBtns = document.querySelectorAll('[data-dev]');
-  const salSeg = document.getElementById('salSeg');
-  const salBtns = document.querySelectorAll('[data-sal]');
   const toggleNotesBtn = document.getElementById('toggleNotes');
   const phoneFrame = document.getElementById('phoneFrame');
   const phoneIframe = document.getElementById('phoneIframe');
@@ -1467,34 +1272,20 @@ table.crv-tbl tbody tr:nth-child(even) td{background:#F8FAFC}
     if(toggleNotesBtn) toggleNotesBtn.setAttribute('aria-pressed', String(notesOn));
   }
 
-  function applySal(){
-    const h1 = document.getElementById('jdH1');
-    const box = document.getElementById('jdSalBox');
-    const val = document.getElementById('jdSalVal');
-    const vns = document.getElementById('jdSalVns');
-    const mob = document.getElementById('mobSal');
-    if(curSal === 'num'){
-      h1.textContent = 'Chuyên viên Kế toán Tổng hợp — Lương 18 – 25 Triệu';
-      box.classList.remove('neg-mode');
-      val.textContent = '18 – 25 Triệu VND / tháng';
-      vns.innerHTML = '<span>Cao hơn <b>12%</b> mức trung vị thị trường (VietnamSalary)</span> <a href="#vns" onclick="return false">Xem phổ lương ›</a>';
-      if(mob) mob.textContent = '18 – 25 Triệu';
-    } else {
-      h1.textContent = 'Chuyên viên Kế toán Tổng hợp (SAP / Báo cáo tài chính)';
-      box.classList.add('neg-mode');
-      val.textContent = 'Thỏa thuận';
-      vns.innerHTML = '<span>Tham khảo thị trường (VietnamSalary): <b>16 – 24 triệu/tháng</b></span> <a href="#vns" onclick="return false">Xem chi tiết lương vị trí này ›</a>';
-      if(mob) mob.textContent = 'Thỏa thuận';
-    }
-    salBtns.forEach(b => b.classList.toggle('on', b.dataset.sal === curSal));
-    syncPhone();
-  }
-
   function syncPhone(){
     if(curDev === 'mobile' && !isEmbed){
       const base = location.href.split('?')[0].split('#')[0];
-      phoneIframe.src = `${base}?embed=1&view=${curView}&sal=${curSal}&notes=${notesOn ? '1' : '0'}`;
+      phoneIframe.src = `${base}?embed=1&view=${curView}&notes=${notesOn ? '1' : '0'}`;
     }
+  }
+
+  function closeAllPops(except){
+    document.querySelectorAll('.opt-tag').forEach(btn => {
+      if(btn === except) return;
+      btn.setAttribute('aria-expanded', 'false');
+      const pop = btn.nextElementSibling;
+      if(pop && pop.classList.contains('opt-pop')) pop.hidden = true;
+    });
   }
 
   function applyView(){
@@ -1502,7 +1293,6 @@ table.crv-tbl tbody tr:nth-child(even) td{background:#F8FAFC}
     document.getElementById('view-jd').classList.toggle('on', curView === 'jd');
     document.body.classList.toggle('on-jd', curView === 'jd');
     vtabs.forEach(t => t.classList.toggle('on', t.dataset.go === curView));
-    if(salSeg) salSeg.classList.toggle('show', curView === 'jd');
     closeAllPops();
     window.scrollTo({top: 0, behavior: 'instant'});
     syncPhone();
@@ -1516,17 +1306,8 @@ table.crv-tbl tbody tr:nth-child(even) td{background:#F8FAFC}
     syncPhone();
   }
 
-  // Click-only annotation popovers
-  function closeAllPops(except){
-    document.querySelectorAll('.ann-btn').forEach(btn => {
-      if(btn === except) return;
-      btn.setAttribute('aria-expanded', 'false');
-      const pop = btn.nextElementSibling;
-      if(pop && pop.classList.contains('ann-pop')) pop.hidden = true;
-    });
-  }
   document.addEventListener('click', e => {
-    const btn = e.target.closest('.ann-btn');
+    const btn = e.target.closest('.opt-tag');
     if(btn){
       e.stopPropagation();
       const pop = btn.nextElementSibling;
@@ -1536,19 +1317,14 @@ table.crv-tbl tbody tr:nth-child(even) td{background:#F8FAFC}
       if(pop) pop.hidden = open;
       return;
     }
-    if(!e.target.closest('.ann-pop')) closeAllPops();
+    if(!e.target.closest('.opt-pop')) closeAllPops();
   });
   document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAllPops(); });
 
-  // Toolbar bindings
   vtabs.forEach(t => t.addEventListener('click', () => { curView = t.dataset.go; applyView(); }));
   devBtns.forEach(b => b.addEventListener('click', () => { curDev = b.dataset.dev; applyDev(); }));
-  salBtns.forEach(b => b.addEventListener('click', () => { curSal = b.dataset.sal; applySal(); }));
-  if(toggleNotesBtn){
-    toggleNotesBtn.addEventListener('click', () => { notesOn = !notesOn; applyNotes(); syncPhone(); });
-  }
+  if(toggleNotesBtn) toggleNotesBtn.addEventListener('click', () => { notesOn = !notesOn; applyNotes(); syncPhone(); });
 
-  // Cross-links inside mockup (Job Card -> Job Detail, Hub link -> Job Listing)
   document.querySelectorAll('[data-jump-jd]').forEach(el => {
     el.addEventListener('click', e => { e.preventDefault(); if(!isEmbed){ curView = 'jd'; applyView(); } });
   });
@@ -1556,22 +1332,7 @@ table.crv-tbl tbody tr:nth-child(even) td{background:#F8FAFC}
     el.addEventListener('click', e => { e.preventDefault(); if(!isEmbed){ curView = 'jl'; applyView(); } });
   });
 
-  // 3-tab Explore switches
-  document.querySelectorAll('.exp-tabs').forEach(group => {
-    const tabs = group.querySelectorAll('.exp-tab');
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => {
-          t.classList.toggle('on', t === tab);
-          const p = document.getElementById(t.dataset.pane);
-          if(p) p.classList.toggle('on', t === tab);
-        });
-      });
-    });
-  });
-
   applyNotes();
-  applySal();
   applyView();
 })();
 </script>
